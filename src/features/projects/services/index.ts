@@ -1,4 +1,4 @@
-import type { Project } from "@/shared/types";
+import type { Project } from "@features/projects/types";
 import axiosClient from "@shared/api/axios/axiosClient";
 import { ENDPOINTS } from "@shared/api/endpoints";
 
