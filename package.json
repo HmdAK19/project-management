@@ -18,6 +18,7 @@
     "axios": "^1.12.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-hook-form": "^7.65.0",
     "react-router-dom": "^7.9.4",
     "stylis": "^4.3.6",
     "stylis-plugin-rtl": "^2.1.1"
