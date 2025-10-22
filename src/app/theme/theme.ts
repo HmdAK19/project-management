@@ -16,6 +16,14 @@ export const getTheme = (mode: Mode, direction: Direction) => {
     components: {
       MuiCssBaseline: {
         styleOverrides: {
+          root: {
+            "--full-height": "100vh",
+          },
+          "@supports (height: 100dvh)": {
+            ":root": {
+              "--full-height": "100dvh",
+            },
+          },
           body: {
             margin: 0,
             backgroundColor: isLight ? "#fafafa" : "#121212",
