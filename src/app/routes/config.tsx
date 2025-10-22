@@ -10,7 +10,7 @@ export type AppRoute = {
   children?: AppRoute[];
 };
 
-const LoginPage = lazyLoad(() => import("@features/auth/pages/LoginPage"));
+const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
 const ProjectListPage = lazyLoad(
   () => import("@features/projects/pages/ProjectListPage")
 );
@@ -21,12 +21,12 @@ const ProjectDetailPage = lazyLoad(
 export const routes: AppRoute[] = [
   {
     path: "/",
-    element: <Navigate to="/login" replace />,
+    element: <Navigate to="/auth" replace />,
   },
   {
-    path: "/login",
-    name: "Login",
-    element: <LoginPage />,
+    path: "/auth",
+    name: "Auth",
+    element: <AuthPage />,
   },
   {
     path: "/projects",
