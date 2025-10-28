@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import { Box, Typography, Button, Container } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Button,
+  Container,
+  Grid,
+  useTheme,
+} from "@mui/material";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useLogin, useRegister } from "@features/auth/hooks/useAuth";
 import type { LoginData, RegisterData } from "@features/auth/types";
@@ -8,128 +16,136 @@ import RegisterForm from "@features/auth/components/RegisterForm";
 import loginPic from "@features/auth/assets/login.svg";
 import registerPic from "@features/auth/assets/signup.svg";
 
+const MotionBox = motion(Box);
+
 const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
+  const theme = useTheme();
 
   const { mutate: login, isPending: isLoginPending } = useLogin();
   const { mutate: register, isPending: isRegisterPending } = useRegister();
 
   const handleToggle = () => setIsLogin((prev) => !prev);
 
-  const handleSubmitLogin = (data: LoginData) => {
-    login(data);
-  };
+  const handleSubmitLogin = (data: LoginData) => login(data);
+  const handleSubmitRegister = (data: RegisterData) => register(data);
 
-  const handleSubmitRegister = (data: RegisterData) => {
-    register(data);
-  };
+  const gradientLogin = "linear-gradient(135deg, #6a11cb 40%, #2575fc 100%)";
+  const gradientRegister = "linear-gradient(135deg, #11998e 40%, #38ef7d 100%)";
 
   return (
     <Box
       sx={{
-        height: "var(--full-height)",
+        minHeight: "var(--full-height)",
         overflow: "hidden",
         display: "flex",
-        justifyContent: "space-evenly",
-        alignItems: "center",
-        transition: "background 1s ease",
-        // background: isLogin
-        //   ? "linear-gradient(135deg, #6a11cb 50%, #2575fc 100%)"
-        //   : "linear-gradient(135deg, #11998e 40%, #38ef7d 100%)",
-        px: 2,
+        alignItems: { xs: "flex-start", md: "center" },
+        justifyContent: "center",
+        background: isLogin ? gradientLogin : gradientRegister,
+        transition: "background 0.6s ease-in-out",
+        py: { xs: 4, sm: 6 },
       }}
     >
-      <Container
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          flex: "1",
-        }}
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={isLogin ? "login" : "register"}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
+      <Container maxWidth="lg">
+        <Grid container alignItems="center" justifyContent="center">
+          <Grid size={{ xs: 12, md: 6 }}>
+            <AnimatePresence mode="wait">
+              <MotionBox
+                key={isLogin ? "login" : "register"}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -40 }}
+                transition={{ duration: 0.5 }}
+                sx={{
+                  bgcolor: "background.paper",
+                  borderRadius: 4,
+                  boxShadow: 4,
+                  p: { xs: 3, sm: 5 },
+                }}
+              >
+                <Box textAlign="center" mb={3}>
+                  <Typography
+                    variant="h4"
+                    fontWeight="bold"
+                    color="text.primary"
+                    mb={1}
+                  >
+                    {isLogin ? "به سیستم خوش آمدید 👋" : "ساخت حساب جدید ✨"}
+                  </Typography>
+                  <Typography variant="body1" color="text.secondary">
+                    {isLogin
+                      ? "برای ادامه وارد حساب خود شوید"
+                      : "فرم زیر را برای ثبت‌نام تکمیل کنید"}
+                  </Typography>
+                </Box>
+
+                {isLogin ? (
+                  <LoginForm
+                    onSubmit={handleSubmitLogin}
+                    loading={isLoginPending}
+                  />
+                ) : (
+                  <RegisterForm
+                    onSubmit={handleSubmitRegister}
+                    loading={isRegisterPending}
+                  />
+                )}
+
+                <Button
+                  variant="text"
+                  onClick={handleToggle}
+                  sx={{
+                    mt: 2,
+                    textDecoration: "underline",
+                    color: theme.palette.primary.main,
+                    "&:hover": { opacity: 0.8 },
+                  }}
+                  fullWidth
+                >
+                  {isLogin
+                    ? "حساب ندارید؟ ثبت‌نام کنید"
+                    : "قبلاً ثبت‌نام کرده‌اید؟ ورود"}
+                </Button>
+              </MotionBox>
+            </AnimatePresence>
+          </Grid>
+
+          <Grid
+            size={{ xs: 0, md: 6 }}
+            sx={{
+              flex: 1,
+              display: { xs: "none", sm: "none", md: "flex" },
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: 400,
+            }}
           >
-            <Box textAlign="center">
-              <Typography variant="h4" fontWeight="bold" mb={1}>
-                {isLogin ? "به سیستم خوش آمدید 👋" : "ساخت حساب جدید ✨"}
-              </Typography>
-              <Typography mb={3}>
-                {isLogin
-                  ? "برای ادامه وارد حساب خود شوید"
-                  : "فرم زیر را برای ثبت‌نام تکمیل کنید"}
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                width: { xs: "100%", md: "30rem" },
-                bgcolor: "background.paper",
-                py: 4,
-                px: { xs: 2, md: 6 },
-                borderRadius: 4,
-                boxShadow: 6,
-              }}
-            >
-              {isLogin ? (
-                <LoginForm
-                  onSubmit={handleSubmitLogin}
-                  loading={isLoginPending}
+            <AnimatePresence mode="wait">
+              <MotionBox
+                key={isLogin ? "login-img" : "register-img"}
+                initial={{ opacity: 0, scale: 0.9, y: -20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                transition={{ duration: 0.6 }}
+                sx={{
+                  width: "90%",
+                }}
+              >
+                <Box
+                  component="img"
+                  src={isLogin ? loginPic : registerPic}
+                  alt={isLogin ? "Login" : "Register"}
+                  style={{
+                    width: "100%",
+                    objectFit: "contain",
+                    transition: "all 0.5s ease",
+                  }}
                 />
-              ) : (
-                <RegisterForm
-                  onSubmit={handleSubmitRegister}
-                  loading={isRegisterPending}
-                />
-              )}
-            </Box>
-
-            <Button
-              variant="text"
-              onClick={handleToggle}
-              sx={{
-                mt: 2,
-                textDecoration: "underline",
-                "&:hover": { opacity: 0.8 },
-              }}
-            >
-              {isLogin
-                ? "حساب ندارید؟ ثبت‌نام کنید"
-                : "قبلاً ثبت‌نام کرده‌اید؟ ورود"}
-            </Button>
-          </motion.div>
-        </AnimatePresence>
+              </MotionBox>
+            </AnimatePresence>
+          </Grid>
+        </Grid>
       </Container>
-
-      <Box
-        sx={{
-          flex: 1,
-          display: { xs: "none", md: "flex" },
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            style={{ width: "100%" }}
-            key={isLogin ? "login" : "register"}
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.4 }}
-          >
-            {isLogin ? (
-              <img src={loginPic} alt="Login" />
-            ) : (
-              <img src={registerPic} alt="Register" />
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </Box>
     </Box>
   );
 };
