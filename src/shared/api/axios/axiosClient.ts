@@ -1,12 +1,10 @@
 import axios from "axios";
 import { setupInterceptors } from "@shared/api/axios/interceptors";
+import { API_BASE_URL } from "@/shared/config/env";
 
 const axiosClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  timeout: 10000,
+  baseURL: API_BASE_URL,
+  withCredentials: true,
 });
 
 setupInterceptors(axiosClient);
