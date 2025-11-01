@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { projectService } from "@features/projects/services";
+import { getProjects } from "@features/projects/services";
+import type { Project } from "@features/projects/types/project.model";
 
 export const useProjectsList = () => {
-  return useQuery({
+  return useQuery<Project[]>({
     queryKey: ["projects"],
-    queryFn: projectService.getAll,
+    queryFn: getProjects,
   });
 };

@@ -1,6 +1,5 @@
 import type { User } from "@features/users/types";
-
-export type ProjectStatus = "ACTIVE" | "INACTIVE" | "ARCHIVED"
+import type { ProjectStatus } from "@features/projects/types/project.status";
 
 export type Project = {
   id: number;
@@ -8,9 +7,8 @@ export type Project = {
   description: string;
   status: ProjectStatus;
   owner: User;
+  members: string[];
   ownerId: number;
   createdAt: string;
+  updatedAt: string;
 };
-
-export type ProjectCreateInput = Omit<Project, "id" | "createdAt" | "owner">;
-export type ProjectUpdateInput = Partial<ProjectCreateInput>;
