@@ -5,10 +5,8 @@ import { refreshClient } from "@shared/api/axios/refreshClient";
 import { setAuthHeader } from "@shared/api/utils/setAuthHeader";
 import { addRequestToQueue, processQueue } from "@shared/api/utils/tokenQueue";
 import { authEndpoints } from "@shared/api/endpoints/authEndpoints";
-import { API_BASE_URL } from "@/shared/config/env";
 import { ROUTES } from "@/shared/constants/routes";
 
-const authPagePath = `${API_BASE_URL}${ROUTES.AUTH}`;
 let isRefreshing = false;
 
 export const setupInterceptors = (axiosClient: AxiosInstance) => {
@@ -58,7 +56,7 @@ export const setupInterceptors = (axiosClient: AxiosInstance) => {
         } catch (refreshError) {
           processQueue(refreshError, null);
           authTokenStore.clearToken();
-          window.location.href = authPagePath;
+          window.location.href = ROUTES.AUTH;
 
           return Promise.reject(refreshError);
         } finally {
