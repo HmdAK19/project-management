@@ -1,5 +1,6 @@
 import { lazyLoad } from "@app/routes/lazyLoad";
 import { Navigate } from "react-router-dom";
+import MainLayout from "@app/layouts/mainLayout/MainLayout";
 
 export type AppRoute = {
   path: string;
@@ -11,8 +12,8 @@ export type AppRoute = {
 };
 
 const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
-const ProjectListPage = lazyLoad(
-  () => import("@features/projects/pages/ProjectListPage")
+const ProjectsPage = lazyLoad(
+  () => import("@features/projects/pages/ProjectsPage")
 );
 const ProjectDetailPage = lazyLoad(
   () => import("@features/projects/pages/ProjectDetailPage")
@@ -32,12 +33,16 @@ export const routes: AppRoute[] = [
     path: "/projects",
     name: "Projects",
     auth: true,
-    element: <ProjectListPage />,
+    element: <MainLayout />,
     children: [
+      {
+        path: "",
+        name: "Projects",
+        element: <ProjectsPage />,
+      },
       {
         path: ":projectId",
         name: "Project Detail",
-        auth: true,
         element: <ProjectDetailPage />,
       },
     ],
