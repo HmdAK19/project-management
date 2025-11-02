@@ -1,7 +1,7 @@
-import type { Project } from "@/features/projects/types";
+import type { Project } from "@features/projects/types/project.model";
 
 export type User = {
-  id: number;
+  id: string;
   name: string;
   email: string;
   password: string;
@@ -9,3 +9,5 @@ export type User = {
   projects: Project[];
   createdAt: string;
 };
+
+export type UserInfo = Pick<User, "id" | "name" | "email"> | { token?: string };

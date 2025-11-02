@@ -1,4 +1,4 @@
-import type { User } from "@/features/users/types";
+import type { UserInfo } from "@/features/users/types";
 
 export interface LoginData {
   email: string;
@@ -10,4 +10,7 @@ export interface RegisterData extends LoginData {
   confirmPassword: string;
 }
 
-export type UserInfo = Pick<User, "id" | "name" | "email"> | { token?: string };
+export interface RefreshResponse {
+  accessToken: string;
+  userInfo: UserInfo;
+}
