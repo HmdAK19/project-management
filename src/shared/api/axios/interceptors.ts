@@ -5,7 +5,7 @@ import { setAuthHeader } from "@shared/api/utils/setAuthHeader";
 import { addRequestToQueue, processQueue } from "@shared/api/utils/tokenQueue";
 import { authEndpoints } from "@shared/api/endpoints/authEndpoints";
 import { ROUTES } from "@/shared/constants/routes";
-import { refreshToken } from "@/features/auth/services";
+import { getRefreshToken } from "@/features/auth/services";
 
 let isRefreshing = false;
 
@@ -44,7 +44,7 @@ export const setupInterceptors = (axiosClient: AxiosInstance) => {
         isRefreshing = true;
 
         try {
-          const { accessToken: newToken } = await refreshToken();
+          const { accessToken: newToken } = await getRefreshToken();
           authTokenStore.setToken(newToken);
           processQueue(null, newToken);
           setAuthHeader(originalRequest.headers, newToken);

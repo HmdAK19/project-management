@@ -14,5 +14,7 @@ export const login = (data: LoginData): Promise<UserInfo> =>
 export const register = (data: RegisterData): Promise<UserInfo> =>
   axiosClient.post(ENDPOINTS.AUTH.REGISTER, data);
 
-export const refreshToken = (): Promise<RefreshResponse> =>
-  refreshClient.post(ENDPOINTS.AUTH.REFRESH);
+export const getRefreshToken = async (): Promise<RefreshResponse> => {
+  const response = await refreshClient.post(ENDPOINTS.AUTH.REFRESH);
+  return response.data;
+};

@@ -10,7 +10,7 @@ export interface RegisterData extends LoginData {
   confirmPassword: string;
 }
 
-export interface RefreshResponse {
+export type RefreshResponse = {
   accessToken: string;
   userInfo: UserInfo;
 }

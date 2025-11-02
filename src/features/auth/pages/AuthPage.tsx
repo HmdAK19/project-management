@@ -9,7 +9,8 @@ import {
 } from "@mui/material";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useLogin, useRegister } from "@features/auth/hooks/useAuth";
+import { useLogin } from "@features/auth/hooks/useLogin";
+import { useRegister } from "@features/auth/hooks/useRegister";
 import type { LoginData, RegisterData } from "@features/auth/types";
 import LoginForm from "@features/auth/components/LoginForm";
 import RegisterForm from "@features/auth/components/RegisterForm";
