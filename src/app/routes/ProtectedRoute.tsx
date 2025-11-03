@@ -7,9 +7,9 @@ type Props = {
 };
 
 export const ProtectedRoute = ({ children }: Props) => {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isRoutePending } = useAuth();
 
-  if (isLoading) return null;
+  if (isRoutePending) return null;
 
   if (!isAuthenticated) {
     return <Navigate to={ROUTES.AUTH} replace />;
