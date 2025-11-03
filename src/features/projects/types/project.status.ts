@@ -1,4 +1,4 @@
-import type { MuiChipColor } from "@app/theme/types";
+import type { MuiColor } from "@app/theme/types";
 
 export const PROJECT_STATUS = {
   ACTIVE: "ACTIVE",
@@ -11,7 +11,7 @@ export type ProjectStatus =
 
 export const ProjectStatusInfo: Record<
   ProjectStatus,
-  { label: string; color: MuiChipColor }
+  { label: string; color: MuiColor }
 > = {
   ACTIVE: { label: "Active", color: "success" },
   COMPLETED: { label: "Completed", color: "primary" },

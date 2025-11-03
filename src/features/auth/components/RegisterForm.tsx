@@ -1,11 +1,11 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type { RegisterData } from "@features/auth/types";
+import type { RegisterRequest } from "@features/auth/types";
 import { registerSchema } from "@features/auth/validation/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { TextField, Button, Box, Stack, Typography } from "@mui/material";
 
 type RegisterFormProps = {
-  onSubmit: SubmitHandler<RegisterData>;
+  onSubmit: SubmitHandler<RegisterRequest>;
   loading?: boolean;
 };
 
@@ -14,7 +14,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, loading }) => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegisterData>({
+  } = useForm<RegisterRequest>({
     resolver: yupResolver(registerSchema),
   });
 

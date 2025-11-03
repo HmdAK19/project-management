@@ -1,7 +1,7 @@
 import type { User } from "@features/users/types";
 import type { ProjectStatus } from "@features/projects/types/project.status";
 
-export type Project = {
+export interface Project {
   id: number;
   name: string;
   description: string;
@@ -11,4 +11,4 @@ export type Project = {
   ownerId: number;
   createdAt: string;
   updatedAt: string;
-};
+}

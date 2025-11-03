@@ -11,7 +11,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useLogin } from "@features/auth/hooks/useLogin";
 import { useRegister } from "@features/auth/hooks/useRegister";
-import type { LoginData, RegisterData } from "@features/auth/types";
+import type { LoginRequest, RegisterRequest } from "@features/auth/types";
 import LoginForm from "@features/auth/components/LoginForm";
 import RegisterForm from "@features/auth/components/RegisterForm";
 import loginPic from "@features/auth/assets/login.svg";
@@ -28,8 +28,8 @@ const AuthPage: React.FC = () => {
 
   const handleToggle = () => setIsLogin((prev) => !prev);
 
-  const handleSubmitLogin = (data: LoginData) => login(data);
-  const handleSubmitRegister = (data: RegisterData) => register(data);
+  const handleSubmitLogin = (data: LoginRequest) => login(data);
+  const handleSubmitRegister = (data: RegisterRequest) => register(data);
 
   const gradientLogin = "linear-gradient(135deg, #6a11cb 40%, #2575fc 100%)";
   const gradientRegister = "linear-gradient(135deg, #11998e 40%, #38ef7d 100%)";

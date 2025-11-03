@@ -1,4 +1,4 @@
-export type MuiChipColor =
+export type MuiColor =
   | "default"
   | "primary"
   | "secondary"

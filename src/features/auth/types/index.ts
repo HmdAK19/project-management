@@ -1,16 +1,16 @@
 import type { UserInfo } from "@/features/users/types";
 
-export interface LoginData {
+export type LoginRequest = {
   email: string;
   password: string;
-}
+};
 
-export interface RegisterData extends LoginData {
+export type RegisterRequest = {
   name: string;
   confirmPassword: string;
-}
+} & LoginRequest;
 
-export type RefreshResponse = {
+export type LoginResponse = {
   accessToken: string;
   userInfo: UserInfo;
-}
+};

@@ -1,7 +1,7 @@
 import * as yup from "yup";
-import type { LoginData, RegisterData } from "@features/auth/types";
+import type { LoginRequest, RegisterRequest } from "@features/auth/types";
 
-export const loginSchema: yup.ObjectSchema<LoginData> = yup.object({
+export const loginSchema: yup.ObjectSchema<LoginRequest> = yup.object({
   email: yup.string().email("ایمیل معتبر نیست").required("ایمیل الزامی است"),
   password: yup
     .string()
@@ -9,7 +9,7 @@ export const loginSchema: yup.ObjectSchema<LoginData> = yup.object({
     .required("رمز عبور الزامی است"),
 });
 
-export const registerSchema: yup.ObjectSchema<RegisterData> = yup.object({
+export const registerSchema: yup.ObjectSchema<RegisterRequest> = yup.object({
   name: yup.string().required("نام الزامی است"),
   email: yup.string().email("ایمیل معتبر نیست").required("ایمیل الزامی است"),
   password: yup

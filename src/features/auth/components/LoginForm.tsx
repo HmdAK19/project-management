@@ -1,11 +1,11 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type { LoginData } from "@features/auth/types";
+import type { LoginRequest } from "@features/auth/types";
 import { loginSchema } from "@features/auth/validation/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { TextField, Button, Box, Typography, Stack } from "@mui/material";
 
 type LoginFormProps = {
-  onSubmit: SubmitHandler<LoginData>;
+  onSubmit: SubmitHandler<LoginRequest>;
   loading?: boolean;
 };
 
@@ -14,7 +14,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, loading }) => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginData>({
+  } = useForm<LoginRequest>({
     resolver: yupResolver(loginSchema),
   });
 
