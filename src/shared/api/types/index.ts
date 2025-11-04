@@ -1,6 +1,29 @@
+import type { AxiosError } from "axios";
+import type { API_ERROR_TYPE } from "@shared/api/constants";
+
 export interface FailedQueueItem {
   resolve: (token: string) => void;
   reject: (error: unknown) => void;
 }
 
 export type AuthToken = string | null;
+
+export type ApiErrorType = (typeof API_ERROR_TYPE)[keyof typeof API_ERROR_TYPE];
+
+export interface ApiError {
+  type: ApiErrorType;
+  code?: string | null;
+  message?: string;
+  details?: unknown;
+  status?: number;
+  timestamp: string;
+  originalError?: unknown;
+}
+
+export interface ApiErrorResponse {
+  code: string;
+  message: string;
+  details: string;
+}
+
+export type ApiAxiosError = AxiosError<ApiErrorResponse>;

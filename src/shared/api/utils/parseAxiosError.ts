@@ -1,0 +1,53 @@
+import type { ApiAxiosError, ApiError, ApiErrorType } from "@shared/api/types";
+import { API_ERROR_TYPE } from "@shared/api/constants";
+
+export const parseAxiosError = (error: unknown): ApiError => {
+  const timestamp = new Date().toISOString();
+
+  if (!error || typeof error !== "object") {
+    return {
+      type: API_ERROR_TYPE.UNKNOWN,
+      message: "Unexpected error occurred.",
+      timestamp,
+    };
+  }
+
+  const axiosError = error as ApiAxiosError;
+
+  if (axiosError.code === "ERR_NETWORK") {
+    return {
+      type: API_ERROR_TYPE.NETWORK,
+      message: "Network error.",
+      timestamp,
+    };
+  }
+  if (axiosError.code === "ECONNABORTED" || axiosError.code === "ETIMEDOUT") {
+    return {
+      type: API_ERROR_TYPE.TIMEOUT,
+      message: "Request timed out.",
+      timestamp,
+    };
+  }
+
+  const status = axiosError.response?.status;
+  const backendError = axiosError.response?.data;
+
+  return {
+    type: getErrorType(status),
+    code: backendError?.code ?? null,
+    message: backendError?.message ?? axiosError.message,
+    details: backendError?.details,
+    status,
+    originalError: axiosError,
+    timestamp,
+  };
+};
+
+const getErrorType = (status?: number): ApiErrorType => {
+  if (!status) return API_ERROR_TYPE.UNKNOWN;
+  if (status === 401 || status === 403) return API_ERROR_TYPE.AUTH;
+  if (status === 404) return API_ERROR_TYPE.NOT_FOUND;
+  if (status === 422 || status === 400) return API_ERROR_TYPE.VALIDATION;
+  if (status >= 500) return API_ERROR_TYPE.SERVER;
+  return API_ERROR_TYPE.UNKNOWN;
+};
