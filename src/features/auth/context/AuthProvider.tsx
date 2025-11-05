@@ -8,12 +8,14 @@ import {
   login as loginUser,
   logout as logoutUser,
 } from "@features/auth/services";
+import type { ApiError } from "@/shared/api/types";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<UserInfo | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isRoutePending, setIsRoutePending] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<ApiError>();
   const isFirstRun = useRef(true);
 
   const clearSession = useCallback(() => {
@@ -28,15 +30,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       authTokenStore.setToken(accessToken);
       setUser(userInfo);
       setIsAuthenticated(true);
-    } catch {
+    } catch (error) {
       clearSession();
+      setError(error as ApiError);
     } finally {
       setIsRoutePending(false);
     }
   }, [clearSession]);
 
   const login = useCallback(
-    async (data: LoginRequest) => {
+    async (data: LoginRequest): Promise<void> => {
       try {
         setIsLoading(true);
         const { accessToken, userInfo } = await loginUser(data);
@@ -45,6 +48,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setIsAuthenticated(true);
       } catch (error) {
         clearSession();
+        setError(error as ApiError);
         throw error;
       } finally {
         setIsLoading(false);
@@ -53,12 +57,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     [clearSession]
   );
 
-  const logout = async () => {
-    setIsLoading(true);
-    await logoutUser();
-    clearSession();
-    setIsLoading(false);
-  };
+  const logout = useCallback(async (): Promise<void> => {
+    try {
+      setIsLoading(true);
+      await logoutUser();
+      clearSession();
+    } catch (error) {
+      setError(error as ApiError);
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  }, [clearSession]);
 
   useEffect(() => {
     if (!isFirstRun.current) return;
@@ -76,6 +86,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         isLoading,
         login,
         logout,
+        error,
       }}
     >
       {children}
