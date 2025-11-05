@@ -13,7 +13,7 @@ export type ApiErrorType = (typeof API_ERROR_TYPE)[keyof typeof API_ERROR_TYPE];
 export interface ApiError {
   type: ApiErrorType;
   code?: string | null;
-  message?: string;
+  message: string;
   details?: unknown;
   status?: number;
   timestamp: string;
