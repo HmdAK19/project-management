@@ -9,13 +9,12 @@ import {
 } from "@mui/material";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useLogin } from "@features/auth/hooks/useLogin";
-import { useRegister } from "@features/auth/hooks/useRegister";
 import type { LoginRequest, RegisterRequest } from "@features/auth/types";
 import LoginForm from "@features/auth/components/LoginForm";
 import RegisterForm from "@features/auth/components/RegisterForm";
 import loginPic from "@features/auth/assets/login.svg";
 import registerPic from "@features/auth/assets/signup.svg";
+import { useLoginHandler, useRegisterHandler } from "@features/auth/hooks";
 
 const MotionBox = motion(Box);
 
@@ -23,13 +22,13 @@ const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
   const theme = useTheme();
 
-  const { mutate: login, isPending: isLoginPending } = useLogin();
-  const { mutate: register, isPending: isRegisterPending } = useRegister();
+  const { registerUser, isLoading: isRegisterLoading } = useRegisterHandler();
+  const { loginUser, isLoading: isLoginLoading } = useLoginHandler();
+
+  const handleSubmitLogin = async (data: LoginRequest) => loginUser(data);
+  const handleSubmitRegister = (data: RegisterRequest) => registerUser(data);
 
   const handleToggle = () => setIsLogin((prev) => !prev);
-
-  const handleSubmitLogin = (data: LoginRequest) => login(data);
-  const handleSubmitRegister = (data: RegisterRequest) => register(data);
 
   const gradientLogin = "linear-gradient(135deg, #6a11cb 40%, #2575fc 100%)";
   const gradientRegister = "linear-gradient(135deg, #11998e 40%, #38ef7d 100%)";
@@ -83,12 +82,12 @@ const AuthPage: React.FC = () => {
                 {isLogin ? (
                   <LoginForm
                     onSubmit={handleSubmitLogin}
-                    loading={isLoginPending}
+                    loading={isLoginLoading}
                   />
                 ) : (
                   <RegisterForm
                     onSubmit={handleSubmitRegister}
-                    loading={isRegisterPending}
+                    loading={isRegisterLoading}
                   />
                 )}
 
