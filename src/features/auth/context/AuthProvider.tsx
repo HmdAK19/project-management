@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { AuthContext } from "@features/auth/context/AuthContext";
-import { authTokenStore } from "@shared/api/utils/authTokenStore";
+import { authTokenStore } from "@shared/api/utils";
 import { getRefreshToken } from "@features/auth/services";
 import type { UserInfo } from "@features/users/types";
 import type { LoginRequest } from "@features/auth/types";

@@ -1,10 +1,13 @@
 import type { AxiosInstance, AxiosRequestConfig } from "axios";
-import { authTokenStore } from "@shared/api/utils/authTokenStore";
+import {
+  authTokenStore,
+  addRequestToQueue,
+  processQueue,
+  parseAxiosError,
+} from "@shared/api/utils";
 import { setAuthHeader } from "@shared/api/axios/interceptors/authHeader";
-import { addRequestToQueue, processQueue } from "@shared/api/utils/tokenQueue";
 import { ROUTES } from "@/shared/constants/routes";
 import { getRefreshToken } from "@/features/auth/services";
-import { parseAxiosError } from "@shared/api/utils/parseAxiosError";
 
 let isRefreshing = false;
 
