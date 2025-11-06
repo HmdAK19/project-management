@@ -11,6 +11,14 @@ export type RegisterRequest = {
 } & LoginRequest;
 
 export type LoginResponse = {
+  success: boolean;
+  message: string;
   accessToken: string;
-  userInfo: UserInfo;
+  user: UserInfo;
+};
+
+export type RegisterResponse = {
+  success: boolean;
+  message: string;
+  user: UserInfo;
 };
