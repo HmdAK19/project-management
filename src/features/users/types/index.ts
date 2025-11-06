@@ -8,6 +8,6 @@ export interface User {
   // tasks: Task[];
   projects: Project[];
   createdAt: string;
-};
+}
 
-export type UserInfo = Pick<User, "id" | "name" | "email"> | { token?: string };
+export type UserInfo = Pick<User, "id" | "name" | "email"> & { token?: string };
