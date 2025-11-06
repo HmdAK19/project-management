@@ -26,7 +26,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const refreshSession = useCallback(async () => {
     try {
-      const { accessToken, userInfo } = await getRefreshToken();
+      const { accessToken, user: userInfo } = await getRefreshToken();
       authTokenStore.setToken(accessToken);
       setUser(userInfo);
       setIsAuthenticated(true);
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     async (data: LoginRequest): Promise<void> => {
       try {
         setIsLoading(true);
-        const { accessToken, userInfo } = await loginUser(data);
+        const { accessToken, user: userInfo } = await loginUser(data);
         authTokenStore.setToken(accessToken);
         setUser(userInfo);
         setIsAuthenticated(true);

@@ -14,7 +14,7 @@ interface AuthContextType {
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>({
-  user: {},
+  user: null,
   isAuthenticated: false,
   isRoutePending: true,
   isLoading: false,
