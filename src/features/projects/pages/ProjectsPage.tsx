@@ -1,10 +1,10 @@
 import { Box, Grid, Typography, Skeleton, Button, Stack } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import { ProjectCard } from "@features/projects/components/ProjectCard";
-import { useProjects } from "@features/projects/hooks/useProjects";
+import { useProjects } from "@features/projects/hooks";
 
 const ProjectsPage = () => {
-  const { projects, isLoading } = useProjects();
+  const { data: projects, isLoading } = useProjects();
 
   return (
     <Box>
@@ -31,7 +31,7 @@ const ProjectsPage = () => {
       <Grid container spacing={2}>
         {isLoading
           ? Array.from(new Array(3)).map((_, index) => (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={`skeleton-${index}`}>
                 <Skeleton
                   variant="rectangular"
                   height={160}
@@ -39,7 +39,7 @@ const ProjectsPage = () => {
                 />
               </Grid>
             ))
-          : projects.map((project) => (
+          : projects?.map((project) => (
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={project.id}>
                 <ProjectCard project={project} />
               </Grid>
