@@ -3,6 +3,7 @@ import { ReactQueryProvider } from "@app/providers/ReactQueryProvider";
 import { MuiProviders } from "@app/providers/mui";
 import { LanguageProvider } from "@app/providers/language/LanguageProvider";
 import { ToastProvider } from "@app/providers/toast/ToastProvider";
+import { AuthProvider } from "@/features/auth/context/AuthProvider";
 
 interface Props {
   children: ReactNode;
@@ -14,7 +15,9 @@ export const AppProviders = ({ children }: Props) => {
     <LanguageProvider>
       <MuiProviders>
         <ReactQueryProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </ToastProvider>
         </ReactQueryProvider>
       </MuiProviders>
     </LanguageProvider>
