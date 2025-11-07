@@ -1,6 +1,6 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { RegisterRequest } from "@features/auth/types";
-import { registerSchema } from "@features/auth/validation/authSchema";
+import { registerSchema } from "@/features/auth/schema/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { TextField, Button, Box, Stack, Typography } from "@mui/material";
 

@@ -1,6 +1,6 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { LoginRequest } from "@features/auth/types";
-import { loginSchema } from "@features/auth/validation/authSchema";
+import { loginSchema } from "@/features/auth/schema/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { TextField, Button, Box, Typography, Stack } from "@mui/material";
 
