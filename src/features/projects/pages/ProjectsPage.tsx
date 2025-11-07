@@ -4,7 +4,16 @@ import { ProjectCard } from "@features/projects/components/ProjectCard";
 import { useProjects } from "@features/projects/hooks";
 
 const ProjectsPage = () => {
-  const { data: projects, isLoading } = useProjects();
+  const { data: projects, isLoading, error } = useProjects();
+
+  if (error) {
+    return (
+      <Stack>
+        <Typography>خطایی در لود کردن لیست پروژه‌ها رخ داده است</Typography>
+        <Typography>{error.message}</Typography>
+      </Stack>
+    );
+  }
 
   return (
     <Box>
@@ -24,7 +33,7 @@ const ProjectsPage = () => {
           startIcon={<AddIcon />}
           sx={{ alignSelf: { xs: "stretch", sm: "flex-end" } }}
         >
-          New Project
+          Create
         </Button>
       </Stack>
 
