@@ -14,11 +14,11 @@ export const AppProviders = ({ children }: Props) => {
     // <I18nProvider>
     <LanguageProvider>
       <MuiProviders>
-        <ReactQueryProvider>
-          <ToastProvider>
+        <ToastProvider>
+          <ReactQueryProvider>
             <AuthProvider>{children}</AuthProvider>
-          </ToastProvider>
-        </ReactQueryProvider>
+          </ReactQueryProvider>
+        </ToastProvider>
       </MuiProviders>
     </LanguageProvider>
     // </I18nProvider>
