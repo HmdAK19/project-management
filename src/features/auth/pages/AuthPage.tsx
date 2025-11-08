@@ -14,7 +14,7 @@ import LoginForm from "@features/auth/components/LoginForm";
 import RegisterForm from "@features/auth/components/RegisterForm";
 import loginPic from "@features/auth/assets/login.svg";
 import registerPic from "@features/auth/assets/signup.svg";
-import { useLoginHandler, useRegisterHandler } from "@features/auth/hooks";
+import { useLoginHandler, useRegister } from "@features/auth/hooks";
 
 const MotionBox = motion(Box);
 
@@ -22,10 +22,11 @@ const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
   const theme = useTheme();
 
-  const { registerUser, isLoading: isRegisterLoading } = useRegisterHandler();
+  const { mutateAsync: registerUser, isPending: isRegisterLoading } =
+    useRegister();
   const { loginUser, isLoading: isLoginLoading } = useLoginHandler();
 
-  const handleSubmitLogin = async (data: LoginRequest) => loginUser(data);
+  const handleSubmitLogin = (data: LoginRequest) => loginUser(data);
   const handleSubmitRegister = (data: RegisterRequest) => registerUser(data);
 
   const handleToggle = () => setIsLogin((prev) => !prev);
