@@ -1,10 +1,32 @@
 import { Box, Grid, Typography, Skeleton, Button, Stack } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import { ProjectCard } from "@features/projects/components/ProjectCard";
-import { useProjects } from "@features/projects/hooks";
+import { useCreateProjectHandler, useProjects } from "@features/projects/hooks";
+import { ProjectFormDialog } from "@features/projects/components/ProjectFormDialog";
+import { useState } from "react";
+import type { FormMode, ProjectFormValues } from "@features/projects/types";
 
 const ProjectsPage = () => {
-  const { data: projects, isLoading, error } = useProjects();
+  const { data: projects, isLoading: isProjectsLoading, error } = useProjects();
+  const [open, setOpen] = useState(false);
+  const [formMode, setFormMode] = useState<FormMode>("create");
+  const { createProject, isLoading: isCreateLoading } =
+    useCreateProjectHandler();
+
+  const handleFormSubmit = async (data: ProjectFormValues) => {
+    if (formMode == "create") {
+      await createProject(data);
+    } else {
+      //
+    }
+  };
+
+  const handleDelete = () => {};
+
+  const openDialog = (mode: FormMode) => {
+    setOpen(true);
+    setFormMode(mode);
+  };
 
   if (error) {
     return (
@@ -32,13 +54,14 @@ const ProjectsPage = () => {
           variant="contained"
           startIcon={<AddIcon />}
           sx={{ alignSelf: { xs: "stretch", sm: "flex-end" } }}
+          onClick={() => openDialog("create")}
         >
           Create
         </Button>
       </Stack>
 
       <Grid container spacing={2}>
-        {isLoading
+        {isProjectsLoading
           ? Array.from(new Array(3)).map((_, index) => (
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={`skeleton-${index}`}>
                 <Skeleton
@@ -50,10 +73,22 @@ const ProjectsPage = () => {
             ))
           : projects?.map((project) => (
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={project.id}>
-                <ProjectCard project={project} />
+                <ProjectCard
+                  onEdit={() => openDialog("edit")}
+                  onDelete={handleDelete}
+                  project={project}
+                />
               </Grid>
             ))}
       </Grid>
+
+      <ProjectFormDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        onSubmit={handleFormSubmit}
+        mode={formMode}
+        loading={isCreateLoading}
+      />
     </Box>
   );
 };

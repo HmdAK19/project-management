@@ -11,14 +11,16 @@ import {
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import type { Project } from "@features/projects/types/project.model";
-import { ProjectStatusInfo } from "@features/projects/types/project.status";
+import type { Project } from "@features/projects/types";
+import { ProjectStatusInfo } from "@features/projects/types";
 
 interface ProjectCardProps {
   project: Project;
+  onEdit: () => void;
+  onDelete: () => void;
 }
 
-export const ProjectCard = ({ project }: ProjectCardProps) => (
+export const ProjectCard = ({ project, onEdit, onDelete }: ProjectCardProps) => (
   <Card
     sx={{
       transition: "all 0.3s",
@@ -53,12 +55,12 @@ export const ProjectCard = ({ project }: ProjectCardProps) => (
 
       <Stack direction="row" spacing={1} justifyContent="flex-end" mt={2}>
         <Tooltip title="Edit">
-          <IconButton size="small" color="primary">
+          <IconButton size="small" color="primary" onClick={onEdit}>
             <EditIcon fontSize="small" />
           </IconButton>
         </Tooltip>
         <Tooltip title="Delete">
-          <IconButton size="small" color="error">
+          <IconButton size="small" color="error" onClick={onDelete}>
             <DeleteIcon fontSize="small" />
           </IconButton>
         </Tooltip>

@@ -1,14 +1,15 @@
 import type { User } from "@features/users/types";
-import type { ProjectStatus } from "@features/projects/types/project.status";
+import type { ProjectStatus } from "@features/projects/types";
 
 export interface Project {
-  id: number;
+  id: string;
   name: string;
-  description: string;
+  description?: string;
   status: ProjectStatus;
+  ownerId: string;
   owner: User;
-  members: string[];
-  ownerId: number;
+  members?: string[];
+  boards?: string[];
   createdAt: string;
   updatedAt: string;
 }
