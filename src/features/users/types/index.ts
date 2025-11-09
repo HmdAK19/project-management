@@ -1,4 +1,4 @@
-import type { Project } from "@features/projects/types/project.model";
+import type { Project } from "@features/projects/types";
 
 export interface User {
   id: string;

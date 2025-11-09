@@ -1,4 +1,4 @@
-import type { Project } from ".";
+import type { Project } from "@features/projects/types";
 
 export type FormMode = "create" | "edit";
 
