@@ -8,6 +8,7 @@ import {
   type FormMode,
   type ProjectFormValues,
 } from "@features/projects/types";
+import { useEffect } from "react";
 
 type Props = {
   defaultValues?: ProjectFormValues;
@@ -28,6 +29,7 @@ export const ProjectForm = ({
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm<ProjectFormValues>({
     defaultValues: defaultValues ?? {
       name: "",
@@ -36,6 +38,10 @@ export const ProjectForm = ({
     },
     resolver: yupResolver(projectSchema),
   });
+
+  useEffect(() => {
+    if (defaultValues) reset(defaultValues);
+  }, [defaultValues, reset]);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -66,10 +72,13 @@ export const ProjectForm = ({
             fullWidth
             error={!!errors.status}
             helperText={errors.status?.message}
+            defaultValue={defaultValues?.status}
           >
-            <MenuItem value={PROJECT_STATUS.ACTIVE}>Active</MenuItem>
-            <MenuItem value={PROJECT_STATUS.COMPLETED}>Completed</MenuItem>
-            <MenuItem value={PROJECT_STATUS.ARCHIVED}>Archived</MenuItem>
+            {Object.entries(PROJECT_STATUS).map(([key, value]) => (
+              <MenuItem key={value} value={value}>
+                {key}
+              </MenuItem>
+            ))}
           </TextField>
         )}
 
