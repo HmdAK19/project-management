@@ -8,8 +8,13 @@ export interface Project {
   status: ProjectStatus;
   ownerId: string;
   owner: User;
-  members?: string[];
+  members?: ProjectMember[];
   boards?: string[];
   createdAt: string;
   updatedAt: string;
+}
+
+export interface ProjectMember {
+  id: string;
+  user: Pick<User, "id" | "name" | "email">;
 }

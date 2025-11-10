@@ -16,11 +16,15 @@ import { ProjectStatusInfo } from "@features/projects/types";
 
 interface ProjectCardProps {
   project: Project;
-  onEdit: () => void;
-  onDelete: () => void;
+  onEdit: (project: Project) => void;
+  onDelete: (projectId: string) => void;
 }
 
-export const ProjectCard = ({ project, onEdit, onDelete }: ProjectCardProps) => (
+export const ProjectCard = ({
+  project,
+  onEdit,
+  onDelete,
+}: ProjectCardProps) => (
   <Card
     sx={{
       transition: "all 0.3s",
@@ -48,19 +52,27 @@ export const ProjectCard = ({ project, onEdit, onDelete }: ProjectCardProps) => 
       />
 
       <AvatarGroup max={4} sx={{ mt: 1 }}>
-        {project.members?.map((m, idx) => (
-          <Avatar key={idx}>{m[0].toUpperCase()}</Avatar>
+        {project.members?.map((member) => (
+          <Avatar key={member.id}>{member.user.name[0]?.toUpperCase()}</Avatar>
         ))}
       </AvatarGroup>
 
       <Stack direction="row" spacing={1} justifyContent="flex-end" mt={2}>
         <Tooltip title="Edit">
-          <IconButton size="small" color="primary" onClick={onEdit}>
+          <IconButton
+            size="small"
+            color="primary"
+            onClick={() => onEdit(project)}
+          >
             <EditIcon fontSize="small" />
           </IconButton>
         </Tooltip>
         <Tooltip title="Delete">
-          <IconButton size="small" color="error" onClick={onDelete}>
+          <IconButton
+            size="small"
+            color="error"
+            onClick={() => onDelete(project.id)}
+          >
             <DeleteIcon fontSize="small" />
           </IconButton>
         </Tooltip>

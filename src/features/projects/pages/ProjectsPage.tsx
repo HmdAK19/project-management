@@ -1,24 +1,40 @@
 import { Box, Grid, Typography, Skeleton, Button, Stack } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import { ProjectCard } from "@features/projects/components/ProjectCard";
-import { useCreateProjectHandler, useProjects } from "@features/projects/hooks";
+import {
+  useCreateProjectHandler,
+  useProjects,
+  useUpdateProjectHandler,
+} from "@features/projects/hooks";
 import { ProjectFormDialog } from "@features/projects/components/ProjectFormDialog";
 import { useState } from "react";
-import type { FormMode, ProjectFormValues } from "@features/projects/types";
+import type {
+  FormMode,
+  Project,
+  ProjectFormValues,
+} from "@features/projects/types";
 
 const ProjectsPage = () => {
   const { data: projects, isLoading: isProjectsLoading, error } = useProjects();
   const [open, setOpen] = useState(false);
   const [formMode, setFormMode] = useState<FormMode>("create");
+  const [selectedProject, setSelectedProject] = useState<Project>();
   const { createProject, isLoading: isCreateLoading } =
     useCreateProjectHandler();
+  const { updateProject, isLoading: isUpdateLoading } =
+    useUpdateProjectHandler();
 
   const handleFormSubmit = async (data: ProjectFormValues) => {
     if (formMode == "create") {
       await createProject(data);
     } else {
-      //
+      await updateProject(selectedProject, data);
     }
+  };
+
+  const handleEdit = (project: Project) => {
+    setSelectedProject(project);
+    openDialog("edit");
   };
 
   const handleDelete = () => {};
@@ -26,6 +42,23 @@ const ProjectsPage = () => {
   const openDialog = (mode: FormMode) => {
     setOpen(true);
     setFormMode(mode);
+  };
+
+  const getInitialData = (): ProjectFormValues => {
+    const base: ProjectFormValues = {
+      name: "",
+      description: "",
+      status: "ACTIVE",
+    };
+
+    if (formMode === "edit" && selectedProject) {
+      return {
+        ...base,
+        ...selectedProject,
+      };
+    }
+
+    return base;
   };
 
   if (error) {
@@ -74,7 +107,7 @@ const ProjectsPage = () => {
           : projects?.map((project) => (
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={project.id}>
                 <ProjectCard
-                  onEdit={() => openDialog("edit")}
+                  onEdit={handleEdit}
                   onDelete={handleDelete}
                   project={project}
                 />
@@ -87,7 +120,8 @@ const ProjectsPage = () => {
         onClose={() => setOpen(false)}
         onSubmit={handleFormSubmit}
         mode={formMode}
-        loading={isCreateLoading}
+        loading={formMode === "create" ? isCreateLoading : isUpdateLoading}
+        initialData={getInitialData()}
       />
     </Box>
   );
