@@ -16,7 +16,7 @@ export const useCreateProject = () => {
 
     queryClient.setQueryData<CreateProjectResponse[]>(
       ["projects"],
-      (old = []) => old.map((p) => (p.name === data.name ? data : p))
+      (old = []) => old.map((p) => (p.id === data.id ? data : p))
     );
   };
 
