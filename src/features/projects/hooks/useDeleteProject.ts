@@ -21,9 +21,7 @@ export const useDeleteProject = () => {
     options?.onSuccess?.();
   };
 
-  const handleOptimisticUpdate = async ({
-    id,
-  }: DeleteProjectRequest) => {
+  const handleOptimisticUpdate = async ({ id }: DeleteProjectRequest) => {
     await queryClient.cancelQueries({ queryKey: ["projects"] });
 
     const previousProjects = queryClient.getQueryData<Project[]>(["projects"]);
@@ -48,8 +46,5 @@ export const useDeleteProject = () => {
     onMutate: handleOptimisticUpdate,
     onError: rollbackProjects,
     onSuccess: handleSuccess,
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] });
-    },
   });
 };

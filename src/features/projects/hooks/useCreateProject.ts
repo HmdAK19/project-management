@@ -6,19 +6,21 @@ import type {
   Project,
 } from "@features/projects/types";
 import type { ApiError } from "@/shared/api/types";
-import { useToast } from "@/shared/hooks/useToast";
 
 export const useCreateProject = () => {
-  const { showToast } = useToast();
   const queryClient = useQueryClient();
 
-  const handleSuccess = () => {
-    showToast("پروژه مورد نظر با موفقیت ثبت شد", "success");
-
+  const handleSuccess = (
+    _: CreateProjectResponse,
+    { options }: CreateProjectRequest
+  ) => {
     queryClient.invalidateQueries({ queryKey: ["projects"] });
+    options?.onSuccess?.();
   };
 
-  const handleOptimisticUpdate = async (newProject: CreateProjectRequest) => {
+  const handleOptimisticUpdate = async ({
+    data: newProject,
+  }: CreateProjectRequest) => {
     await queryClient.cancelQueries({ queryKey: ["projects"] });
 
     const previousProjects = queryClient.getQueryData<Project[]>(["projects"]);
@@ -34,10 +36,10 @@ export const useCreateProject = () => {
       updatedAt: nowDate,
     };
 
-    queryClient.setQueryData<Project[]>(
-      ["projects"],
-      (old = []) => [...old, optimisticProject]
-    );
+    queryClient.setQueryData<Project[]>(["projects"], (old = []) => [
+      ...old,
+      optimisticProject,
+    ]);
 
     return { previousProjects };
   };
@@ -55,8 +57,5 @@ export const useCreateProject = () => {
     onMutate: handleOptimisticUpdate,
     onError: rollbackProjects,
     onSuccess: handleSuccess,
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] });
-    },
   });
 };

@@ -6,7 +6,7 @@ import { useUpdateProject } from "@features/projects/hooks";
 
 export const useUpdateProjectHandler = () => {
   const { showToast } = useToast();
-  const { mutateAsync: updateProjectApi, isPending } = useUpdateProject();
+  const { mutateAsync: updateProjectMutate, isPending } = useUpdateProject();
   const [error, setError] = useState<Error | ApiError | unknown | null>(null);
 
   const updateProject = async (
@@ -36,7 +36,16 @@ export const useUpdateProjectHandler = () => {
         description: data.description,
         status: data.status,
       };
-      await updateProjectApi(requestData);
+      await updateProjectMutate({
+        data: requestData,
+        options: {
+          onSuccess: () =>
+            showToast(
+              `پروژه ${requestData.name} با موفقیت بروزرسانی گردید.`,
+              "success"
+            ),
+        },
+      });
     } catch (error) {
       setError(error);
     }

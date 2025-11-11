@@ -7,7 +7,7 @@ import { useCreateProject } from "@features/projects/hooks";
 
 export const useCreateProjectHandler = () => {
   const { showToast } = useToast();
-  const { mutateAsync: createProjectApi, isPending } = useCreateProject();
+  const { mutateAsync: createProjectMutate, isPending } = useCreateProject();
   const { user } = useAuth();
   const [error, setError] = useState<Error | ApiError | unknown | null>(null);
 
@@ -26,7 +26,16 @@ export const useCreateProjectHandler = () => {
         description: data.description,
         ownerId: user.id,
       };
-      await createProjectApi(requestData);
+      await createProjectMutate({
+        data: requestData,
+        options: {
+          onSuccess: () =>
+            showToast(
+              `پروژه ${requestData.name} با موفقیت ایجاد گردید.`,
+              "success"
+            ),
+        },
+      });
     } catch (error) {
       setError(error);
     }
