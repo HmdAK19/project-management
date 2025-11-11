@@ -27,3 +27,8 @@ export interface ApiErrorResponse {
 }
 
 export type ApiAxiosError = AxiosError<ApiErrorResponse>;
+
+export type MutationOptions<TData = unknown, TError = ApiError> = {
+  onSuccess?: (data: TData) => void;
+  onError?: (error: TError) => void;
+};

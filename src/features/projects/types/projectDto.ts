@@ -1,3 +1,4 @@
+import type { MutationOptions } from "@/shared/api/types";
 import type { Project } from "@features/projects/types";
 
 export type CreateProjectRequest = Pick<
@@ -12,3 +13,9 @@ export type UpdateProjectRequest = Pick<
   Project,
   "id" | "name" | "description" | "status"
 >;
+
+export type DeleteProjectResponse = Pick<Project, "id">;
+export type DeleteProjectRequest = {
+  id: string;
+  options?: MutationOptions<void>;
+};

@@ -17,7 +17,7 @@ import { ProjectStatusInfo } from "@features/projects/types";
 interface ProjectCardProps {
   project: Project;
   onEdit: (project: Project) => void;
-  onDelete: (projectId: string) => void;
+  onDelete: (project: Project) => void;
 }
 
 export const ProjectCard = ({
@@ -71,7 +71,7 @@ export const ProjectCard = ({
           <IconButton
             size="small"
             color="error"
-            onClick={() => onDelete(project.id)}
+            onClick={() => onDelete(project)}
           >
             <DeleteIcon fontSize="small" />
           </IconButton>

@@ -3,6 +3,8 @@ import type {
   CreateProjectRequest,
   CreateProjectResponse,
   UpdateProjectRequest,
+  DeleteProjectResponse,
+  DeleteProjectRequest,
 } from "@features/projects/types";
 import axiosClient from "@shared/api/axios/axiosClient";
 import { ENDPOINTS } from "@shared/api/endpoints";
@@ -21,3 +23,8 @@ export const updateProject = (
   const { id, ...requestData } = data;
   return axiosClient.put(ENDPOINTS.PROJECTS.BY_ID(id), requestData);
 };
+
+export const deleteProject = ({
+  id,
+}: DeleteProjectRequest): Promise<DeleteProjectResponse> =>
+  axiosClient.delete(ENDPOINTS.PROJECTS.BY_ID(id));

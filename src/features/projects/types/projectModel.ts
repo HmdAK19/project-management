@@ -7,7 +7,7 @@ export interface Project {
   description?: string;
   status: ProjectStatus;
   ownerId: string;
-  owner: User;
+  owner?: User;
   members?: ProjectMember[];
   boards?: string[];
   createdAt: string;

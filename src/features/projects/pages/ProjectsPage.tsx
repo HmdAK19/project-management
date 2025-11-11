@@ -11,6 +11,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { ProjectCard } from "@features/projects/components/ProjectCard";
 import {
   useCreateProjectHandler,
+  useDeleteProjectHandler,
   useProjects,
   useUpdateProjectHandler,
 } from "@features/projects/hooks";
@@ -21,16 +22,24 @@ import type {
   Project,
   ProjectFormValues,
 } from "@features/projects/types";
+import { DeleteProjectDialog } from "@features/projects/components/DeleteProjectDialog";
 
 const ProjectsPage = () => {
   const { data: projects, isLoading: isProjectsLoading, error } = useProjects();
   const [open, setOpen] = useState(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [formMode, setFormMode] = useState<FormMode>("create");
   const [selectedProject, setSelectedProject] = useState<Project>();
   const { createProject, isLoading: isCreateLoading } =
     useCreateProjectHandler();
   const { updateProject, isLoading: isUpdateLoading } =
     useUpdateProjectHandler();
+  const { deleteProject, isLoading: isDeleteLoading } =
+    useDeleteProjectHandler();
+
+  const handleDeleteConfirm = async () => {
+    await deleteProject(selectedProject);
+  };
 
   const handleFormSubmit = async (data: ProjectFormValues) => {
     if (formMode == "create") {
@@ -45,11 +54,14 @@ const ProjectsPage = () => {
     openDialog("edit");
   };
 
-  const handleDelete = () => {};
-
   const openDialog = (mode: FormMode) => {
     setOpen(true);
     setFormMode(mode);
+  };
+
+  const handleDelete = (project: Project) => {
+    setSelectedProject(project);
+    setOpenDeleteDialog(true);
   };
 
   const getInitialData = (): ProjectFormValues => {
@@ -132,6 +144,13 @@ const ProjectsPage = () => {
         mode={formMode}
         loading={formMode === "create" ? isCreateLoading : isUpdateLoading}
         initialData={getInitialData()}
+      />
+      <DeleteProjectDialog
+        projectName={selectedProject?.name}
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+        onConfirm={handleDeleteConfirm}
+        loading={isDeleteLoading}
       />
     </Box>
   );
