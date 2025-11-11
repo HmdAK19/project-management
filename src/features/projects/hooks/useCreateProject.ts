@@ -3,6 +3,7 @@ import { createProject } from "@features/projects/services";
 import type {
   CreateProjectRequest,
   CreateProjectResponse,
+  Project,
 } from "@features/projects/types";
 import type { ApiError } from "@/shared/api/types";
 import { useToast } from "@/shared/hooks/useToast";
@@ -11,24 +12,19 @@ export const useCreateProject = () => {
   const { showToast } = useToast();
   const queryClient = useQueryClient();
 
-  const handleSuccess = (data: CreateProjectResponse) => {
+  const handleSuccess = () => {
     showToast("پروژه مورد نظر با موفقیت ثبت شد", "success");
 
-    queryClient.setQueryData<CreateProjectResponse[]>(
-      ["projects"],
-      (old = []) => old.map((p) => (p.id === data.id ? data : p))
-    );
+    queryClient.invalidateQueries({ queryKey: ["projects"] });
   };
 
   const handleOptimisticUpdate = async (newProject: CreateProjectRequest) => {
     await queryClient.cancelQueries({ queryKey: ["projects"] });
 
-    const previousProjects = queryClient.getQueryData<CreateProjectResponse[]>([
-      "projects",
-    ]);
+    const previousProjects = queryClient.getQueryData<Project[]>(["projects"]);
 
     const nowDate = new Date().toISOString();
-    const optimisticProject: CreateProjectResponse = {
+    const optimisticProject: Project = {
       id: `"temp-${nowDate}"`,
       name: newProject.name,
       description: newProject.description ?? "",
@@ -38,7 +34,7 @@ export const useCreateProject = () => {
       updatedAt: nowDate,
     };
 
-    queryClient.setQueryData<CreateProjectResponse[]>(
+    queryClient.setQueryData<Project[]>(
       ["projects"],
       (old = []) => [...old, optimisticProject]
     );
@@ -48,7 +44,7 @@ export const useCreateProject = () => {
 
   const rollbackProjects = (context?: unknown) => {
     const ctx = context as {
-      previousProjects?: CreateProjectResponse[];
+      previousProjects?: Project[];
     };
     if (ctx?.previousProjects)
       queryClient.setQueryData(["projects"], ctx.previousProjects);
