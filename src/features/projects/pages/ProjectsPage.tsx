@@ -1,4 +1,12 @@
-import { Box, Grid, Typography, Skeleton, Button, Stack } from "@mui/material";
+import {
+  Box,
+  Grid,
+  Typography,
+  Skeleton,
+  Button,
+  Stack,
+  Alert,
+} from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import { ProjectCard } from "@features/projects/components/ProjectCard";
 import {
@@ -63,10 +71,12 @@ const ProjectsPage = () => {
 
   if (error) {
     return (
-      <Stack>
-        <Typography>خطایی در لود کردن لیست پروژه‌ها رخ داده است</Typography>
-        <Typography>{error.message}</Typography>
-      </Stack>
+      <Alert severity="error">
+        <Stack>
+          <Typography>خطایی در لود کردن لیست پروژه‌ها رخ داده است</Typography>
+          <Typography>{error.message}</Typography>
+        </Stack>
+      </Alert>
     );
   }
 
