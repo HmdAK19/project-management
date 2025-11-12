@@ -19,11 +19,6 @@ export const ProjectFormDialog = ({
   mode = "create",
   loading,
 }: Props) => {
-  const handleSubmit = async (data: ProjectFormValues) => {
-    await onSubmit(data);
-    onClose();
-  };
-
   return (
     <BaseDialog
       open={open}
@@ -33,7 +28,7 @@ export const ProjectFormDialog = ({
       <ProjectForm
         mode={mode}
         defaultValues={initialData}
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         loading={loading}
       />
     </BaseDialog>

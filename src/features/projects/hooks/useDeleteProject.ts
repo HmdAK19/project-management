@@ -1,33 +1,39 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+  type InfiniteData,
+} from "@tanstack/react-query";
 import { deleteProject } from "@features/projects/services";
 import type {
   DeleteProjectRequest,
   DeleteProjectResponse,
-  Project,
+  GetProjectsResponse,
 } from "@features/projects/types";
 import type { ApiError } from "@/shared/api/types";
 
 export const useDeleteProject = () => {
   const queryClient = useQueryClient();
 
-  const handleSuccess = (
-    response: DeleteProjectResponse,
-    { options }: DeleteProjectRequest
-  ) => {
-    queryClient.setQueryData<Project[]>(
-      ["projects"],
-      (old) => old?.filter((p) => p.id !== response.id) || []
-    );
-    options?.onSuccess?.();
-  };
-
   const handleOptimisticUpdate = async ({ id }: DeleteProjectRequest) => {
     await queryClient.cancelQueries({ queryKey: ["projects"] });
 
-    const previousProjects = queryClient.getQueryData<Project[]>(["projects"]);
+    const previousProjects = queryClient.getQueryData<
+      InfiniteData<GetProjectsResponse>
+    >(["projects"]);
 
-    queryClient.setQueryData<Project[]>(["projects"], (old) =>
-      old?.filter((p) => p.id !== id)
+    queryClient.setQueryData<InfiniteData<GetProjectsResponse>>(
+      ["projects"],
+      (old) => {
+        if (!old) return old;
+
+        return {
+          ...old,
+          pages: old.pages.map((page) => ({
+            ...page,
+            data: page.data.filter((p) => p.id !== id),
+          })),
+        };
+      }
     );
 
     return { previousProjects };
@@ -35,10 +41,18 @@ export const useDeleteProject = () => {
 
   const rollbackProjects = (context?: unknown) => {
     const ctx = context as {
-      previousProjects?: Project[];
+      previousProjects?: InfiniteData<GetProjectsResponse>;
     };
     if (ctx?.previousProjects)
       queryClient.setQueryData(["projects"], ctx.previousProjects);
+  };
+
+  const handleSuccess = (
+    _: DeleteProjectResponse,
+    { options }: DeleteProjectRequest
+  ) => {
+    queryClient.invalidateQueries({ queryKey: ["projects"] });
+    options?.onSuccess?.();
   };
 
   return useMutation<DeleteProjectResponse, ApiError, DeleteProjectRequest>({

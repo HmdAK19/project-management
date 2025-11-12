@@ -1,6 +1,14 @@
 import type { MutationOptions } from "@/shared/api/types";
 import type { Project } from "@features/projects/types";
 
+export type GetProjectsResponse = {
+  data: Project[];
+  hasNextPage: boolean;
+  limit: number;
+  page: number;
+  totalCount: number;
+};
+
 export type CreateProjectRequest = {
   data: Pick<Project, "name" | "description" | "ownerId">;
   options?: MutationOptions<void>;

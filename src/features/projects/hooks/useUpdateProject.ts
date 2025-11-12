@@ -1,34 +1,43 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+  type InfiniteData,
+} from "@tanstack/react-query";
 import { updateProject } from "@features/projects/services";
 import type {
   UpdateProjectRequest,
   CreateProjectResponse,
-  Project,
+  GetProjectsResponse,
 } from "@features/projects/types";
 import type { ApiError } from "@/shared/api/types";
 
 export const useUpdateProject = () => {
   const queryClient = useQueryClient();
 
-  const handleSuccess = (
-    _: CreateProjectResponse,
-    { options }: UpdateProjectRequest
-  ) => {
-    queryClient.invalidateQueries({ queryKey: ["projects"] });
-    options?.onSuccess?.();
-  };
-
   const handleOptimisticUpdate = async ({
     data: updatedProject,
   }: UpdateProjectRequest) => {
     await queryClient.cancelQueries({ queryKey: ["projects"] });
 
-    const previousProjects = queryClient.getQueryData<Project[]>(["projects"]);
+    const previousProjects = queryClient.getQueryData<
+      InfiniteData<GetProjectsResponse>
+    >(["projects"]);
 
-    queryClient.setQueryData<Project[]>(["projects"], (old = []) =>
-      old.map((p) =>
-        p.id === updatedProject.id ? { ...p, ...updatedProject } : p
-      )
+    queryClient.setQueryData<InfiniteData<GetProjectsResponse>>(
+      ["projects"],
+      (old) => {
+        if (!old) return old;
+
+        return {
+          ...old,
+          pages: old.pages.map((page) => ({
+            ...page,
+            data: page.data.map((p) =>
+              p.id === updatedProject.id ? { ...p, ...updatedProject } : p
+            ),
+          })),
+        };
+      }
     );
 
     return { previousProjects };
@@ -36,10 +45,18 @@ export const useUpdateProject = () => {
 
   const rollbackProjects = (context?: unknown) => {
     const ctx = context as {
-      previousProjects?: Project[];
+      previousProjects?: InfiniteData<GetProjectsResponse>;
     };
     if (ctx?.previousProjects)
       queryClient.setQueryData(["projects"], ctx.previousProjects);
+  };
+
+  const handleSuccess = (
+    _: CreateProjectResponse,
+    { options }: UpdateProjectRequest
+  ) => {
+    queryClient.invalidateQueries({ queryKey: ["projects"] });
+    options?.onSuccess?.();
   };
 
   return useMutation<CreateProjectResponse, ApiError, UpdateProjectRequest>({

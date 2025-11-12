@@ -1,16 +1,26 @@
 import type {
-  Project,
   CreateProjectRequest,
   CreateProjectResponse,
   UpdateProjectRequest,
   DeleteProjectResponse,
   DeleteProjectRequest,
+  GetProjectsResponse,
 } from "@features/projects/types";
 import axiosClient from "@shared/api/axios/axiosClient";
 import { ENDPOINTS } from "@shared/api/endpoints";
+import type { QueryFunctionContext } from "@tanstack/react-query";
 
-export const getProjects = async (): Promise<Project[]> =>
-  axiosClient.get(ENDPOINTS.PROJECTS.ROOT);
+export const PAGE_SIZE = 10;
+
+export const getProjects = async ({
+  pageParam,
+}: QueryFunctionContext): Promise<GetProjectsResponse> => {
+  const pParam = (pageParam as number) || 1;
+  const response: GetProjectsResponse = await axiosClient.get(
+    `${ENDPOINTS.PROJECTS.ROOT}?page=${pParam}&limit=${PAGE_SIZE}`
+  );
+  return response;
+};
 
 export const createProject = ({
   data,

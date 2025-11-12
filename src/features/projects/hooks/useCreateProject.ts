@@ -1,8 +1,13 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+  type InfiniteData,
+} from "@tanstack/react-query";
 import { createProject } from "@features/projects/services";
 import type {
   CreateProjectRequest,
   CreateProjectResponse,
+  GetProjectsResponse,
   Project,
 } from "@features/projects/types";
 import type { ApiError } from "@/shared/api/types";
@@ -10,20 +15,14 @@ import type { ApiError } from "@/shared/api/types";
 export const useCreateProject = () => {
   const queryClient = useQueryClient();
 
-  const handleSuccess = (
-    _: CreateProjectResponse,
-    { options }: CreateProjectRequest
-  ) => {
-    queryClient.invalidateQueries({ queryKey: ["projects"] });
-    options?.onSuccess?.();
-  };
-
   const handleOptimisticUpdate = async ({
     data: newProject,
   }: CreateProjectRequest) => {
     await queryClient.cancelQueries({ queryKey: ["projects"] });
 
-    const previousProjects = queryClient.getQueryData<Project[]>(["projects"]);
+    const previousProjects = queryClient.getQueryData<
+      InfiniteData<GetProjectsResponse>
+    >(["projects"]);
 
     const nowDate = new Date().toISOString();
     const optimisticProject: Project = {
@@ -36,20 +35,41 @@ export const useCreateProject = () => {
       updatedAt: nowDate,
     };
 
-    queryClient.setQueryData<Project[]>(["projects"], (old = []) => [
-      ...old,
-      optimisticProject,
-    ]);
+    queryClient.setQueryData<InfiniteData<GetProjectsResponse>>(
+      ["projects"],
+      (old) => {
+        if (!old) return old;
+
+        return {
+          ...old,
+          pages: [
+            {
+              ...old.pages[0],
+              data: [optimisticProject, ...old.pages[0].data],
+            },
+            ...old.pages.slice(1),
+          ],
+        };
+      }
+    );
 
     return { previousProjects };
   };
 
   const rollbackProjects = (context?: unknown) => {
     const ctx = context as {
-      previousProjects?: Project[];
+      previousProjects?: InfiniteData<GetProjectsResponse>;
     };
     if (ctx?.previousProjects)
       queryClient.setQueryData(["projects"], ctx.previousProjects);
+  };
+
+  const handleSuccess = (
+    _: CreateProjectResponse,
+    { options }: CreateProjectRequest
+  ) => {
+    queryClient.invalidateQueries({ queryKey: ["projects"] });
+    options?.onSuccess?.();
   };
 
   return useMutation<CreateProjectResponse, ApiError, CreateProjectRequest>({

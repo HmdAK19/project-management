@@ -15,11 +15,6 @@ export const DeleteProjectDialog = ({
   onClose,
   onConfirm,
 }: Props) => {
-  const handleConfirm = async () => {
-    await onConfirm();
-    onClose();
-  };
-
   return (
     <ConfirmDialog
       open={open}
@@ -28,7 +23,7 @@ export const DeleteProjectDialog = ({
       message={`آیا از حذف پروژه ${projectName ?? "مورد نظر"} مطمئن هستید؟`}
       confirmText="حذف"
       confirmColor="error"
-      onConfirm={handleConfirm}
+      onConfirm={onConfirm}
       loading={loading}
     />
   );
