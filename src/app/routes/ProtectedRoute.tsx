@@ -1,7 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 import { useAuth } from "@/features/auth/hooks";
-import { Loader } from "@/shared/components/Loader";
+import { Loader } from "@/shared/components";
 
 type Props = {
   children: React.ReactNode;

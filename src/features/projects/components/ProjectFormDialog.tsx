@@ -1,4 +1,4 @@
-import { BaseDialog } from "@/shared/components/BaseDialog";
+import { BaseDialog } from "@/shared/components";
 import { ProjectForm } from "@features/projects/components/ProjectForm";
 import type { FormMode, ProjectFormValues } from "@features/projects/types";
 

@@ -1,4 +1,4 @@
-import { Loader } from "@/shared/components/Loader";
+import { Loader } from "@/shared/components";
 import React, { Suspense } from "react";
 
 export const lazyLoad = <T extends object>(

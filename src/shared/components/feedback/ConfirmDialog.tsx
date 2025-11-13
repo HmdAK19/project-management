@@ -1,5 +1,5 @@
 import { Stack, Typography, Button } from "@mui/material";
-import { BaseDialog } from "@shared/components/BaseDialog";
+import { BaseDialog } from "@shared/components";
 
 type Props = {
   open: boolean;

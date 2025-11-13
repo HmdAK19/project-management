@@ -1,4 +1,4 @@
-import { ConfirmDialog } from "@shared/components/ConfirmDialog";
+import { ConfirmDialog } from "@shared/components";
 
 type Props = {
   open: boolean;
