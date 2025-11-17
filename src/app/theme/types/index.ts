@@ -6,3 +6,12 @@ export type MuiColor =
   | "info"
   | "success"
   | "warning";
+
+export type ColorMode = "light" | "dark";
+
+export type CSSPosition =
+  | "absolute"
+  | "relative"
+  | "fixed"
+  | "sticky"
+  | "static";

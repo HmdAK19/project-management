@@ -1,9 +1,16 @@
-import { ThemeProvider } from "@mui/material/styles";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
 import { useColorMode } from "@shared/hooks/useColorMode";
-import { getTheme } from "@app/theme/theme";
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import type { Direction } from "@shared/types";
+import {
+  breakpoints,
+  componentsOverride,
+  customShadows,
+  FONT_RTL,
+  shadows,
+  typography,
+} from "@/app/theme";
 
 interface Props {
   children: ReactNode;
@@ -12,7 +19,23 @@ interface Props {
 
 export const MuiThemeProvider = ({ children, direction }: Props) => {
   const { mode } = useColorMode();
-  const theme = getTheme(mode, direction);
+
+  const themeOptions = useMemo(
+    () => ({
+      // palette: mode === "light" ? palette.light : palette.dark,
+      typography: typography(direction === "rtl" ? FONT_RTL : null),
+      breakpoints,
+      shape: { borderRadius: 8 },
+      direction: direction,
+      shadows: mode === "light" ? shadows.light : shadows.dark,
+      customShadows:
+        mode === "light" ? customShadows.light : customShadows.dark,
+    }),
+    [direction, mode]
+  );
+
+  const theme = createTheme(themeOptions);
+  theme.components = componentsOverride(theme);
 
   return (
     <ThemeProvider theme={theme}>
