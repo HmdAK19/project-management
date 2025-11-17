@@ -1,5 +1,5 @@
 import { BaseDialog } from "@/shared/components";
-import { ProjectForm } from "@features/projects/components/ProjectForm";
+import { ProjectForm } from "@features/projects/components";
 import type { FormMode, ProjectFormValues } from "@features/projects/types";
 
 type Props = {
