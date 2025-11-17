@@ -1,8 +1,8 @@
+import type { ColorMode } from "@/app/theme/types";
 import { createContext } from "react";
 
-export type Mode = "light" | "dark";
 export interface ColorModeContextType {
-  mode: Mode;
+  mode: ColorMode;
   toggleColorMode: () => void;
 }
 

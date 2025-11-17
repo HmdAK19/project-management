@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
-import type { Mode } from "@app/providers/mui/colorModeContext";
 import { ColorModeContext } from "@app/providers/mui/colorModeContext";
+import type { ColorMode } from "@/app/theme/types";
 
 export const ColorModeProvider = ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
-  const [mode, setMode] = useState<Mode>("light");
+  const [mode, setMode] = useState<ColorMode>("light");
 
   const toggleColorMode = () => {
     setMode((prev) => (prev === "light" ? "dark" : "light"));
