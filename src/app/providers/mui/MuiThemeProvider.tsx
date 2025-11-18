@@ -8,6 +8,7 @@ import {
   componentsOverride,
   customShadows,
   FONT_RTL,
+  palette,
   shadows,
   typography,
 } from "@/app/theme";
@@ -22,7 +23,7 @@ export const MuiThemeProvider = ({ children, direction }: Props) => {
 
   const themeOptions = useMemo(
     () => ({
-      // palette: mode === "light" ? palette.light : palette.dark,
+      palette: mode === "light" ? palette.light : palette.dark,
       typography: typography(direction === "rtl" ? FONT_RTL : null),
       breakpoints,
       shape: { borderRadius: 8 },
