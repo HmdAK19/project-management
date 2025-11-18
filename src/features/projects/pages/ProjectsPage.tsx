@@ -1,18 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Box,
-  Grid,
-  Typography,
-  Skeleton,
-  Button,
-  Stack,
-  Alert,
-} from "@mui/material";
+import { useCallback, useMemo, useState } from "react";
+import { Box, Typography, Button, Stack, Alert } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
-import { ProjectCard } from "@features/projects/components/ProjectCard";
-import { ProjectFormDialog } from "@features/projects/components/ProjectFormDialog";
-import { DeleteProjectDialog } from "@features/projects/components/DeleteProjectDialog";
+import {
+  ProjectCard,
+  ProjectFormDialog,
+  DeleteProjectDialog,
+  ProjectListSkeleton,
+} from "@features/projects/components";
 import {
   useCreateProjectHandler,
   useDeleteProjectHandler,
@@ -24,14 +19,13 @@ import type {
   Project,
   ProjectFormValues,
 } from "@features/projects/types";
+import { VirtualGrid } from "@/shared/components";
 
 const ProjectsPage = () => {
   const [openFormDialog, setOpenFormDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [formMode, setFormMode] = useState<FormMode>("create");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   const {
     data,
@@ -52,22 +46,6 @@ const ProjectsPage = () => {
     () => data?.pages.flatMap((p) => p.data) ?? [],
     [data]
   );
-
-  useEffect(() => {
-    if (!hasNextPage || isFetchingNextPage) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => entries[0].isIntersecting && fetchNextPage(),
-      { threshold: 1.0 }
-    );
-
-    const el = loadMoreRef.current;
-    if (el) observer.observe(el);
-
-    return () => {
-      if (el) observer.unobserve(el);
-    };
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const openProjectForm = useCallback((mode: FormMode, project?: Project) => {
     setFormMode(mode);
@@ -110,13 +88,6 @@ const ProjectsPage = () => {
       : { name: "", description: "", status: "ACTIVE" };
   }, [selectedProject, formMode]);
 
-  const renderSkeletons = (count: number) =>
-    Array.from({ length: count }).map((_, i) => (
-      <Grid size={{ xs: 12, sm: 6, md: 4 }} key={`skeleton-${i}`}>
-        <Skeleton variant="rounded" height={160} sx={{ borderRadius: 2 }} />
-      </Grid>
-    ));
-
   if (error) {
     return (
       <Alert severity="error">
@@ -150,39 +121,24 @@ const ProjectsPage = () => {
           Create
         </Button>
       </Stack>
-
-      <Grid container spacing={2}>
-        {isProjectsLoading && renderSkeletons(3)}
-        {!isProjectsLoading &&
-          projects?.map((project) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={project?.id}>
-              <ProjectCard
-                onEdit={handleEdit}
-                onDelete={handleDelete}
-                project={project}
-              />
-            </Grid>
-          ))}
-        {isFetchingNextPage && renderSkeletons(3)}
-      </Grid>
-
-      <Stack
-        alignItems="center"
-        justifyContent="center"
-        mt={3}
-        ref={loadMoreRef}
-      >
-        {!isFetchingNextPage && hasNextPage && (
-          <Button onClick={() => fetchNextPage()} sx={{ mt: 1 }}>
-            Load more
-          </Button>
+      <VirtualGrid<Project>
+        data={projects}
+        renderItem={(project) => (
+          <ProjectCard
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            project={project}
+            height={200}
+          />
         )}
-        {!hasNextPage && projects.length > 0 && (
-          <Typography color="text.secondary" variant="body2" mt={2}>
-            همه پروژه‌ها بارگذاری شدند
-          </Typography>
-        )}
-      </Stack>
+        loadMore={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+        isLoading={isProjectsLoading}
+        columns={{ xs: 1, sm: 2, md: 3, lg: 4, xl: 6 }}
+        overscan={400}
+        skeletons={ProjectListSkeleton}
+      />
 
       <ProjectFormDialog
         open={openFormDialog}
