@@ -1,6 +1,7 @@
 import { BaseDialog } from "@/shared/components";
+import type { FormMode } from "@/shared/types";
 import { ProjectForm } from "@features/projects/components";
-import type { FormMode, ProjectFormValues } from "@features/projects/types";
+import type { ProjectFormValues } from "@features/projects/types";
 
 type Props = {
   open: boolean;

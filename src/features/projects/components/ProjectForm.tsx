@@ -5,10 +5,10 @@ import { TextField, MenuItem, Stack, Button } from "@mui/material";
 import { projectSchema } from "@features/projects/schema";
 import {
   PROJECT_STATUS,
-  type FormMode,
   type ProjectFormValues,
 } from "@features/projects/types";
 import { useEffect } from "react";
+import type { FormMode } from "@/shared/types";
 
 type Props = {
   defaultValues?: ProjectFormValues;

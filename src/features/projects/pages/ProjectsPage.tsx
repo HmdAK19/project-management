@@ -15,13 +15,13 @@ import {
   useUpdateProjectHandler,
 } from "@features/projects/hooks";
 import type {
-  FormMode,
   Project,
   ProjectFormValues,
 } from "@features/projects/types";
 import { VirtualGrid } from "@/shared/components";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
+import type { FormMode } from "@/shared/types";
 
 const ProjectsPage = () => {
   const navigate = useNavigate();
