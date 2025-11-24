@@ -6,18 +6,18 @@ import {
   Avatar,
   IconButton,
   Tooltip,
-  CardHeader,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import type { Project } from "@features/projects/types";
 import { ProjectStatusInfo } from "@features/projects/types";
-import { BottomBar, StyledCard } from "./ProjectCard.styles";
+import { BottomBar, StyledCard, StyledCardHeader } from "./ProjectCard.styles";
 
 interface ProjectCardProps {
   project: Project;
   onEdit: (project: Project) => void;
   onDelete: (project: Project) => void;
+  onDetail: (project: Project) => void;
   width?: number;
   height?: number;
 }
@@ -26,11 +26,16 @@ export const ProjectCard = ({
   project,
   onEdit,
   onDelete,
+  onDetail,
   width,
   height,
 }: ProjectCardProps) => (
   <StyledCard height={height} width={width}>
-    <CardHeader title={project.name} subheader={project.owner?.name} />
+    <StyledCardHeader
+      title={project.name}
+      subheader={project.owner?.name}
+      onClick={() => onDetail(project)}
+    />
     <CardContent sx={{ flex: 1, overflow: "hidden" }}>
       <Tooltip title={project.description}>
         <Typography variant="body2" color="text.secondary">

@@ -1,6 +1,7 @@
 import { lazyLoad } from "@app/routes/lazyLoad";
 import { Navigate } from "react-router-dom";
 import MainLayout from "@app/layouts/mainLayout/MainLayout";
+import { ROUTES } from "@/shared/constants/routes";
 
 export type AppRoute = {
   path: string;
@@ -21,16 +22,16 @@ const ProjectDetailPage = lazyLoad(
 
 export const routes: AppRoute[] = [
   {
-    path: "/",
+    path: ROUTES.HOME,
     element: <Navigate to="/auth" replace />,
   },
   {
-    path: "/auth",
+    path: ROUTES.AUTH,
     name: "Auth",
     element: <AuthPage />,
   },
   {
-    path: "/projects",
+    path: ROUTES.PROJECTS,
     name: "Projects",
     auth: true,
     element: <MainLayout />,

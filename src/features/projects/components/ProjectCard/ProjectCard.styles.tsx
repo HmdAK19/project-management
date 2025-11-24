@@ -1,5 +1,5 @@
 import { styled } from "@mui/material/styles";
-import { Card, Stack } from "@mui/material";
+import { Card, CardHeader, Stack } from "@mui/material";
 
 type Props = {
   width?: number | string;
@@ -16,6 +16,13 @@ export const StyledCard = styled(Card)<Props>(({ width, height, theme }) => ({
   "&:hover": {
     boxShadow: theme.shadows[5],
     transform: "translateY(-3px)",
+  },
+}));
+
+export const StyledCardHeader = styled(CardHeader)(({ theme }) => ({
+  "&:hover": {
+    color: theme.palette.primary.main,
+    cursor: "pointer",
   },
 }));
 

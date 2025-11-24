@@ -20,8 +20,11 @@ import type {
   ProjectFormValues,
 } from "@features/projects/types";
 import { VirtualGrid } from "@/shared/components";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "@/shared/constants/routes";
 
 const ProjectsPage = () => {
+  const navigate = useNavigate();
   const [openFormDialog, setOpenFormDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [formMode, setFormMode] = useState<FormMode>("create");
@@ -82,6 +85,13 @@ const ProjectsPage = () => {
     setOpenDeleteDialog(true);
   }, []);
 
+  const handleDetail = useCallback(
+    (project: Project) => {
+      navigate(ROUTES.PROJECT_DETAIL(project.id));
+    },
+    [navigate]
+  );
+
   const getInitialFormData = useCallback((): ProjectFormValues => {
     return selectedProject && formMode === "edit"
       ? { ...selectedProject }
@@ -127,6 +137,7 @@ const ProjectsPage = () => {
           <ProjectCard
             onEdit={handleEdit}
             onDelete={handleDelete}
+            onDetail={handleDetail}
             project={project}
             height={200}
           />
