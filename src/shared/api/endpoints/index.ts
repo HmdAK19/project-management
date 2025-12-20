@@ -1,7 +1,9 @@
-import { projectEndpoints } from "@shared/api/endpoints/projectEndpoints";
-import { authEndpoints } from "@shared/api/endpoints/authEndpoints";
+import { projectEndpoints } from "./projectEndpoints";
+import { authEndpoints } from "./authEndpoints";
+import { boardEndpoints } from "./boardEndpoints";
 
 export const ENDPOINTS = {
   AUTH: authEndpoints,
   PROJECTS: projectEndpoints,
+  BOARDS: boardEndpoints,
 };

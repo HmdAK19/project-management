@@ -1,0 +1,18 @@
+import type { QueryFunctionContext } from "@tanstack/react-query";
+import type {
+  GetBoardsResponse,
+} from "@features/boards/types";
+import axiosClient from "@/shared/api/axios/axiosClient";
+import { ENDPOINTS } from "@/shared/api/endpoints";
+
+export const PAGE_SIZE = 10;
+
+export const getBoards =
+  (projectId: string) =>
+  async ({ pageParam }: QueryFunctionContext): Promise<GetBoardsResponse> => {
+    const pParam = (pageParam as number) || 1;
+    const response: GetBoardsResponse = await axiosClient.get(
+      `${ENDPOINTS.BOARDS.ROOT(projectId)}?page=${pParam}&limit=${PAGE_SIZE}`
+    );
+    return response;
+  };
