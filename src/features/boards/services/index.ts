@@ -2,6 +2,8 @@ import type { QueryFunctionContext } from "@tanstack/react-query";
 import type {
   CreateBoardRequest,
   CreateBoardResponse,
+  DeleteBoardRequest,
+  DeleteBoardResponse,
   GetBoardsResponse,
   UpdateBoardRequest,
 } from "@features/boards/types";
@@ -31,3 +33,8 @@ export const updateBoard = ({
   data,
 }: UpdateBoardRequest): Promise<CreateBoardResponse> =>
   axiosClient.put(ENDPOINTS.BOARDS.BY_ID(boardId), data);
+
+export const deleteBoard = ({
+  boardId,
+}: DeleteBoardRequest): Promise<DeleteBoardResponse> =>
+  axiosClient.delete(ENDPOINTS.BOARDS.BY_ID(boardId));
