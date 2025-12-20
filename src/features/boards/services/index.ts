@@ -3,6 +3,7 @@ import type {
   CreateBoardRequest,
   CreateBoardResponse,
   GetBoardsResponse,
+  UpdateBoardRequest,
 } from "@features/boards/types";
 import axiosClient from "@/shared/api/axios/axiosClient";
 import { ENDPOINTS } from "@/shared/api/endpoints";
@@ -24,3 +25,9 @@ export const createBoard = ({
   data,
 }: CreateBoardRequest): Promise<CreateBoardResponse> =>
   axiosClient.post(ENDPOINTS.BOARDS.ROOT(projectId), data);
+
+export const updateBoard = ({
+  boardId,
+  data,
+}: UpdateBoardRequest): Promise<CreateBoardResponse> =>
+  axiosClient.put(ENDPOINTS.BOARDS.BY_ID(boardId), data);
