@@ -1,5 +1,7 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 import type {
+  CreateBoardRequest,
+  CreateBoardResponse,
   GetBoardsResponse,
 } from "@features/boards/types";
 import axiosClient from "@/shared/api/axios/axiosClient";
@@ -16,3 +18,9 @@ export const getBoards =
     );
     return response;
   };
+
+export const createBoard = ({
+  projectId,
+  data,
+}: CreateBoardRequest): Promise<CreateBoardResponse> =>
+  axiosClient.post(ENDPOINTS.BOARDS.ROOT(projectId), data);
