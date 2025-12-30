@@ -8,15 +8,15 @@ import type {
 import { deleteBoard } from "@features/boards/services";
 import {
   handleSuccess,
-  optimisticUpdate,
-  rollback,
+  optimisticUpdateInfinite,
+  rollbackInfinite,
 } from "@/shared/api/react-query";
 
 export const useDeleteBoard = (projectId: string | undefined) => {
   const queryClient = useQueryClient();
 
   const handleOptimisticUpdate = async (variables: DeleteBoardRequest) =>
-    optimisticUpdate<GetBoardsResponse, string, DeleteBoardRequest>({
+    optimisticUpdateInfinite<GetBoardsResponse, string, DeleteBoardRequest>({
       queryKey: ["boards", projectId],
       queryClient,
       variables,
@@ -37,7 +37,10 @@ export const useDeleteBoard = (projectId: string | undefined) => {
   return useMutation<DeleteBoardResponse, ApiError, DeleteBoardRequest>({
     mutationFn: deleteBoard,
     onMutate: handleOptimisticUpdate,
-    onError: rollback<GetBoardsResponse>(queryClient, ["boards", projectId]),
+    onError: rollbackInfinite<GetBoardsResponse>(queryClient, [
+      "boards",
+      projectId,
+    ]),
     onSuccess: handleSuccess<DeleteBoardResponse, DeleteBoardRequest>(
       queryClient,
       {

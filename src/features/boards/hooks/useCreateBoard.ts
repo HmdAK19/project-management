@@ -9,15 +9,15 @@ import type {
 import { createBoard } from "@features/boards/services";
 import {
   handleSuccess,
-  optimisticUpdate,
-  rollback,
+  optimisticUpdateInfinite,
+  rollbackInfinite,
 } from "@/shared/api/react-query";
 
 export const useCreateBoard = (projectId: string | undefined) => {
   const queryClient = useQueryClient();
 
   const handleOptimisticUpdate = async (variables: CreateBoardRequest) =>
-    optimisticUpdate<GetBoardsResponse, Board, CreateBoardRequest>({
+    optimisticUpdateInfinite<GetBoardsResponse, Board, CreateBoardRequest>({
       queryKey: ["boards", variables.projectId],
       queryClient,
       variables,
@@ -50,7 +50,10 @@ export const useCreateBoard = (projectId: string | undefined) => {
   return useMutation<CreateBoardResponse, ApiError, CreateBoardRequest>({
     mutationFn: createBoard,
     onMutate: handleOptimisticUpdate,
-    onError: rollback<GetBoardsResponse>(queryClient, ["boards", projectId]),
+    onError: rollbackInfinite<GetBoardsResponse>(queryClient, [
+      "boards",
+      projectId,
+    ]),
     onSuccess: handleSuccess<CreateBoardResponse, CreateBoardRequest>(
       queryClient,
       {

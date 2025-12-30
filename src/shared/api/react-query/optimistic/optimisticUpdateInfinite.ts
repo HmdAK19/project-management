@@ -4,7 +4,7 @@ import {
   type QueryKey,
 } from "@tanstack/react-query";
 
-export type OptimisticParams<TPage, TItem, TVariables> = {
+type OptimisticParams<TPage, TItem, TVariables> = {
   queryKey: QueryKey;
   queryClient: QueryClient;
   variables: TVariables;
@@ -15,11 +15,11 @@ export type OptimisticParams<TPage, TItem, TVariables> = {
   ) => InfiniteData<TPage> | undefined;
 };
 
-export type OptimisticUpdateContext<TPage> = {
+type OptimisticUpdateContext<TPage> = {
   previous?: InfiniteData<TPage> | undefined;
 };
 
-export const optimisticUpdate = async <TPage, TItem, TVariables>({
+export const optimisticUpdateInfinite = async <TPage, TItem, TVariables>({
   queryKey,
   queryClient,
   variables,
