@@ -4,6 +4,7 @@ import type {
   CreateColumnRequest,
   CreateColumnResponse,
   GetColumnsResponse,
+  UpdateColumnRequest,
 } from "@features/columns/types";
 
 export const PAGE_SIZE = 10;
@@ -20,3 +21,11 @@ export const createColumn = ({
   data,
 }: CreateColumnRequest): Promise<CreateColumnResponse> =>
   axiosClient.post(ENDPOINTS.COLUMNS.ROOT(projectId, boardId), data);
+
+export const updateColumn = ({
+  projectId,
+  boardId,
+  columnId,
+  data,
+}: UpdateColumnRequest): Promise<CreateColumnResponse> =>
+  axiosClient.put(ENDPOINTS.COLUMNS.BY_ID(projectId, boardId, columnId), data);
