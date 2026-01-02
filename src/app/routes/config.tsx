@@ -19,6 +19,9 @@ const ProjectsPage = lazyLoad(
 const ProjectDetailPage = lazyLoad(
   () => import("@features/projects/pages/ProjectDetailPage")
 );
+const BoardDetailPage = lazyLoad(
+  () => import("@features/boards/pages/BoardDetailPage")
+);
 
 export const routes: AppRoute[] = [
   {
@@ -45,6 +48,19 @@ export const routes: AppRoute[] = [
         path: ":projectId",
         name: "Project Detail",
         element: <ProjectDetailPage />,
+      },
+    ],
+  },
+  {
+    path: "/projects/:projectId/boards",
+    name: "Board",
+    auth: true,
+    element: <MainLayout />,
+    children: [
+      {
+        path: ":boardId",
+        name: "Board Detail",
+        element: <BoardDetailPage />,
       },
     ],
   },
