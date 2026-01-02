@@ -4,37 +4,39 @@ import {
   type QueryKey,
 } from "@tanstack/react-query";
 
-type OptimisticParams<TPage, TItem, TVariables> = {
+type OptimisticParams<TPageData, TOptimisticItem, TVariables> = {
   queryKey: QueryKey;
   queryClient: QueryClient;
   variables: TVariables;
-  buildOptimisticItem: (variables: TVariables) => TItem;
+  buildOptimisticItem: (variables: TVariables) => TOptimisticItem;
   updateCache: (
-    old: InfiniteData<TPage> | undefined,
-    optimisticItem: TItem
-  ) => InfiniteData<TPage> | undefined;
+    old: InfiniteData<TPageData> | undefined,
+    optimisticItem: TOptimisticItem
+  ) => InfiniteData<TPageData> | undefined;
 };
 
-type OptimisticUpdateContext<TPage> = {
-  previous?: InfiniteData<TPage> | undefined;
+type OptimisticUpdateContext<TPageData> = {
+  previous: InfiniteData<TPageData> | undefined;
 };
 
-export const optimisticUpdateInfinite = async <TPage, TItem, TVariables>({
+export const optimisticUpdateInfinite = async <
+  TPageData,
+  TOptimisticItem,
+  TVariables
+>({
   queryKey,
   queryClient,
   variables,
   buildOptimisticItem,
   updateCache,
-}: OptimisticParams<TPage, TItem, TVariables>): Promise<
-  OptimisticUpdateContext<TPage>
+}: OptimisticParams<TPageData, TOptimisticItem, TVariables>): Promise<
+  OptimisticUpdateContext<TPageData>
 > => {
   await queryClient.cancelQueries({ queryKey });
 
-  const previous = queryClient.getQueryData<InfiniteData<TPage>>(queryKey);
-
+  const previous = queryClient.getQueryData<InfiniteData<TPageData>>(queryKey);
   const optimisticItem = buildOptimisticItem(variables);
-
-  queryClient.setQueryData<InfiniteData<TPage>>(queryKey, (old) =>
+  queryClient.setQueryData<InfiniteData<TPageData>>(queryKey, (old) =>
     updateCache(old, optimisticItem)
   );
 

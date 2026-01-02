@@ -20,7 +20,7 @@ export const useCreateColumn = (
   const queryClient = useQueryClient();
 
   const handleOptimisticUpdate = async (variables: CreateColumnRequest) =>
-    optimisticUpdate<Column, CreateColumnRequest>({
+    optimisticUpdate<Column, Column, CreateColumnRequest>({
       queryKey: ["columns", variables.projectId, variables.boardId],
       queryClient,
       variables,

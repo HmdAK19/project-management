@@ -20,7 +20,7 @@ export const useDeleteColumn = (
   const queryClient = useQueryClient();
 
   const handleOptimisticUpdate = async (variables: DeleteColumnRequest) =>
-    optimisticUpdate<Column, DeleteColumnRequest>({
+    optimisticUpdate<Column, Column, DeleteColumnRequest>({
       queryKey: ["columns", variables.projectId, variables.boardId],
       queryClient,
       variables,

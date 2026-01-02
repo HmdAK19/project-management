@@ -1,15 +1,15 @@
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, type QueryKey } from "@tanstack/react-query";
 
-type RollbackContext<TItem> = {
-  previous: TItem[] | undefined;
+type RollbackContext<TCacheItem> = {
+  previous: TCacheItem[] | undefined;
 };
 
 export const rollback =
-  <TItem>(queryClient: QueryClient, queryKey: unknown[]) =>
+  <TCacheItem>(queryClient: QueryClient, queryKey: QueryKey) =>
   (_error: unknown, _variables: unknown, context: unknown) => {
-    const ctx = context as RollbackContext<TItem>;
+    const ctx = context as RollbackContext<TCacheItem>;
 
     if (ctx?.previous) {
-      queryClient.setQueryData<TItem[]>(queryKey, ctx.previous);
+      queryClient.setQueryData<TCacheItem[]>(queryKey, ctx.previous);
     }
   };

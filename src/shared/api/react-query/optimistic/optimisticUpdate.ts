@@ -1,36 +1,34 @@
 import { type QueryClient, type QueryKey } from "@tanstack/react-query";
 
-type OptimisticParams<TItem, TVariables> = {
+type OptimisticParams<TCacheItem, TOptimisticItem, TVariables> = {
   queryKey: QueryKey;
   queryClient: QueryClient;
   variables: TVariables;
-  buildOptimisticItem: (variables: TVariables) => TItem;
+  buildOptimisticItem: (variables: TVariables) => TOptimisticItem;
   updateCache: (
-    old: TItem[] | undefined,
-    optimisticItem: TItem
-  ) => TItem[] | undefined;
+    old: TCacheItem[] | undefined,
+    optimisticItem: TOptimisticItem
+  ) => TCacheItem[] | undefined;
 };
 
-type OptimisticUpdateContext<TItem> = {
-  previous?: TItem[] | undefined;
+type OptimisticUpdateContext<TCacheItem> = {
+  previous?: TCacheItem[] | undefined;
 };
 
-export const optimisticUpdate = async <TItem, TVariables>({
+export const optimisticUpdate = async <TCacheItem, TOptimisticItem, TVariables>({
   queryKey,
   queryClient,
   variables,
   buildOptimisticItem,
   updateCache,
-}: OptimisticParams<TItem, TVariables>): Promise<
-  OptimisticUpdateContext<TItem>
+}: OptimisticParams<TCacheItem, TOptimisticItem, TVariables>): Promise<
+  OptimisticUpdateContext<TCacheItem>
 > => {
   await queryClient.cancelQueries({ queryKey });
 
-  const previous = queryClient.getQueryData<TItem[]>(queryKey);
-
+  const previous = queryClient.getQueryData<TCacheItem[]>(queryKey);
   const optimisticItem = buildOptimisticItem(variables);
-
-  queryClient.setQueryData<TItem[]>(queryKey, (old) =>
+  queryClient.setQueryData<TCacheItem[]>(queryKey, (old) =>
     updateCache(old, optimisticItem)
   );
 
