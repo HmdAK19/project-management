@@ -6,7 +6,6 @@ export const ColumnSkeleton = () => {
       elevation={0}
       sx={{
         width: 280,
-        minHeight: 400,
         bgcolor: "#F8F8F8",
         borderRadius: 2,
         p: 1.5,

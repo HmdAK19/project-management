@@ -1,6 +1,9 @@
-import { Paper, TextField, Button, Stack } from "@mui/material";
+import { TextField, Stack, IconButton } from "@mui/material";
 import { useState } from "react";
 import { AddColumnButton } from "./AddColumnButton";
+import { ColumnCardRoot } from "@features/columns/styles";
+import DoneIcon from "@mui/icons-material/Done";
+import CloseIcon from "@mui/icons-material/Close";
 
 export const AddColumnInline = ({
   onCreate,
@@ -10,10 +13,21 @@ export const AddColumnInline = ({
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
 
+  const handleCreateColumn = () => {
+    if (!value.trim()) {
+      setOpen(false);
+      return;
+    }
+
+    onCreate(value);
+    setValue("");
+    setOpen(false);
+  };
+
   if (!open) return <AddColumnButton onClick={() => setOpen(true)} />;
 
   return (
-    <Paper sx={{ width: 280, p: 2 }}>
+    <ColumnCardRoot alignTop>
       <Stack spacing={1}>
         <TextField
           size="small"
@@ -22,23 +36,15 @@ export const AddColumnInline = ({
           value={value}
           onChange={(e) => setValue(e.target.value)}
         />
-        <Stack direction="row" spacing={1}>
-          <Button
-            size="small"
-            variant="contained"
-            onClick={() => {
-              onCreate(value);
-              setValue("");
-              setOpen(false);
-            }}
-          >
-            Add
-          </Button>
-          <Button size="small" onClick={() => setOpen(false)}>
-            Cancel
-          </Button>
+        <Stack direction="row">
+          <IconButton color="primary" onClick={handleCreateColumn}>
+            <DoneIcon />
+          </IconButton>
+          <IconButton onClick={() => setOpen(false)}>
+            <CloseIcon />
+          </IconButton>
         </Stack>
       </Stack>
-    </Paper>
+    </ColumnCardRoot>
   );
 };

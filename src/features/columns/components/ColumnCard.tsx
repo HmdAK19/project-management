@@ -1,49 +1,49 @@
 import { useState } from "react";
-import { Box, Typography, Stack, Skeleton } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
+import { Stack, Skeleton, Box } from "@mui/material";
 import { AddTaskInline, TaskCard } from "@features/tasks/components";
 import { VirtualList } from "@/shared/components";
 import type { Task } from "@/features/tasks/types";
 import type { Column } from "@features/columns/types";
-import { ColumnHeader } from "../ColumnHeader";
-import { ColumnMenu } from "../ColumnMenu";
-import { Root } from "./ColumnCard.styles";
+import { ColumnHeader } from "./ColumnHeader";
+import { ColumnMenu } from "./ColumnMenu";
+import { ColumnCardRoot } from "@features/columns/styles";
 
 type ColumnProps = {
   column: Column;
   onDelete: () => void;
   onUpdate: (name: string) => void;
+  onCreateTask: (title: string) => void;
 };
 
-export const ColumnCard = ({ column, onDelete, onUpdate }: ColumnProps) => {
+export const ColumnCard = ({
+  column,
+  onDelete,
+  onUpdate,
+  onCreateTask,
+}: ColumnProps) => {
   const [menuEl, setMenuEl] = useState<HTMLElement | null>(null);
 
   return (
-    <Root width={250}>
+    <ColumnCardRoot>
       <ColumnHeader
         name={column.name}
         onUpdate={onUpdate}
         onMenuClick={(e) => setMenuEl(e.currentTarget)}
       />
 
-      <Stack spacing={1}>
+      <Stack>
         <VirtualList<Task>
           data={column.tasks}
-          renderItem={(task) => <TaskCard key={task?.id} task={task} />}
+          renderItem={(task) => (
+            <Box sx={{ paddingBottom: 1 }}>
+              <TaskCard key={task.id} task={task} />
+            </Box>
+          )}
           hasNextPage={false}
           overscan={100}
           skeletons={Skeleton}
         />
-        <Stack spacing={1} mt={1}>
-          {column.tasks?.map((task) => (
-            <TaskCard key={task.id} task={task} />
-          ))}
-          <AddTaskInline
-            onCreate={(name) => {
-              // createTask(column.id, { name })
-            }}
-          />
-        </Stack>
+        <AddTaskInline onCreate={onCreateTask} />
       </Stack>
 
       <ColumnMenu
@@ -51,6 +51,6 @@ export const ColumnCard = ({ column, onDelete, onUpdate }: ColumnProps) => {
         onClose={() => setMenuEl(null)}
         onDelete={onDelete}
       />
-    </Root>
+    </ColumnCardRoot>
   );
 };
