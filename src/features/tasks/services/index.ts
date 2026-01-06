@@ -1,0 +1,22 @@
+import type { QueryFunctionContext } from "@tanstack/react-query";
+import type {
+  GetTasksResponse,
+} from "@features/tasks/types";
+import axiosClient from "@/shared/api/axios/axiosClient";
+import { ENDPOINTS } from "@/shared/api/endpoints";
+
+export const PAGE_SIZE = 10;
+
+export const getTasks =
+  (projectId: string, boardId: string, columnId: string) =>
+  async ({ pageParam }: QueryFunctionContext): Promise<GetTasksResponse> => {
+    const pParam = (pageParam as number) || 1;
+    const response: GetTasksResponse = await axiosClient.get(
+      `${ENDPOINTS.TASKS.ROOT(
+        projectId,
+        boardId,
+        columnId
+      )}?page=${pParam}&limit=${PAGE_SIZE}`
+    );
+    return response;
+  };
