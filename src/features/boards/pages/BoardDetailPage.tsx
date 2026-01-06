@@ -1,17 +1,22 @@
-import { Box, Stack } from "@mui/material";
-import {
-  ColumnCard,
-  ColumnSkeleton,
-  AddColumnInline,
-} from "@features/columns/components";
+import { useMemo } from "react";
 import { useParams } from "react-router-dom";
+
+import { Columns } from "@features/columns/components";
 import {
   useColumns,
   useCreateColumn,
   useDeleteColumn,
   useUpdateColumn,
 } from "@/features/columns/hooks";
-import { ErrorView } from "@/shared/components";
+import {
+  useCreateTask,
+  useDeleteTask,
+  useUpdateTask,
+} from "@/features/tasks/hooks";
+import {
+  ColumnActionsContext,
+  type ColumnActions,
+} from "@/features/columns/context";
 
 const BoardDetailPage = () => {
   const { projectId, boardId } = useParams();
@@ -20,58 +25,56 @@ const BoardDetailPage = () => {
     isLoading: isColumnsLoading,
     error,
   } = useColumns(projectId, boardId);
+
   const { mutate: createColumn } = useCreateColumn(projectId, boardId);
   const { mutate: deleteColumn } = useDeleteColumn(projectId, boardId);
   const { mutate: updateColumn } = useUpdateColumn(projectId, boardId);
+  const { mutate: createTask } = useCreateTask(projectId, boardId);
+  const { mutate: updateTask } = useUpdateTask(projectId, boardId);
+  const { mutate: deleteTask } = useDeleteTask(projectId, boardId);
 
-  const handleCreateColumn = (name: string) => {
-    if (!projectId || !boardId) return;
-    createColumn({ projectId, boardId, data: { name } });
-  };
-
-  const handleUpdateColumn = (columnId: string, name: string) => {
-    if (!projectId || !boardId) return;
-
-    console.log("hi", projectId, boardId, columnId, name);
-    updateColumn({ projectId, boardId, columnId, data: { name } });
-  };
-
-  const handleDeleteColumn = (columnId: string) => {
-    if (!projectId || !boardId) return;
-    deleteColumn({ projectId, boardId, columnId });
-  };
-
-  if (error)
-    return (
-      <ErrorView description="خطایی در لود کردن لیست ستون‌ها رخ داده است" />
-    );
-
-  if (isColumnsLoading)
-    return (
-      <Stack direction="row" spacing={2}>
-        {Array(3).map((i) => (
-          <ColumnSkeleton key={i} />
-        ))}
-      </Stack>
-    );
+  const actions = useMemo<ColumnActions>(
+    () => ({
+      createColumn: (name) => {
+        if (!projectId || !boardId) return;
+        createColumn({ projectId, boardId, data: { name } });
+      },
+      updateColumn: (columnId, name) => {
+        if (!projectId || !boardId) return;
+        updateColumn({ projectId, boardId, columnId, data: { name } });
+      },
+      deleteColumn: (columnId) => {
+        if (!projectId || !boardId) return;
+        deleteColumn({ projectId, boardId, columnId });
+      },
+      createTask: (columnId, title) => {
+        if (!projectId || !boardId) return;
+        createTask({ projectId, boardId, columnId, data: { title } });
+      },
+      updateTask: (columnId, taskId, title) => {
+        if (!projectId || !boardId) return;
+        updateTask({ projectId, boardId, columnId, taskId, data: { title } });
+      },
+      deleteTask: (columnId, taskId) => {
+        if (!projectId || !boardId) return;
+        deleteTask({ projectId, boardId, columnId, taskId });
+      },
+    }),
+    [
+      projectId,
+      boardId,
+      createColumn,
+      updateColumn,
+      deleteColumn,
+      createTask,
+      updateTask,
+    ]
+  );
 
   return (
-    <Stack
-      direction="row"
-      spacing={2}
-      alignItems="flex-start"
-      sx={{ overflowX: "auto" }}
-    >
-      {columns?.map((col) => (
-        <ColumnCard
-          key={col.id}
-          column={col}
-          onDelete={() => handleDeleteColumn(col.id)}
-          onUpdate={(name) => handleUpdateColumn(col.id, name)}
-        />
-      ))}
-      <AddColumnInline onCreate={handleCreateColumn} />
-    </Stack>
+    <ColumnActionsContext.Provider value={actions}>
+      <Columns columns={columns} loading={isColumnsLoading} error={error} />
+    </ColumnActionsContext.Provider>
   );
 };
 
