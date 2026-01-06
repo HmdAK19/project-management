@@ -1,3 +1,4 @@
+import type { MutationOptions } from "@/shared/api/types";
 import type { Task } from "./taskModel";
 
 export type GetTasksResponse = {
@@ -7,3 +8,13 @@ export type GetTasksResponse = {
   page: number;
   totalCount: number;
 };
+
+export type CreateTaskRequest = {
+  projectId: string;
+  boardId: string;
+  columnId: string;
+  data: Pick<Task, "title">;
+  options?: MutationOptions<void>;
+};
+
+export type CreateTaskResponse = Task;

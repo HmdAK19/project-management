@@ -1,5 +1,7 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 import type {
+  CreateTaskRequest,
+  CreateTaskResponse,
   GetTasksResponse,
 } from "@features/tasks/types";
 import axiosClient from "@/shared/api/axios/axiosClient";
@@ -20,3 +22,11 @@ export const getTasks =
     );
     return response;
   };
+
+export const createTask = ({
+  projectId,
+  boardId,
+  columnId,
+  data,
+}: CreateTaskRequest): Promise<CreateTaskResponse> =>
+  axiosClient.post(ENDPOINTS.TASKS.ROOT(projectId, boardId, columnId), data);
