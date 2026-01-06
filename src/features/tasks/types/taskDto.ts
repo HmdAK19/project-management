@@ -20,3 +20,13 @@ export type CreateTaskRequest = {
 export type CreateTaskResponse = Task;
 
 export type UpdateTaskRequest = CreateTaskRequest & { taskId: string };
+
+export type DeleteTaskRequest = {
+  projectId: string;
+  boardId: string;
+  columnId: string;
+  taskId: string;
+  options?: MutationOptions<void>;
+};
+
+export type DeleteTaskResponse = Pick<Task, "id">;

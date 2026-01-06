@@ -45,3 +45,13 @@ export const updateTask = ({
     ENDPOINTS.TASKS.BY_ID(projectId, boardId, columnId, taskId),
     data
   );
+
+export const deleteTask = ({
+  projectId,
+  boardId,
+  columnId,
+  taskId,
+}: DeleteTaskRequest): Promise<DeleteTaskResponse> =>
+  axiosClient.delete(
+    ENDPOINTS.TASKS.BY_ID(projectId, boardId, columnId, taskId)
+  );
