@@ -18,3 +18,5 @@ export type CreateTaskRequest = {
 };
 
 export type CreateTaskResponse = Task;
+
+export type UpdateTaskRequest = CreateTaskRequest & { taskId: string };

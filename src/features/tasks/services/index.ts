@@ -2,7 +2,10 @@ import type { QueryFunctionContext } from "@tanstack/react-query";
 import type {
   CreateTaskRequest,
   CreateTaskResponse,
+  DeleteTaskRequest,
+  DeleteTaskResponse,
   GetTasksResponse,
+  UpdateTaskRequest,
 } from "@features/tasks/types";
 import axiosClient from "@/shared/api/axios/axiosClient";
 import { ENDPOINTS } from "@/shared/api/endpoints";
@@ -30,3 +33,15 @@ export const createTask = ({
   data,
 }: CreateTaskRequest): Promise<CreateTaskResponse> =>
   axiosClient.post(ENDPOINTS.TASKS.ROOT(projectId, boardId, columnId), data);
+
+export const updateTask = ({
+  projectId,
+  boardId,
+  columnId,
+  taskId,
+  data,
+}: UpdateTaskRequest): Promise<CreateTaskResponse> =>
+  axiosClient.put(
+    ENDPOINTS.TASKS.BY_ID(projectId, boardId, columnId, taskId),
+    data
+  );
