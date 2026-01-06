@@ -16,6 +16,7 @@ export const AddColumnButton = ({ onClick }: Props) => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        flex: "0 0 60px",
       }}
     >
       <IconButton onClick={onClick}>
