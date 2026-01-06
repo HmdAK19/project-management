@@ -1,17 +1,16 @@
+import { useState, type KeyboardEvent } from "react";
 import { TextField, Stack, IconButton } from "@mui/material";
-import { useState } from "react";
-import { AddColumnButton } from "./AddColumnButton";
-import { ColumnCardRoot } from "@features/columns/styles";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 
-export const AddColumnInline = ({
-  onCreate,
-}: {
-  onCreate: (name: string) => void;
-}) => {
+import { AddColumnButton } from "./AddColumnButton";
+import { ColumnCardRoot } from "@features/columns/styles";
+import { useColumnActions } from "@features/columns/hooks";
+
+export const AddColumnInline = () => {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
+  const { createColumn } = useColumnActions();
 
   const handleCreateColumn = () => {
     if (!value.trim()) {
@@ -19,9 +18,16 @@ export const AddColumnInline = ({
       return;
     }
 
-    onCreate(value);
+    createColumn(value);
     setValue("");
     setOpen(false);
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleCreateColumn();
+    }
+    if (e.key === "Escape") setOpen(false);
   };
 
   if (!open) return <AddColumnButton onClick={() => setOpen(true)} />;
@@ -35,6 +41,7 @@ export const AddColumnInline = ({
           placeholder="Column name"
           value={value}
           onChange={(e) => setValue(e.target.value)}
+          onKeyDown={handleKeyDown}
         />
         <Stack direction="row">
           <IconButton color="primary" onClick={handleCreateColumn}>

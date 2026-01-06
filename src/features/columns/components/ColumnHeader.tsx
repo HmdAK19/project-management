@@ -1,19 +1,22 @@
+import { useState } from "react";
 import { Typography, IconButton, TextField, Stack } from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
-import { useState } from "react";
+
+import type { Column } from "@features/columns/types";
+import { useColumnActions } from "@features/columns/hooks";
 
 type Props = {
-  name: string;
-  onUpdate: (name: string) => void;
+  column: Column;
   onMenuClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 };
 
-export const ColumnHeader = ({ name, onUpdate, onMenuClick }: Props) => {
+export const ColumnHeader = ({ column: { id, name }, onMenuClick }: Props) => {
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(name);
+  const { updateColumn } = useColumnActions();
 
   const submit = () => {
-    if (value.trim() && value !== name) onUpdate(value);
+    if (value.trim() && value !== name) updateColumn(id, value);
     setEditing(false);
   };
 

@@ -1,3 +1,4 @@
+export * from "./Columns";
 export * from "./ColumnCard";
 export * from "./AddColumnButton";
 export * from "./AddColumnInline";
