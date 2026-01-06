@@ -9,6 +9,7 @@ type VirtualListProps<T> = {
   hasNextPage?: boolean;
   isLoading?: boolean;
   overscan?: number;
+  size?: { height?: number; width?: number };
   skeletons: ElementType;
 };
 
@@ -19,6 +20,7 @@ export const VirtualList = <T,>({
   hasNextPage = false,
   isLoading = false,
   overscan = 100,
+  size,
   skeletons: Skeletons,
 }: VirtualListProps<T>) => {
   if (isLoading && data.length === 0) {
@@ -31,6 +33,7 @@ export const VirtualList = <T,>({
       itemContent={(index, item) => renderItem(item, index)}
       endReached={() => hasNextPage && loadMore?.()}
       overscan={overscan}
+      useWindowScroll={!size}
     />
   );
 };
