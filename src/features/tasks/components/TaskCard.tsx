@@ -36,20 +36,10 @@ export const TaskCard = memo(({ columnId, task }: Props) => {
   return (
     <Root variant="elevation">
       <Stack spacing={1}>
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
-        >
-          <TaskTitle task={task} />
-          <TaskActionButton
-            size="small"
-            className={TASK_ACTION_BTN_CLASS}
-            onClick={(e) => setMenuEl(e.currentTarget)}
-          >
-            <MoreHorizIcon fontSize="small" />
-          </TaskActionButton>
-        </Stack>
+        <TaskTitle
+          task={task}
+          onMenuClick={(e) => setMenuEl(e.currentTarget)}
+        />
 
         <Stack direction="row" alignItems="center" spacing={1}>
           <Checkbox size="small" />

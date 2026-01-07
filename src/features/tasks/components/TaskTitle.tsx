@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { TextField, Typography } from "@mui/material";
+import { useState, type MouseEvent } from "react";
+import { Stack, TextField, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/DriveFileRenameOutline";
+import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 
 import type { Task } from "@features/tasks/types";
 import { useColumnActions } from "@/features/columns/hooks";
@@ -9,9 +10,13 @@ import { TaskActionButton } from "@/features/tasks/styles";
 
 type Props = {
   task: Task;
+  onMenuClick: (e: MouseEvent<HTMLButtonElement>) => void;
 };
 
-export const TaskTitle = ({ task: { id, columnId, title } }: Props) => {
+export const TaskTitle = ({
+  task: { id, columnId, title },
+  onMenuClick,
+}: Props) => {
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(title);
   const { updateTask } = useColumnActions();
@@ -48,15 +53,28 @@ export const TaskTitle = ({ task: { id, columnId, title } }: Props) => {
   }
 
   return (
-    <Typography variant="body2">
-      {`${title}  `}
+    <Stack
+      direction="row"
+      justifyContent="space-between"
+      alignItems="flex-start"
+    >
+      <Typography variant="body2">
+        {`${title}  `}
+        <TaskActionButton
+          size="small"
+          className={TASK_ACTION_BTN_CLASS}
+          onClick={() => setEditing(true)}
+        >
+          <EditIcon fontSize="small" />
+        </TaskActionButton>
+      </Typography>
       <TaskActionButton
         size="small"
         className={TASK_ACTION_BTN_CLASS}
-        onClick={() => setEditing(true)}
+        onClick={onMenuClick}
       >
-        <EditIcon fontSize="small" />
+        <MoreHorizIcon fontSize="small" />
       </TaskActionButton>
-    </Typography>
+    </Stack>
   );
 };
