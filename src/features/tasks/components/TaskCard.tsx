@@ -1,5 +1,5 @@
 import { memo, useState } from "react";
-import { Paper, Stack, IconButton, Checkbox } from "@mui/material";
+import { Paper, Stack, IconButton, Checkbox, styled } from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 
@@ -7,18 +7,39 @@ import { TaskTitle } from "./TaskTitle";
 import { TaskMenu } from "./TaskMenu";
 import type { Task } from "@features/tasks/types";
 import { useColumnActions } from "@/features/columns/hooks";
+import { ACTION_BTN_CLASS } from "@features/tasks/constants";
 
 type Props = {
   columnId: string;
   task: Task;
 };
 
+const Root = styled(Paper)(({ theme }) => ({
+  cursor: "pointer",
+  padding: theme.spacing(1),
+  borderRadius: theme.spacing(1),
+  ":hover": {
+    backgroundColor: theme.palette.action.disabledBackground,
+    [`& .${ACTION_BTN_CLASS}`]: {
+      opacity: 1,
+      pointerEvents: "auto",
+    },
+  },
+  transition: "0.5s all",
+}));
+
+const MenuButton = styled(IconButton)(() => ({
+  opacity: 0,
+  pointerEvents: "none",
+  transition: "opacity 0.4s ease",
+}));
+
 export const TaskCard = memo(({ columnId, task }: Props) => {
   const [menuEl, setMenuEl] = useState<HTMLElement | null>(null);
   const { deleteTask } = useColumnActions();
 
   return (
-    <Paper variant="outlined" sx={{ p: 1.2, borderRadius: 2 }}>
+    <Root variant="elevation">
       <Stack spacing={1}>
         <Stack
           direction="row"
@@ -26,9 +47,13 @@ export const TaskCard = memo(({ columnId, task }: Props) => {
           alignItems="flex-start"
         >
           <TaskTitle task={task} />
-          <IconButton size="small" onClick={(e) => setMenuEl(e.currentTarget)}>
+          <MenuButton
+            size="small"
+            className={ACTION_BTN_CLASS}
+            onClick={(e) => setMenuEl(e.currentTarget)}
+          >
             <MoreHorizIcon fontSize="small" />
-          </IconButton>
+          </MenuButton>
         </Stack>
 
         <Stack direction="row" alignItems="center" spacing={1}>
@@ -46,6 +71,6 @@ export const TaskCard = memo(({ columnId, task }: Props) => {
           deleteTask(columnId, task.id);
         }}
       />
-    </Paper>
+    </Root>
   );
 });
