@@ -7,7 +7,8 @@ import { TaskTitle } from "./TaskTitle";
 import { TaskMenu } from "./TaskMenu";
 import type { Task } from "@features/tasks/types";
 import { useColumnActions } from "@/features/columns/hooks";
-import { ACTION_BTN_CLASS } from "@features/tasks/constants";
+import { TASK_ACTION_BTN_CLASS } from "@features/tasks/constants";
+import { TaskActionButton } from "@/features/tasks/styles";
 
 type Props = {
   columnId: string;
@@ -20,18 +21,12 @@ const Root = styled(Paper)(({ theme }) => ({
   borderRadius: theme.spacing(1),
   ":hover": {
     backgroundColor: theme.palette.action.disabledBackground,
-    [`& .${ACTION_BTN_CLASS}`]: {
+    [`& .${TASK_ACTION_BTN_CLASS}`]: {
       opacity: 1,
       pointerEvents: "auto",
     },
   },
   transition: "0.5s all",
-}));
-
-const MenuButton = styled(IconButton)(() => ({
-  opacity: 0,
-  pointerEvents: "none",
-  transition: "opacity 0.4s ease",
 }));
 
 export const TaskCard = memo(({ columnId, task }: Props) => {
@@ -47,13 +42,13 @@ export const TaskCard = memo(({ columnId, task }: Props) => {
           alignItems="flex-start"
         >
           <TaskTitle task={task} />
-          <MenuButton
+          <TaskActionButton
             size="small"
-            className={ACTION_BTN_CLASS}
+            className={TASK_ACTION_BTN_CLASS}
             onClick={(e) => setMenuEl(e.currentTarget)}
           >
             <MoreHorizIcon fontSize="small" />
-          </MenuButton>
+          </TaskActionButton>
         </Stack>
 
         <Stack direction="row" alignItems="center" spacing={1}>

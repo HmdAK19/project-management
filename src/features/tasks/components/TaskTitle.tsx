@@ -1,20 +1,15 @@
 import { useState } from "react";
-import { IconButton, styled, TextField, Typography } from "@mui/material";
+import { TextField, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/DriveFileRenameOutline";
 
 import type { Task } from "@features/tasks/types";
 import { useColumnActions } from "@/features/columns/hooks";
-import { ACTION_BTN_CLASS } from "@features/tasks/constants";
+import { TASK_ACTION_BTN_CLASS } from "@features/tasks/constants";
+import { TaskActionButton } from "@/features/tasks/styles";
 
 type Props = {
   task: Task;
 };
-
-const EditButton = styled(IconButton)(() => ({
-  opacity: 0,
-  pointerEvents: "none",
-  transition: "opacity 0.4s ease",
-}));
 
 export const TaskTitle = ({ task: { id, columnId, title } }: Props) => {
   const [editing, setEditing] = useState(false);
@@ -55,13 +50,13 @@ export const TaskTitle = ({ task: { id, columnId, title } }: Props) => {
   return (
     <Typography variant="body2">
       {`${title}  `}
-      <EditButton
+      <TaskActionButton
         size="small"
-        className={ACTION_BTN_CLASS}
+        className={TASK_ACTION_BTN_CLASS}
         onClick={() => setEditing(true)}
       >
         <EditIcon fontSize="small" />
-      </EditButton>
+      </TaskActionButton>
     </Typography>
   );
 };

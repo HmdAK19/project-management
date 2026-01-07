@@ -1,1 +1,1 @@
-export const ACTION_BTN_CLASS = "task-action-btn";
+export const TASK_ACTION_BTN_CLASS = "task-action-btn";
