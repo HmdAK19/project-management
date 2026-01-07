@@ -1,4 +1,5 @@
-import { Paper, styled } from "@mui/material";
+import { IconButton, Paper, styled } from "@mui/material";
+import { COLUMN_ACTION_BTN_CLASS } from "@features/columns/constants";
 
 type ColumnCardRootProps = {
   width?: number;
@@ -15,5 +16,17 @@ export const ColumnCardRoot = styled(Paper)<ColumnCardRootProps>(
     borderRadius: theme.shape.borderRadius,
     padding: theme.spacing(1),
     boxShadow: "none",
+    ":hover": {
+      [`& .${COLUMN_ACTION_BTN_CLASS}`]: {
+        opacity: 1,
+        pointerEvents: "auto",
+      },
+    },
   })
 );
+
+export const ColumnActionButton = styled(IconButton)(() => ({
+  opacity: 0,
+  pointerEvents: "none",
+  transition: "opacity 0.4s ease",
+}));
