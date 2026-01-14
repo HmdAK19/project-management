@@ -1,68 +1,68 @@
-import {
-  useMutation,
-  useQueryClient,
-  type InfiniteData,
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { updateProject } from "@features/projects/services";
 import type {
   UpdateProjectRequest,
   CreateProjectResponse,
   GetProjectsResponse,
+  Project,
 } from "@features/projects/types";
 import type { ApiError } from "@/shared/api/types";
+import {
+  handleSuccess,
+  optimisticUpdateInfinite,
+  rollbackInfinite,
+} from "@/shared/api/react-query";
 
 export const useUpdateProject = () => {
   const queryClient = useQueryClient();
 
-  const handleOptimisticUpdate = async ({
-    data: updatedProject,
-  }: UpdateProjectRequest) => {
-    await queryClient.cancelQueries({ queryKey: ["projects"] });
-
-    const previousProjects = queryClient.getQueryData<
-      InfiniteData<GetProjectsResponse>
-    >(["projects"]);
-
-    queryClient.setQueryData<InfiniteData<GetProjectsResponse>>(
-      ["projects"],
-      (old) => {
+  const handleOptimisticUpdate = async (variables: UpdateProjectRequest) =>
+    optimisticUpdateInfinite<
+      GetProjectsResponse,
+      Project,
+      UpdateProjectRequest
+    >({
+      queryKey: ["projects"],
+      queryClient,
+      variables,
+      buildOptimisticItem: ({ data }) => {
+        const now = new Date().toISOString();
+        return {
+          id: data.id,
+          name: data.name,
+          description: data.description ?? "",
+          status: data.status,
+          createdAt: now,
+          updatedAt: now,
+        } as Project;
+      },
+      updateCache: (old, optimisticProject) => {
         if (!old) return old;
 
-        return {
-          ...old,
-          pages: old.pages.map((page) => ({
-            ...page,
-            data: page.data.map((p) =>
-              p.id === updatedProject.id ? { ...p, ...updatedProject } : p
-            ),
-          })),
-        };
-      }
-    );
+        const pages = old.pages.map((page) => {
+          const data = page.data.map((p) => {
+            if (p.id !== optimisticProject.id) return p;
+            return { ...p, ...optimisticProject };
+          });
 
-    return { previousProjects };
-  };
+          return { ...page, data };
+        });
 
-  const rollbackProjects = (context?: unknown) => {
-    const ctx = context as {
-      previousProjects?: InfiniteData<GetProjectsResponse>;
-    };
-    if (ctx?.previousProjects)
-      queryClient.setQueryData(["projects"], ctx.previousProjects);
-  };
-
-  const handleSuccess = (
-    _: CreateProjectResponse,
-    { options }: UpdateProjectRequest
-  ) => {
-    queryClient.invalidateQueries({ queryKey: ["projects"] });
-    options?.onSuccess?.();
-  };
+        return { ...old, pages };
+      },
+    });
 
   return useMutation<CreateProjectResponse, ApiError, UpdateProjectRequest>({
     mutationFn: updateProject,
     onMutate: handleOptimisticUpdate,
-    onError: rollbackProjects,
-    onSuccess: handleSuccess,
+    onError: rollbackInfinite<GetProjectsResponse>(queryClient, ["projects"]),
+    onSuccess: handleSuccess<CreateProjectResponse, UpdateProjectRequest>(
+      queryClient,
+      {
+        invalidate: [["projects"]],
+        variableCallback: (vars) => vars.options?.onSuccess?.(),
+      }
+    ),
   });
 };
