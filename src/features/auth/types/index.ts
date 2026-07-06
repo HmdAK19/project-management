@@ -22,3 +22,5 @@ export type RegisterResponse = {
   message: string;
   user: UserInfo;
 };
+
+export type AuthTab = "login" | "register";

@@ -1,19 +1,16 @@
 import React, { useState } from "react";
-import {
-  Box,
-  Typography,
-  Button,
-  Container,
-  Grid,
-  useTheme,
-} from "@mui/material";
+import { Box, Button, useTheme, Card } from "@mui/material";
 
 import { AnimatePresence, motion } from "framer-motion";
 import type { LoginRequest, RegisterRequest } from "@features/auth/types";
-import LoginForm from "@features/auth/components/LoginForm";
-import RegisterForm from "@features/auth/components/RegisterForm";
-import loginPic from "@features/auth/assets/login.svg";
-import registerPic from "@features/auth/assets/signup.svg";
+import {
+  LoginForm,
+  RegisterForm,
+  AmbientBackground,
+  ShowcasePanel,
+  AuthHeader,
+  LoginNotice,
+} from "@features/auth/components";
 import { useLoginHandler, useRegister } from "@features/auth/hooks";
 
 const MotionBox = motion(Box);
@@ -31,55 +28,64 @@ const AuthPage: React.FC = () => {
 
   const handleToggle = () => setIsLogin((prev) => !prev);
 
-  const gradientLogin = "linear-gradient(135deg, #6a11cb 40%, #2575fc 100%)";
-  const gradientRegister = "linear-gradient(135deg, #11998e 40%, #38ef7d 100%)";
-
   return (
     <Box
       sx={{
-        minHeight: "var(--full-height)",
-        overflow: "hidden",
+        minHeight: "100vh",
+        width: "100%",
         display: "flex",
-        alignItems: { xs: "flex-start", md: "center" },
+        alignItems: "center",
         justifyContent: "center",
-        background: isLogin ? gradientLogin : gradientRegister,
-        transition: "background 0.6s ease-in-out",
-        py: { xs: 4, sm: 6 },
+        p: { xs: 2, md: 4 },
+        position: "relative",
+        overflow: "hidden",
+        bgcolor: "background.default",
+        color: "text.primary",
+        transition: "all 1s",
       }}
     >
-      <Container maxWidth="lg">
-        <Grid container alignItems="center" justifyContent="center">
-          <Grid size={{ xs: 12, md: 6 }}>
+      <AmbientBackground />
+
+      <Card
+        sx={{
+          width: "100%",
+          maxWidth: 1024,
+          borderRadius: 5,
+          boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
+          overflow: "hidden",
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "repeat(12, minmax(0, 1fr))" },
+          border: 1,
+          borderColor: "divider",
+          bgcolor: "background.paper",
+          backdropFilter: "blur(12px)",
+          position: "relative",
+          zIndex: 10,
+          minHeight: 600,
+        }}
+      >
+        <ShowcasePanel />
+
+        <Box
+          sx={{
+            gridColumn: { lg: "span 7" },
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            p: { xs: 3, md: 5 },
+          }}
+        >
+          <AuthHeader />
+
+          <Box sx={{ my: "auto", py: 4 }}>
             <AnimatePresence mode="wait">
               <MotionBox
                 key={isLogin ? "login" : "register"}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -40 }}
+                exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
-                sx={{
-                  bgcolor: "background.paper",
-                  borderRadius: 4,
-                  boxShadow: 4,
-                  p: { xs: 3, sm: 5 },
-                }}
               >
-                <Box textAlign="center" mb={3}>
-                  <Typography
-                    variant="h4"
-                    fontWeight="bold"
-                    color="text.primary"
-                    mb={1}
-                  >
-                    {isLogin ? "به سیستم خوش آمدید 👋" : "ساخت حساب جدید ✨"}
-                  </Typography>
-                  <Typography variant="body1" color="text.secondary">
-                    {isLogin
-                      ? "برای ادامه وارد حساب خود شوید"
-                      : "فرم زیر را برای ثبت‌نام تکمیل کنید"}
-                  </Typography>
-                </Box>
-
                 {isLogin ? (
                   <LoginForm
                     onSubmit={handleSubmitLogin}
@@ -91,62 +97,13 @@ const AuthPage: React.FC = () => {
                     loading={isRegisterLoading}
                   />
                 )}
-
-                <Button
-                  variant="text"
-                  onClick={handleToggle}
-                  sx={{
-                    mt: 2,
-                    textDecoration: "underline",
-                    color: theme.palette.primary.main,
-                    "&:hover": { opacity: 0.8 },
-                  }}
-                  fullWidth
-                >
-                  {isLogin
-                    ? "حساب ندارید؟ ثبت‌نام کنید"
-                    : "قبلاً ثبت‌نام کرده‌اید؟ ورود"}
-                </Button>
               </MotionBox>
             </AnimatePresence>
-          </Grid>
+          </Box>
 
-          <Grid
-            size={{ xs: 0, md: 6 }}
-            sx={{
-              flex: 1,
-              display: { xs: "none", sm: "none", md: "flex" },
-              alignItems: "center",
-              justifyContent: "center",
-              minWidth: 400,
-            }}
-          >
-            <AnimatePresence mode="wait">
-              <MotionBox
-                key={isLogin ? "login-img" : "register-img"}
-                initial={{ opacity: 0, scale: 0.9, y: -20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ duration: 0.6 }}
-                sx={{
-                  width: "90%",
-                }}
-              >
-                <Box
-                  component="img"
-                  src={isLogin ? loginPic : registerPic}
-                  alt={isLogin ? "Login" : "Register"}
-                  style={{
-                    width: "100%",
-                    objectFit: "contain",
-                    transition: "all 0.5s ease",
-                  }}
-                />
-              </MotionBox>
-            </AnimatePresence>
-          </Grid>
-        </Grid>
-      </Container>
+          <LoginNotice onButtonClick={handleToggle} isLogin={isLogin} />
+        </Box>
+      </Card>
     </Box>
   );
 };

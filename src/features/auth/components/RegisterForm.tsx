@@ -2,14 +2,19 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import type { RegisterRequest } from "@features/auth/types";
 import { registerSchema } from "@/features/auth/schema/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { TextField, Button, Box, Stack, Typography } from "@mui/material";
+import { Button, Box, Stack, Typography } from "@mui/material";
+import { IconTextField } from "./IconTextField";
+import { Lock, Mail, UserIcon } from "lucide-react";
 
 type RegisterFormProps = {
   onSubmit: SubmitHandler<RegisterRequest>;
   loading?: boolean;
 };
 
-const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, loading }) => {
+export const RegisterForm: React.FC<RegisterFormProps> = ({
+  onSubmit,
+  loading,
+}) => {
   const {
     register,
     handleSubmit,
@@ -20,39 +25,60 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, loading }) => {
 
   return (
     <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-      <Typography variant="h5" mb={3} fontWeight="bold" textAlign="center">
-        ثبت‌نام
-      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          bgcolor: "action.hover",
+          border: 1,
+          borderColor: "divider",
+          borderRadius: 10,
+          mb: 1,
+        }}
+      >
+        <Typography variant="h5" fontWeight="bold" textAlign="center">
+          Sing Up
+        </Typography>
+      </Box>
       <Stack spacing={2}>
-        <TextField
+        <IconTextField
           {...register("name")}
           error={!!errors.name}
           helperText={errors.name?.message}
-          placeholder="نام"
-          title="نام"
+          placeholder="Name"
+          label="Name"
+          variant="standard"
+          icon={<UserIcon />}
         />
-        <TextField
+        <IconTextField
           {...register("email")}
           error={!!errors.email}
           helperText={errors.email?.message}
-          placeholder="ایمیل"
-          title="ایمیل"
+          placeholder="Email"
+          label="Email"
+          variant="standard"
+          icon={<Mail />}
         />
-        <TextField
+        <IconTextField
           {...register("password")}
           type="password"
           error={!!errors.password}
           helperText={errors.password?.message}
-          placeholder="رمزعبور"
-          title="رمزعبور"
+          placeholder="Password"
+          label="Password"
+          variant="standard"
+          icon={<Lock />}
         />
-        <TextField
+        <IconTextField
           {...register("confirmPassword")}
           type="password"
           error={!!errors.confirmPassword}
           helperText={errors.confirmPassword?.message}
-          placeholder="تکرار رمزعبور"
-          title="تکرار رمزعبور"
+          placeholder="Confirm Password"
+          label="Confirm Password"
+          variant="standard"
+          icon={<Lock />}
         />
       </Stack>
       <Button
@@ -67,11 +93,10 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, loading }) => {
           textTransform: "none",
         }}
         disabled={loading}
+        loading={loading}
       >
-        {loading ? "در حال ارسال..." : "ثبت‌نام"}
+        Sign Up
       </Button>
     </Box>
   );
 };
-
-export default RegisterForm;
