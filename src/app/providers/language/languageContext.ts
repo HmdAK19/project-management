@@ -5,6 +5,7 @@ export interface LanguageContextType {
   lang: Language;
   dir: Direction;
   toggleLanguage: () => void;
+  changeLanguage: (lang: Language) => void;
 }
 
 export const LanguageContext = createContext<LanguageContextType | undefined>(
