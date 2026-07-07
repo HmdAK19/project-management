@@ -1,0 +1,17 @@
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+.theme-transition-active::view-transition-new(root) {
+  animation: theme-reveal 700ms ease-out forwards;
+}
+
+/* Disable the default cross-fade so only our clip-path animation plays */
+.theme-transition-active::view-transition-old(root) {
+  animation: none;
+}

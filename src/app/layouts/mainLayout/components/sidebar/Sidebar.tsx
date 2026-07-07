@@ -1,0 +1,254 @@
+import React, { useMemo } from "react";
+import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import {
+  SIDEBAR_WIDTH_COLLAPSED,
+  SIDEBAR_WIDTH_EXPANDED,
+} from "@app/layouts/mainLayout/constants";
+import { NAV_ITEMS, NAV_SECTION_LABEL_KEY } from "./navigationConfig";
+import { SidebarBrand } from "./SidebarBrand";
+import { ProjectSwitcher } from "./ProjectSwitcher";
+import { CollapseToggle } from "./CollapseToggle";
+import { Link, useLocation } from "react-router-dom";
+import type { Project } from "@/features/projects/types";
+
+interface SidebarProps {
+  sidebarCollapsed: boolean;
+  toggleSidebarCollapse: () => void;
+  mobileMenuOpen: boolean;
+  setMobileMenuOpen: (open: boolean) => void;
+  isRtl: boolean;
+  projects: Project[];
+  currentProjectId: string;
+  selectProject: (id: string) => void;
+  activeProj: Project | null;
+  onLogout?: () => void;
+}
+
+// ── Shared nav-button styles ──────────────────────────────────────────
+const navButtonBase = {
+  borderRadius: 2,
+  gap: 2,
+  px: 2,
+  py: 1.5,
+  minHeight: 40,
+  transition: "all 200ms ease",
+  "& .MuiSvgIcon-root": {
+    fontSize: "1.15rem",
+    transition: "all 200ms ease",
+  },
+  "&:hover": {
+    bgcolor: "action.hover",
+  },
+};
+
+const navButtonActive = {
+  bgcolor: "action.selected",
+  color: "primary.main",
+  "& .MuiSvgIcon-root": {
+    color: "primary.main",
+  },
+  "&:hover": {
+    bgcolor: "action.selected",
+  },
+};
+
+const navButtonCollapsed = {
+  borderRadius: 2,
+  justifyContent: "center",
+  px: 0,
+  mx: "auto",
+  width: 40,
+  height: 40,
+};
+
+export const Sidebar: React.FC<SidebarProps> = ({
+  sidebarCollapsed,
+  toggleSidebarCollapse,
+  mobileMenuOpen,
+  setMobileMenuOpen,
+  isRtl,
+  projects,
+  currentProjectId,
+  selectProject,
+  activeProj,
+  onLogout,
+}) => {
+  const isNavCollapsed = sidebarCollapsed && !mobileMenuOpen;
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  const location = useLocation();
+
+  const handleNavigate = () => {
+    closeMobileMenu();
+  };
+
+  // Build section groups so we can render them in order
+  const sections = useMemo(() => {
+    const map = new Map<string, typeof NAV_ITEMS>();
+    for (const item of NAV_ITEMS) {
+      const arr = map.get(item.section) ?? [];
+      arr.push(item);
+      map.set(item.section, arr);
+    }
+    return map;
+  }, []);
+
+  return (
+    <Box
+      component="aside"
+      id="main-sidebar-aside"
+      sx={{
+        display: mobileMenuOpen ? "flex" : { xs: "none", md: "flex" },
+        flexDirection: "column",
+        flexShrink: 0,
+        position: mobileMenuOpen ? "fixed" : "relative",
+        zIndex: mobileMenuOpen ? 1200 : "auto",
+        top: 0,
+        bottom: 0,
+        [mobileMenuOpen && isRtl ? "right" : "left"]: 0,
+        width: isNavCollapsed
+          ? SIDEBAR_WIDTH_COLLAPSED
+          : SIDEBAR_WIDTH_EXPANDED,
+        transition:
+          "width 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms ease, border-color 200ms ease",
+        borderLeft: isRtl ? 1 : 0,
+        borderRight: !isRtl ? 1 : 0,
+        borderColor: "divider",
+        bgcolor: "background.paper",
+        color: "text.primary",
+        boxShadow: mobileMenuOpen ? 3 : "none",
+        height: "100%",
+      }}
+    >
+      <CollapseToggle
+        isCollapsed={sidebarCollapsed}
+        isRtl={isRtl}
+        expandTitle="Expand Menu"
+        collapseTitle="Collapse Menu"
+        onToggle={toggleSidebarCollapse}
+      />
+
+      <SidebarBrand
+        isCollapsed={isNavCollapsed}
+        isMobileOpen={mobileMenuOpen}
+        onMobileClose={closeMobileMenu}
+        workspaceTitle={"t.workspaceTitle"}
+        workspaceSubtitle={"t.workspaceSub"}
+      />
+
+      <ProjectSwitcher
+        isCollapsed={isNavCollapsed}
+        isRtl={isRtl}
+        projects={projects}
+        currentProjectId={currentProjectId}
+        activeProject={activeProj}
+        activeProjectLabel={"t.activeProject"}
+        onSelectProject={selectProject}
+        onAfterSelect={closeMobileMenu}
+      />
+
+      <Box
+        component="nav"
+        id="sidebar-nav"
+        sx={{
+          flex: 1,
+          px: isNavCollapsed ? 1 : 1.5,
+          py: 2,
+          display: "flex",
+          flexDirection: "column",
+          gap: 0.25,
+          overflowY: "auto",
+          overflowX: "hidden",
+          "&::-webkit-scrollbar": { width: "4px" },
+          "&::-webkit-scrollbar-thumb": {
+            bgcolor: "action.hover",
+            borderRadius: "4px",
+          },
+        }}
+      >
+        {Array.from(sections.entries()).map(([sectionKey, items]) => (
+          <Box key={sectionKey} sx={{ mb: sectionKey === "reports" ? 2 : 0 }}>
+            {!isNavCollapsed && (
+              <Typography
+                variant="caption"
+                sx={{
+                  px: 2,
+                  fontSize: "10px",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  color: "text.secondary",
+                  letterSpacing: "0.08em",
+                  mb: 1,
+                  mt: sectionKey === "reports" ? 1.5 : 0,
+                  display: "block",
+                }}
+              >
+                {NAV_SECTION_LABEL_KEY[sectionKey as keyof typeof NAV_SECTION_LABEL_KEY]}
+              </Typography>
+            )}
+
+            {items.map((item) => {
+              const isActive = item.path
+                ? location.pathname === item.path
+                : false;
+
+              const button = (
+                <Box
+                  key={item.id}
+                  component={Link}
+                  to={item.path}
+                  onClick={() => handleNavigate()}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    textDecoration: "none",
+                    color: "inherit",
+                    ...(isNavCollapsed ? navButtonCollapsed : navButtonBase),
+                    ...(isActive ? navButtonActive : {}),
+                    ...(isNavCollapsed && isActive
+                      ? { bgcolor: "action.selected", color: "primary.main", width: 40, height: 40 }
+                      : {}),
+                  }}
+                >
+                  <item.Icon size={20} />
+                  {!isNavCollapsed && (
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontWeight: isActive ? 700 : 500,
+                        fontSize: "0.82rem",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {item.translationKey}
+                    </Typography>
+                  )}
+                </Box>
+              );
+
+              // Wrap collapsed items in a Tooltip so the label is still accessible
+              if (isNavCollapsed) {
+                return (
+                  <Tooltip
+                    key={item.id}
+                    title={item.translationKey}
+                    placement={isRtl ? "left" : "right"}
+                    arrow
+                  >
+                    {button}
+                  </Tooltip>
+                );
+              }
+
+              return button;
+            })}
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+};
+
+export default Sidebar;
