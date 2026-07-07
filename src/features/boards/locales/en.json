@@ -1,0 +1,11 @@
+{
+  "form": {
+    "name": "Board name",
+    "namePlaceholder": "Enter board name"
+  },
+  "dialog": {
+    "deleteTitle": "Delete Board",
+    "deleteMessage": "Are you sure you want to delete board \"{{name}}\"?",
+    "deleteMessageFallback": "Are you sure you want to delete this board?"
+  }
+}

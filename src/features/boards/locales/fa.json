@@ -1,0 +1,11 @@
+{
+  "form": {
+    "name": "نام برد",
+    "namePlaceholder": "نام برد را وارد کنید"
+  },
+  "dialog": {
+    "deleteTitle": "حذف برد",
+    "deleteMessage": "آیا از حذف برد «{{name}}» مطمئن هستید؟",
+    "deleteMessageFallback": "آیا از حذف برد مورد نظر مطمئن هستید؟"
+  }
+}
