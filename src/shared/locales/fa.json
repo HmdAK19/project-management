@@ -1,0 +1,23 @@
+{
+  "actions": {
+    "confirm": "تأیید",
+    "cancel": "انصراف",
+    "delete": "حذف",
+    "save": "ذخیره",
+    "create": "ایجاد",
+    "edit": "ویرایش",
+    "loading": "در حال بارگذاری..."
+  },
+  "status": {
+    "title": "وضعیت",
+    "ACTIVE": "فعال",
+    "INACTIVE": "غیرفعال",
+    "ARCHIVED": "آرشیو شده"
+  },
+  "feedback": {
+    "confirmTitle": "تأیید عملیات",
+    "errorTitle": "خطایی رخ داده است",
+    "errorFetchInfo": "خطا در دریافت اطلاعات",
+    "emptyTitle": "موردی یافت نشد"
+  }
+}

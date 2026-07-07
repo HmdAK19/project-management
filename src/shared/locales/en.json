@@ -1,0 +1,23 @@
+{
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "create": "Create",
+    "edit": "Edit",
+    "loading": "Loading..."
+  },
+  "status": {
+    "title": "Status",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "ARCHIVED": "Archived"
+  },
+  "feedback": {
+    "confirmTitle": "Confirm action",
+    "errorTitle": "An error occurred",
+    "errorFetchInfo": "Failed to fetch information",
+    "emptyTitle": "Nothing found"
+  }
+}
