@@ -1,10 +1,12 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import type { LoginRequest } from "@features/auth/types";
 import { loginSchema } from "@/features/auth/schema/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Box, Stack, Typography } from "@mui/material";
 import { Mail, Lock, UserCheck } from "lucide-react";
 import { IconTextField } from "./IconTextField";
+import { NAMESPACES } from "@app/i18n";
 
 type LoginFormProps = {
   onSubmit: SubmitHandler<LoginRequest>;
@@ -12,6 +14,7 @@ type LoginFormProps = {
 };
 
 export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, loading }) => {
+  const { t } = useTranslation(NAMESPACES.auth);
   const {
     register,
     handleSubmit,
@@ -39,7 +42,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, loading }) => {
         }}
       >
         <Typography variant="h5" fontWeight="bold" textAlign="center">
-          Sing In
+          {t("form.signInTitle")}
         </Typography>
       </Box>
       <Stack spacing={2}>
@@ -47,8 +50,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, loading }) => {
           {...register("email")}
           error={!!errors.email}
           helperText={errors.email?.message}
-          placeholder="Email"
-          label="Email"
+          placeholder={t("form.email")}
+          label={t("form.email")}
           variant="standard"
           icon={<Mail />}
         />
@@ -57,8 +60,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, loading }) => {
           type="password"
           error={!!errors.password}
           helperText={errors.password?.message}
-          placeholder="Password"
-          label="Password"
+          placeholder={t("form.password")}
+          label={t("form.password")}
           variant="standard"
           icon={<Lock />}
         />
@@ -78,7 +81,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, loading }) => {
         disabled={loading}
         loading={loading}
       >
-        Sign In
+        {t("form.signIn")}
       </Button>
     </Box>
   );

@@ -1,0 +1,21 @@
+{
+  "form": {
+    "signInTitle": "Sign In",
+    "signUpTitle": "Sign Up",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password"
+  },
+  "validation": {
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Invalid email",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordMismatch": "Passwords do not match",
+    "confirmPasswordRequired": "Confirm password is required"
+  }
+}

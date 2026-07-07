@@ -1,10 +1,12 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import type { RegisterRequest } from "@features/auth/types";
 import { registerSchema } from "@/features/auth/schema/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Box, Stack, Typography } from "@mui/material";
 import { IconTextField } from "./IconTextField";
 import { Lock, Mail, UserIcon } from "lucide-react";
+import { NAMESPACES } from "@app/i18n";
 
 type RegisterFormProps = {
   onSubmit: SubmitHandler<RegisterRequest>;
@@ -15,6 +17,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
   onSubmit,
   loading,
 }) => {
+  const { t } = useTranslation(NAMESPACES.auth);
   const {
     register,
     handleSubmit,
@@ -38,7 +41,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
         }}
       >
         <Typography variant="h5" fontWeight="bold" textAlign="center">
-          Sing Up
+          {t("form.signUpTitle")}
         </Typography>
       </Box>
       <Stack spacing={2}>
@@ -46,8 +49,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           {...register("name")}
           error={!!errors.name}
           helperText={errors.name?.message}
-          placeholder="Name"
-          label="Name"
+          placeholder={t("form.name")}
+          label={t("form.name")}
           variant="standard"
           icon={<UserIcon />}
         />
@@ -55,8 +58,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           {...register("email")}
           error={!!errors.email}
           helperText={errors.email?.message}
-          placeholder="Email"
-          label="Email"
+          placeholder={t("form.email")}
+          label={t("form.email")}
           variant="standard"
           icon={<Mail />}
         />
@@ -65,8 +68,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           type="password"
           error={!!errors.password}
           helperText={errors.password?.message}
-          placeholder="Password"
-          label="Password"
+          placeholder={t("form.password")}
+          label={t("form.password")}
           variant="standard"
           icon={<Lock />}
         />
@@ -75,8 +78,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           type="password"
           error={!!errors.confirmPassword}
           helperText={errors.confirmPassword?.message}
-          placeholder="Confirm Password"
-          label="Confirm Password"
+          placeholder={t("form.confirmPassword")}
+          label={t("form.confirmPassword")}
           variant="standard"
           icon={<Lock />}
         />
@@ -95,7 +98,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
         disabled={loading}
         loading={loading}
       >
-        Sign Up
+        {t("form.signUp")}
       </Button>
     </Box>
   );

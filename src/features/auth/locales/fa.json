@@ -1,0 +1,21 @@
+{
+  "form": {
+    "signInTitle": "ورود",
+    "signUpTitle": "ثبت‌نام",
+    "signIn": "ورود",
+    "signUp": "ثبت‌نام",
+    "name": "نام",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "confirmPassword": "تأیید رمز عبور"
+  },
+  "validation": {
+    "nameRequired": "نام الزامی است",
+    "emailRequired": "ایمیل الزامی است",
+    "emailInvalid": "ایمیل معتبر نیست",
+    "passwordRequired": "رمز عبور الزامی است",
+    "passwordMin": "رمز عبور حداقل باید ۶ کاراکتر باشد",
+    "passwordMismatch": "رمزها مطابقت ندارند",
+    "confirmPasswordRequired": "تأیید رمز عبور الزامی است"
+  }
+}
