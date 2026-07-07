@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Box, Typography, Button, Stack, Alert } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
@@ -22,8 +23,10 @@ import { VirtualGrid } from "@/shared/components";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 import type { FormMode } from "@/shared/types";
+import { NAMESPACES } from "@app/i18n";
 
 const ProjectsPage = () => {
+  const { t } = useTranslation(NAMESPACES.project);
   const navigate = useNavigate();
   const [openFormDialog, setOpenFormDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
@@ -102,7 +105,7 @@ const ProjectsPage = () => {
     return (
       <Alert severity="error">
         <Stack spacing={1}>
-          <Typography>خطایی در لود کردن لیست پروژه‌ها رخ داده است</Typography>
+          <Typography>{t("page.loadError")}</Typography>
           <Typography>{error.message}</Typography>
         </Stack>
       </Alert>
@@ -119,7 +122,7 @@ const ProjectsPage = () => {
         mb={3}
       >
         <Typography variant="h5" fontWeight={600}>
-          Projects
+          {t("page.title")}
         </Typography>
 
         <Button
@@ -128,7 +131,7 @@ const ProjectsPage = () => {
           sx={{ alignSelf: { xs: "stretch", sm: "flex-end" } }}
           onClick={() => openProjectForm("create")}
         >
-          Create
+          {t("page.createButton")}
         </Button>
       </Stack>
       <VirtualGrid<Project>

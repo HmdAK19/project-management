@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { TextField, MenuItem, Stack, Button } from "@mui/material";
 import { projectSchema } from "@features/projects/schema";
@@ -8,6 +9,7 @@ import {
 } from "@features/projects/types";
 import { useEffect } from "react";
 import type { FormMode } from "@/shared/types";
+import { NAMESPACES } from "@app/i18n";
 
 type Props = {
   defaultValues?: ProjectFormValues;
@@ -24,6 +26,8 @@ export const ProjectForm = ({
   mode = "create",
   loading,
 }: Props) => {
+  const { t } = useTranslation(NAMESPACES.project);
+  const { t: tCommon } = useTranslation(NAMESPACES.common);
   const {
     register,
     handleSubmit,
@@ -46,7 +50,8 @@ export const ProjectForm = ({
     <form onSubmit={handleSubmit(onSubmit)}>
       <Stack spacing={2} sx={{ mt: 1 }}>
         <TextField
-          label="نام پروژه"
+          label={t("form.name")}
+          placeholder={t("form.namePlaceholder")}
           {...register("name")}
           error={!!errors.name}
           helperText={errors.name?.message}
@@ -54,7 +59,8 @@ export const ProjectForm = ({
         />
 
         <TextField
-          label="توضیحات"
+          label={t("form.description")}
+          placeholder={t("form.descriptionPlaceholder")}
           multiline
           rows={3}
           {...register("description")}
@@ -66,7 +72,7 @@ export const ProjectForm = ({
         {mode === "edit" && (
           <TextField
             select
-            label="وضعیت"
+            label={t("form.status")}
             {...register("status")}
             fullWidth
             error={!!errors.status}
@@ -75,7 +81,7 @@ export const ProjectForm = ({
           >
             {Object.entries(PROJECT_STATUS).map(([key, value]) => (
               <MenuItem key={value} value={value}>
-                {key}
+                {tCommon(`status.${key}`)}
               </MenuItem>
             ))}
           </TextField>
@@ -88,7 +94,7 @@ export const ProjectForm = ({
             disabled={isSubmitting}
             loading={loading}
           >
-            {mode === "create" ? "ایجاد" : "ذخیره"}
+            {mode === "create" ? tCommon("actions.create") : tCommon("actions.save")}
           </Button>
         </Stack>
       </Stack>

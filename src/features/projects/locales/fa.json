@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "پروژه‌ها",
+    "createButton": "ایجاد",
+    "loadError": "خطایی در لود کردن لیست پروژه‌ها رخ داده است"
+  },
+  "form": {
+    "name": "نام پروژه",
+    "namePlaceholder": "نام پروژه را وارد کنید",
+    "description": "توضیحات",
+    "descriptionPlaceholder": "توضیحات را وارد کنید",
+    "status": "وضعیت"
+  },
+  "dialog": {
+    "createTitle": "افزودن پروژه",
+    "editTitle": "ویرایش پروژه",
+    "deleteTitle": "حذف پروژه",
+    "deleteMessage": "آیا از حذف پروژه «{{name}}» مطمئن هستید؟",
+    "deleteMessageFallback": "آیا از حذف پروژه مورد نظر مطمئن هستید؟"
+  },
+  "validation": {
+    "nameRequired": "نام پروژه الزامی است",
+    "descriptionMax": "حداکثر ۵۰۰ کاراکتر مجاز است"
+  }
+}

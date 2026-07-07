@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Projects",
+    "createButton": "Create",
+    "loadError": "An error occurred while loading the projects list"
+  },
+  "form": {
+    "name": "Project name",
+    "namePlaceholder": "Enter project name",
+    "description": "Description",
+    "descriptionPlaceholder": "Enter description",
+    "status": "Status"
+  },
+  "dialog": {
+    "createTitle": "Add Project",
+    "editTitle": "Edit Project",
+    "deleteTitle": "Delete Project",
+    "deleteMessage": "Are you sure you want to delete project \"{{name}}\"?",
+    "deleteMessageFallback": "Are you sure you want to delete this project?"
+  },
+  "validation": {
+    "nameRequired": "Project name is required",
+    "descriptionMax": "Maximum 500 characters allowed"
+  }
+}
