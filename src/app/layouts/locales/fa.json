@@ -1,0 +1,36 @@
+{
+  "brand": {
+    "workspaceTitle": "مدیریت پروژه",
+    "workspaceSub": "فضای کار"
+  },
+  "sidebar": {
+    "collapse": "جمع کردن منو",
+    "expand": "باز کردن منو",
+    "activeProject": "پروژه فعال",
+    "planningSection": "برنامه‌ریزی",
+    "reportsSection": "گزارش‌ها",
+    "nav": {
+      "dashboard": "داشبورد",
+      "kanbanBoard": "بورد کانبان",
+      "backlog": "بک‌لاگ",
+      "timeline": "تایم‌لاین",
+      "list": "لیست",
+      "analytics": "تحلیل‌ها",
+      "teams": "تیم‌ها",
+      "wiki": "ویکی",
+      "settings": "تنظیمات"
+    }
+  },
+  "header": {
+    "createTicket": "ایجاد تیکت",
+    "themeToggleDark": "تغییر به تم تاریک",
+    "themeToggleLight": "تغییر به تم روشن",
+    "helpTooltip": "راهنما",
+    "switchLanguage": "تغییر زبان",
+    "navMenu": "منوی ناوبری"
+  },
+  "breadcrumb": {
+    "uncategorized": "دسته‌بندی نشده",
+    "projectNotSpecified": "بدون پروژه"
+  }
+}

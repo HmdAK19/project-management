@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Avatar,
@@ -10,26 +11,27 @@ import {
   Typography,
 } from "@mui/material";
 import { HelpCircle, Moon, Plus, Sun } from "lucide-react";
-import type { Lang } from "@app/layouts/mainLayout/types";
 import type { User } from "@/features/users/types";
 import { useColorMode } from "@/shared/hooks/useColorMode";
-
-interface HeaderActionsProps {
-  isRtl: boolean;
-  lang: Lang;
-  activeUser: User | null;
-  onCreateTicketClick: () => void;
-}
+import { useLanguage } from "@/shared/hooks/useLanguage";
+import { NAMESPACES } from "@app/i18n";
 
 // Consistent action-button sizing so all icons line up on one baseline.
 const ACTION_ICON_SIZE = 18;
 
+interface HeaderActionsProps {
+  isRtl: boolean;
+  activeUser: User | null;
+  onCreateTicketClick: () => void;
+}
+
 export const HeaderActions: React.FC<HeaderActionsProps> = ({
   isRtl,
-  lang,
   activeUser,
   onCreateTicketClick,
 }) => {
+  const { t } = useTranslation(NAMESPACES.layout);
+  const { lang, toggleLanguage } = useLanguage();
   const { mode: themeMode, toggleColorModeWithAnimation } = useColorMode();
   const themeBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -69,16 +71,16 @@ export const HeaderActions: React.FC<HeaderActionsProps> = ({
         }}
       >
         <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>
-          {"t.createTicket"}
+          {t("header.createTicket")}
         </Box>
       </Button>
 
-      <Tooltip title={"Switch workspace to English"}>
+      <Tooltip title={t("header.switchLanguage")}>
         <Button
           id="header-language-toggle-btn"
           size="small"
           variant="outlined"
-          onClick={() => {}}
+          onClick={toggleLanguage}
           sx={{
             minWidth: 32,
             fontWeight: "bold",
@@ -95,7 +97,11 @@ export const HeaderActions: React.FC<HeaderActionsProps> = ({
       </Tooltip>
 
       <Tooltip
-        title={themeMode === "light" ? "t.themeToggleDark" : "t.themeToggleLight"}
+        title={
+          themeMode === "light"
+            ? t("header.themeToggleDark")
+            : t("header.themeToggleLight")
+        }
       >
         <IconButton
           ref={themeBtnRef}
@@ -132,7 +138,7 @@ export const HeaderActions: React.FC<HeaderActionsProps> = ({
         </IconButton>
       </Tooltip>
 
-      <Tooltip title={"t.helpTooltip"}>
+      <Tooltip title={t("header.helpTooltip")}>
         <IconButton
           size="small"
           sx={{
@@ -147,14 +153,11 @@ export const HeaderActions: React.FC<HeaderActionsProps> = ({
         </IconButton>
       </Tooltip>
 
-      {/* Divider before the user chip.
-          Using a dedicated element avoids border-flipping logic for RTL. */}
       <Divider
         orientation="vertical"
         flexItem
         sx={{
           my: 0.5,
-          // Hide on very small screens to keep the avatar compact.
           display: { xs: "none", sm: "block" },
         }}
       />

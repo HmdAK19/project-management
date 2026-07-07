@@ -1,9 +1,11 @@
 import React, { useMemo } from "react";
-import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { Box, Tooltip, Typography } from "@mui/material";
 import {
   SIDEBAR_WIDTH_COLLAPSED,
   SIDEBAR_WIDTH_EXPANDED,
 } from "@app/layouts/mainLayout/constants";
+import { NAMESPACES } from "@app/i18n";
 import { NAV_ITEMS, NAV_SECTION_LABEL_KEY } from "./navigationConfig";
 import { SidebarBrand } from "./SidebarBrand";
 import { ProjectSwitcher } from "./ProjectSwitcher";
@@ -73,6 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeProj,
   onLogout,
 }) => {
+  const { t } = useTranslation(NAMESPACES.layout);
   const isNavCollapsed = sidebarCollapsed && !mobileMenuOpen;
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
@@ -123,8 +126,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <CollapseToggle
         isCollapsed={sidebarCollapsed}
         isRtl={isRtl}
-        expandTitle="Expand Menu"
-        collapseTitle="Collapse Menu"
+        expandTitle={t("sidebar.expand")}
+        collapseTitle={t("sidebar.collapse")}
         onToggle={toggleSidebarCollapse}
       />
 
@@ -132,8 +135,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         isCollapsed={isNavCollapsed}
         isMobileOpen={mobileMenuOpen}
         onMobileClose={closeMobileMenu}
-        workspaceTitle={"t.workspaceTitle"}
-        workspaceSubtitle={"t.workspaceSub"}
+        workspaceTitle={t("brand.workspaceTitle")}
+        workspaceSubtitle={t("brand.workspaceSub")}
       />
 
       <ProjectSwitcher
@@ -142,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         projects={projects}
         currentProjectId={currentProjectId}
         activeProject={activeProj}
-        activeProjectLabel={"t.activeProject"}
+        activeProjectLabel={t("sidebar.activeProject")}
         onSelectProject={selectProject}
         onAfterSelect={closeMobileMenu}
       />
@@ -183,7 +186,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   display: "block",
                 }}
               >
-                {NAV_SECTION_LABEL_KEY[sectionKey as keyof typeof NAV_SECTION_LABEL_KEY]}
+                {t(`sidebar.${NAV_SECTION_LABEL_KEY[sectionKey as keyof typeof NAV_SECTION_LABEL_KEY]}`)}
               </Typography>
             )}
 
@@ -222,7 +225,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         textOverflow: "ellipsis",
                       }}
                     >
-                      {item.translationKey}
+                      {t(`sidebar.nav.${item.translationKey}`)}
                     </Typography>
                   )}
                 </Box>
@@ -233,7 +236,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 return (
                   <Tooltip
                     key={item.id}
-                    title={item.translationKey}
+                    title={t(`sidebar.nav.${item.translationKey}`)}
                     placement={isRtl ? "left" : "right"}
                     arrow
                   >

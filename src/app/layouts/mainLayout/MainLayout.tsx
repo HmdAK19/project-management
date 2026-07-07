@@ -4,14 +4,14 @@ import { Sidebar, Header } from "@app/layouts/mainLayout/components";
 import type { Project } from "@/features/projects/types";
 import type { User } from "@/features/users/types";
 import { Outlet } from "react-router-dom";
+import { useLanguage } from "@/shared/hooks/useLanguage";
 
 const MainLayout = () => {
+  const { lang } = useLanguage();
+  const isRtl = lang === "fa";
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [lang, setLang] = useState<"fa" | "en">("fa");
   const [currentUserId, setCurrentUserId] = useState(0);
-
-  const isRtl = lang === "fa";
 
   return (
     <PanelLayout
@@ -34,7 +34,6 @@ const MainLayout = () => {
       }
       header={
         <Header
-          lang={lang}
           isRtl={isRtl}
           activeProj={{} as Project}
           activeUser={{} as User}

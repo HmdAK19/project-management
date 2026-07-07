@@ -1,0 +1,36 @@
+{
+  "brand": {
+    "workspaceTitle": "Project Manager",
+    "workspaceSub": "Workspace"
+  },
+  "sidebar": {
+    "collapse": "Collapse Menu",
+    "expand": "Expand Menu",
+    "activeProject": "Active project",
+    "planningSection": "Planning",
+    "reportsSection": "Reports",
+    "nav": {
+      "dashboard": "Dashboard",
+      "kanbanBoard": "Kanban Board",
+      "backlog": "Backlog",
+      "timeline": "Timeline",
+      "list": "List",
+      "analytics": "Analytics",
+      "teams": "Teams",
+      "wiki": "Wiki",
+      "settings": "Settings"
+    }
+  },
+  "header": {
+    "createTicket": "Create Ticket",
+    "themeToggleDark": "Switch to dark theme",
+    "themeToggleLight": "Switch to light theme",
+    "helpTooltip": "Help",
+    "switchLanguage": "Switch language",
+    "navMenu": "Navigation Menu"
+  },
+  "breadcrumb": {
+    "uncategorized": "Uncategorized",
+    "projectNotSpecified": "No project"
+  }
+}

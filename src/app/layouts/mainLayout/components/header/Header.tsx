@@ -1,14 +1,12 @@
 import React from "react";
 import { Box } from "@mui/material";
 import { HEADER_HEIGHT } from "@app/layouts/mainLayout/constants";
-import type { Lang } from "@app/layouts/mainLayout/types";
 import { Breadcrumb } from "./Breadcrumb";
 import { HeaderActions } from "./HeaderActions";
 import type { Project } from "@/features/projects/types";
 import type { User } from "@/features/users/types";
 
 interface HeaderProps {
-  lang: Lang;
   isRtl: boolean;
   activeProj: Project | null;
   activeUser: User | null;
@@ -17,7 +15,6 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  lang,
   isRtl,
   activeProj,
   activeUser,
@@ -42,16 +39,12 @@ export const Header: React.FC<HeaderProps> = ({
   >
     <Breadcrumb
       isRtl={isRtl}
-      lang={lang}
       activeProject={activeProj}
-      uncategorizedLabel={"t.uncategorized"}
-      projectNotSpecifiedLabel={"t.projectNotSpecified"}
       onOpenMobileMenu={() => setMobileMenuOpen(true)}
     />
 
     <HeaderActions
       isRtl={isRtl}
-      lang={lang}
       activeUser={activeUser}
       onCreateTicketClick={onCreateTicketClick}
     />
