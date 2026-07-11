@@ -13,15 +13,15 @@ export type AppRoute = {
 };
 
 const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
-const ProjectsPage = lazyLoad(
-  () => import("@features/projects/pages/ProjectsPage")
-);
-const ProjectDetailPage = lazyLoad(
-  () => import("@features/projects/pages/ProjectDetailPage")
-);
-const BoardDetailPage = lazyLoad(
-  () => import("@features/boards/pages/BoardDetailPage")
-);
+// const ProjectsPage = lazyLoad(
+//   () => import("@features/projects/pages/ProjectsPage")
+// );
+// const ProjectDetailPage = lazyLoad(
+//   () => import("@features/projects/pages/ProjectDetailPage")
+// );
+// const BoardDetailPage = lazyLoad(
+//   () => import("@features/boards/pages/BoardDetailPage")
+// );
 
 export const routes: AppRoute[] = [
   {
@@ -38,31 +38,31 @@ export const routes: AppRoute[] = [
     name: "Projects",
     auth: true,
     element: <MainLayout />,
-    children: [
-      {
-        path: "",
-        name: "Projects",
-        element: <ProjectsPage />,
-      },
-      {
-        path: ":projectId",
-        name: "Project Detail",
-        element: <ProjectDetailPage />,
-      },
-    ],
+    // children: [
+    //   {
+    //     path: "",
+    //     name: "Projects",
+    //     element: <ProjectsPage />,
+    //   },
+    //   {
+    //     path: ":projectId",
+    //     name: "Project Detail",
+    //     element: <ProjectDetailPage />,
+    //   },
+    // ],
   },
   {
     path: "/projects/:projectId/boards",
     name: "Board",
     auth: true,
     element: <MainLayout />,
-    children: [
-      {
-        path: ":boardId",
-        name: "Board Detail",
-        element: <BoardDetailPage />,
-      },
-    ],
+    // children: [
+    //   {
+    //     path: ":boardId",
+    //     name: "Board Detail",
+    //     element: <BoardDetailPage />,
+    //   },
+    // ],
   },
   // {
   //   path: "*",
