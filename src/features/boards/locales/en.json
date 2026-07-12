@@ -1,0 +1,44 @@
+{
+  "board": {
+    "title": "Board",
+    "boards": "Boards",
+    "create": "Create Board",
+    "edit": "Edit Board",
+    "delete": "Delete Board",
+    "favorite": "Favorite",
+    "unfavorite": "Remove from favorites",
+    "share": "Share",
+    "settings": "Settings",
+    "noBoards": "No boards yet",
+    "createFirst": "Create your first board to get started"
+  },
+  "column": {
+    "title": "Column",
+    "columns": "Columns",
+    "create": "Create Column",
+    "edit": "Edit Column",
+    "delete": "Delete Column",
+    "addTask": "Add Task",
+    "noTasks": "No tasks yet",
+    "color": "Color"
+  },
+  "task": {
+    "title": "Task",
+    "tasks": "Tasks",
+    "create": "Create Task",
+    "edit": "Edit Task",
+    "delete": "Delete Task",
+    "description": "Description",
+    "priority": "Priority",
+    "assignee": "Assignee",
+    "dueDate": "Due Date",
+    "labels": "Labels",
+    "addLabel": "Add Label"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  }
+}

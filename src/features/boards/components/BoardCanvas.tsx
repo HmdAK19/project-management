@@ -1,0 +1,193 @@
+import { useState } from "react";
+import { Box, Button, useTheme, alpha, Typography } from "@mui/material";
+import {
+  DragDropContext,
+  Droppable,
+  type DropResult,
+} from "@hello-pangea/dnd";
+import { Plus } from "@phosphor-icons/react";
+import type { Board, Column as ColumnType, Task } from "@features/boards/types";
+import { BoardColumn } from "./BoardColumn";
+
+interface BoardCanvasProps {
+  board: Board;
+  onMoveTask: (taskId: string, sourceColumnId: string, destinationColumnId: string, sourceIndex: number, destinationIndex: number) => void;
+  onMoveColumn: (columnId: string, sourceIndex: number, destinationIndex: number) => void;
+  onAddColumn?: () => void;
+  onEditColumn?: (column: ColumnType) => void;
+  onDeleteColumn?: (column: ColumnType) => void;
+  onAddTask?: (column: ColumnType) => void;
+  onEditTask?: (task: Task) => void;
+  onDeleteTask?: (task: Task) => void;
+}
+
+export const BoardCanvas = ({
+  board,
+  onMoveTask,
+  onMoveColumn,
+  onAddColumn,
+  onEditColumn,
+  onDeleteColumn,
+  onAddTask,
+  onEditTask,
+  onDeleteTask,
+}: BoardCanvasProps) => {
+  const theme = useTheme();
+  const [columns, setColumns] = useState(board.columns);
+
+  const handleDragEnd = (result: DropResult) => {
+    const { source, destination, type } = result;
+
+    // Dropped outside the list
+    if (!destination) return;
+
+    // Dropped in the same position
+    if (
+      source.droppableId === destination.droppableId &&
+      source.index === destination.index
+    ) {
+      return;
+    }
+
+    // Moving columns
+    if (type === "COLUMN") {
+      const reorderedColumns = Array.from(columns);
+      const [removedColumn] = reorderedColumns.splice(source.index, 1);
+      reorderedColumns.splice(destination.index, 0, removedColumn);
+
+      setColumns(reorderedColumns);
+      onMoveColumn(removedColumn.id, source.index, destination.index);
+      return;
+    }
+
+    // Moving tasks
+    if (type === "TASK") {
+      const sourceColumn = columns.find((col) => col.id === source.droppableId);
+      const destColumn = columns.find(
+        (col) => col.id === destination.droppableId
+      );
+
+      if (!sourceColumn || !destColumn) return;
+
+      // Same column
+      if (source.droppableId === destination.droppableId) {
+        const sameColumnTasks = Array.from(sourceColumn.tasks);
+        const [removedTask] = sameColumnTasks.splice(source.index, 1);
+        sameColumnTasks.splice(destination.index, 0, removedTask);
+
+        const updatedColumns = columns.map((col) =>
+          col.id === source.droppableId
+            ? { ...col, tasks: sameColumnTasks }
+            : col
+        );
+        setColumns(updatedColumns);
+      } else {
+        // Different columns
+        const sourceTasks = Array.from(sourceColumn.tasks);
+        const destTasks = Array.from(destColumn.tasks);
+        const [removedTask] = sourceTasks.splice(source.index, 1);
+        destTasks.splice(destination.index, 0, removedTask);
+
+        const updatedColumns = columns.map((col) => {
+          if (col.id === source.droppableId) {
+            return { ...col, tasks: sourceTasks };
+          }
+          if (col.id === destination.droppableId) {
+            return { ...col, tasks: destTasks };
+          }
+          return col;
+        });
+
+        setColumns(updatedColumns);
+      }
+
+      onMoveTask(
+        result.draggableId,
+        source.droppableId,
+        destination.droppableId,
+        source.index,
+        destination.index
+      );
+    }
+  };
+
+  return (
+    <DragDropContext onDragEnd={handleDragEnd}>
+      <Droppable droppableId="board" type="COLUMN" direction="horizontal">
+        {(provided) => (
+          <Box
+            ref={provided.innerRef}
+            {...provided.droppableProps}
+            sx={{
+              display: "flex",
+              gap: 2,
+              overflowX: "auto",
+              overflowY: "hidden",
+              p: 2,
+              height: "calc(100vh - 140px)",
+              "&::-webkit-scrollbar": {
+                height: 8,
+              },
+              "&::-webkit-scrollbar-track": {
+                bgcolor: "transparent",
+              },
+              "&::-webkit-scrollbar-thumb": {
+                bgcolor: alpha(theme.palette.divider, 0.5),
+                borderRadius: 4,
+                "&:hover": {
+                  bgcolor: theme.palette.divider,
+                },
+              },
+            }}
+          >
+            {columns.map((column, index) => (
+              <BoardColumn
+                key={column.id}
+                column={column}
+                index={index}
+                onEditColumn={onEditColumn}
+                onDeleteColumn={onDeleteColumn}
+                onAddTask={onAddTask}
+                onEditTask={onEditTask}
+                onDeleteTask={onDeleteTask}
+              />
+            ))}
+            {provided.placeholder}
+
+            {/* Add Column Button */}
+            {onAddColumn && (
+              <Box
+                sx={{
+                  minWidth: 320,
+                  height: "fit-content",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Button
+                  variant="outlined"
+                  startIcon={<Plus size={18} />}
+                  onClick={onAddColumn}
+                  sx={{
+                    borderStyle: "dashed",
+                    borderWidth: 2,
+                    borderColor: "divider",
+                    color: "text.secondary",
+                    "&:hover": {
+                      borderColor: "primary.main",
+                      color: "primary.main",
+                      bgcolor: alpha(theme.palette.primary.main, 0.04),
+                    },
+                  }}
+                >
+                  Add Column
+                </Button>
+              </Box>
+            )}
+          </Box>
+        )}
+      </Droppable>
+    </DragDropContext>
+  );
+};
