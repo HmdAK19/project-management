@@ -24,6 +24,7 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
   onAfterSelect,
 }) => {
   const cycleToNextProject = () => {
+    if (!projects.length) return;
     const currentIndex = projects.findIndex((p) => p.id === currentProjectId);
     const next = projects[(currentIndex + 1) % projects.length];
     if (next) onSelectProject(next.id);
@@ -92,9 +93,10 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
               '& .MuiSelect-select': { py: '6px' },
             }}
           >
+            {projects.length === 0 && <MenuItem disabled value="">پروژه‌ای ندارید</MenuItem>}
             {projects.map((p) => (
               <MenuItem key={p.id} value={p.id} sx={{ fontSize: '12px' }}>
-                [{p.id}] {p.name}
+                {p.key} · {p.name}
               </MenuItem>
             ))}
           </Select>

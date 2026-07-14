@@ -13,11 +13,14 @@ export type AppRoute = {
 };
 
 const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
-const BoardDetailPage = lazyLoad(
-  () => import("@features/boards/pages/BoardDetailPage")
+const BoardDetailPage = lazyLoad<object>(() =>
+  import("@features/boards/pages/BoardDetailPage").then((module) => ({ default: module.BoardDetailPage }))
 );
-const BoardListPage = lazyLoad(
-  () => import("@features/boards/pages/BoardListPage")
+const BoardListPage = lazyLoad<object>(() =>
+  import("@features/boards/pages/BoardListPage").then((module) => ({ default: module.BoardListPage }))
+);
+const ProjectListPage = lazyLoad<object>(
+  () => import("@features/projects/pages/ProjectListPage")
 );
 
 export const routes: AppRoute[] = [
@@ -36,6 +39,11 @@ export const routes: AppRoute[] = [
     auth: true,
     element: <MainLayout />,
     children: [
+      {
+        path: "",
+        name: "Project management",
+        element: <ProjectListPage />,
+      },
       {
         path: ":projectId/boards",
         name: "Boards",

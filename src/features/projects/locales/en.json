@@ -1,0 +1,22 @@
+{
+  "list": {
+    "workspace": "Your workspace",
+    "title": "Projects",
+    "description": "Create and organize projects, then enter their workspace with one click.",
+    "create": "New project",
+    "searchPlaceholder": "Search by name, key, or category…",
+    "projectCount_one": "{{count}} project",
+    "projectCount_other": "{{count}} projects",
+    "noResultsTitle": "No results found",
+    "emptyTitle": "Create your first project",
+    "noResultsDescription": "Try a different search term.",
+    "emptyDescription": "Boards, tasks, and activities all start here.",
+    "createFirst": "Create project",
+    "defaultDescription": "Create a board and your first tasks to get started.",
+    "active": "Active",
+    "manage": "Manage project",
+    "edit": "Edit project",
+    "delete": "Delete project",
+    "deleteConfirmation": "Delete project “{{name}}” and all of its data?"
+  }
+}

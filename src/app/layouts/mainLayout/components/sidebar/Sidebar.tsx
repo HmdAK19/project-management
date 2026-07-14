@@ -23,7 +23,6 @@ interface SidebarProps {
   currentProjectId: string;
   selectProject: (id: string) => void;
   activeProj: Project | null;
-  onLogout?: () => void;
 }
 
 // ── Shared nav-button styles ──────────────────────────────────────────
@@ -73,7 +72,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   currentProjectId,
   selectProject,
   activeProj,
-  onLogout,
 }) => {
   const { t } = useTranslation(NAMESPACES.layout);
   const isNavCollapsed = sidebarCollapsed && !mobileMenuOpen;

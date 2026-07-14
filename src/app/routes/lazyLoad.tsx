@@ -1,7 +1,7 @@
 import { Loader } from "@/shared/components";
 import React, { Suspense } from "react";
 
-export const lazyLoad = <T extends object>(
+export const lazyLoad = <T extends object = object>(
   importFn: () => Promise<{ default: React.ComponentType<T> }>,
   fallback: React.ReactNode = <Loader />
 ) => {

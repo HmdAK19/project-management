@@ -10,6 +10,7 @@
     "planningSection": "Planning",
     "reportsSection": "Reports",
     "nav": {
+      "projects": "Projects",
       "dashboard": "Dashboard",
       "kanbanBoard": "Kanban Board",
       "backlog": "Backlog",

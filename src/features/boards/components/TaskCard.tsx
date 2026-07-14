@@ -1,8 +1,16 @@
-import { Box, Card, CardContent, Typography, IconButton, useTheme, alpha } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  IconButton,
+  useTheme,
+  alpha,
+} from "@mui/material";
 import { Draggable } from "@hello-pangea/dnd";
-import { DotsThreeVertical, PencilSimple, Trash } from "@phosphor-icons/react";
+import { Pencil, Trash2 } from "lucide-react";
 import type { Task } from "@features/boards/types";
-import { TaskCardMeta } from "../ui";
+import { TaskCardMeta } from "./ui";
 
 interface TaskCardProps {
   task: Task;
@@ -34,9 +42,7 @@ export const TaskCard = ({ task, index, onEdit, onDelete }: TaskCardProps) => {
               transform: snapshot.isDragging ? "rotate(3deg)" : "none",
               bgcolor: "background.paper",
               border: 1,
-              borderColor: snapshot.isDragging
-                ? "primary.main"
-                : "divider",
+              borderColor: snapshot.isDragging ? "primary.main" : "divider",
               "&:hover": {
                 borderColor: "primary.light",
                 boxShadow: `0 4px 12px ${alpha(theme.palette.primary.main, 0.15)}`,
@@ -109,7 +115,7 @@ export const TaskCard = ({ task, index, onEdit, onDelete }: TaskCardProps) => {
                     boxShadow: 1,
                   }}
                 >
-                  <PencilSimple size={14} />
+                  <Pencil size={14} />
                 </IconButton>
                 <IconButton
                   size="small"
@@ -121,7 +127,7 @@ export const TaskCard = ({ task, index, onEdit, onDelete }: TaskCardProps) => {
                     boxShadow: 1,
                   }}
                 >
-                  <Trash size={14} />
+                  <Trash2 size={14} />
                 </IconButton>
               </Box>
             </CardContent>

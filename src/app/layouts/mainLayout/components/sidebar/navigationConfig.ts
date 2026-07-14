@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import {
+  BriefcaseBusiness,
   LayoutDashboard,
   Kanban,
   Layers,
@@ -27,6 +28,14 @@ export interface NavItemConfig {
 // Adding/removing/reordering a nav link is now a one-line data change
 // instead of copy-pasting a whole <SidebarLink> block.
 export const NAV_ITEMS: NavItemConfig[] = [
+  {
+    id: "sidebar-nav-projects",
+    view: "dashboard",
+    translationKey: "projects",
+    Icon: BriefcaseBusiness,
+    section: "planning",
+    path: "/projects",
+  },
   {
     id: "sidebar-nav-dashboard",
     view: "dashboard",

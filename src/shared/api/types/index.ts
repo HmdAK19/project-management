@@ -32,3 +32,5 @@ export type MutationOptions<TData = unknown, TError = ApiError> = {
   onSuccess?: (data: TData) => void;
   onError?: (error: TError) => void;
 };
+
+export type ApiResponse<T> = { success: boolean; data: T };

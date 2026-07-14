@@ -10,6 +10,7 @@
     "planningSection": "برنامه‌ریزی",
     "reportsSection": "گزارش‌ها",
     "nav": {
+      "projects": "پروژه‌ها",
       "dashboard": "داشبورد",
       "kanbanBoard": "بورد کانبان",
       "backlog": "بک‌لاگ",

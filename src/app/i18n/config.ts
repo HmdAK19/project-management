@@ -6,7 +6,7 @@ import { NAMESPACES } from "./namespaces";
 import { en as commonEn, fa as commonFa } from "@shared/locales";
 import { en as layoutEn, fa as layoutFa } from "@app/layouts/locales";
 import { en as authEn, fa as authFa } from "@features/auth/locales";
-// import { en as projectEn, fa as projectFa } from "@features/projects/locales";
+import { en as projectEn, fa as projectFa } from "@features/projects/locales";
 // import { en as boardEn, fa as boardFa } from "@features/boards/locales";
 // import { en as columnEn, fa as columnFa } from "@features/columns/locales";
 
@@ -15,7 +15,7 @@ export const resources = {
     [NAMESPACES.common]: commonEn,
     [NAMESPACES.layout]: layoutEn,
     [NAMESPACES.auth]: authEn,
-    // [NAMESPACES.project]: projectEn,
+    [NAMESPACES.project]: projectEn,
     // [NAMESPACES.board]: boardEn,
     // [NAMESPACES.column]: columnEn,
   },
@@ -23,7 +23,7 @@ export const resources = {
     [NAMESPACES.common]: commonFa,
     [NAMESPACES.layout]: layoutFa,
     [NAMESPACES.auth]: authFa,
-    // [NAMESPACES.project]: projectFa,
+    [NAMESPACES.project]: projectFa,
     // [NAMESPACES.board]: boardFa,
     // [NAMESPACES.column]: columnFa,
   },
