@@ -2,8 +2,12 @@ export interface SprintApiTask {
   id: string;
   key: string;
   title: string;
+  description?: string | null;
   status: string;
   priority: string;
+  sprintId?: string | null;
+  dueDate?: string | null;
+  labels?: string[];
   assignee?: { name: string } | null;
 }
 

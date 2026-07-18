@@ -5,6 +5,9 @@ import type {
   CreateTaskRequest,
   UpdateTaskRequest,
   MoveTaskRequest,
+  SprintTask,
+  SprintTaskPayload,
+  UpdateSprintTaskPayload,
 } from "@features/tasks/types";
 
 const toApiPriority = (priority: CreateTaskRequest["priority"]) =>
@@ -13,7 +16,76 @@ const toApiPriority = (priority: CreateTaskRequest["priority"]) =>
 const toApiStatus = (status: CreateTaskRequest["status"]) =>
   status === "review" ? "IN_REVIEW" : status.toUpperCase();
 
+const fromApiStatus = (status: string): SprintTask["status"] => {
+  if (status === "IN_REVIEW") return "review";
+  return status.toLowerCase() as SprintTask["status"];
+};
+
+const fromApiPriority = (priority: string): SprintTask["priority"] =>
+  priority === "CRITICAL"
+    ? "urgent"
+    : priority.toLowerCase() as SprintTask["priority"];
+
+interface SprintTaskApiResponse {
+  id: string;
+  key: string;
+  title: string;
+  description?: string | null;
+  priority: string;
+  status: string;
+  sprintId?: string | null;
+  assignee?: { name: string } | null;
+  dueDate?: string | null;
+  labels?: string[];
+}
+
+const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
+  id: task.id,
+  key: task.key,
+  title: task.title,
+  description: task.description || undefined,
+  priority: fromApiPriority(task.priority),
+  status: fromApiStatus(task.status),
+  sprintId: task.sprintId || undefined,
+  assigneeName: task.assignee?.name,
+  dueDate: task.dueDate || undefined,
+  labels: task.labels ?? [],
+});
+
 export const taskService = {
+  async getBacklogTasks(projectId: string): Promise<SprintTask[]> {
+    const response = await axiosClient.get<SprintTaskApiResponse[]>(taskEndpoints.root, {
+      params: { projectId, sprintId: "backlog" },
+    });
+    return response.data.map(mapSprintTask);
+  },
+
+  async createSprintTask(data: SprintTaskPayload): Promise<void> {
+    await axiosClient.post(taskEndpoints.root, {
+      ...data,
+      priority: toApiPriority(data.priority),
+      status: toApiStatus(data.status),
+      type: "TASK",
+    });
+  },
+
+  async updateSprintTask(data: UpdateSprintTaskPayload): Promise<void> {
+    const { id, ...payload } = data;
+    await axiosClient.put(taskEndpoints.byId(id), {
+      ...payload,
+      priority: toApiPriority(payload.priority),
+      status: toApiStatus(payload.status),
+      sprintId: payload.sprintId || null,
+    });
+  },
+
+  async moveTaskToSprint(taskId: string, sprintId?: string): Promise<void> {
+    await axiosClient.put(taskEndpoints.byId(taskId), { sprintId: sprintId || null });
+  },
+
+  async deleteSprintTask(taskId: string): Promise<void> {
+    await axiosClient.delete(taskEndpoints.byId(taskId));
+  },
   async getTasks(projectId: string, boardId: string, columnId: string): Promise<Task[]> {
     const response = await axiosClient.get<Task[]>(taskEndpoints.root, {
       params: { projectId, boardId, columnId },

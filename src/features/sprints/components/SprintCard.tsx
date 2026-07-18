@@ -1,6 +1,7 @@
-import { Box, Button, Card, Chip, Divider, IconButton, LinearProgress, Stack, Tooltip, Typography, alpha, useTheme } from "@mui/material";
-import { CalendarDays, CheckCircle2, Flag, MoreHorizontal, Pencil, Play, Trash2, Users } from "lucide-react";
+import { Box, Button, Card, Chip, Collapse, Divider, IconButton, LinearProgress, Stack, Tooltip, Typography, alpha, useTheme } from "@mui/material";
+import { CalendarDays, CheckCircle2, ChevronDown, Flag, MoreHorizontal, Pencil, Play, Trash2, Users } from "lucide-react";
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { Menu, MenuItem } from "@mui/material";
 import { getSprintMetrics } from "@features/sprints/domain/sprintMetrics";
 import type { Sprint } from "@features/sprints/types";
@@ -13,6 +14,7 @@ interface SprintCardProps {
   onDelete: () => void;
   onStart: () => void;
   onComplete: () => void;
+  taskContent?: ReactNode;
 }
 
 const statusColor = {
@@ -29,10 +31,11 @@ const formatRange = (sprint: Sprint) => {
   return `${format(sprint.startDate)} — ${format(sprint.endDate)}`;
 };
 
-export const SprintCard = ({ sprint, canStart, busy, onEdit, onDelete, onStart, onComplete }: SprintCardProps) => {
+export const SprintCard = ({ sprint, canStart, busy, onEdit, onDelete, onStart, onComplete, taskContent }: SprintCardProps) => {
   const theme = useTheme();
   const metrics = getSprintMetrics(sprint);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [tasksOpen, setTasksOpen] = useState(sprint.status === "active");
 
   return (
     <Card
@@ -85,6 +88,9 @@ export const SprintCard = ({ sprint, canStart, busy, onEdit, onDelete, onStart, 
             <Tooltip title="Total tasks"><Typography variant="body2" sx={{ display: "flex", gap: 0.5, alignItems: "center" }}><Users size={16} /> {metrics.total}</Typography></Tooltip>
             <Tooltip title="Completed tasks"><Typography variant="body2" sx={{ display: "flex", gap: 0.5, alignItems: "center", color: "success.main" }}><CheckCircle2 size={16} /> {metrics.completed}</Typography></Tooltip>
           </Box>
+          <Button size="small" variant="text" endIcon={<ChevronDown size={16} style={{ transform: tasksOpen ? "rotate(180deg)" : undefined, transition: "transform 180ms" }} />} onClick={() => setTasksOpen((value) => !value)}>
+            {tasksOpen ? "Hide tasks" : "Manage tasks"}
+          </Button>
           {sprint.status === "future" && (
             <Button size="small" variant="contained" startIcon={<Play size={16} />} onClick={onStart} disabled={!canStart || busy}>
               Start sprint
@@ -96,6 +102,7 @@ export const SprintCard = ({ sprint, canStart, busy, onEdit, onDelete, onStart, 
             </Button>
           )}
         </Box>
+        {taskContent && <Collapse in={tasksOpen} unmountOnExit><Divider sx={{ mb: 2 }} />{taskContent}</Collapse>}
       </Stack>
     </Card>
   );

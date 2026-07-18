@@ -1,13 +1,8 @@
 export type SprintStatus = "active" | "future" | "completed";
 
-export interface SprintTaskSummary {
-  id: string;
-  key: string;
-  title: string;
-  status: string;
-  priority: string;
-  assigneeName?: string;
-}
+import type { SprintTask } from "@features/tasks/types";
+
+export type SprintTaskSummary = SprintTask;
 
 export interface Sprint {
   id: string;

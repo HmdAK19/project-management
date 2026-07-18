@@ -18,6 +18,7 @@ import {
   CompleteSprintDialog,
   SprintCard,
   SprintDialog,
+  SprintTaskManager,
 } from "@features/sprints/components";
 import {
   useCompleteSprint,
@@ -151,6 +152,7 @@ export const SprintManagementPage = () => {
               onDelete={() => setDeletingSprint(sprint)}
               onStart={() => startSprint.mutate(sprint.id)}
               onComplete={() => setCompletingSprint(sprint)}
+              taskContent={<SprintTaskManager projectId={projectId} sprint={sprint} sprints={sprints} />}
             />
           ))}
         </Stack>

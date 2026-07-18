@@ -1,5 +1,6 @@
 import type { SprintApiResponse } from "./contracts";
 import type { Sprint, SprintStatus } from "@features/sprints/types";
+import type { TaskPriority, TaskStatus } from "@features/tasks/types";
 
 const statusMap: Record<SprintApiResponse["status"], SprintStatus> = {
   ACTIVE: "active",
@@ -19,9 +20,13 @@ export const mapSprintResponse = (sprint: SprintApiResponse): Sprint => ({
     id: task.id,
     key: task.key,
     title: task.title,
-    status: task.status,
-    priority: task.priority,
+    description: task.description || undefined,
+    status: (task.status === "IN_REVIEW" ? "review" : task.status.toLowerCase()) as TaskStatus,
+    priority: (task.priority === "CRITICAL" ? "urgent" : task.priority.toLowerCase()) as TaskPriority,
+    sprintId: task.sprintId || sprint.id,
     assigneeName: task.assignee?.name,
+    dueDate: task.dueDate || undefined,
+    labels: task.labels ?? [],
   })),
   createdAt: sprint.createdAt,
   updatedAt: sprint.updatedAt,

@@ -21,6 +21,35 @@ export interface Task {
   updatedAt: string;
 }
 
+export interface SprintTask {
+  id: string;
+  key: string;
+  title: string;
+  description?: string;
+  priority: TaskPriority;
+  status: TaskStatus;
+  sprintId?: string;
+  assigneeName?: string;
+  dueDate?: string;
+  labels?: string[];
+}
+
+export interface SprintTaskPayload {
+  title: string;
+  description?: string;
+  priority: TaskPriority;
+  status: TaskStatus;
+  projectId: string;
+  reporterId: UserInfo["id"];
+  sprintId?: string;
+  dueDate?: string;
+  labels?: string[];
+}
+
+export interface UpdateSprintTaskPayload extends SprintTaskPayload {
+  id: string;
+}
+
 export interface CreateTaskRequest {
   title: string;
   description?: string;
