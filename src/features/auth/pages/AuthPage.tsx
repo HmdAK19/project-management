@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, Button, useTheme, Card } from "@mui/material";
+import { Box, Card } from "@mui/material";
 
 import { AnimatePresence, motion } from "framer-motion";
 import type { LoginRequest, RegisterRequest } from "@features/auth/types";
@@ -17,14 +17,20 @@ const MotionBox = motion(Box);
 
 const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
-  const theme = useTheme();
 
   const { mutateAsync: registerUser, isPending: isRegisterLoading } =
     useRegister();
   const { loginUser, isLoading: isLoginLoading } = useLoginHandler();
 
   const handleSubmitLogin = (data: LoginRequest) => loginUser(data);
-  const handleSubmitRegister = (data: RegisterRequest) => registerUser(data);
+  const handleSubmitRegister = async (data: RegisterRequest) => {
+    try {
+      await registerUser(data);
+      setIsLogin(true);
+    } catch {
+      // Error feedback is handled by the mutation.
+    }
+  };
 
   const handleToggle = () => setIsLogin((prev) => !prev);
 

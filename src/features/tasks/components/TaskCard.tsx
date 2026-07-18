@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { Draggable } from "@hello-pangea/dnd";
 import { Pencil, Trash2 } from "lucide-react";
-import type { Task } from "@features/boards/types";
+import type { Task } from "@features/tasks/types";
 import { TaskCardMeta } from "./ui";
 
 interface TaskCardProps {

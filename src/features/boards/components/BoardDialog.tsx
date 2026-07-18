@@ -1,0 +1,82 @@
+import { useEffect, useState } from "react";
+import { Box, Button, DialogActions, TextField } from "@mui/material";
+import { BaseDialog } from "@shared/components";
+import type { Board, CreateBoardRequest } from "@features/boards/types";
+
+interface BoardDialogProps {
+  open: boolean;
+  projectId: string;
+  board?: Board | null;
+  loading?: boolean;
+  onClose: () => void;
+  onSubmit: (data: CreateBoardRequest) => void;
+}
+
+export const BoardDialog = ({
+  open,
+  projectId,
+  board,
+  loading = false,
+  onClose,
+  onSubmit,
+}: BoardDialogProps) => {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+
+  useEffect(() => {
+    setTitle(board?.title ?? "");
+    setDescription(board?.description ?? "");
+  }, [board, open]);
+
+  const submit = () => {
+    if (!title.trim()) return;
+    onSubmit({
+      title: title.trim(),
+      description: description.trim() || undefined,
+      projectId,
+      type: board?.type ?? "kanban",
+    });
+  };
+
+  return (
+    <BaseDialog
+      open={open}
+      onClose={onClose}
+      title={board ? "Edit board" : "Create board"}
+      maxWidth="sm"
+    >
+      <Box>
+        <TextField
+          autoFocus
+          fullWidth
+          required
+          label="Board name"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          sx={{ mb: 2 }}
+        />
+        <TextField
+          fullWidth
+          multiline
+          minRows={3}
+          label="Description"
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </Box>
+      <DialogActions sx={{ px: 0, pb: 0 }}>
+        <Button variant="outlined" onClick={onClose} disabled={loading}>
+          Cancel
+        </Button>
+        <Button
+          variant="contained"
+          onClick={submit}
+          disabled={!title.trim() || loading}
+          loading={loading}
+        >
+          {board ? "Save changes" : "Create board"}
+        </Button>
+      </DialogActions>
+    </BaseDialog>
+  );
+};

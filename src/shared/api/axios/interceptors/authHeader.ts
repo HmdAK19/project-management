@@ -1,14 +1,19 @@
 import { AxiosHeaders } from "axios";
 import type { AuthToken } from "@shared/api/types";
 
-export const setAuthHeader = (headers: unknown, token: AuthToken) => {
-  if (!token) return;
+export const setAuthHeader = (
+  headers: unknown,
+  token: AuthToken
+): AxiosHeaders => {
+  const nextHeaders = AxiosHeaders.from(
+    headers as Parameters<typeof AxiosHeaders.from>[0]
+  );
 
-  if (headers instanceof AxiosHeaders) {
-    headers.set("Authorization", `Bearer ${token}`);
+  if (token) {
+    nextHeaders.set("Authorization", `Bearer ${token}`);
   } else {
-    headers = new AxiosHeaders({
-      Authorization: `Bearer ${token}`,
-    });
+    nextHeaders.delete("Authorization");
   }
+
+  return nextHeaders;
 };

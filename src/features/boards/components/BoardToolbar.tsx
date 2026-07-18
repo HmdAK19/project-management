@@ -1,0 +1,109 @@
+import {
+  Box,
+  Button,
+  IconButton,
+  Menu,
+  MenuItem,
+  Select,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import { EllipsisVertical, Pencil, Plus, Star, Trash2 } from "lucide-react";
+import { useState } from "react";
+import type { Board } from "@features/boards/types";
+
+interface BoardToolbarProps {
+  boards: Board[];
+  board: Board;
+  busy?: boolean;
+  onSelect: (boardId: string) => void;
+  onCreate: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  onToggleFavorite: () => void;
+}
+
+export const BoardToolbar = ({
+  boards,
+  board,
+  busy = false,
+  onSelect,
+  onCreate,
+  onEdit,
+  onDelete,
+  onToggleFavorite,
+}: BoardToolbarProps) => {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const closeMenu = () => setAnchorEl(null);
+  const runAction = (action: () => void) => {
+    closeMenu();
+    action();
+  };
+
+  return (
+    <Box
+      sx={{
+        px: { xs: 2, md: 3 },
+        py: 1.5,
+        display: "flex",
+        alignItems: { xs: "stretch", sm: "center" },
+        flexDirection: { xs: "column", sm: "row" },
+        justifyContent: "space-between",
+        gap: 1.5,
+        borderBottom: 1,
+        borderColor: "divider",
+        bgcolor: "background.paper",
+      }}
+    >
+      <Box sx={{ minWidth: 0, display: "flex", alignItems: "center", gap: 1.5 }}>
+        <Select
+          size="small"
+          value={board.id}
+          onChange={(event) => onSelect(event.target.value)}
+          aria-label="Active board"
+          sx={{ minWidth: { xs: 0, sm: 240 }, maxWidth: 360, flex: { xs: 1, sm: "none" } }}
+        >
+          {boards.map((option) => (
+            <MenuItem key={option.id} value={option.id}>
+              {option.title}
+            </MenuItem>
+          ))}
+        </Select>
+        <Box sx={{ minWidth: 0, display: { xs: "none", md: "block" } }}>
+          <Typography variant="caption" color="text.secondary">
+            Active board
+          </Typography>
+          <Typography variant="body2" noWrap>
+            {board.description || "No description"}
+          </Typography>
+        </Box>
+      </Box>
+
+      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5 }}>
+        <Button startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy}>
+          New board
+        </Button>
+        <Tooltip title={board.isFavorite ? "Remove from favorites" : "Add to favorites"}>
+          <IconButton
+            onClick={onToggleFavorite}
+            disabled={busy}
+            color={board.isFavorite ? "warning" : "default"}
+          >
+            <Star size={20} fill={board.isFavorite ? "currentColor" : "none"} />
+          </IconButton>
+        </Tooltip>
+        <IconButton onClick={(event) => setAnchorEl(event.currentTarget)} disabled={busy}>
+          <EllipsisVertical size={20} />
+        </IconButton>
+        <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenu}>
+          <MenuItem onClick={() => runAction(onEdit)} sx={{ gap: 1 }}>
+            <Pencil size={16} /> Edit board
+          </MenuItem>
+          <MenuItem onClick={() => runAction(onDelete)} sx={{ gap: 1, color: "error.main" }}>
+            <Trash2 size={16} /> Delete board
+          </MenuItem>
+        </Menu>
+      </Box>
+    </Box>
+  );
+};

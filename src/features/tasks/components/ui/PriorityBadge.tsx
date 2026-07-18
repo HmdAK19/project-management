@@ -1,6 +1,6 @@
 import { Box, useTheme, alpha } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
-import type { TaskPriority } from "@features/boards/types";
+import type { TaskPriority } from "@features/tasks/types";
 
 type PriorityColors = {
   [key in TaskPriority]: string;

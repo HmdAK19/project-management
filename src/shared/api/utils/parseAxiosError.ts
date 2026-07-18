@@ -1,7 +1,10 @@
 import type { ApiAxiosError, ApiError, ApiErrorType } from "@shared/api/types";
 import { API_ERROR_TYPE } from "@shared/api/constants";
+import { isApiError } from "@shared/api/utils/typeGuards/isApiError";
 
 export const parseAxiosError = (error: unknown): ApiError => {
+  if (isApiError(error)) return error;
+
   const timestamp = new Date().toISOString();
 
   if (!error || typeof error !== "object") {
@@ -30,12 +33,16 @@ export const parseAxiosError = (error: unknown): ApiError => {
   }
 
   const status = axiosError.response?.status;
-  const backendError = axiosError.response?.data;
+  const response = axiosError.response?.data;
+  const backendError = response?.error ?? response;
 
   return {
     type: getErrorType(status),
     code: backendError?.code ?? null,
-    message: backendError?.message ?? axiosError.message,
+    message:
+      backendError?.message ??
+      axiosError.message ??
+      "Unexpected error occurred.",
     details: backendError?.details,
     status,
     originalError: axiosError,
@@ -47,7 +54,9 @@ const getErrorType = (status?: number): ApiErrorType => {
   if (!status) return API_ERROR_TYPE.UNKNOWN;
   if (status === 401 || status === 403) return API_ERROR_TYPE.AUTH;
   if (status === 404) return API_ERROR_TYPE.NOT_FOUND;
-  if (status === 422 || status === 400) return API_ERROR_TYPE.VALIDATION;
+  if (status === 409 || status === 422 || status === 400) {
+    return API_ERROR_TYPE.VALIDATION;
+  }
   if (status >= 500) return API_ERROR_TYPE.SERVER;
   return API_ERROR_TYPE.UNKNOWN;
 };

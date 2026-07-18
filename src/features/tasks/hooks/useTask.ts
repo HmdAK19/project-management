@@ -1,0 +1,115 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
+import { useToast } from "@/shared/hooks/useToast";
+import { boardKeys } from "@features/boards/api/queryKeys";
+import type { Board } from "@features/boards/types";
+import { columnKeys } from "@features/columns/api/queryKeys";
+import { reorderBoardTasks } from "@features/tasks/domain/reorderBoardTasks";
+import { taskService } from "@features/tasks/services";
+import type {
+  CreateTaskRequest,
+  MoveTaskRequest,
+  UpdateTaskRequest,
+} from "@features/tasks/types";
+
+const getErrorMessage = (error: AxiosError, fallback: string) =>
+  typeof error.response?.data === "string" ? error.response.data : fallback;
+
+const useTaskInvalidation = (projectId: string, boardId: string) => {
+  const queryClient = useQueryClient();
+
+  return () => Promise.all([
+    queryClient.invalidateQueries({ queryKey: columnKeys.list(projectId, boardId) }),
+    queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) }),
+  ]);
+};
+
+export const useCreateTask = (projectId: string, boardId: string) => {
+  const { showToast } = useToast();
+  const invalidate = useTaskInvalidation(projectId, boardId);
+
+  return useMutation({
+    mutationFn: (data: CreateTaskRequest) => taskService.createTask(data),
+    onSuccess: async () => {
+      await invalidate();
+      showToast("Task created successfully", "success");
+    },
+    onError: (error: AxiosError) =>
+      showToast(getErrorMessage(error, "Failed to create task"), "error"),
+  });
+};
+
+export const useUpdateTask = (projectId: string, boardId: string) => {
+  const { showToast } = useToast();
+  const invalidate = useTaskInvalidation(projectId, boardId);
+
+  return useMutation({
+    mutationFn: (data: UpdateTaskRequest) => taskService.updateTask(data),
+    onSuccess: async () => {
+      await invalidate();
+      showToast("Task updated successfully", "success");
+    },
+    onError: (error: AxiosError) =>
+      showToast(getErrorMessage(error, "Failed to update task"), "error"),
+  });
+};
+
+export const useDeleteTask = (projectId: string, boardId: string) => {
+  const { showToast } = useToast();
+  const invalidate = useTaskInvalidation(projectId, boardId);
+
+  return useMutation({
+    mutationFn: ({ columnId, taskId }: { columnId: string; taskId: string }) =>
+      taskService.deleteTask(projectId, boardId, columnId, taskId),
+    onSuccess: async () => {
+      await invalidate();
+      showToast("Task deleted successfully", "success");
+    },
+    onError: (error: AxiosError) =>
+      showToast(getErrorMessage(error, "Failed to delete task"), "error"),
+  });
+};
+
+export const useMoveTask = (_projectId: string, boardId: string) => {
+  const { showToast } = useToast();
+  const queryClient = useQueryClient();
+  const detailKey = boardKeys.detail(boardId);
+
+  return useMutation({
+    mutationFn: (data: MoveTaskRequest) => taskService.moveTask(data),
+    onMutate: async (data) => {
+      await queryClient.cancelQueries({ queryKey: detailKey });
+      const previousBoard = queryClient.getQueryData<Board>(detailKey);
+      if (previousBoard) {
+        queryClient.setQueryData<Board>(detailKey, reorderBoardTasks(previousBoard, data));
+      }
+      return { previousBoard };
+    },
+    onError: (error: AxiosError, _data, context) => {
+      if (context?.previousBoard) {
+        queryClient.setQueryData(detailKey, context.previousBoard);
+      }
+      showToast(getErrorMessage(error, "Failed to move task"), "error");
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: detailKey }),
+  });
+};
+
+export const useAssignTask = (projectId: string, boardId: string) => {
+  const { showToast } = useToast();
+  const invalidate = useTaskInvalidation(projectId, boardId);
+
+  return useMutation({
+    mutationFn: ({ columnId, taskId, assigneeId }: {
+      columnId: string;
+      taskId: string;
+      assigneeId: string | null;
+    }) => taskService.assignTask(projectId, boardId, columnId, taskId, assigneeId),
+    onSuccess: async () => {
+      await invalidate();
+      showToast("Task assigned successfully", "success");
+    },
+    onError: (error: AxiosError) =>
+      showToast(getErrorMessage(error, "Failed to assign task"), "error"),
+  });
+};

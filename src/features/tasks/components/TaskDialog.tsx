@@ -16,9 +16,13 @@ import {
   useTheme,
   alpha,
 } from "@mui/material";
-import { X, Plus } from "@phosphor-icons/react";
+import { X, Plus } from "lucide-react";
 import { useState, useEffect } from "react";
-import type { Task, TaskPriority, CreateTaskRequest } from "@features/boards/types";
+import type {
+  Task,
+  TaskPriority,
+  CreateTaskRequest,
+} from "@features/tasks/types";
 
 interface TaskDialogProps {
   open: boolean;
@@ -28,6 +32,8 @@ interface TaskDialogProps {
   columnId: string;
   boardId: string;
   projectId: string;
+  status: Task["status"];
+  reporterId: string;
   loading?: boolean;
 }
 
@@ -46,6 +52,8 @@ export const TaskDialog = ({
   columnId,
   boardId,
   projectId,
+  status,
+  reporterId,
   loading = false,
 }: TaskDialogProps) => {
   const theme = useTheme();
@@ -76,6 +84,8 @@ export const TaskDialog = ({
       columnId,
       boardId,
       projectId,
+      status,
+      reporterId,
     } as CreateTaskRequest);
 
     if (!isEditMode) {
@@ -164,7 +174,10 @@ export const TaskDialog = ({
             <Select
               value={formData.priority}
               onChange={(e) =>
-                setFormData({ ...formData, priority: e.target.value as TaskPriority })
+                setFormData({
+                  ...formData,
+                  priority: e.target.value as TaskPriority,
+                })
               }
               label="Priority"
             >

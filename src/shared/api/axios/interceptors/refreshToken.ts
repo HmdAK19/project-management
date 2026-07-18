@@ -6,8 +6,8 @@ import {
   parseAxiosError,
 } from "@shared/api/utils";
 import { setAuthHeader } from "@shared/api/axios/interceptors/authHeader";
-import { ROUTES } from "@/shared/constants/routes";
-import { getRefreshToken } from "@/features/auth/services";
+import { notifySessionExpired } from "@/features/auth/context/authEvents";
+import { refreshAccessToken } from "@/features/auth/services";
 
 let isRefreshing = false;
 
@@ -17,7 +17,7 @@ export const handleRefreshToken = async (
 ) => {
   if (isRefreshing) {
     return addRequestToQueue().then((token) => {
-      setAuthHeader(originalRequest.headers, token);
+      originalRequest.headers = setAuthHeader(originalRequest.headers, token);
       return axiosClient(originalRequest);
     });
   }
@@ -26,16 +26,16 @@ export const handleRefreshToken = async (
   isRefreshing = true;
 
   try {
-    const { accessToken: newToken } = await getRefreshToken();
+    const { accessToken: newToken } = await refreshAccessToken();
     authTokenStore.setToken(newToken);
     processQueue(null, newToken);
-    setAuthHeader(originalRequest.headers, newToken);
+    originalRequest.headers = setAuthHeader(originalRequest.headers, newToken);
 
     return axiosClient(originalRequest);
   } catch (refreshError) {
     processQueue(refreshError, null);
     authTokenStore.clearToken();
-    window.location.href = ROUTES.AUTH;
+    notifySessionExpired();
 
     return Promise.reject(parseAxiosError(refreshError));
   } finally {

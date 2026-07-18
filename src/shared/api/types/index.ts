@@ -21,9 +21,14 @@ export interface ApiError {
 }
 
 export interface ApiErrorResponse {
-  code: string;
-  message: string;
-  details: string;
+  code?: string;
+  message?: string;
+  details?: unknown;
+  error?: {
+    code?: string;
+    message?: string;
+    details?: unknown;
+  };
 }
 
 export type ApiAxiosError = AxiosError<ApiErrorResponse>;

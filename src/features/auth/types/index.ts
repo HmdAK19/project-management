@@ -10,17 +10,24 @@ export type RegisterRequest = {
   confirmPassword: string;
 } & LoginRequest;
 
-export type LoginResponse = {
+export type AuthResponse = {
   success: boolean;
   message: string;
   accessToken: string;
   user: UserInfo;
 };
 
+export type LoginResponse = AuthResponse;
+
 export type RegisterResponse = {
   success: boolean;
   message: string;
   user: UserInfo;
+};
+
+export type LogoutResponse = {
+  success: boolean;
+  message: string;
 };
 
 export type AuthTab = "login" | "register";

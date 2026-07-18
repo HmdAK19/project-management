@@ -12,7 +12,7 @@ export const loginSchema: yup.ObjectSchema<LoginRequest> = yup.object({
   email: yup.string().email(t("validation.emailInvalid")).required(t("validation.emailRequired")),
   password: yup
     .string()
-    .min(6, t("validation.passwordMin"))
+    .min(8, t("validation.passwordMin"))
     .required(t("validation.passwordRequired")),
 });
 
@@ -21,7 +21,7 @@ export const registerSchema: yup.ObjectSchema<RegisterRequest> = yup.object({
   email: yup.string().email(t("validation.emailInvalid")).required(t("validation.emailRequired")),
   password: yup
     .string()
-    .min(6, t("validation.passwordMin"))
+    .min(8, t("validation.passwordMin"))
     .required(t("validation.passwordRequired")),
   confirmPassword: yup
     .string()

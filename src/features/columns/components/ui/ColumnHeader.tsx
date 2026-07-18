@@ -2,12 +2,12 @@ import { Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
 import type { BoxProps } from "@mui/material";
 import React from "react";
 import {
-  DotsThreeVertical,
-  PencilSimple,
+  EllipsisVertical,
+  Pencil,
   Trash,
   Copy,
   Plus,
-} from "@phosphor-icons/react";
+} from "lucide-react";
 
 interface ColumnHeaderProps extends BoxProps {
   title: string;
@@ -120,7 +120,7 @@ export const ColumnHeader = ({
             "&:hover": { color: "text.primary", bgcolor: "action.hover" },
           }}
         >
-          <DotsThreeVertical size={18} weight="bold" />
+          <EllipsisVertical size={18} strokeWidth={2.5} />
         </IconButton>
 
         <Menu
@@ -144,7 +144,7 @@ export const ColumnHeader = ({
               onClick={() => handleAction(onEdit)}
               sx={{ gap: 1.5, fontSize: "0.875rem" }}
             >
-              <PencilSimple size={16} /> Edit
+              <Pencil size={16} /> Edit
             </MenuItem>
           )}
           {onCopyLink && (

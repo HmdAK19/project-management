@@ -1,18 +1,26 @@
-import { useState } from "react";
-import { Box, Button, useTheme, alpha, Typography } from "@mui/material";
-import {
-  DragDropContext,
-  Droppable,
-  type DropResult,
-} from "@hello-pangea/dnd";
-import { Plus } from "@phosphor-icons/react";
-import type { Board, Column as ColumnType, Task } from "@features/boards/types";
-import { BoardColumn } from "./BoardColumn";
+import { useEffect, useState } from "react";
+import { Box, Button, useTheme, alpha } from "@mui/material";
+import { DragDropContext, Droppable, type DropResult } from "@hello-pangea/dnd";
+import { Plus } from "lucide-react";
+import type { Board } from "@features/boards/types";
+import type { Column as ColumnType } from "@features/columns/types";
+import type { Task } from "@features/tasks/types";
+import { BoardColumn } from "@features/columns/components";
 
 interface BoardCanvasProps {
   board: Board;
-  onMoveTask: (taskId: string, sourceColumnId: string, destinationColumnId: string, sourceIndex: number, destinationIndex: number) => void;
-  onMoveColumn: (columnId: string, sourceIndex: number, destinationIndex: number) => void;
+  onMoveTask: (
+    taskId: string,
+    sourceColumnId: string,
+    destinationColumnId: string,
+    sourceIndex: number,
+    destinationIndex: number,
+  ) => void;
+  onMoveColumn: (
+    columnId: string,
+    sourceIndex: number,
+    destinationIndex: number,
+  ) => void;
   onAddColumn?: () => void;
   onEditColumn?: (column: ColumnType) => void;
   onDeleteColumn?: (column: ColumnType) => void;
@@ -34,6 +42,10 @@ export const BoardCanvas = ({
 }: BoardCanvasProps) => {
   const theme = useTheme();
   const [columns, setColumns] = useState(board.columns);
+
+  useEffect(() => {
+    setColumns(board.columns);
+  }, [board.columns]);
 
   const handleDragEnd = (result: DropResult) => {
     const { source, destination, type } = result;
@@ -64,7 +76,7 @@ export const BoardCanvas = ({
     if (type === "TASK") {
       const sourceColumn = columns.find((col) => col.id === source.droppableId);
       const destColumn = columns.find(
-        (col) => col.id === destination.droppableId
+        (col) => col.id === destination.droppableId,
       );
 
       if (!sourceColumn || !destColumn) return;
@@ -78,7 +90,7 @@ export const BoardCanvas = ({
         const updatedColumns = columns.map((col) =>
           col.id === source.droppableId
             ? { ...col, tasks: sameColumnTasks }
-            : col
+            : col,
         );
         setColumns(updatedColumns);
       } else {
@@ -106,7 +118,7 @@ export const BoardCanvas = ({
         source.droppableId,
         destination.droppableId,
         source.index,
-        destination.index
+        destination.index,
       );
     }
   };
@@ -124,7 +136,8 @@ export const BoardCanvas = ({
               overflowX: "auto",
               overflowY: "hidden",
               p: 2,
-              height: "calc(100vh - 140px)",
+              height: "100%",
+              minHeight: 0,
               "&::-webkit-scrollbar": {
                 height: 8,
               },

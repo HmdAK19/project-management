@@ -11,9 +11,9 @@ import {
   useTheme,
   alpha,
 } from "@mui/material";
-import { X } from "@phosphor-icons/react";
+import { X } from "lucide-react";
 import { useState, useEffect } from "react";
-import type { Column as ColumnType, CreateColumnRequest } from "@features/boards/types";
+import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
 
 interface ColumnDialogProps {
   open: boolean;

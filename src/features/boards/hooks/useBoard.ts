@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { boardKeys } from "@features/boards/api/queryKeys";
 import { boardService } from "@features/boards/services";
 import type {
   Board,
@@ -8,18 +9,10 @@ import type {
 import type { AxiosError } from "axios";
 import { useToast } from "@/shared/hooks/useToast";
 
-const BOARD_KEYS = {
-  all: ["boards"] as const,
-  lists: () => [...BOARD_KEYS.all, "list"] as const,
-  list: (projectId: string) => [...BOARD_KEYS.lists(), { projectId }] as const,
-  details: () => [...BOARD_KEYS.all, "detail"] as const,
-  detail: (boardId: string) => [...BOARD_KEYS.details(), boardId] as const,
-};
-
 // Get all boards for a project
 export const useBoards = (projectId: string) => {
   return useQuery({
-    queryKey: BOARD_KEYS.list(projectId),
+    queryKey: boardKeys.list(projectId),
     queryFn: () => boardService.getBoards(projectId),
     enabled: !!projectId,
   });
@@ -28,7 +21,7 @@ export const useBoards = (projectId: string) => {
 // Get single board with columns and tasks
 export const useBoard = (boardId: string) => {
   return useQuery({
-    queryKey: BOARD_KEYS.detail(boardId),
+    queryKey: boardKeys.detail(boardId),
     queryFn: () => boardService.getBoard(boardId),
     enabled: !!boardId,
   });
@@ -41,8 +34,8 @@ export const useCreateBoard = (projectId: string) => {
 
   return useMutation({
     mutationFn: (data: CreateBoardRequest) => boardService.createBoard(data),
-    onSuccess: (newBoard) => {
-      queryClient.invalidateQueries({ queryKey: BOARD_KEYS.list(projectId) });
+    onSuccess: async (newBoard) => {
+      await queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
       showToast("Board created successfully", "success");
       return newBoard;
     },
@@ -62,14 +55,12 @@ export const useUpdateBoard = (projectId: string) => {
 
   return useMutation({
     mutationFn: (data: UpdateBoardRequest) => boardService.updateBoard(data),
-    onSuccess: (updatedBoard) => {
-      queryClient.setQueryData<Board>(
-        BOARD_KEYS.detail(updatedBoard.id),
-        updatedBoard
-      );
-      queryClient.invalidateQueries({ queryKey: BOARD_KEYS.list(projectId) });
+    onSuccess: async (_, variables) => {
+      await queryClient.invalidateQueries({
+        queryKey: boardKeys.detail(variables.id),
+      });
+      await queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
       showToast("Board updated successfully", "success");
-      return updatedBoard;
     },
     onError: (error: AxiosError) => {
       showToast(
@@ -87,9 +78,9 @@ export const useDeleteBoard = (projectId: string) => {
 
   return useMutation({
     mutationFn: (boardId: string) => boardService.deleteBoard(boardId),
-    onSuccess: (_, boardId) => {
-      queryClient.removeQueries({ queryKey: BOARD_KEYS.detail(boardId) });
-      queryClient.invalidateQueries({ queryKey: BOARD_KEYS.list(projectId) });
+    onSuccess: async (_, boardId) => {
+      queryClient.removeQueries({ queryKey: boardKeys.detail(boardId) });
+      await queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
       showToast("Board deleted successfully", "success");
     },
     onError: (error: AxiosError) => {
@@ -108,12 +99,14 @@ export const useToggleFavorite = (projectId: string) => {
 
   return useMutation({
     mutationFn: (boardId: string) => boardService.toggleFavorite(boardId),
-    onSuccess: (updatedBoard) => {
+    onSuccess: (favorite) => {
       queryClient.setQueryData<Board>(
-        BOARD_KEYS.detail(updatedBoard.id),
-        updatedBoard
+        boardKeys.detail(favorite.id),
+        (board) => board
+          ? { ...board, isFavorite: favorite.isFavorite }
+          : board,
       );
-      queryClient.invalidateQueries({ queryKey: BOARD_KEYS.list(projectId) });
+      queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
     },
     onError: (error: AxiosError) => {
       showToast(

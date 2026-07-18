@@ -63,7 +63,17 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
         <Box sx={{ position: "sticky", top: 0, zIndex: 1100, flexShrink: 0 }}>
           {header}
         </Box>
-        <Box sx={{ p: { xs: 1.5, sm: 2, md: 3 } }}>{children}</Box>
+        <Box
+          sx={{
+            p: { xs: 1.5, sm: 2, md: 3 },
+            flex: 1,
+            minHeight: 0,
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          {children}
+        </Box>
       </Box>
     </Box>
   </Box>

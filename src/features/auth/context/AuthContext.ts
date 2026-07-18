@@ -3,7 +3,7 @@ import type { UserInfo } from "@features/users/types";
 import type { LoginRequest } from "@features/auth/types";
 import type { ApiError } from "@/shared/api/types";
 
-interface AuthContextType {
+export interface AuthContextType {
   user: UserInfo | null;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -13,11 +13,4 @@ interface AuthContextType {
   error?: ApiError;
 }
 
-export const AuthContext = createContext<AuthContextType | undefined>({
-  user: null,
-  isAuthenticated: false,
-  isRoutePending: true,
-  isLoading: false,
-  login: async () => {},
-  logout: async () => {},
-});
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);

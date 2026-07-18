@@ -1,9 +1,10 @@
 import { Box, useTheme, alpha, Button, Typography } from "@mui/material";
 import { Droppable, Draggable } from "@hello-pangea/dnd";
-import { Plus } from "@phosphor-icons/react";
-import type { Column as ColumnType, Task } from "@features/boards/types";
-import { TaskCard } from "./TaskCard";
-import { ColumnHeader } from "../ui";
+import { Plus } from "lucide-react";
+import type { Column as ColumnType } from "@features/columns/types";
+import type { Task } from "@features/tasks/types";
+import { TaskCard } from "@features/tasks/components";
+import { ColumnHeader } from "./ui";
 
 interface BoardColumnProps {
   column: ColumnType;
@@ -35,15 +36,14 @@ export const BoardColumn = ({
           sx={{
             width: 320,
             minWidth: 320,
-            maxHeight: "calc(100vh - 180px)",
+            height: "100%",
+            maxHeight: "100%",
             display: "flex",
             flexDirection: "column",
             bgcolor: alpha(theme.palette.background.default, 0.6),
             borderRadius: 3,
             border: 1,
-            borderColor: snapshot.isDragging
-              ? "primary.main"
-              : "divider",
+            borderColor: snapshot.isDragging ? "primary.main" : "divider",
             transition: "border-color 0.2s, box-shadow 0.2s",
             boxShadow: snapshot.isDragging
               ? `0 8px 24px ${alpha(theme.palette.primary.main, 0.2)}`
@@ -68,7 +68,7 @@ export const BoardColumn = ({
           >
             <ColumnHeader
               title={column.title}
-              taskCount={column.tasks.length}
+              taskCount={column.tasks?.length}
               color={column.color}
               onEdit={() => onEditColumn?.(column)}
               onDelete={() => onDeleteColumn?.(column)}
@@ -107,7 +107,7 @@ export const BoardColumn = ({
                   },
                 }}
               >
-                {column.tasks.map((task, taskIndex) => (
+                {column.tasks?.map((task, taskIndex) => (
                   <TaskCard
                     key={task.id}
                     task={task}
@@ -119,7 +119,7 @@ export const BoardColumn = ({
                 {dropProvided.placeholder}
 
                 {/* Empty State */}
-                {column.tasks.length === 0 && !dropSnapshot.isDraggingOver && (
+                {column.tasks?.length === 0 && !dropSnapshot.isDraggingOver && (
                   <Box
                     sx={{
                       display: "flex",

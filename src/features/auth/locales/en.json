@@ -14,7 +14,7 @@
     "emailRequired": "Email is required",
     "emailInvalid": "Invalid email",
     "passwordRequired": "Password is required",
-    "passwordMin": "Password must be at least 6 characters",
+    "passwordMin": "Password must be at least 8 characters",
     "passwordMismatch": "Passwords do not match",
     "confirmPasswordRequired": "Confirm password is required"
   }

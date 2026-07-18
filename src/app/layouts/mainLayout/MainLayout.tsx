@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PanelLayout } from "@app/layouts/components";
 import { Sidebar, Header } from "@app/layouts/mainLayout/components";
 import type { Project } from "@/features/projects/types";
@@ -6,6 +6,10 @@ import type { User } from "@/features/users/types";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useProjects } from "@/features/projects/hooks";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch, RootState } from "@app/store";
+import { setActiveProjectId } from "@features/projects/store";
+import { ROUTES } from "@shared/constants/routes";
 
 const MainLayout = () => {
   const { lang } = useLanguage();
@@ -14,12 +18,41 @@ const MainLayout = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const dispatch = useDispatch<AppDispatch>();
+  const persistedProjectId = useSelector(
+    (state: RootState) => state.activeProject.activeProjectId,
+  );
   const { data } = useProjects();
-  const projects = data?.pages.flatMap((page) => page.data) ?? [];
+  const projects = useMemo(
+    () => data?.pages.flatMap((page) => page.data) ?? [],
+    [data],
+  );
   const projectIdFromPath = location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
-  const activeProject = projects.find((project) => project.id === projectIdFromPath) ?? null;
+  const routeProjectExists = projects.some(
+    (project) => project.id === projectIdFromPath,
+  );
+  const persistedProjectExists = projects.some(
+    (project) => project.id === persistedProjectId,
+  );
+  const activeProjectId = routeProjectExists
+    ? projectIdFromPath
+    : persistedProjectExists
+      ? persistedProjectId
+      : projects[0]?.id ?? null;
+  const activeProject = projects.find(
+    (project) => project.id === activeProjectId,
+  ) ?? null;
 
-  const selectProject = (id: string) => navigate(`/projects/${id}/boards`);
+  useEffect(() => {
+    if (activeProjectId && activeProjectId !== persistedProjectId) {
+      dispatch(setActiveProjectId(activeProjectId));
+    }
+  }, [activeProjectId, dispatch, persistedProjectId]);
+
+  const selectProject = (id: string) => {
+    dispatch(setActiveProjectId(id));
+    navigate(ROUTES.PROJECT_BOARDS(id));
+  };
 
   return (
     <PanelLayout

@@ -72,7 +72,7 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
               '&:hover': { bgcolor: 'action.hover', borderColor: 'primary.main' },
             }}
           >
-            {activeProject?.id || 'PR'}
+            {activeProject?.key || 'PR'}
           </Box>
         </Tooltip>
       ) : (

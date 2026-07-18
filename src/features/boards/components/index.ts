@@ -1,6 +1,3 @@
 export { BoardCanvas } from "./BoardCanvas";
-export { BoardColumn } from "./BoardColumn";
-export { TaskCard } from "./TaskCard";
-export { TaskDialog } from "./TaskDialog";
-export { ColumnDialog } from "./ColumnDialog";
-export * from "./ui";
+export { BoardDialog } from "./BoardDialog";
+export { BoardToolbar } from "./BoardToolbar";

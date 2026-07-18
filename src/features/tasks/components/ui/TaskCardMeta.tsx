@@ -1,6 +1,7 @@
-import { Box, Typography, Chip, Avatar, IconButton, Tooltip } from "@mui/material";
-import { Calendar, Users, Tag } from "@phosphor-icons/react";
-import type { Task } from "@features/boards/types";
+import { Box, Typography, Chip, Tooltip } from "@mui/material";
+import type { ChipProps } from "@mui/material";
+import { Calendar, Tag } from "lucide-react";
+import type { Task } from "@features/tasks/types";
 import { PriorityDot, AssigneeAvatar } from "./PriorityBadge";
 
 interface TaskCardMetaProps {
@@ -16,7 +17,9 @@ export const TaskCardMeta = ({
   showAssignee = true,
   showDueDate = true,
 }: TaskCardMetaProps) => {
-  const formatDate = (dateString: string) => {
+  const formatDate = (
+    dateString: string,
+  ): { text: string; color: ChipProps["color"] } => {
     const date = new Date(dateString);
     const now = new Date();
     const diffTime = date.getTime() - now.getTime();
@@ -28,7 +31,10 @@ export const TaskCardMeta = ({
     if (diffDays <= 7) return { text: `${diffDays} days`, color: "info" };
 
     return {
-      text: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      text: date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      }),
       color: "default",
     };
   };
@@ -56,7 +62,7 @@ export const TaskCardMeta = ({
           icon={<Calendar size={14} />}
           label={formatDate(task.dueDate).text}
           size="small"
-          color={formatDate(task.dueDate).color as any}
+          color={formatDate(task.dueDate).color}
           sx={{
             height: 24,
             fontSize: "0.7rem",

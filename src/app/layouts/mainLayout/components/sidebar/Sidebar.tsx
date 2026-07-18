@@ -12,6 +12,7 @@ import { ProjectSwitcher } from "./ProjectSwitcher";
 import { CollapseToggle } from "./CollapseToggle";
 import { Link, useLocation } from "react-router-dom";
 import type { Project } from "@/features/projects/types";
+import { ROUTES } from "@shared/constants/routes";
 
 interface SidebarProps {
   sidebarCollapsed: boolean;
@@ -189,15 +190,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
 
             {items.map((item) => {
-              const isActive = item.path
-                ? location.pathname === item.path
+              const itemPath = item.id === "sidebar-nav-board" && currentProjectId
+                ? ROUTES.PROJECT_BOARDS(currentProjectId)
+                : item.path;
+              const isActive = itemPath
+                ? item.id === "sidebar-nav-board"
+                  ? location.pathname.startsWith(itemPath)
+                  : location.pathname === itemPath
                 : false;
 
               const button = (
                 <Box
                   key={item.id}
                   component={Link}
-                  to={item.path}
+                  to={itemPath}
                   onClick={() => handleNavigate()}
                   sx={{
                     display: "flex",

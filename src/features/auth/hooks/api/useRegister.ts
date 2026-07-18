@@ -9,8 +9,11 @@ export const useRegister = () => {
 
   return useMutation<RegisterResponse, ApiError, RegisterRequest>({
     mutationFn: register,
-    onSuccess: ({ user }) => {
-      showToast(`کاربر ${user.email} با موفقیت ثبت شد.`, "success");
+    onSuccess: ({ message }) => {
+      showToast(message, "success");
+    },
+    onError: (error) => {
+      showToast(error.message, "error");
     },
   });
 };

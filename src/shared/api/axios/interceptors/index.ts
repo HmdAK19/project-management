@@ -11,7 +11,10 @@ const RETRY_COUNT = 2;
 export const setupInterceptors = (axiosClient: AxiosInstance) => {
   axiosClient.interceptors.request.use(
     (config) => {
-      setAuthHeader(config.headers, authTokenStore.getToken());
+      config.headers = setAuthHeader(
+        config.headers,
+        authTokenStore.getToken()
+      );
       return config;
     },
     (error: AxiosError) => Promise.reject(parseAxiosError(error))
@@ -20,15 +23,18 @@ export const setupInterceptors = (axiosClient: AxiosInstance) => {
   axiosClient.interceptors.response.use(
     (response) => response.data,
     async (error: AxiosError) => {
-      const originalRequest = error.config as AxiosRequestConfig & {
-        __isRetryRequest?: boolean;
-        __retryCount?: number;
-      };
+      const originalRequest = error.config as
+        | (AxiosRequestConfig & {
+            __isRetryRequest?: boolean;
+            __retryCount?: number;
+          })
+        | undefined;
       const status = error.response?.status;
       const parsedError: ApiError = parseAxiosError(error);
 
-      if (isAuthRequest(originalRequest.url))
+      if (!originalRequest || isAuthRequest(originalRequest.url)) {
         return Promise.reject(parsedError);
+      }
 
       if (
         [502, 503].includes(status!) &&

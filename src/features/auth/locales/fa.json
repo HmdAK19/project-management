@@ -14,7 +14,7 @@
     "emailRequired": "ایمیل الزامی است",
     "emailInvalid": "ایمیل معتبر نیست",
     "passwordRequired": "رمز عبور الزامی است",
-    "passwordMin": "رمز عبور حداقل باید ۶ کاراکتر باشد",
+    "passwordMin": "رمز عبور حداقل باید ۸ کاراکتر باشد",
     "passwordMismatch": "رمزها مطابقت ندارند",
     "confirmPasswordRequired": "تأیید رمز عبور الزامی است"
   }

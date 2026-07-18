@@ -1,2 +1,1 @@
-export { BoardDetailPage } from "./BoardDetailPage";
-export { BoardListPage } from "./BoardListPage";
+export { BoardWorkspacePage } from "./BoardWorkspacePage";
