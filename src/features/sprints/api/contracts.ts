@@ -1,0 +1,21 @@
+export interface SprintApiTask {
+  id: string;
+  key: string;
+  title: string;
+  status: string;
+  priority: string;
+  assignee?: { name: string } | null;
+}
+
+export interface SprintApiResponse {
+  id: string;
+  projectId?: string | null;
+  name: string;
+  status: "ACTIVE" | "FUTURE" | "COMPLETED";
+  startDate?: string | null;
+  endDate?: string | null;
+  goal?: string | null;
+  tasks?: SprintApiTask[];
+  createdAt: string;
+  updatedAt: string;
+}

@@ -1,0 +1,102 @@
+import { Box, Button, Card, Chip, Divider, IconButton, LinearProgress, Stack, Tooltip, Typography, alpha, useTheme } from "@mui/material";
+import { CalendarDays, CheckCircle2, Flag, MoreHorizontal, Pencil, Play, Trash2, Users } from "lucide-react";
+import { useState } from "react";
+import { Menu, MenuItem } from "@mui/material";
+import { getSprintMetrics } from "@features/sprints/domain/sprintMetrics";
+import type { Sprint } from "@features/sprints/types";
+
+interface SprintCardProps {
+  sprint: Sprint;
+  canStart: boolean;
+  busy?: boolean;
+  onEdit: () => void;
+  onDelete: () => void;
+  onStart: () => void;
+  onComplete: () => void;
+}
+
+const statusColor = {
+  active: "success",
+  future: "info",
+  completed: "default",
+} as const;
+
+const formatRange = (sprint: Sprint) => {
+  if (!sprint.startDate && !sprint.endDate) return "Dates not scheduled";
+  const format = (value?: string) => value
+    ? new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(value))
+    : "Open";
+  return `${format(sprint.startDate)} — ${format(sprint.endDate)}`;
+};
+
+export const SprintCard = ({ sprint, canStart, busy, onEdit, onDelete, onStart, onComplete }: SprintCardProps) => {
+  const theme = useTheme();
+  const metrics = getSprintMetrics(sprint);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  return (
+    <Card
+      variant="outlined"
+      sx={{
+        p: { xs: 2, md: 2.5 },
+        borderRadius: 3,
+        borderColor: sprint.status === "active" ? "success.main" : "divider",
+        bgcolor: sprint.status === "active" ? alpha(theme.palette.success.main, 0.035) : "background.paper",
+      }}
+    >
+      <Stack spacing={2}>
+        <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 2 }}>
+          <Box sx={{ minWidth: 0 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.75, flexWrap: "wrap" }}>
+              <Typography variant="h6" fontWeight={700}>{sprint.name}</Typography>
+              <Chip size="small" color={statusColor[sprint.status]} label={sprint.status} sx={{ textTransform: "capitalize" }} />
+            </Box>
+            <Typography variant="body2" color="text.secondary" sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+              <CalendarDays size={15} /> {formatRange(sprint)}
+            </Typography>
+          </Box>
+          <IconButton size="small" onClick={(event) => setAnchorEl(event.currentTarget)} disabled={busy}>
+            <MoreHorizontal size={20} />
+          </IconButton>
+          <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+            <MenuItem onClick={() => { setAnchorEl(null); onEdit(); }} sx={{ gap: 1 }}><Pencil size={16} /> Edit</MenuItem>
+            <MenuItem onClick={() => { setAnchorEl(null); onDelete(); }} sx={{ gap: 1, color: "error.main" }}><Trash2 size={16} /> Delete</MenuItem>
+          </Menu>
+        </Box>
+
+        {sprint.goal && (
+          <Box sx={{ display: "flex", gap: 1, p: 1.5, borderRadius: 2, bgcolor: "action.hover" }}>
+            <Flag size={18} />
+            <Typography variant="body2">{sprint.goal}</Typography>
+          </Box>
+        )}
+
+        <Box>
+          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.75 }}>
+            <Typography variant="caption" color="text.secondary">Progress</Typography>
+            <Typography variant="caption" fontWeight={700}>{metrics.progress}%</Typography>
+          </Box>
+          <LinearProgress variant="determinate" value={metrics.progress} color={sprint.status === "completed" ? "success" : "primary"} sx={{ height: 7, borderRadius: 4 }} />
+        </Box>
+
+        <Divider />
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, flexWrap: "wrap" }}>
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Tooltip title="Total tasks"><Typography variant="body2" sx={{ display: "flex", gap: 0.5, alignItems: "center" }}><Users size={16} /> {metrics.total}</Typography></Tooltip>
+            <Tooltip title="Completed tasks"><Typography variant="body2" sx={{ display: "flex", gap: 0.5, alignItems: "center", color: "success.main" }}><CheckCircle2 size={16} /> {metrics.completed}</Typography></Tooltip>
+          </Box>
+          {sprint.status === "future" && (
+            <Button size="small" variant="contained" startIcon={<Play size={16} />} onClick={onStart} disabled={!canStart || busy}>
+              Start sprint
+            </Button>
+          )}
+          {sprint.status === "active" && (
+            <Button size="small" variant="contained" color="success" startIcon={<CheckCircle2 size={16} />} onClick={onComplete} disabled={busy}>
+              Complete
+            </Button>
+          )}
+        </Box>
+      </Stack>
+    </Card>
+  );
+};

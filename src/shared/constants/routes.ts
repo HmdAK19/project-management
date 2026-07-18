@@ -5,6 +5,7 @@ export const ROUTES = {
   PROJECTS: "/projects",
   PROJECT_DETAIL: (id: string) => `/projects/${id}`,
   PROJECT_BOARDS: (projectId: string) => `/projects/${projectId}/boards`,
+  PROJECT_SPRINTS: (projectId: string) => `/projects/${projectId}/sprints`,
   BOARD_DETAIL: (projectId: string, boardId: string) =>
     `/projects/${projectId}/boards/${boardId}`,
 };

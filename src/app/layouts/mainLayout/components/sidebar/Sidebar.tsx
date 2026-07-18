@@ -190,11 +190,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
 
             {items.map((item) => {
-              const itemPath = item.id === "sidebar-nav-board" && currentProjectId
-                ? ROUTES.PROJECT_BOARDS(currentProjectId)
-                : item.path;
+              const projectPathByNavId: Record<string, string> = currentProjectId
+                ? {
+                    "sidebar-nav-board": ROUTES.PROJECT_BOARDS(currentProjectId),
+                    "sidebar-nav-sprints": ROUTES.PROJECT_SPRINTS(currentProjectId),
+                  }
+                : {};
+              const itemPath = projectPathByNavId[item.id] ?? item.path;
               const isActive = itemPath
-                ? item.id === "sidebar-nav-board"
+                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints"
                   ? location.pathname.startsWith(itemPath)
                   : location.pathname === itemPath
                 : false;

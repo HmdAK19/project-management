@@ -2,6 +2,7 @@ export type ActiveView =
   | "dashboard"
   | "board"
   | "backlog"
+  | "sprints"
   | "timeline"
   | "list"
   | "analytics"
