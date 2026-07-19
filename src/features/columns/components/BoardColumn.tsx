@@ -14,6 +14,7 @@ interface BoardColumnProps {
   onAddTask?: (column: ColumnType) => void;
   onEditTask?: (task: Task) => void;
   onDeleteTask?: (task: Task) => void;
+  taskDragDisabled?: boolean;
 }
 
 export const BoardColumn = ({
@@ -24,6 +25,7 @@ export const BoardColumn = ({
   onAddTask,
   onEditTask,
   onDeleteTask,
+  taskDragDisabled = false,
 }: BoardColumnProps) => {
   const theme = useTheme();
 
@@ -114,6 +116,7 @@ export const BoardColumn = ({
                     index={taskIndex}
                     onEdit={onEditTask}
                     onDelete={onDeleteTask}
+                    dragDisabled={taskDragDisabled}
                   />
                 ))}
                 {dropProvided.placeholder}

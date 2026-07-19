@@ -27,6 +27,7 @@ interface BoardCanvasProps {
   onAddTask?: (column: ColumnType) => void;
   onEditTask?: (task: Task) => void;
   onDeleteTask?: (task: Task) => void;
+  taskDragDisabled?: boolean;
 }
 
 export const BoardCanvas = ({
@@ -39,6 +40,7 @@ export const BoardCanvas = ({
   onAddTask,
   onEditTask,
   onDeleteTask,
+  taskDragDisabled = false,
 }: BoardCanvasProps) => {
   const theme = useTheme();
   const [columns, setColumns] = useState(board.columns);
@@ -163,6 +165,7 @@ export const BoardCanvas = ({
                 onAddTask={onAddTask}
                 onEditTask={onEditTask}
                 onDeleteTask={onDeleteTask}
+                taskDragDisabled={taskDragDisabled}
               />
             ))}
             {provided.placeholder}

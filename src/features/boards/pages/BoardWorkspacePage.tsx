@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   Box,
@@ -10,6 +10,7 @@ import {
   BoardCanvas,
   BoardDialog,
   BoardToolbar,
+  BoardSprintFilterBar,
 } from "@features/boards/components";
 import { TaskDialog } from "@features/tasks/components";
 import { ColumnDialog } from "@features/columns/components";
@@ -38,6 +39,8 @@ import type { CreateBoardRequest } from "@features/boards/types";
 import type { Task, CreateTaskRequest } from "@features/tasks/types";
 import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
 import { useAuth } from "@features/auth/hooks";
+import { useSprints } from "@features/sprints/hooks";
+import { filterBoardBySprint, type BoardSprintFilter } from "@features/boards/domain/filterBoardBySprint";
 
 export const BoardWorkspacePage = () => {
   const { user } = useAuth();
@@ -66,6 +69,8 @@ export const BoardWorkspacePage = () => {
   const deleteColumn = useDeleteColumn(projectId || "", selectedBoardId || "");
   const moveColumn = useMoveColumn(projectId || "", selectedBoardId || "");
   const toggleFavorite = useToggleFavorite(projectId || "");
+  const sprintsQuery = useSprints(projectId || "");
+  const [sprintFilter, setSprintFilter] = useState<BoardSprintFilter>("all");
 
   // Dialog states
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
@@ -77,6 +82,14 @@ export const BoardWorkspacePage = () => {
     "create" | "edit" | null
   >(null);
   const [boardDeleteOpen, setBoardDeleteOpen] = useState(false);
+
+  const activeSprint = sprintsQuery.data?.find((sprint) => sprint.status === "active");
+  const filteredBoard = useMemo(
+    () => board ? filterBoardBySprint(board, sprintFilter, activeSprint?.id) : undefined,
+    [activeSprint?.id, board, sprintFilter],
+  );
+  const totalTaskCount = board?.columns.reduce((total, column) => total + column.tasks.length, 0) ?? 0;
+  const visibleTaskCount = filteredBoard?.columns.reduce((total, column) => total + column.tasks.length, 0) ?? 0;
 
   // Delete confirmation
   const [deleteConfirm, setDeleteConfirm] = useState<{
@@ -301,10 +314,19 @@ export const BoardWorkspacePage = () => {
         onToggleFavorite={() => toggleFavorite.mutate(board.id)}
       />
 
+      <BoardSprintFilterBar
+        value={sprintFilter}
+        sprints={sprintsQuery.data ?? []}
+        visibleCount={visibleTaskCount}
+        totalCount={totalTaskCount}
+        onChange={setSprintFilter}
+      />
+
       {/* Board Canvas */}
       <Box sx={{ flex: 1, overflow: "hidden" }}>
         <BoardCanvas
-          board={board}
+          board={filteredBoard ?? board}
+          taskDragDisabled={sprintFilter !== "all"}
           onMoveTask={handleMoveTask}
           onMoveColumn={handleMoveColumn}
           onAddColumn={handleAddColumn}
@@ -332,6 +354,7 @@ export const BoardWorkspacePage = () => {
         status={targetColumn?.status || "todo"}
         reporterId={user?.id || ""}
         loading={createTask.isPending || updateTask.isPending}
+        sprints={sprintsQuery.data ?? []}
       />
 
       {/* Column Dialog */}

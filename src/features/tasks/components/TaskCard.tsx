@@ -17,13 +17,14 @@ interface TaskCardProps {
   index: number;
   onEdit?: (task: Task) => void;
   onDelete?: (task: Task) => void;
+  dragDisabled?: boolean;
 }
 
-export const TaskCard = ({ task, index, onEdit, onDelete }: TaskCardProps) => {
+export const TaskCard = ({ task, index, onEdit, onDelete, dragDisabled = false }: TaskCardProps) => {
   const theme = useTheme();
 
   return (
-    <Draggable draggableId={task.id} index={index}>
+    <Draggable draggableId={task.id} index={index} isDragDisabled={dragDisabled}>
       {(provided, snapshot) => (
         <Box
           ref={provided.innerRef}
@@ -37,7 +38,7 @@ export const TaskCard = ({ task, index, onEdit, onDelete }: TaskCardProps) => {
             elevation={snapshot.isDragging ? 8 : 1}
             sx={{
               borderRadius: 2,
-              cursor: "grab",
+              cursor: dragDisabled ? "pointer" : "grab",
               transition: "all 0.2s ease",
               transform: snapshot.isDragging ? "rotate(3deg)" : "none",
               bgcolor: "background.paper",
