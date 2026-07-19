@@ -27,6 +27,9 @@ const BacklogManagementPage = lazyLoad<object>(() =>
 const ProjectListPage = lazyLoad<object>(
   () => import("@features/projects/pages/ProjectListPage")
 );
+const TimelinePage = lazyLoad<object>(() =>
+  import("@features/timeline/pages/TimelinePage").then((module) => ({ default: module.TimelinePage }))
+);
 
 export const routes: AppRoute[] = [
   {
@@ -68,6 +71,11 @@ export const routes: AppRoute[] = [
         path: ":projectId/backlog",
         name: "Backlog management",
         element: <BacklogManagementPage />,
+      },
+      {
+        path: ":projectId/timeline",
+        name: "Project timeline",
+        element: <TimelinePage />,
       },
     ],
   },

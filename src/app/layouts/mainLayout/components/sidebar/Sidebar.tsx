@@ -195,11 +195,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     "sidebar-nav-board": ROUTES.PROJECT_BOARDS(currentProjectId),
                     "sidebar-nav-sprints": ROUTES.PROJECT_SPRINTS(currentProjectId),
                     "sidebar-nav-backlog": ROUTES.PROJECT_BACKLOG(currentProjectId),
+                    "sidebar-nav-timeline": ROUTES.PROJECT_TIMELINE(currentProjectId),
                   }
                 : {};
               const itemPath = projectPathByNavId[item.id] ?? item.path;
               const isActive = itemPath
-                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog"
+                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog" || item.id === "sidebar-nav-timeline"
                   ? location.pathname.startsWith(itemPath)
                   : location.pathname === itemPath
                 : false;
