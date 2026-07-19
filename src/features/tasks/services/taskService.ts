@@ -36,6 +36,7 @@ interface SprintTaskApiResponse {
   status: string;
   sprintId?: string | null;
   assignee?: { name: string } | null;
+  assigneeId?: string | null;
   dueDate?: string | null;
   labels?: unknown;
 }
@@ -49,6 +50,7 @@ const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
   status: fromApiStatus(task.status),
   sprintId: task.sprintId || undefined,
   assigneeName: task.assignee?.name,
+  assigneeId: task.assigneeId || undefined,
   dueDate: task.dueDate || undefined,
   labels: normalizeTaskLabels(task.labels),
 });

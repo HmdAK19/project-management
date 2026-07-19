@@ -32,6 +32,7 @@ export interface SprintTask {
   status: TaskStatus;
   sprintId?: string;
   assigneeName?: string;
+  assigneeId?: string;
   dueDate?: string;
   labels?: string[];
 }
@@ -44,6 +45,7 @@ export interface SprintTaskPayload {
   projectId: string;
   reporterId: UserInfo["id"];
   sprintId?: string;
+  assigneeId?: UserInfo["id"];
   dueDate?: string;
   labels?: string[];
 }

@@ -9,6 +9,7 @@ export interface SprintApiTask {
   dueDate?: string | null;
   labels?: unknown;
   assignee?: { name: string } | null;
+  assigneeId?: string | null;
 }
 
 export interface SprintApiResponse {

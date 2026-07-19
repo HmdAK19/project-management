@@ -26,6 +26,7 @@ export const mapSprintResponse = (sprint: SprintApiResponse): Sprint => ({
     priority: (task.priority === "CRITICAL" ? "urgent" : task.priority.toLowerCase()) as TaskPriority,
     sprintId: task.sprintId || sprint.id,
     assigneeName: task.assignee?.name,
+    assigneeId: task.assigneeId ?? undefined,
     dueDate: task.dueDate || undefined,
     labels: normalizeTaskLabels(task.labels),
   })),
