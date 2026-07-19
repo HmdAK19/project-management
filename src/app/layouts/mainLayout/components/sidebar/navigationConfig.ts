@@ -11,6 +11,7 @@ import {
   Users,
   BookOpen,
   Settings as SettingsIcon,
+  History,
 } from "lucide-react";
 import type { ActiveView } from "@app/layouts/mainLayout/types";
 
@@ -90,6 +91,14 @@ export const NAV_ITEMS: NavItemConfig[] = [
     view: "analytics",
     translationKey: "analytics",
     Icon: LineChart,
+    section: "reports",
+    path: "",
+  },
+  {
+    id: "sidebar-nav-activity",
+    view: "activity",
+    translationKey: "activity",
+    Icon: History,
     section: "reports",
     path: "",
   },

@@ -6,6 +6,7 @@ export type ActiveView =
   | "timeline"
   | "list"
   | "analytics"
+  | "activity"
   | "teams"
   | "settings"
   | "wiki";
