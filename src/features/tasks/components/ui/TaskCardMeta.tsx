@@ -1,6 +1,6 @@
 import { Box, Typography, Chip, Tooltip } from "@mui/material";
 import type { ChipProps } from "@mui/material";
-import { Calendar, Tag } from "lucide-react";
+import { Calendar, CalendarRange, Tag } from "lucide-react";
 import type { Task } from "@features/tasks/types";
 import { PriorityDot, AssigneeAvatar } from "./PriorityBadge";
 
@@ -72,6 +72,17 @@ export const TaskCardMeta = ({
           }}
         />
       )}
+
+      <Tooltip title={task.sprintName ? `Sprint: ${task.sprintName}` : "Not scheduled in a sprint"}>
+        <Chip
+          icon={<CalendarRange size={13} />}
+          label={task.sprintName ?? "Backlog"}
+          size="small"
+          variant={task.sprintName ? "filled" : "outlined"}
+          color={task.sprintName ? "primary" : "default"}
+          sx={{ height: 24, maxWidth: 130, fontSize: "0.68rem", "& .MuiChip-label": { overflow: "hidden", textOverflow: "ellipsis" } }}
+        />
+      </Tooltip>
 
       {/* Labels */}
       {showLabels && task.labels && task.labels.length > 0 && (
