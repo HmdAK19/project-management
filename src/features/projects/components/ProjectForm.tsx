@@ -11,16 +11,18 @@ import {
   TextField,
   Tooltip,
   Typography,
+  MenuItem,
 } from "@mui/material";
 import {
   useCreateProject,
   useUpdateProject,
 } from "@features/projects/hooks";
 import type { Project } from "../types";
+import { useAvailableUsers } from "@features/members/hooks";
 
 type ProjectPayload = Pick<
   Project,
-  "name" | "key" | "category" | "description" | "rgb"
+  "name" | "key" | "category" | "description" | "rgb" | "leadId"
 >;
 
 const COLORS = [
@@ -37,6 +39,7 @@ const emptyForm: ProjectPayload = {
   category: "",
   description: "",
   rgb: COLORS[0],
+  leadId: "",
 };
 
 export const ProjectForm = ({
@@ -54,10 +57,12 @@ export const ProjectForm = ({
           category: project.category || "",
           description: project.description || "",
           rgb: project.rgb || COLORS[0],
+          leadId: project.leadId || "",
         }
       : emptyForm,
   );
   const create = useCreateProject();
+  const usersQuery = useAvailableUsers();
   const update = useUpdateProject();
   const saving = create.isPending || update.isPending;
   const set = (field: keyof ProjectPayload, value: string) =>
@@ -101,6 +106,9 @@ export const ProjectForm = ({
             onChange={(e) => set("name", e.target.value)}
             fullWidth
           />
+          <TextField select required label="Project lead" value={form.leadId ?? ""} onChange={(event) => set("leadId", event.target.value)} helperText="The lead is automatically added as a project administrator.">
+            {(usersQuery.data ?? []).map((user) => <MenuItem key={user.id} value={user.id}>{user.name} — {user.email}</MenuItem>)}
+          </TextField>
           <TextField
             required
             label="کلید پروژه"
@@ -158,7 +166,7 @@ export const ProjectForm = ({
         <Button
           variant="contained"
           onClick={submit}
-          disabled={saving || !form.name.trim() || !form.key.trim()}
+          disabled={saving || !form.name.trim() || !form.key.trim() || !form.leadId}
         >
           {saving ? "در حال ذخیره…" : project ? "ذخیرهٔ تغییرات" : "ساخت پروژه"}
         </Button>

@@ -9,4 +9,7 @@ export type Project = {
   createdAt?: string;
   updatedAt?: string;
   boards?: Array<{ id: string; name: string }>;
+  lead?: { id: string; name: string; email: string; avatar?: string; color?: string };
+  members?: Array<{ id: string; userId: string; role: "ADMIN" | "MEMBER"; user: { id: string; name: string; email: string; avatar?: string; color?: string } }>;
+  stats?: { totalTasks: number; openTasks: number; unassignedTasks: number };
 };

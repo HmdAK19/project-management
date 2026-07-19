@@ -10,7 +10,7 @@ export type GetProjectsResponse = {
 };
 
 export type CreateProjectRequest = {
-  data: Pick<Project, "name" | "key" | "category" | "description" | "rgb">;
+  data: Pick<Project, "name" | "key" | "category" | "description" | "rgb" | "leadId">;
   options?: MutationOptions<void>;
 };
 export type CreateProjectResponse = Project;
