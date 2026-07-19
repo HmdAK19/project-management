@@ -23,6 +23,7 @@ import type {
   TaskPriority,
   CreateTaskRequest,
 } from "@features/tasks/types";
+import type { Sprint } from "@features/sprints/types";
 
 interface TaskDialogProps {
   open: boolean;
@@ -35,6 +36,7 @@ interface TaskDialogProps {
   status: Task["status"];
   reporterId: string;
   loading?: boolean;
+  sprints?: Sprint[];
 }
 
 const initialFormData: Partial<CreateTaskRequest> = {
@@ -55,6 +57,7 @@ export const TaskDialog = ({
   status,
   reporterId,
   loading = false,
+  sprints = [],
 }: TaskDialogProps) => {
   const theme = useTheme();
   const [formData, setFormData] = useState(initialFormData);
@@ -69,6 +72,7 @@ export const TaskDialog = ({
         description: task.description || "",
         priority: task.priority,
         labels: task.labels || [],
+        sprintId: task.sprintId,
       });
     } else {
       setFormData(initialFormData);
@@ -233,6 +237,22 @@ export const TaskDialog = ({
                   Urgent
                 </Box>
               </MenuItem>
+            </Select>
+          </FormControl>
+
+          <FormControl fullWidth>
+            <InputLabel>Planning</InputLabel>
+            <Select
+              value={formData.sprintId ?? ""}
+              onChange={(event) => setFormData({ ...formData, sprintId: event.target.value || undefined })}
+              label="Planning"
+            >
+              <MenuItem value="">Backlog · No sprint</MenuItem>
+              {sprints.filter((sprint) => sprint.status !== "completed").map((sprint) => (
+                <MenuItem key={sprint.id} value={sprint.id}>
+                  {sprint.name} · {sprint.status}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
 

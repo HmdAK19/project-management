@@ -6,6 +6,7 @@ import type { Board } from "@features/boards/types";
 import { columnKeys } from "@features/columns/api/queryKeys";
 import { reorderBoardTasks } from "@features/tasks/domain/reorderBoardTasks";
 import { taskService } from "@features/tasks/services";
+import { sprintKeys } from "@features/sprints/api/queryKeys";
 import type {
   CreateTaskRequest,
   MoveTaskRequest,
@@ -21,6 +22,7 @@ const useTaskInvalidation = (projectId: string, boardId: string) => {
   return () => Promise.all([
     queryClient.invalidateQueries({ queryKey: columnKeys.list(projectId, boardId) }),
     queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) }),
+    queryClient.invalidateQueries({ queryKey: sprintKeys.list(projectId) }),
   ]);
 };
 

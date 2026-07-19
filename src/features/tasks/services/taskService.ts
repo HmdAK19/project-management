@@ -107,6 +107,7 @@ export const taskService = {
         type: "TASK",
         assigneeId: data.assigneeId,
         reporterId: data.reporterId,
+        sprintId: data.sprintId,
         projectId: data.projectId,
         boardId: data.boardId,
         columnId: data.columnId,
