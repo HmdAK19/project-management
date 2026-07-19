@@ -24,6 +24,7 @@ import type {
   CreateTaskRequest,
 } from "@features/tasks/types";
 import type { Sprint } from "@features/sprints/types";
+import { MemberSelect } from "@features/members/components";
 
 interface TaskDialogProps {
   open: boolean;
@@ -73,6 +74,7 @@ export const TaskDialog = ({
         priority: task.priority,
         labels: task.labels || [],
         sprintId: task.sprintId,
+        assigneeId: task.assigneeId,
       });
     } else {
       setFormData(initialFormData);
@@ -173,6 +175,7 @@ export const TaskDialog = ({
           />
 
           {/* Priority */}
+          <MemberSelect projectId={projectId} value={formData.assigneeId} onChange={(assigneeId) => setFormData({ ...formData, assigneeId })} />
           <FormControl fullWidth>
             <InputLabel>Priority</InputLabel>
             <Select
