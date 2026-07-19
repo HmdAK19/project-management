@@ -21,6 +21,9 @@ const SprintManagementPage = lazyLoad<object>(() =>
     default: module.SprintManagementPage,
   }))
 );
+const BacklogManagementPage = lazyLoad<object>(() =>
+  import("@features/backlog/pages/BacklogManagementPage").then((module) => ({ default: module.BacklogManagementPage }))
+);
 const ProjectListPage = lazyLoad<object>(
   () => import("@features/projects/pages/ProjectListPage")
 );
@@ -60,6 +63,11 @@ export const routes: AppRoute[] = [
         path: ":projectId/sprints",
         name: "Sprint management",
         element: <SprintManagementPage />,
+      },
+      {
+        path: ":projectId/backlog",
+        name: "Backlog management",
+        element: <BacklogManagementPage />,
       },
     ],
   },
