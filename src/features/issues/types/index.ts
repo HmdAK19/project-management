@@ -10,6 +10,7 @@ export interface IssueItem {
   status: TaskStatus;
   priority: TaskPriority;
   assignee?: string;
+  assigneeId?: string;
   dueDate?: string;
   labels: string[];
   location: IssueLocation;
@@ -23,4 +24,5 @@ export interface IssueFilters {
   priority: TaskPriority | "all";
   location: IssueLocation | "all";
   sort: IssueSort;
+  assigneeId: string | "all" | "unassigned";
 }

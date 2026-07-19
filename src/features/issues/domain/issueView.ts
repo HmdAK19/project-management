@@ -12,6 +12,7 @@ const toIssue = (task: SprintTask, location: IssueItem["location"], sprintName?:
   status: task.status,
   priority: task.priority,
   assignee: task.assigneeName,
+  assigneeId: task.assigneeId,
   dueDate: task.dueDate,
   labels: normalizeTaskLabels(task.labels),
   location,
@@ -32,6 +33,7 @@ export const filterAndSortIssues = (issues: IssueItem[], filters: IssueFilters):
     .filter((issue) => filters.status === "all" || issue.status === filters.status)
     .filter((issue) => filters.priority === "all" || issue.priority === filters.priority)
     .filter((issue) => filters.location === "all" || issue.location === filters.location)
+    .filter((issue) => filters.assigneeId === "all" || (filters.assigneeId === "unassigned" ? !issue.assigneeId : issue.assigneeId === filters.assigneeId))
     .sort((left, right) => {
       if (filters.sort === "priority") return priorityWeight[right.priority] - priorityWeight[left.priority];
       if (filters.sort === "title") return left.title.localeCompare(right.title);
