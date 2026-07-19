@@ -9,6 +9,7 @@ import type {
   SprintTaskPayload,
   UpdateSprintTaskPayload,
 } from "@features/tasks/types";
+import { normalizeTaskLabels } from "@features/tasks/domain/normalizeTaskLabels";
 
 const toApiPriority = (priority: CreateTaskRequest["priority"]) =>
   priority === "urgent" ? "CRITICAL" : priority?.toUpperCase();
@@ -36,7 +37,7 @@ interface SprintTaskApiResponse {
   sprintId?: string | null;
   assignee?: { name: string } | null;
   dueDate?: string | null;
-  labels?: string[];
+  labels?: unknown;
 }
 
 const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
@@ -49,7 +50,7 @@ const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
   sprintId: task.sprintId || undefined,
   assigneeName: task.assignee?.name,
   dueDate: task.dueDate || undefined,
-  labels: task.labels ?? [],
+  labels: normalizeTaskLabels(task.labels),
 });
 
 export const taskService = {

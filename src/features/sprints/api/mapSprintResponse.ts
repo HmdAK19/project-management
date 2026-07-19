@@ -1,6 +1,7 @@
 import type { SprintApiResponse } from "./contracts";
 import type { Sprint, SprintStatus } from "@features/sprints/types";
 import type { TaskPriority, TaskStatus } from "@features/tasks/types";
+import { normalizeTaskLabels } from "@features/tasks/domain/normalizeTaskLabels";
 
 const statusMap: Record<SprintApiResponse["status"], SprintStatus> = {
   ACTIVE: "active",
@@ -26,7 +27,7 @@ export const mapSprintResponse = (sprint: SprintApiResponse): Sprint => ({
     sprintId: task.sprintId || sprint.id,
     assigneeName: task.assignee?.name,
     dueDate: task.dueDate || undefined,
-    labels: task.labels ?? [],
+    labels: normalizeTaskLabels(task.labels),
   })),
   createdAt: sprint.createdAt,
   updatedAt: sprint.updatedAt,

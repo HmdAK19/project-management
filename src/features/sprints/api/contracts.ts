@@ -7,7 +7,7 @@ export interface SprintApiTask {
   priority: string;
   sprintId?: string | null;
   dueDate?: string | null;
-  labels?: string[];
+  labels?: unknown;
   assignee?: { name: string } | null;
 }
 
