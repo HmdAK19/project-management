@@ -3,13 +3,13 @@ import { Box, Button, DialogActions, MenuItem, Stack, TextField } from "@mui/mat
 import { BaseDialog } from "@shared/components";
 import type { SprintTask, SprintTaskPayload, TaskPriority, TaskStatus } from "@features/tasks/types";
 
-interface Props { open: boolean; projectId: string; sprintId: string; reporterId: string; task?: SprintTask | null; loading?: boolean; onClose: () => void; onSubmit: (payload: SprintTaskPayload) => void; }
-export const SprintTaskDialog = ({ open, projectId, sprintId, reporterId, task, loading, onClose, onSubmit }: Props) => {
+interface Props { open: boolean; projectId: string; sprintId: string; reporterId: string; context?: "sprint" | "backlog"; task?: SprintTask | null; loading?: boolean; onClose: () => void; onSubmit: (payload: SprintTaskPayload) => void; }
+export const SprintTaskDialog = ({ open, projectId, sprintId, reporterId, context = "sprint", task, loading, onClose, onSubmit }: Props) => {
   const [title, setTitle] = useState(""); const [description, setDescription] = useState("");
   const [priority, setPriority] = useState<TaskPriority>("medium"); const [status, setStatus] = useState<TaskStatus>("todo"); const [dueDate, setDueDate] = useState("");
   useEffect(() => { setTitle(task?.title ?? ""); setDescription(task?.description ?? ""); setPriority(task?.priority ?? "medium"); setStatus(task?.status ?? "todo"); setDueDate(task?.dueDate?.slice(0, 10) ?? ""); }, [open, task]);
   const submit = () => { if (title.trim() && reporterId) onSubmit({ projectId, sprintId, reporterId, title: title.trim(), description: description.trim(), priority, status, dueDate: dueDate || undefined }); };
-  return <BaseDialog open={open} onClose={onClose} title={task ? "Edit task" : "Add task to sprint"} maxWidth="sm"><Stack spacing={2.25}>
+  return <BaseDialog open={open} onClose={onClose} title={task ? "Edit task" : context === "backlog" ? "Create backlog task" : "Add task to sprint"} maxWidth="sm"><Stack spacing={2.25}>
     <TextField autoFocus required label="Task title" value={title} onChange={(event) => setTitle(event.target.value)} />
     <TextField multiline minRows={3} label="Description" value={description} onChange={(event) => setDescription(event.target.value)} />
     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
