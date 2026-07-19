@@ -8,16 +8,19 @@ import { TimelineBoard } from "@features/timeline/components/TimelineBoard";
 import { TimelineToolbar } from "@features/timeline/components/TimelineToolbar";
 import { buildTimelineItems, filterTimelineItems, getTimelineRange, startOfDay } from "@features/timeline/domain/timeline";
 import type { TimelineFilter, TimelineScale } from "@features/timeline/types";
+import { useProjectMembers } from "@features/members/hooks";
 
 export const TimelinePage = () => {
   const { projectId = "" } = useParams<{ projectId: string }>();
   const sprintsQuery = useSprints(projectId);
+  const membersQuery = useProjectMembers(projectId);
   const [scale, setScale] = useState<TimelineScale>("day");
   const [filter, setFilter] = useState<TimelineFilter>("all");
   const [query, setQuery] = useState("");
   const [scrollToken, setScrollToken] = useState(0);
+  const [assigneeId, setAssigneeId] = useState("all");
   const items = useMemo(() => buildTimelineItems(sprintsQuery.data ?? []), [sprintsQuery.data]);
-  const visibleItems = useMemo(() => filterTimelineItems(items, filter, query), [items, filter, query]);
+  const visibleItems = useMemo(() => filterTimelineItems(items, filter, query).filter((item) => assigneeId === "all" || (assigneeId === "unassigned" ? !item.assigneeId : item.assigneeId === assigneeId)), [items, filter, query, assigneeId]);
   const range = useMemo(() => getTimelineRange(items), [items]);
   const today = startOfDay(new Date());
   const overdue = items.filter((item) => item.end < today && item.status !== "done").length;
@@ -38,7 +41,7 @@ export const TimelinePage = () => {
       </Box>
 
       <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden", boxShadow: "0 10px 35px rgba(15, 23, 42, .04)" }}>
-        <TimelineToolbar scale={scale} filter={filter} query={query} onScaleChange={setScale} onFilterChange={setFilter} onQueryChange={setQuery} onToday={() => setScrollToken((value) => value + 1)} />
+        <TimelineToolbar scale={scale} filter={filter} query={query} assigneeId={assigneeId} members={membersQuery.data ?? []} onAssigneeChange={setAssigneeId} onScaleChange={setScale} onFilterChange={setFilter} onQueryChange={setQuery} onToday={() => setScrollToken((value) => value + 1)} />
         {sprintsQuery.isLoading ? <Stack spacing={1} sx={{ p: 2 }}>{Array.from({ length: 6 }, (_, index) => <Skeleton key={index} variant="rounded" height={58} />)}</Stack> : visibleItems.length ? <TimelineBoard items={visibleItems} range={range} scale={scale} scrollToken={scrollToken} /> : <EmptyView size="lg" icon={<CalendarClock />} title={items.length ? "No tasks match this view" : "Your timeline is ready for a plan"} description={items.length ? "Try clearing the search or choosing another filter." : "Add dated tasks to a sprint and they will appear here automatically."} action={!items.length ? <Button variant="contained" href={`/projects/${projectId}/sprints`} startIcon={<Plus size={17} />}>Plan your first sprint</Button> : undefined} />}
       </Card>
     </Box>

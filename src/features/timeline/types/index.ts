@@ -14,6 +14,7 @@ export interface TimelineItem {
   status: TaskStatus;
   priority: TaskPriority;
   assignee?: string;
+  assigneeId?: string;
   progress: number;
 }
 

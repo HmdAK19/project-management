@@ -37,6 +37,7 @@ export const buildTimelineItems = (sprints: Sprint[]): TimelineItem[] =>
         status: task.status,
         priority: task.priority,
         assignee: task.assigneeName,
+        assigneeId: task.assigneeId,
         progress: progressByStatus[task.status],
       };
     });
