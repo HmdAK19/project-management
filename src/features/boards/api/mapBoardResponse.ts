@@ -51,6 +51,8 @@ const mapTask = (
   projectId: task.projectId,
   assigneeId: task.assigneeId ?? undefined,
   assigneeName: task.assignee?.name,
+  sprintId: task.sprintId ?? undefined,
+  sprintName: task.sprint?.name,
   dueDate: task.dueDate ?? undefined,
   labels: parseLabels(task.labels),
   order: task.order ?? fallbackOrder,

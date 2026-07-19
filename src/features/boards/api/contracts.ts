@@ -15,6 +15,8 @@ export interface BoardApiTask {
   projectId: string;
   assigneeId?: string | null;
   assignee?: BoardApiUser | null;
+  sprintId?: string | null;
+  sprint?: { id: string; name: string; status: string } | null;
   dueDate?: string | null;
   labels?: string | string[];
   createdAt: string;

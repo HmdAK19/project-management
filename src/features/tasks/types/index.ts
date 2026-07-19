@@ -14,6 +14,8 @@ export interface Task {
   projectId: string;
   assigneeId?: UserInfo["id"];
   assigneeName?: UserInfo["name"];
+  sprintId?: string;
+  sprintName?: string;
   dueDate?: string;
   labels?: string[];
   order: number;
@@ -60,6 +62,7 @@ export interface CreateTaskRequest {
   status: TaskStatus;
   reporterId: UserInfo["id"];
   assigneeId?: UserInfo["id"];
+  sprintId?: string;
   dueDate?: string;
   labels?: string[];
 }
