@@ -197,11 +197,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     "sidebar-nav-backlog": ROUTES.PROJECT_BACKLOG(currentProjectId),
                     "sidebar-nav-timeline": ROUTES.PROJECT_TIMELINE(currentProjectId),
                     "sidebar-nav-list": ROUTES.PROJECT_ISSUES(currentProjectId),
+                    "sidebar-nav-teams": ROUTES.PROJECT_MEMBERS(currentProjectId),
                   }
                 : {};
               const itemPath = projectPathByNavId[item.id] ?? item.path;
               const isActive = itemPath
-                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog" || item.id === "sidebar-nav-timeline" || item.id === "sidebar-nav-list"
+                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog" || item.id === "sidebar-nav-timeline" || item.id === "sidebar-nav-list" || item.id === "sidebar-nav-teams"
                   ? location.pathname.startsWith(itemPath)
                   : location.pathname === itemPath
                 : false;

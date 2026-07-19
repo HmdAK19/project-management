@@ -33,6 +33,9 @@ const TimelinePage = lazyLoad<object>(() =>
 const AllIssuesPage = lazyLoad<object>(() =>
   import("@features/issues/pages/AllIssuesPage").then((module) => ({ default: module.AllIssuesPage }))
 );
+const TeamMembersPage = lazyLoad<object>(() =>
+  import("@features/members/pages/TeamMembersPage").then((module) => ({ default: module.TeamMembersPage }))
+);
 
 export const routes: AppRoute[] = [
   {
@@ -84,6 +87,11 @@ export const routes: AppRoute[] = [
         path: ":projectId/issues",
         name: "All issues",
         element: <AllIssuesPage />,
+      },
+      {
+        path: ":projectId/members",
+        name: "Team members",
+        element: <TeamMembersPage />,
       },
     ],
   },

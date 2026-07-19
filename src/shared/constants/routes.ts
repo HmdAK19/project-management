@@ -9,6 +9,7 @@ export const ROUTES = {
   PROJECT_BACKLOG: (projectId: string) => `/projects/${projectId}/backlog`,
   PROJECT_TIMELINE: (projectId: string) => `/projects/${projectId}/timeline`,
   PROJECT_ISSUES: (projectId: string) => `/projects/${projectId}/issues`,
+  PROJECT_MEMBERS: (projectId: string) => `/projects/${projectId}/members`,
   BOARD_DETAIL: (projectId: string, boardId: string) =>
     `/projects/${projectId}/boards/${boardId}`,
 };
