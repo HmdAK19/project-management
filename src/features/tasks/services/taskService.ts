@@ -53,6 +53,9 @@ const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
 });
 
 export const taskService = {
+  async bulkMoveToSprint(projectId: string, taskIds: string[], sprintId?: string): Promise<void> {
+    await axiosClient.post(taskEndpoints.bulkSprint, { projectId, taskIds, sprintId: sprintId || null });
+  },
   async getBacklogTasks(projectId: string): Promise<SprintTask[]> {
     const response = await axiosClient.get<SprintTaskApiResponse[]>(taskEndpoints.root, {
       params: { projectId, sprintId: "backlog" },

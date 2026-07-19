@@ -27,6 +27,10 @@ export const useMoveTaskToSprint = (projectId: string) => {
   const { showToast } = useToast(); const invalidate = useInvalidation(projectId);
   return useMutation({ mutationFn: ({ taskId, sprintId }: { taskId: string; sprintId?: string }) => taskService.moveTaskToSprint(taskId, sprintId), onSuccess: async () => { await invalidate(); showToast("Task moved", "success"); }, onError: (error) => showToast(message(error, "Failed to move task"), "error") });
 };
+export const useBulkMoveTasksToSprint = (projectId: string) => {
+  const { showToast } = useToast(); const invalidate = useInvalidation(projectId);
+  return useMutation({ mutationFn: ({ taskIds, sprintId }: { taskIds: string[]; sprintId?: string }) => taskService.bulkMoveToSprint(projectId, taskIds, sprintId), onSuccess: async () => { await invalidate(); showToast("Selected tasks were planned", "success"); }, onError: (error) => showToast(message(error, "Failed to plan selected tasks"), "error") });
+};
 export const useDeleteSprintTask = (projectId: string) => {
   const { showToast } = useToast(); const invalidate = useInvalidation(projectId);
   return useMutation({ mutationFn: taskService.deleteSprintTask, onSuccess: async () => { await invalidate(); showToast("Task deleted", "success"); }, onError: (error) => showToast(message(error, "Failed to delete task"), "error") });
