@@ -16,7 +16,8 @@ export const TaskCardMeta = ({
   showLabels = true,
   showAssignee = true,
   showDueDate = true,
-}: TaskCardMetaProps) => {
+  onAssigneeClick,
+}: TaskCardMetaProps & { onAssigneeClick?: (event: React.MouseEvent<HTMLElement>) => void }) => {
   const formatDate = (
     dateString: string,
   ): { text: string; color: ChipProps["color"] } => {
@@ -106,7 +107,7 @@ export const TaskCardMeta = ({
       {/* Assignee */}
       {showAssignee && (
         <Tooltip title={task.assigneeName || "Unassigned"}>
-          <Box>
+          <Box onClick={(event) => { if (onAssigneeClick) { event.stopPropagation(); onAssigneeClick(event); } }} sx={{ cursor: onAssigneeClick ? "pointer" : "default" }}>
             <AssigneeAvatar name={task.assigneeName} size={24} />
           </Box>
         </Tooltip>

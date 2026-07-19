@@ -6,11 +6,17 @@ import {
   IconButton,
   useTheme,
   alpha,
+  Avatar,
+  ListItemButton,
+  Popover,
 } from "@mui/material";
 import { Draggable } from "@hello-pangea/dnd";
 import { Pencil, Trash2 } from "lucide-react";
 import type { Task } from "@features/tasks/types";
 import { TaskCardMeta } from "./ui";
+import { useProjectMembers } from "@features/members/hooks";
+import { useAssignTask } from "@features/tasks/hooks";
+import { useState } from "react";
 
 interface TaskCardProps {
   task: Task;
@@ -22,6 +28,10 @@ interface TaskCardProps {
 
 export const TaskCard = ({ task, index, onEdit, onDelete, dragDisabled = false }: TaskCardProps) => {
   const theme = useTheme();
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const members = useProjectMembers(task.projectId);
+  const assign = useAssignTask(task.projectId, task.boardId);
+  const chooseAssignee = (assigneeId: string | null) => { assign.mutate({ columnId: task.columnId, taskId: task.id, assigneeId }); setAnchor(null); };
 
   return (
     <Draggable draggableId={task.id} index={index} isDragDisabled={dragDisabled}>
@@ -90,7 +100,8 @@ export const TaskCard = ({ task, index, onEdit, onDelete, dragDisabled = false }
               )}
 
               {/* Meta Information */}
-              <TaskCardMeta task={task} />
+              <TaskCardMeta task={task} onAssigneeClick={(event) => setAnchor(event.currentTarget)} />
+              <Popover open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: "bottom", horizontal: "right" }} onClick={(event) => event.stopPropagation()}><Box sx={{ width: 240, py: .75 }}><Typography variant="caption" fontWeight={800} color="text.secondary" sx={{ px: 1.5, py: .5, display: "block" }}>ASSIGN TO</Typography><ListItemButton selected={!task.assigneeId} onClick={() => chooseAssignee(null)}><Avatar sx={{ width: 28, height: 28, mr: 1.25, fontSize: 11 }}>—</Avatar><Typography variant="body2">Unassigned</Typography></ListItemButton>{(members.data ?? []).map((member) => <ListItemButton key={member.id} selected={task.assigneeId === member.userId} onClick={() => chooseAssignee(member.userId)}><Avatar sx={{ width: 28, height: 28, mr: 1.25, fontSize: 10, bgcolor: member.user.color }}>{member.user.avatar}</Avatar><Box><Typography variant="body2">{member.user.name}</Typography><Typography variant="caption" color="text.secondary">{Math.max(0, member.workload - member.completed)} open tasks</Typography></Box></ListItemButton>)}</Box></Popover>
 
               {/* Action Buttons - visible on hover */}
               <Box
