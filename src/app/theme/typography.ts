@@ -3,8 +3,8 @@ import { pxToRem, responsiveFontSizes } from "./utils";
 
 type TypographyValue = CSSObject | string | number;
 
-export const FONT_PRIMARY = "Graphik, Poppins, sans-serif";
-export const FONT_SECONDARY = "Poppins, Graphik, sans-serif";
+export const FONT_PRIMARY = "Inter, system-ui, -apple-system, Graphik, Poppins, sans-serif";
+export const FONT_SECONDARY = "Inter, system-ui, -apple-system, Poppins, Graphik, sans-serif";
 export const FONT_RTL = "Vazirmatn, Poppins, Graphik, sans-serif";
 
 export const typography = (fontFamily: string | null) => {

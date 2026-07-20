@@ -8,8 +8,12 @@ export const Card = (theme: Theme) => {
         root: {
           borderRadius: 15,
           padding: theme.spacing(1.5),
-          boxShadow: theme.shadows[3],
+          backgroundImage: "none",
+          border: `1px solid ${theme.palette.divider}`,
+          boxShadow: theme.shadows[1],
+          transition: "box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms ease",
           zIndex: 0, // Fix Safari overflow: hidden with border radius
+          "&:hover": { boxShadow: theme.shadows[2] },
         },
       },
     },

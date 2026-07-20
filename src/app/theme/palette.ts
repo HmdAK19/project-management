@@ -1,94 +1,83 @@
 import { alpha } from "@mui/material/styles";
 import type { ColorMode } from "./types";
 
-const createGradient = (color1: string, color2: string) => {
-  return `linear-gradient(to bottom, ${color1}, ${color2})`;
-};
-const createHorizontalGradient = (
-  color1: string,
-  color2: string,
-  color3: string
-) => {
-  return `linear-gradient(to left, ${color1}, ${color2}, ${color3})`;
-};
-
-// SETUP COLORS
-const PRIMARY = {
-  lighter: "#3a98ef",
-  light: "#246CF9",
-  main: "#1E68F6",
-  dark: "#0047D0",
-  darker: "#0f63b1",
-};
-const SECONDARY = {
-  lighter: "#F27F16",
-  light: "#F27F16",
-  main: "#F27F16",
-  dark: "#F27F16",
-  darker: "#F27F16",
-};
-const INFO = {
-  lighter: "#D0F2FF",
-  light: "#74CAFF",
-  main: "#1890FF",
-  dark: "#0C53B7",
-  darker: "#04297A",
-};
-const SUCCESS = {
-  lighter: "#E9FCD4",
-  light: "#AAF27F",
-  main: "#11CABE",
-  dark: "#2EBC96",
-  darker: "#08660D",
-};
-const WARNING = {
-  lighter: "#FFF7CD",
-  light: "#FFE16A",
-  main: "#FFC107",
-  dark: "#B78103",
-  darker: "#7A4F01",
-};
-const ERROR = {
-  lighter: "#FFE7D9",
-  light: "#FFA48D",
-  main: "#FF4842",
-  dark: "#B72136",
-  darker: "#7A0C2E",
-};
+const createGradient = (color1: string, color2: string) =>
+  `linear-gradient(to bottom, ${color1}, ${color2})`;
+const createHorizontalGradient = (color1: string, color2: string, color3: string) =>
+  `linear-gradient(to left, ${color1}, ${color2}, ${color3})`;
 
 const GREY = {
   0: "#FFFFFF",
-  100: "#E5E6ED",
-  200: "#E5E6ED",
-  300: "#A5ADCF",
-  400: "#5D6588",
-  500: "#5D6588",
-  600: "#34384C",
-  700: "#34384C",
-  800: "#1E1F25",
-  900: "#1E1F25",
-  500_8: alpha("#919EAB", 0.08),
-  500_12: alpha("#919EAB", 0.12),
-  500_16: alpha("#919EAB", 0.16),
-  500_24: alpha("#919EAB", 0.24),
-  500_32: alpha("#919EAB", 0.32),
-  500_48: alpha("#919EAB", 0.48),
-  500_56: alpha("#919EAB", 0.56),
-  500_80: alpha("#919EAB", 0.8),
+  50: "#F4F5F7",
+  100: "#EBECF0",
+  200: "#DFE1E6",
+  300: "#C1C7D0",
+  400: "#97A0AF",
+  500: "#7A869A",
+  600: "#6B778C",
+  700: "#5E6C84",
+  800: "#42526E",
+  900: "#172B4D",
+  500_8: alpha("#7A869A", 0.08),
+  500_12: alpha("#7A869A", 0.12),
+  500_16: alpha("#7A869A", 0.16),
+  500_24: alpha("#7A869A", 0.24),
+  500_32: alpha("#7A869A", 0.32),
+  500_48: alpha("#7A869A", 0.48),
+  500_56: alpha("#7A869A", 0.56),
+  500_80: alpha("#7A869A", 0.8),
 };
 
-const GRADIENTS = {
-  primary: createGradient(PRIMARY.light, PRIMARY.main),
-  info: createGradient(INFO.light, INFO.main),
-  success: createGradient(SUCCESS.light, SUCCESS.main),
-  warning: createGradient(WARNING.light, WARNING.main),
-  error: createGradient(ERROR.light, ERROR.main),
-  primaryButton: createHorizontalGradient(
-    PRIMARY.light,
-    PRIMARY.main,
-    PRIMARY.dark
-  ),
-};
+const brandTokens = (mode: ColorMode) => ({
+  primary: {
+    lighter: mode === "light" ? "#DEEBFF" : "#1D3B6B",
+    light: mode === "light" ? "#DEEBFF" : "#1D3B6B",
+    main: mode === "light" ? "#0052CC" : "#388BFF",
+    dark: mode === "light" ? "#0747A6" : "#0052CC",
+    darker: mode === "light" ? "#0747A6" : "#0052CC",
+    contrastText: "#FFFFFF",
+  },
+  secondary: {
+    lighter: mode === "light" ? "#EAE6FF" : "#2A1F4D",
+    light: mode === "light" ? "#EAE6FF" : "#2A1F4D",
+    main: mode === "light" ? "#6554C0" : "#8777D9",
+    dark: mode === "light" ? "#5243AA" : "#9F8FEF",
+    darker: mode === "light" ? "#5243AA" : "#9F8FEF",
+    contrastText: mode === "light" ? "#FFFFFF" : "#080A0E",
+  },
+  success: {
+    lighter: mode === "light" ? "#E3FCEF" : "#103F29",
+    light: mode === "light" ? "#E3FCEF" : "#103F29",
+    main: mode === "light" ? "#36B37E" : "#4ECD8F",
+    dark: mode === "light" ? "#006644" : "#299764",
+    darker: mode === "light" ? "#006644" : "#299764",
+    contrastText: mode === "light" ? "#006644" : "#FFFFFF",
+  },
+  warning: {
+    lighter: mode === "light" ? "#FFFAE6" : "#3F3100",
+    light: mode === "light" ? "#FFFAE6" : "#3F3100",
+    main: mode === "light" ? "#FFAB00" : "#FFC400",
+    dark: mode === "light" ? "#FF8B00" : "#FF9900",
+    darker: mode === "light" ? "#FF8B00" : "#FF9900",
+    contrastText: "#172B4D",
+  },
+  error: {
+    lighter: mode === "light" ? "#FFEBE6" : "#41160C",
+    light: mode === "light" ? "#FFEBE6" : "#41160C",
+    main: mode === "light" ? "#FF5630" : "#FF7452",
+    dark: mode === "light" ? "#BF2600" : "#DE350B",
+    darker: mode === "light" ? "#BF2600" : "#DE350B",
+    contrastText: "#FFFFFF",
+  },
+  info: {
+    lighter: mode === "light" ? "#E6FCFF" : "#0C343D",
+    light: mode === "light" ? "#E6FCFF" : "#0C343D",
+    main: mode === "light" ? "#00B8D9" : "#00E5FF",
+    dark: mode === "light" ? "#008DA6" : "#00B8D9",
+    darker: mode === "light" ? "#008DA6" : "#00B8D9",
+    contrastText: "#FFFFFF",
+  },
+});
 
 const CHART_COLORS = {
   violet: ["#826AF9", "#9E86FF", "#D0AEFF", "#F7D2FF"],
@@ -98,45 +87,66 @@ const CHART_COLORS = {
   red: ["#FF6C40", "#FF8F6D", "#FFBD98", "#FFF2D4"],
 };
 
-const COMMON = {
-  common: { black: "#000", white: "#fff" },
-  primary: { ...PRIMARY, contrastText: "#fff" },
-  secondary: { ...SECONDARY, contrastText: "#fff" },
-  info: { ...INFO, contrastText: "#fff" },
-  success: { ...SUCCESS, contrastText: GREY[800] },
-  warning: { ...WARNING, contrastText: GREY[800] },
-  error: { ...ERROR, contrastText: "#fff" },
-  grey: GREY,
-  gradients: GRADIENTS,
-  chart: CHART_COLORS,
-  divider: GREY[500_24],
-  action: {
-    hover: GREY[500_8],
-    selected: PRIMARY.lighter,
-    disabled: GREY[500_80],
-    disabledBackground: GREY[500_24],
-    focus: GREY[500_24],
-    hoverOpacity: 0.08,
-    disabledOpacity: 0.48,
-  },
-  purple: { dark: "#4b32c7", darker: "#4b32c7", lighter: "#d5ccff" },
-  positive: { main: "#11CABE" },
-  negative: { main: "#FA2256" },
+const buildPalette = (mode: ColorMode) => {
+  const isDark = mode === "dark";
+  const brand = brandTokens(mode);
+  return {
+    mode,
+    common: { black: "#000000", white: "#FFFFFF" },
+    ...brand,
+    grey: GREY,
+    gradients: {
+      primary: createGradient(brand.primary.light, brand.primary.main),
+      info: createGradient(brand.info.light, brand.info.main),
+      success: createGradient(brand.success.light, brand.success.main),
+      warning: createGradient(brand.warning.light, brand.warning.main),
+      error: createGradient(brand.error.light, brand.error.main),
+      primaryButton: createHorizontalGradient(brand.primary.light, brand.primary.main, brand.primary.dark),
+    },
+    chart: CHART_COLORS,
+    purple: { dark: "#5243AA", darker: "#403294", lighter: "#EAE6FF" },
+    positive: { main: brand.success.main },
+    negative: { main: brand.error.main },
+    background: {
+      default: isDark ? "#080A0E" : "#F4F5F7",
+      paper: isDark ? "#141A23" : "#FFFFFF",
+      content: isDark ? "#0B0D10" : "#F4F5F7",
+      sidebar: isDark ? "#0D131F" : "#F4F5F7",
+      neutral: isDark ? GREY[500_16] : GREY[200],
+      subtle: isDark ? "rgba(0,0,0,0.20)" : GREY[50],
+      overlay: "rgba(0,0,0,0.40)",
+      raised: isDark ? "#1B2330" : "#F1F3F7",
+      inset: isDark ? "#0E131A" : "#EDEFF3",
+      glass: isDark ? "rgba(8,13,26,0.60)" : "rgba(255,255,255,0.50)",
+      glassLight: isDark ? "rgba(16,22,31,0.55)" : "rgba(255,255,255,0.60)",
+      glassMedium: isDark ? "rgba(11,17,28,0.65)" : "rgba(255,255,255,0.70)",
+      glassHeavy: isDark ? "rgba(20,26,35,0.78)" : "rgba(255,255,255,0.82)",
+      input: isDark ? "rgba(18,22,32,0.85)" : "#F8FAFC",
+      inputFocused: isDark ? "#121620" : "#FFFFFF",
+      gradient: isDark
+        ? "linear-gradient(135deg, #1E3A8A, #0A1224, #040810)"
+        : "linear-gradient(135deg, #1D4ED8, #1E40AF, #0F172A)",
+    },
+    text: {
+      primary: isDark ? "#DFE1E6" : "#172B4D",
+      secondary: isDark ? "#8A99AD" : "#5E6C84",
+      disabled: isDark ? "#5E6C84" : "#A5B1C2",
+    },
+    divider: isDark ? "#222B38" : "#EBECF0",
+    action: {
+      active: brand.primary.main,
+      hover: isDark ? "rgba(255,255,255,0.08)" : "rgba(9,30,66,0.08)",
+      selected: isDark ? "rgba(255,255,255,0.16)" : "rgba(9,30,66,0.16)",
+      disabled: GREY[500_80],
+      disabledBackground: GREY[500_24],
+      focus: GREY[500_24],
+      hoverOpacity: 0.08,
+      disabledOpacity: 0.48,
+    },
+  };
 };
 
 export const palette = {
-  light: {
-    ...COMMON,
-    mode: "light" as ColorMode,
-    text: { primary: GREY[800], secondary: GREY[600], disabled: GREY[500] },
-    background: { paper: "#fff", default: "#fff", neutral: GREY[200] },
-    action: { active: GREY[600], ...COMMON.action },
-  },
-  dark: {
-    ...COMMON,
-    mode: "dark" as ColorMode,
-    text: { primary: "#fff", secondary: GREY[500], disabled: GREY[600] },
-    background: { paper: GREY[800], default: "#141518", neutral: GREY[500_16] },
-    action: { active: GREY[300], ...COMMON.action },
-  },
+  light: buildPalette("light"),
+  dark: buildPalette("dark"),
 };

@@ -26,7 +26,7 @@ export const MuiThemeProvider = ({ children, direction }: Props) => {
       palette: mode === "light" ? palette.light : palette.dark,
       typography: typography(direction === "rtl" ? FONT_RTL : null),
       breakpoints,
-      shape: { borderRadius: 8 },
+      shape: { borderRadius: 12 },
       direction: direction,
       shadows: mode === "light" ? shadows.light : shadows.dark,
       customShadows:

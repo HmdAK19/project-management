@@ -31,3 +31,22 @@ export type TypographyVariant =
   | "button"
   | "overline"
   | "inherit";
+
+declare module "@mui/material/styles" {
+  interface TypeBackground {
+    content: string;
+    sidebar: string;
+    neutral: string;
+    subtle: string;
+    overlay: string;
+    raised: string;
+    inset: string;
+    glass: string;
+    glassLight: string;
+    glassMedium: string;
+    glassHeavy: string;
+    input: string;
+    inputFocused: string;
+    gradient: string;
+  }
+}
