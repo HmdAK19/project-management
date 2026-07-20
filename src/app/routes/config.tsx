@@ -45,6 +45,9 @@ const DocumentsPage = lazyLoad<object>(() =>
 const DashboardPage = lazyLoad<object>(() =>
   import("@features/dashboard/pages/DashboardPage").then((module) => ({ default: module.DashboardPage }))
 );
+const AnalyticsPage = lazyLoad<object>(() =>
+  import("@features/analytics/pages/AnalyticsPage").then((module) => ({ default: module.AnalyticsPage }))
+);
 
 export const routes: AppRoute[] = [
   {
@@ -66,6 +69,11 @@ export const routes: AppRoute[] = [
         path: ":projectId/dashboard",
         name: "Project dashboard",
         element: <DashboardPage />,
+      },
+      {
+        path: ":projectId/analytics",
+        name: "Project analytics",
+        element: <AnalyticsPage />,
       },
       {
         path: "",
