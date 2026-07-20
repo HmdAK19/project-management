@@ -9,7 +9,7 @@ const label = (value: string) => value === "all" ? "All" : value.replaceAll("_",
 
 export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
   const update = <Key extends keyof IssueFilters>(key: Key, value: IssueFilters[Key]) => onChange({ ...filters, [key]: value });
-  return <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", p: 1.5, borderBottom: 1, borderColor: "divider" }}>
+  return <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", p: 1.5, borderBottom: 1, borderColor: "divider", "& .MuiFormControl-root": { flex: { xs: "1 1 calc(50% - 8px)", sm: "0 1 auto" } } }}>
     <TextField size="small" value={filters.query} onChange={(event) => update("query", event.target.value)} placeholder="Search title, key, assignee or label" sx={{ minWidth: { xs: "100%", md: 320 }, flex: { md: 1 } }} slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search size={17} /></InputAdornment> } }} />
     <FormControl size="small"><Select value={filters.status} onChange={(event) => update("status", event.target.value as TaskStatus | "all")} sx={{ minWidth: 125 }}>{(["all", "backlog", "todo", "in_progress", "review", "done"] as const).map((value) => <MenuItem key={value} value={value}>{label(value)} status</MenuItem>)}</Select></FormControl>
     <FormControl size="small"><Select value={filters.priority} onChange={(event) => update("priority", event.target.value as TaskPriority | "all")} sx={{ minWidth: 120 }}>{(["all", "urgent", "high", "medium", "low"] as const).map((value) => <MenuItem key={value} value={value}>{label(value)} priority</MenuItem>)}</Select></FormControl>
