@@ -158,8 +158,8 @@ export const taskService = {
     taskId: string,
     assigneeId: string | null,
   ): Promise<Task> {
-    const response = await axiosClient.post<Task>(
-      taskEndpoints.assign(taskId),
+    const response = await axiosClient.put<Task>(
+      taskEndpoints.byId(taskId),
       { assigneeId },
     );
     return response.data;
