@@ -39,6 +39,9 @@ const TeamMembersPage = lazyLoad<object>(() =>
 const ActivityLogsPage = lazyLoad<object>(() =>
   import("@features/activity/pages/ActivityLogsPage").then((module) => ({ default: module.ActivityLogsPage }))
 );
+const DocumentsPage = lazyLoad<object>(() =>
+  import("@features/documents/pages/DocumentsPage").then((module) => ({ default: module.DocumentsPage }))
+);
 
 export const routes: AppRoute[] = [
   {
@@ -100,6 +103,11 @@ export const routes: AppRoute[] = [
         path: ":projectId/activity",
         name: "Activity logs",
         element: <ActivityLogsPage />,
+      },
+      {
+        path: ":projectId/documents",
+        name: "Wiki, specs and documents",
+        element: <DocumentsPage />,
       },
     ],
   },

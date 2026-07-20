@@ -199,11 +199,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     "sidebar-nav-list": ROUTES.PROJECT_ISSUES(currentProjectId),
                     "sidebar-nav-teams": ROUTES.PROJECT_MEMBERS(currentProjectId),
                     "sidebar-nav-activity": ROUTES.PROJECT_ACTIVITY(currentProjectId),
+                    "sidebar-nav-wiki": ROUTES.PROJECT_DOCUMENTS(currentProjectId),
                   }
                 : {};
               const itemPath = projectPathByNavId[item.id] ?? item.path;
               const isActive = itemPath
-                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog" || item.id === "sidebar-nav-timeline" || item.id === "sidebar-nav-list" || item.id === "sidebar-nav-teams" || item.id === "sidebar-nav-activity"
+                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog" || item.id === "sidebar-nav-timeline" || item.id === "sidebar-nav-list" || item.id === "sidebar-nav-teams" || item.id === "sidebar-nav-activity" || item.id === "sidebar-nav-wiki"
                   ? location.pathname.startsWith(itemPath)
                   : location.pathname === itemPath
                 : false;
