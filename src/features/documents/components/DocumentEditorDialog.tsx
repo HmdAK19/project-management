@@ -1,0 +1,35 @@
+import { useEffect, useState } from "react";
+import { Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, MenuItem, Select, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
+import { FilePenLine, Save } from "lucide-react";
+import { DocumentContent } from "./DocumentContent";
+import { DOCUMENT_TYPES, type DocumentInput, type DocumentStatus, type DocumentType, type ProjectDocument } from "@features/documents/types";
+import { documentTypeLabels } from "./documentPresentation";
+
+const templates: Partial<Record<DocumentType, string>> = {
+  SPEC: "## Problem\n\nDescribe the problem and its impact.\n\n## Scope\n\n- In scope\n- Out of scope\n\n## Acceptance criteria\n\n- [ ] Expected outcome",
+  MEETING_NOTE: "## Participants\n\n## Agenda\n\n## Notes\n\n## Action items\n\n- [ ] Owner — action",
+  DECISION: "## Context\n\n## Decision\n\n## Consequences\n\n## Alternatives considered",
+};
+
+interface Props { open: boolean; projectId: string; document?: ProjectDocument | null; busy?: boolean; onClose: () => void; onSubmit: (input: DocumentInput) => void }
+
+export const DocumentEditorDialog = ({ open, projectId, document, busy, onClose, onSubmit }: Props) => {
+  const [title, setTitle] = useState(""); const [content, setContent] = useState("");
+  const [type, setType] = useState<DocumentType>("WIKI"); const [status, setStatus] = useState<DocumentStatus>("PUBLISHED"); const [tab, setTab] = useState(0);
+  useEffect(() => { if (!open) return; setTitle(document?.title ?? ""); setContent(document?.content ?? ""); setType(document?.type ?? "WIKI"); setStatus(document?.status ?? "PUBLISHED"); setTab(0); }, [document, open]);
+  const changeType = (next: DocumentType) => { setType(next); if (!document && !content.trim() && templates[next]) setContent(templates[next] ?? ""); };
+  const valid = title.trim().length >= 3;
+  return <Dialog open={open} onClose={busy ? undefined : onClose} fullWidth maxWidth="md" PaperProps={{ sx: { borderRadius: 3, minHeight: { md: 650 } } }}>
+    <DialogTitle><Stack direction="row" spacing={1.25} alignItems="center"><FilePenLine size={22} /><Box><Typography fontWeight={850}>{document ? "Edit document" : "Create a document"}</Typography><Typography variant="caption" color="text.secondary">Keep the knowledge close to the work.</Typography></Box></Stack></DialogTitle>
+    <DialogContent dividers sx={{ p: 0 }}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ p: 2 }}>
+        <TextField autoFocus fullWidth label="Title" value={title} onChange={(e) => setTitle(e.target.value)} error={Boolean(title && !valid)} helperText={title && !valid ? "Use at least 3 characters" : "A clear, searchable name"} />
+        <FormControl sx={{ minWidth: 180 }}><InputLabel>Type</InputLabel><Select label="Type" value={type} onChange={(e) => changeType(e.target.value as DocumentType)}>{DOCUMENT_TYPES.map((item) => <MenuItem key={item} value={item}>{documentTypeLabels[item]}</MenuItem>)}</Select></FormControl>
+        <FormControl sx={{ minWidth: 140 }}><InputLabel>Status</InputLabel><Select label="Status" value={status} onChange={(e) => setStatus(e.target.value as DocumentStatus)}><MenuItem value="DRAFT">Draft</MenuItem><MenuItem value="PUBLISHED">Published</MenuItem></Select></FormControl>
+      </Stack>
+      <Tabs value={tab} onChange={(_, value: number) => setTab(value)} sx={{ px: 2, borderBottom: 1, borderColor: "divider" }}><Tab label="Write" /><Tab label="Preview" /></Tabs>
+      {tab === 0 ? <Box sx={{ p: 2 }}><TextField fullWidth multiline minRows={15} maxRows={22} placeholder="Start writing… Markdown is supported." value={content} onChange={(e) => setContent(e.target.value)} inputProps={{ style: { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", lineHeight: 1.7 } }} /><Stack direction="row" justifyContent="space-between" mt={1}><Typography variant="caption" color="text.secondary"># Heading · **bold** · `code` · - list · &gt; quote</Typography><Typography variant="caption" color="text.secondary">{content.length.toLocaleString()} characters</Typography></Stack></Box> : <Box sx={{ p: 3, minHeight: 390 }}><Stack direction="row" spacing={1} mb={2}><Chip size="small" label={documentTypeLabels[type]} /><Chip size="small" variant="outlined" label={status === "DRAFT" ? "Draft" : "Published"} /></Stack><Typography variant="h4" fontWeight={900} mb={2}>{title || "Untitled document"}</Typography><DocumentContent content={content} /></Box>}
+    </DialogContent>
+    <DialogActions sx={{ p: 2 }}><Button onClick={onClose} disabled={busy}>Cancel</Button><Button variant="contained" startIcon={<Save size={17} />} disabled={!valid || busy} loading={busy} onClick={() => onSubmit({ projectId, title: title.trim(), content, type, status })}>{document ? "Save changes" : "Create document"}</Button></DialogActions>
+  </Dialog>;
+};
