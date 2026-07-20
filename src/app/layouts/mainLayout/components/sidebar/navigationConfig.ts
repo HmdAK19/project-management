@@ -31,14 +31,6 @@ export interface NavItemConfig {
 // instead of copy-pasting a whole <SidebarLink> block.
 export const NAV_ITEMS: NavItemConfig[] = [
   {
-    id: "sidebar-nav-projects",
-    view: "dashboard",
-    translationKey: "projects",
-    Icon: BriefcaseBusiness,
-    section: "planning",
-    path: "/projects",
-  },
-  {
     id: "sidebar-nav-dashboard",
     view: "dashboard",
     translationKey: "dashboard",
@@ -85,6 +77,14 @@ export const NAV_ITEMS: NavItemConfig[] = [
     Icon: FileText,
     section: "planning",
     path: "",
+  },
+  {
+    id: "sidebar-nav-projects",
+    view: "dashboard",
+    translationKey: "projects",
+    Icon: BriefcaseBusiness,
+    section: "planning",
+    path: "/projects/all",
   },
   {
     id: "sidebar-nav-analytics",
