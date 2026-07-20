@@ -1,0 +1,21 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { documentKeys } from "@features/documents/api/queryKeys";
+import { documentService } from "@features/documents/services";
+import type { DocumentInput } from "@features/documents/types";
+import { useToast } from "@shared/hooks/useToast";
+
+export const useDocuments = (projectId: string) => useQuery({
+  queryKey: documentKeys.project(projectId),
+  queryFn: () => documentService.list(projectId),
+  enabled: Boolean(projectId),
+});
+
+export const useDocumentMutations = (projectId: string) => {
+  const client = useQueryClient();
+  const { showToast } = useToast();
+  const refresh = () => client.invalidateQueries({ queryKey: documentKeys.project(projectId) });
+  const create = useMutation({ mutationFn: (input: DocumentInput) => documentService.create(input), onSuccess: async () => { await refresh(); showToast("Document created", "success"); } });
+  const update = useMutation({ mutationFn: ({ id, input }: { id: string; input: DocumentInput }) => documentService.update(id, input), onSuccess: async () => { await refresh(); showToast("Changes saved", "success"); } });
+  const remove = useMutation({ mutationFn: documentService.remove, onSuccess: async () => { await refresh(); showToast("Document deleted", "success"); } });
+  return { create, update, remove };
+};
