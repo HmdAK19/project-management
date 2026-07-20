@@ -11,6 +11,7 @@ import {
   BoardDialog,
   BoardToolbar,
   BoardSprintFilterBar,
+  BoardWorkspaceSkeleton,
 } from "@features/boards/components";
 import { TaskDialog } from "@features/tasks/components";
 import { ColumnDialog } from "@features/columns/components";
@@ -230,18 +231,7 @@ export const BoardWorkspacePage = () => {
   };
 
   if (boardsQuery.isLoading || (selectedBoardId && isLoading)) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          height: "100%",
-        }}
-      >
-        <Typography>Loading board...</Typography>
-      </Box>
-    );
+    return <BoardWorkspaceSkeleton />;
   }
 
   if (!selectedBoardId) {
