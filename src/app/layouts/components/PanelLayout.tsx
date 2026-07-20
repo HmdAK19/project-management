@@ -22,8 +22,8 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
   <Box
     dir={isRtl ? "rtl" : "ltr"}
     sx={{
-      height: "100vh",
-      width: "100vw",
+      height: "var(--full-height)",
+      width: "100%",
       display: "flex",
       overflow: "hidden",
       transition: "background-color 200ms, color 200ms",
@@ -52,7 +52,9 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
         component="main"
         sx={{
           flex: 1,
+          minWidth: 0,
           overflowY: "auto",
+          overflowX: "hidden",
           display: "flex",
           flexDirection: "column",
           transition: "all 300ms",
@@ -65,7 +67,7 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
         </Box>
         <Box
           sx={{
-            p: { xs: 1.5, sm: 2, md: 3 },
+            p: { xs: 1, sm: 2, md: 3 },
             flex: 1,
             minHeight: 0,
             display: "flex",

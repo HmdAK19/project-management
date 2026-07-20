@@ -23,6 +23,28 @@ export const CssBaseline = () => {
         body: {
           width: "100%",
           height: "100%",
+          minWidth: 0,
+          overflowX: "hidden",
+          overscrollBehavior: "none",
+        },
+        "#root": {
+          width: "100%",
+          height: "100%",
+          minWidth: 0,
+        },
+        "img, svg, video, canvas": {
+          maxWidth: "100%",
+        },
+        "button, input, textarea, select": {
+          font: "inherit",
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, *::before, *::after": {
+            scrollBehavior: "auto !important",
+            animationDuration: "0.01ms !important",
+            animationIterationCount: "1 !important",
+            transitionDuration: "0.01ms !important",
+          },
         },
       },
     },
