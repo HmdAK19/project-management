@@ -19,10 +19,11 @@ export const BurndownPreview: React.FC = () => (
         inset: 0,
         borderRadius: 3,
         border: "1px solid",
-        borderColor: "rgba(255,255,255,0.1)",
+        borderColor: "rgba(255,255,255,0.16)",
         p: 2.5,
-        bgcolor: "background.glass",
-        backdropFilter: "blur(4px)",
+        background: "linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045))",
+        backdropFilter: "blur(10px)",
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,.08), 0 20px 45px rgba(2,6,23,.2)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -71,14 +72,14 @@ export const BurndownPreview: React.FC = () => (
         <path
           d="M 0 5 L 14 6 L 28 12 L 42 16 L 56 12 L 70 19 L 84 26 L 100 29"
           fill="none"
-          stroke="#ef4444"
+          stroke="#22d3ee"
           strokeWidth="1.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M 56 12 L 100 24 M 56 12 L 100 34"
-          stroke="#eab308"
+          stroke="#a78bfa"
           strokeWidth="0.3"
           strokeDasharray="1 1"
           opacity="0.6"

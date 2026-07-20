@@ -10,17 +10,18 @@ export const ShowcasePanel: React.FC = () => (
       display: { xs: "none", lg: "flex" },
       flexDirection: "column",
       justifyContent: "space-between",
-      p: 4.5,
+      p: 5,
       position: "relative",
       overflow: "hidden",
-      background: "background.gradient",
+      minHeight: "100%",
+      background: "linear-gradient(145deg, #172554 0%, #1E3A8A 38%, #312E81 72%, #4C1D95 100%)",
     }}
   >
     <Box
       sx={{
         position: "absolute",
         inset: 0,
-        opacity: 0.04,
+        opacity: 0.075,
         backgroundImage: "radial-gradient(#fff 1.2px, transparent 1px)",
         backgroundSize: "16px 16px",
         pointerEvents: "none",
@@ -31,8 +32,8 @@ export const ShowcasePanel: React.FC = () => (
       <Box
         sx={{
           alignSelf: "flex-start",
-          bgcolor: "rgba(59, 130, 246, 0.15)",
-          border: "1px solid rgba(147, 197, 253, 0.2)",
+          bgcolor: "rgba(255,255,255,.09)",
+          border: "1px solid rgba(255,255,255,.16)",
           px: 2,
           py: 0.5,
           borderRadius: "10px",
@@ -45,7 +46,8 @@ export const ShowcasePanel: React.FC = () => (
             sx={{
               fontWeight: 900,
               textTransform: "uppercase",
-              letterSpacing: "0.05em",
+              letterSpacing: "0.08em",
+              color: "rgba(255,255,255,.88)",
             }}
           >
             Jira IntelliBoard 2.5
@@ -53,18 +55,18 @@ export const ShowcasePanel: React.FC = () => (
         </Stack>
       </Box>
 
-      <Typography variant="h5" sx={{ fontWeight: 900, mb: 1, lineHeight: 1.3 }}>
-        Interactive Sprint and Process Optimization Engine
+      <Typography variant="h4" sx={{ fontWeight: 900, mb: 1, lineHeight: 1.25, color: "white", letterSpacing: "-.02em" }}>
+        Plan with clarity. Deliver with confidence.
       </Typography>
       <Typography
         variant="caption"
         sx={{
           lineHeight: 1.5,
-          fontWeight: 700,
+          fontWeight: 500,
+          color: "rgba(255,255,255,.68)",
         }}
       >
-        Empowered with Monte Carlo simulated burndowns, interactive Kanban, and
-        detailed WIP bottleneck charts.
+        One focused workspace for sprint planning, visual collaboration and actionable delivery insights.
       </Typography>
     </Stack>
 

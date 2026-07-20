@@ -28,30 +28,20 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
 
   return (
     <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          bgcolor: "action.hover",
-          border: 1,
-          borderColor: "divider",
-          borderRadius: 10,
-          mb: 1,
-        }}
-      >
-        <Typography variant="h5" fontWeight="bold" textAlign="center">
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="overline" color="primary.main" sx={{ fontWeight: 900, letterSpacing: ".14em" }}>CREATE WORKSPACE</Typography>
+        <Typography variant="h5" fontWeight={900} sx={{ mt: .5 }}>
           {t("form.signUpTitle")}
         </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>Set up your account and bring planning, delivery and insights together.</Typography>
       </Box>
-      <Stack spacing={2}>
+      <Stack spacing={2.1}>
         <IconTextField
           {...register("name")}
           error={!!errors.name}
           helperText={errors.name?.message}
           placeholder={t("form.name")}
           label={t("form.name")}
-          variant="standard"
           icon={<UserIcon />}
         />
         <IconTextField
@@ -60,7 +50,6 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           helperText={errors.email?.message}
           placeholder={t("form.email")}
           label={t("form.email")}
-          variant="standard"
           icon={<Mail />}
         />
         <IconTextField
@@ -70,7 +59,6 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           helperText={errors.password?.message}
           placeholder={t("form.password")}
           label={t("form.password")}
-          variant="standard"
           icon={<Lock />}
         />
         <IconTextField
@@ -80,7 +68,6 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
           helperText={errors.confirmPassword?.message}
           placeholder={t("form.confirmPassword")}
           label={t("form.confirmPassword")}
-          variant="standard"
           icon={<Lock />}
         />
       </Stack>
@@ -90,9 +77,13 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
         fullWidth
         sx={{
           mt: 3,
-          py: 1.3,
+          minHeight: 50,
           fontSize: "1rem",
-          borderRadius: 3,
+          borderRadius: 2.75,
+          fontWeight: 900,
+          background: "linear-gradient(100deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%)",
+          boxShadow: "0 14px 28px -12px rgba(79,70,229,.65)",
+          "&:hover": { boxShadow: "0 18px 34px -12px rgba(79,70,229,.75)", transform: "translateY(-1px)" },
           textTransform: "none",
         }}
         disabled={loading}
