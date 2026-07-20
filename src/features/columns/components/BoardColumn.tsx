@@ -36,8 +36,9 @@ export const BoardColumn = ({
           ref={provided.innerRef}
           {...provided.draggableProps}
           sx={{
-            width: 320,
-            minWidth: 320,
+            width: { xs: "calc(100vw - 48px)", sm: 320 },
+            minWidth: { xs: "calc(100vw - 48px)", sm: 320 },
+            maxWidth: 320,
             height: "100%",
             maxHeight: "100%",
             display: "flex",
@@ -59,7 +60,7 @@ export const BoardColumn = ({
           <Box
             {...provided.dragHandleProps}
             sx={{
-              p: 2,
+              p: { xs: 1.5, sm: 2 },
               borderBottom: 1,
               borderColor: "divider",
               bgcolor: "background.paper",
@@ -88,7 +89,7 @@ export const BoardColumn = ({
                   flex: 1,
                   overflowY: "auto",
                   overflowX: "hidden",
-                  p: 1.5,
+                  p: { xs: 1, sm: 1.5 },
                   minHeight: 100,
                   bgcolor: dropSnapshot.isDraggingOver
                     ? alpha(theme.palette.primary.main, 0.05)

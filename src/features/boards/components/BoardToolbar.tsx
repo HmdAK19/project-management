@@ -43,7 +43,7 @@ export const BoardToolbar = ({
   return (
     <Box
       sx={{
-        px: { xs: 2, md: 3 },
+        px: { xs: 1.25, sm: 2, md: 3 },
         py: 1.5,
         display: "flex",
         alignItems: { xs: "stretch", sm: "center" },
@@ -79,8 +79,8 @@ export const BoardToolbar = ({
         </Box>
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5 }}>
-        <Button startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy}>
+      <Box sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "space-between", sm: "flex-end" }, gap: 0.5 }}>
+        <Button startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy} sx={{ minHeight: 40 }}>
           New board
         </Button>
         <Tooltip title={board.isFavorite ? "Remove from favorites" : "Add to favorites"}>

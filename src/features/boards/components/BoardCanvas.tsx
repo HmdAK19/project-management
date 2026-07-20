@@ -134,10 +134,12 @@ export const BoardCanvas = ({
             {...provided.droppableProps}
             sx={{
               display: "flex",
-              gap: 2,
+              gap: { xs: 1.25, sm: 2 },
               overflowX: "auto",
               overflowY: "hidden",
-              p: 2,
+              p: { xs: 1, sm: 2 },
+              scrollSnapType: { xs: "x proximity", sm: "none" },
+              "& > *": { scrollSnapAlign: "start" },
               height: "100%",
               minHeight: 0,
               "&::-webkit-scrollbar": {
@@ -174,7 +176,7 @@ export const BoardCanvas = ({
             {onAddColumn && (
               <Box
                 sx={{
-                  minWidth: 320,
+                  minWidth: { xs: "calc(100vw - 48px)", sm: 320 },
                   height: "fit-content",
                   display: "flex",
                   alignItems: "center",
