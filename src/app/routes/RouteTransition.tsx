@@ -13,6 +13,16 @@ const pageVariants = {
   exit: { opacity: 0, y: -6, scale: 0.998 },
 } as const;
 
+const BOARD_ROUTE_PATTERN = /^(\/projects\/[^/]+\/boards)(?:\/[^/]+)?\/?$/;
+
+/**
+ * Routes that render the same workspace share a transition identity. Internal
+ * redirects and entity selection can then update content without replaying the
+ * page-level enter/exit animation.
+ */
+const getTransitionKey = (pathname: string) =>
+  pathname.match(BOARD_ROUTE_PATTERN)?.[1] ?? pathname;
+
 /**
  * Owns page-level navigation motion so route components stay presentation-only.
  * Search/hash changes intentionally keep the current page mounted; only a new
@@ -20,6 +30,7 @@ const pageVariants = {
  */
 export const RouteTransition = () => {
   const location = useLocation();
+  const transitionKey = getTransitionKey(location.pathname);
   const outlet = useOutlet();
   const reduceMotion = useReducedMotion();
   const pageRef = useRef<HTMLDivElement>(null);
@@ -32,12 +43,12 @@ export const RouteTransition = () => {
     }
 
     pageRef.current?.closest("main")?.scrollTo({ top: 0, left: 0 });
-  }, [location.pathname]);
+  }, [transitionKey]);
 
   return (
     <AnimatePresence initial={false} mode="wait">
       <motion.div
-        key={location.pathname}
+        key={transitionKey}
         ref={pageRef}
         variants={reduceMotion ? undefined : pageVariants}
         initial={reduceMotion ? false : "initial"}
