@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { PanelLayout } from "@app/layouts/components";
 import { Sidebar, Header } from "@app/layouts/mainLayout/components";
 import type { Project } from "@/features/projects/types";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useProjects } from "@/features/projects/hooks";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@app/store";
 import { setActiveProjectId } from "@features/projects/store";
 import { ROUTES } from "@shared/constants/routes";
+import { RouteTransition } from "@app/routes/RouteTransition";
 
 const MainLayout = () => {
   const { lang } = useLanguage();
@@ -92,7 +93,7 @@ const MainLayout = () => {
         />
       }
     >
-      <Outlet />
+      <RouteTransition />
     </PanelLayout>
   );
 };
