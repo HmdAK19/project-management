@@ -1,4 +1,4 @@
-import { Loader } from "@/shared/components";
+import { Loader, PageLoader } from "@/shared/components";
 import React, { Suspense } from "react";
 
 export const lazyLoad = <T extends object = object>(
@@ -13,3 +13,7 @@ export const lazyLoad = <T extends object = object>(
     </Suspense>
   );
 };
+
+export const lazyLoadPage = <T extends object = object>(
+  importFn: () => Promise<{ default: React.ComponentType<T> }>
+) => lazyLoad(importFn, <PageLoader />);
