@@ -4,12 +4,10 @@ import { HEADER_HEIGHT } from "@app/layouts/mainLayout/constants";
 import { Breadcrumb } from "./Breadcrumb";
 import { HeaderActions } from "./HeaderActions";
 import type { Project } from "@/features/projects/types";
-import type { User } from "@/features/users/types";
 
 interface HeaderProps {
   isRtl: boolean;
   activeProj: Project | null;
-  activeUser: User | null;
   setMobileMenuOpen: (open: boolean) => void;
   onCreateTicketClick: () => void;
 }
@@ -17,7 +15,6 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   isRtl,
   activeProj,
-  activeUser,
   setMobileMenuOpen,
   onCreateTicketClick,
 }) => (
@@ -45,8 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
 
     <HeaderActions
       isRtl={isRtl}
-      activeUser={activeUser}
-      onCreateTicketClick={onCreateTicketClick}
+      projectId={activeProj?.id}
+      onCreateTask={onCreateTicketClick}
     />
   </Box>
 );

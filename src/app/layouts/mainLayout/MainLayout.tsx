@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { PanelLayout } from "@app/layouts/components";
 import { Sidebar, Header } from "@app/layouts/mainLayout/components";
 import type { Project } from "@/features/projects/types";
-import type { User } from "@/features/users/types";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/shared/hooks/useLanguage";
 import { useProjects } from "@/features/projects/hooks";
@@ -76,9 +75,10 @@ const MainLayout = () => {
         <Header
           isRtl={isRtl}
           activeProj={activeProject as Project | null}
-          activeUser={null as User | null}
           setMobileMenuOpen={setMobileMenuOpen}
-          onCreateTicketClick={() => console.log("create ticket")}
+          onCreateTicketClick={() => {
+            if (activeProjectId) navigate(ROUTES.PROJECT_BACKLOG(activeProjectId));
+          }}
         />
       }
     >
