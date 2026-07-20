@@ -18,19 +18,27 @@ export const BaseDialog = ({
   children,
   maxWidth = "sm",
 }: Props) => (
-  <Dialog open={open} onClose={onClose} fullWidth maxWidth={maxWidth}>
+  <Dialog
+    open={open}
+    onClose={onClose}
+    fullWidth
+    maxWidth={maxWidth}
+    sx={{ "& .MuiDialog-paper": { m: { xs: 1, sm: 4 }, maxHeight: { xs: "calc(100dvh - 16px)", sm: "calc(100% - 64px)" } } }}
+  >
     <DialogTitle
       sx={{
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
+        gap: 1,
+        px: { xs: 2, sm: 3 },
       }}
     >
       {title}
-      <IconButton onClick={onClose}>
+      <IconButton onClick={onClose} aria-label="Close dialog">
         <CloseIcon />
       </IconButton>
     </DialogTitle>
-    <DialogContent dividers>{children}</DialogContent>
+    <DialogContent dividers sx={{ px: { xs: 2, sm: 3 } }}>{children}</DialogContent>
   </Dialog>
 );
