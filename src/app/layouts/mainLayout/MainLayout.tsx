@@ -51,7 +51,7 @@ const MainLayout = () => {
 
   const selectProject = (id: string) => {
     dispatch(setActiveProjectId(id));
-    navigate(ROUTES.PROJECT_BOARDS(id));
+    navigate(ROUTES.PROJECT_DASHBOARD(id));
   };
 
   return (

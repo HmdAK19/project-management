@@ -191,7 +191,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {items.map((item) => {
               const projectPathByNavId: Record<string, string> = currentProjectId
-                ? {
+                  ? {
+                    "sidebar-nav-dashboard": ROUTES.PROJECT_DASHBOARD(currentProjectId),
                     "sidebar-nav-board": ROUTES.PROJECT_BOARDS(currentProjectId),
                     "sidebar-nav-sprints": ROUTES.PROJECT_SPRINTS(currentProjectId),
                     "sidebar-nav-backlog": ROUTES.PROJECT_BACKLOG(currentProjectId),
