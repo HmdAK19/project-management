@@ -2,6 +2,7 @@ import { lazyLoad, lazyLoadPage } from "@app/routes/lazyLoad";
 import { Navigate } from "react-router-dom";
 import MainLayout from "@app/layouts/mainLayout/MainLayout";
 import { ROUTES } from "@/shared/constants/routes";
+import { BoardWorkspaceSkeleton } from "@features/boards/components/BoardWorkspaceSkeleton";
 
 export type AppRoute = {
   path: string;
@@ -13,8 +14,12 @@ export type AppRoute = {
 };
 
 const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
-const BoardWorkspacePage = lazyLoadPage<object>(() =>
-  import("@features/boards/pages/BoardWorkspacePage").then((module) => ({ default: module.BoardWorkspacePage }))
+const BoardWorkspacePage = lazyLoadPage<object>(
+  () =>
+    import("@features/boards/pages/BoardWorkspacePage").then((module) => ({
+      default: module.BoardWorkspacePage,
+    })),
+  <BoardWorkspaceSkeleton />,
 );
 const SprintManagementPage = lazyLoadPage<object>(() =>
   import("@features/sprints/pages/SprintManagementPage").then((module) => ({

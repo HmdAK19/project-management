@@ -15,5 +15,6 @@ export const lazyLoad = <T extends object = object>(
 };
 
 export const lazyLoadPage = <T extends object = object>(
-  importFn: () => Promise<{ default: React.ComponentType<T> }>
-) => lazyLoad(importFn, <PageLoader />);
+  importFn: () => Promise<{ default: React.ComponentType<T> }>,
+  fallback: React.ReactNode = <PageLoader />,
+) => lazyLoad(importFn, fallback);
