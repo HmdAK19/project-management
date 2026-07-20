@@ -80,6 +80,15 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
       >
         {activeProject?.name || t("breadcrumb.projectNotSpecified")}
       </Typography>
+      {activeProject && (
+        <Chip
+          label={(activeProject.stats?.openTasks ?? 0) > 12 ? (isRtl ? "نیازمند توجه" : "At risk") : (isRtl ? "در مسیر" : "On track")}
+          size="small"
+          color={(activeProject.stats?.openTasks ?? 0) > 12 ? "warning" : "success"}
+          variant="outlined"
+          sx={{ display: { xs: "none", lg: "inline-flex" }, height: 23, fontSize: 10, fontWeight: 800, ms: .75 }}
+        />
+      )}
     </Box>
   );
 };
