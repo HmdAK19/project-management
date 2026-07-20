@@ -21,7 +21,7 @@ const MainLayout = () => {
   const persistedProjectId = useSelector(
     (state: RootState) => state.activeProject.activeProjectId,
   );
-  const { data } = useProjects();
+  const { data, isLoading: projectsLoading } = useProjects();
   const projects = useMemo(
     () => data?.pages.flatMap((page) => page.data) ?? [],
     [data],
@@ -47,6 +47,16 @@ const MainLayout = () => {
       dispatch(setActiveProjectId(activeProjectId));
     }
   }, [activeProjectId, dispatch, persistedProjectId]);
+
+  useEffect(() => {
+    if (location.pathname !== ROUTES.PROJECTS || projectsLoading) return;
+    navigate(
+      activeProjectId
+        ? ROUTES.PROJECT_DASHBOARD(activeProjectId)
+        : ROUTES.PROJECT_LIST,
+      { replace: true },
+    );
+  }, [activeProjectId, location.pathname, navigate, projectsLoading]);
 
   const selectProject = (id: string) => {
     dispatch(setActiveProjectId(id));
