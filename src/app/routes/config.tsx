@@ -48,11 +48,14 @@ const DashboardPage = lazyLoad<object>(() =>
 const AnalyticsPage = lazyLoad<object>(() =>
   import("@features/analytics/pages/AnalyticsPage").then((module) => ({ default: module.AnalyticsPage }))
 );
+const SettingsPage = lazyLoad<object>(() =>
+  import("@features/settings/pages/SettingsPage").then((module) => ({ default: module.SettingsPage }))
+);
 
 export const routes: AppRoute[] = [
   {
     path: ROUTES.HOME,
-    element: <Navigate to="/auth" replace />,
+    element: <Navigate to={ROUTES.PROJECTS} replace />,
   },
   {
     path: ROUTES.AUTH,
@@ -76,7 +79,12 @@ export const routes: AppRoute[] = [
         element: <AnalyticsPage />,
       },
       {
-        path: "",
+        path: ":projectId/settings",
+        name: "Project settings",
+        element: <SettingsPage />,
+      },
+      {
+        path: "all",
         name: "Project management",
         element: <ProjectListPage />,
       },
