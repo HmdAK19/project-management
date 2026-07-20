@@ -42,7 +42,7 @@ const AuthPage: React.FC = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        p: { xs: 2, md: 4 },
+        p: { xs: 1, sm: 2, md: 4 },
         position: "relative",
         overflow: "hidden",
         bgcolor: "background.default",
@@ -56,7 +56,7 @@ const AuthPage: React.FC = () => {
         sx={{
           width: "100%",
           maxWidth: 1024,
-          borderRadius: 5,
+          borderRadius: { xs: 3, sm: 5 },
           boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
           overflow: "hidden",
           display: "grid",
@@ -67,7 +67,7 @@ const AuthPage: React.FC = () => {
           backdropFilter: "blur(12px)",
           position: "relative",
           zIndex: 10,
-          minHeight: 600,
+          minHeight: { xs: "calc(100dvh - 16px)", sm: 600 },
         }}
       >
         <ShowcasePanel />
@@ -78,12 +78,12 @@ const AuthPage: React.FC = () => {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            p: { xs: 3, md: 5 },
+            p: { xs: 2, sm: 3, md: 5 },
           }}
         >
           <AuthHeader />
 
-          <Box sx={{ my: "auto", py: 4 }}>
+          <Box sx={{ my: "auto", py: { xs: 2.5, sm: 4 } }}>
             <AnimatePresence mode="wait">
               <MotionBox
                 key={isLogin ? "login" : "register"}
