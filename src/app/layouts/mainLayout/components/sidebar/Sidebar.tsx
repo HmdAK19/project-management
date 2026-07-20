@@ -194,6 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   ? {
                     "sidebar-nav-dashboard": ROUTES.PROJECT_DASHBOARD(currentProjectId),
                     "sidebar-nav-analytics": ROUTES.PROJECT_ANALYTICS(currentProjectId),
+                    "sidebar-nav-settings": ROUTES.PROJECT_SETTINGS(currentProjectId),
                     "sidebar-nav-board": ROUTES.PROJECT_BOARDS(currentProjectId),
                     "sidebar-nav-sprints": ROUTES.PROJECT_SPRINTS(currentProjectId),
                     "sidebar-nav-backlog": ROUTES.PROJECT_BACKLOG(currentProjectId),
