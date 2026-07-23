@@ -48,7 +48,6 @@ export const ColumnHeader = ({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        mb: 2,
         ...boxProps.sx,
       }}
     >

@@ -37,22 +37,22 @@ export const BoardColumn = ({
           ref={provided.innerRef}
           {...provided.draggableProps}
           sx={{
-            width: { xs: "calc(100vw - 48px)", sm: 320 },
-            minWidth: { xs: "calc(100vw - 48px)", sm: 320 },
-            maxWidth: 320,
+            width: "var(--board-column-width)",
+            minWidth: "var(--board-column-width)",
+            maxWidth: "var(--board-column-width)",
             height: "100%",
             maxHeight: "100%",
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
-            bgcolor: alpha(theme.palette.background.default, 0.6),
-            borderRadius: 3,
+            bgcolor: alpha(theme.palette.background.default, 0.72),
+            borderRadius: 2.5,
             border: 1,
             borderColor: snapshot.isDragging ? "primary.main" : "divider",
-            transition: "border-color 0.2s, box-shadow 0.2s",
+            transition: "border-color 0.2s, box-shadow 0.2s, transform 0.2s",
             boxShadow: snapshot.isDragging
               ? `0 8px 24px ${alpha(theme.palette.primary.main, 0.2)}`
-              : "none",
+              : `0 8px 24px ${alpha(theme.palette.common.black, 0.04)}`,
             "&:hover": {
               borderColor: "primary.light",
             },
@@ -62,11 +62,23 @@ export const BoardColumn = ({
           <Box
             {...provided.dragHandleProps}
             sx={{
-              p: { xs: 1.5, sm: 2 },
+              position: "relative",
+              p: 1.5,
+              pl: 1.75,
               borderBottom: 1,
               borderColor: "divider",
               bgcolor: "background.paper",
               cursor: "grab",
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                insetInlineStart: 0,
+                top: 12,
+                bottom: 12,
+                width: 3,
+                borderRadius: 4,
+                bgcolor: column.color || "primary.main",
+              },
             }}
           >
             <ColumnHeader
@@ -89,8 +101,10 @@ export const BoardColumn = ({
                   flex: 1,
                   overflowY: "auto",
                   overflowX: "hidden",
-                  p: { xs: 1, sm: 1.5 },
+                  p: 1.25,
                   minHeight: 100,
+                  scrollbarWidth: "thin",
+                  scrollbarColor: `${alpha(theme.palette.text.primary, 0.18)} transparent`,
                   bgcolor: dropSnapshot.isDraggingOver
                     ? alpha(theme.palette.primary.main, 0.05)
                     : "transparent",
@@ -117,6 +131,7 @@ export const BoardColumn = ({
                       flexDirection: "column",
                       alignItems: "center",
                       justifyContent: "center",
+                      minHeight: 180,
                       py: 4,
                       color: "text.disabled",
                     }}
@@ -124,19 +139,31 @@ export const BoardColumn = ({
                     <Typography variant="caption" sx={{ mb: 1 }}>
                       No tasks yet
                     </Typography>
-                    <Button
-                      size="small"
-                      startIcon={<Plus size={14} />}
-                      onClick={() => onAddTask?.(column)}
-                      sx={{ fontSize: "0.75rem" }}
-                    >
-                      Add Task
-                    </Button>
                   </Box>
                 )}
               </Box>
             )}
           </Droppable>
+
+          <Box sx={{ p: 1.25, pt: 0.5, bgcolor: "background.paper", borderTop: 1, borderColor: "divider" }}>
+            <Button
+              fullWidth
+              size="small"
+              startIcon={<Plus size={16} />}
+              onClick={() => onAddTask?.(column)}
+              sx={{
+                justifyContent: "flex-start",
+                color: "text.secondary",
+                borderRadius: 1.5,
+                "&:hover": {
+                  color: "primary.main",
+                  bgcolor: alpha(theme.palette.primary.main, 0.07),
+                },
+              }}
+            >
+              Add task
+            </Button>
+          </Box>
         </Box>
       )}
     </Draggable>

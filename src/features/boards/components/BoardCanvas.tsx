@@ -134,14 +134,16 @@ export const BoardCanvas = ({
             {...provided.droppableProps}
             sx={{
               display: "flex",
-              gap: { xs: 1.25, sm: 2 },
+              gap: { xs: 1.25, sm: 1.75 },
               overflowX: "auto",
               overflowY: "hidden",
-              p: { xs: 1, sm: 2 },
+              p: { xs: 1.25, sm: 2 },
               scrollSnapType: { xs: "x proximity", sm: "none" },
               "& > *": { scrollSnapAlign: "start" },
               height: "100%",
               minHeight: 0,
+              "--board-column-width": { xs: "calc(100vw - 40px)", sm: "336px" },
+              backgroundImage: `radial-gradient(circle at top, ${alpha(theme.palette.primary.main, 0.045)}, transparent 34%)`,
             }}
           >
             {columns.map((column, index) => (
@@ -163,8 +165,8 @@ export const BoardCanvas = ({
             {onAddColumn && (
               <Box
                 sx={{
-                  minWidth: { xs: "calc(100vw - 48px)", sm: 320 },
-                  height: "fit-content",
+                  minWidth: "var(--board-column-width)",
+                  height: "100%",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -175,8 +177,11 @@ export const BoardCanvas = ({
                   startIcon={<Plus size={18} />}
                   onClick={onAddColumn}
                   sx={{
+                    width: "100%",
+                    minHeight: 112,
                     borderStyle: "dashed",
                     borderWidth: 2,
+                    borderRadius: 3,
                     borderColor: "divider",
                     color: "text.secondary",
                     "&:hover": {
