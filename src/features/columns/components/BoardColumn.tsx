@@ -1,10 +1,11 @@
 import { Box, useTheme, alpha, Button, Typography } from "@mui/material";
 import { Droppable, Draggable } from "@hello-pangea/dnd";
 import { Plus } from "lucide-react";
+
 import type { Column as ColumnType } from "@features/columns/types";
 import type { Task } from "@features/tasks/types";
 import { TaskCard } from "@features/tasks/components";
-import { ColumnHeader } from "./ui";
+import { ColumnHeader } from "./ColumnHeader";
 
 interface BoardColumnProps {
   column: ColumnType;

@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+
 import {
   Dialog,
   DialogTitle,
@@ -12,7 +14,7 @@ import {
   alpha,
 } from "@mui/material";
 import { X } from "lucide-react";
-import { useState, useEffect } from "react";
+
 import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
 
 interface ColumnDialogProps {

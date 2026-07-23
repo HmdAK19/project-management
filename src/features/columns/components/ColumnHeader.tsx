@@ -1,13 +1,8 @@
-import { Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
-import type { BoxProps } from "@mui/material";
 import React from "react";
-import {
-  EllipsisVertical,
-  Pencil,
-  Trash,
-  Copy,
-  Plus,
-} from "lucide-react";
+
+import type { BoxProps } from "@mui/material";
+import { EllipsisVertical, Pencil, Trash, Copy, Plus } from "lucide-react";
+import { Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
 
 interface ColumnHeaderProps extends BoxProps {
   title: string;
