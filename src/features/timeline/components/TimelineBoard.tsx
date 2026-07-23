@@ -14,7 +14,7 @@ export const TimelineBoard = ({ items, range, scale, scrollToken }: Props) => {
   useEffect(() => { if (viewport.current) viewport.current.scrollLeft = Math.max(0, todayOffset - viewport.current.clientWidth / 2); }, [scrollToken, todayOffset]);
   const timelineWidth = range.days.length * width;
   return (
-    <Box ref={viewport} sx={{ overflow: "auto", maxHeight: "calc(100vh - 285px)", minHeight: 430, position: "relative", scrollbarColor: `${theme.palette.divider} transparent` }}>
+    <Box ref={viewport} sx={{ overflow: "auto", maxHeight: "calc(100vh - 285px)", minHeight: 430, position: "relative" }}>
       <Box sx={{ minWidth: SIDEBAR + timelineWidth, position: "relative" }}>
         <Box sx={{ display: "grid", gridTemplateColumns: `${SIDEBAR}px ${timelineWidth}px`, position: "sticky", top: 0, zIndex: 5, bgcolor: "background.paper", borderBottom: 1, borderColor: "divider", height: 64 }}>
           <Box sx={{ px: 2.25, display: "flex", alignItems: "center", borderRight: 1, borderColor: "divider" }}><Typography variant="caption" fontWeight={800} color="text.secondary" letterSpacing=".08em">WORK ITEM</Typography></Box>

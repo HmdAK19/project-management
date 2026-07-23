@@ -95,19 +95,6 @@ export const BoardColumn = ({
                     ? alpha(theme.palette.primary.main, 0.05)
                     : "transparent",
                   transition: "background-color 0.2s",
-                  "&::-webkit-scrollbar": {
-                    width: 6,
-                  },
-                  "&::-webkit-scrollbar-track": {
-                    bgcolor: "transparent",
-                  },
-                  "&::-webkit-scrollbar-thumb": {
-                    bgcolor: alpha(theme.palette.divider, 0.5),
-                    borderRadius: 3,
-                    "&:hover": {
-                      bgcolor: theme.palette.divider,
-                    },
-                  },
                 }}
               >
                 {column.tasks?.map((task, taskIndex) => (

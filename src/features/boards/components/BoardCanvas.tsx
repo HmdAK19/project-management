@@ -142,19 +142,6 @@ export const BoardCanvas = ({
               "& > *": { scrollSnapAlign: "start" },
               height: "100%",
               minHeight: 0,
-              "&::-webkit-scrollbar": {
-                height: 8,
-              },
-              "&::-webkit-scrollbar-track": {
-                bgcolor: "transparent",
-              },
-              "&::-webkit-scrollbar-thumb": {
-                bgcolor: alpha(theme.palette.divider, 0.5),
-                borderRadius: 4,
-                "&:hover": {
-                  bgcolor: theme.palette.divider,
-                },
-              },
             }}
           >
             {columns.map((column, index) => (

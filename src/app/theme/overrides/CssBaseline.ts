@@ -1,4 +1,11 @@
-export const CssBaseline = () => {
+import { alpha, type Theme } from "@mui/material/styles";
+
+export const CssBaseline = (theme: Theme) => {
+  const scrollbarThumb = alpha(theme.palette.text.secondary, 0.32);
+  const scrollbarThumbHover = alpha(theme.palette.text.secondary, 0.52);
+  const scrollbarThumbActive = alpha(theme.palette.primary.main, 0.68);
+  const scrollbarTrack = alpha(theme.palette.divider, 0.14);
+
   return {
     MuiCssBaseline: {
       styleOverrides: {
@@ -6,13 +13,61 @@ export const CssBaseline = () => {
           margin: 0,
           padding: 0,
           boxSizing: "border-box",
+          scrollbarWidth: "thin",
+          scrollbarColor: "var(--scrollbar-thumb) var(--scrollbar-track)",
         },
-        root: {
+        ":root": {
           "--full-height": "100vh",
+          "--scrollbar-size": "10px",
+          "--scrollbar-thumb": scrollbarThumb,
+          "--scrollbar-thumb-hover": scrollbarThumbHover,
+          "--scrollbar-thumb-active": scrollbarThumbActive,
+          "--scrollbar-track": scrollbarTrack,
+          "--scrollbar-radius": "999px",
         },
         "@supports (height: 100dvh)": {
           ":root": {
             "--full-height": "100dvh",
+          },
+        },
+        "@media (pointer: coarse)": {
+          ":root": {
+            "--scrollbar-size": "8px",
+          },
+        },
+        "*::-webkit-scrollbar": {
+          width: "var(--scrollbar-size)",
+          height: "var(--scrollbar-size)",
+        },
+        "*::-webkit-scrollbar-track": {
+          backgroundColor: "var(--scrollbar-track)",
+        },
+        "*::-webkit-scrollbar-thumb": {
+          minWidth: "32px",
+          minHeight: "32px",
+          border: "2px solid transparent",
+          borderRadius: "var(--scrollbar-radius)",
+          backgroundColor: "var(--scrollbar-thumb)",
+          backgroundClip: "content-box",
+        },
+        "*::-webkit-scrollbar-thumb:hover": {
+          backgroundColor: "var(--scrollbar-thumb-hover)",
+        },
+        "*::-webkit-scrollbar-thumb:active": {
+          backgroundColor: "var(--scrollbar-thumb-active)",
+        },
+        "*::-webkit-scrollbar-corner": {
+          backgroundColor: "transparent",
+        },
+        "@media (forced-colors: active)": {
+          "*": {
+            scrollbarColor: "auto",
+          },
+          "*::-webkit-scrollbar-thumb": {
+            backgroundColor: "ButtonText",
+          },
+          "*::-webkit-scrollbar-track": {
+            backgroundColor: "Canvas",
           },
         },
         html: {

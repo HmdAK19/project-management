@@ -5,5 +5,5 @@ import Typography from "./Typography";
 import { Controls } from "./Controls";
 
 export const componentsOverride = (theme: Theme) => {
-  return Object.assign(CssBaseline(), Card(theme), Controls(theme), Typography());
+  return Object.assign(CssBaseline(theme), Card(theme), Controls(theme), Typography());
 };

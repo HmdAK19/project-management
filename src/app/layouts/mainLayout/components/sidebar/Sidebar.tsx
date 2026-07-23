@@ -161,11 +161,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           gap: 0.25,
           overflowY: "auto",
           overflowX: "hidden",
-          "&::-webkit-scrollbar": { width: "4px" },
-          "&::-webkit-scrollbar-thumb": {
-            bgcolor: "action.hover",
-            borderRadius: "4px",
-          },
         }}
       >
         {Array.from(sections.entries()).map(([sectionKey, items]) => (
