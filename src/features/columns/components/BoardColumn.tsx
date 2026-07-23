@@ -44,6 +44,7 @@ export const BoardColumn = ({
             maxHeight: "100%",
             display: "flex",
             flexDirection: "column",
+            overflow: "hidden",
             bgcolor: alpha(theme.palette.background.default, 0.6),
             borderRadius: 3,
             border: 1,
@@ -65,8 +66,6 @@ export const BoardColumn = ({
               borderBottom: 1,
               borderColor: "divider",
               bgcolor: "background.paper",
-              borderTopLeftRadius: 12,
-              borderTopRightRadius: 12,
               cursor: "grab",
             }}
           >
