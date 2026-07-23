@@ -16,6 +16,7 @@ import {
 import { TaskDialog } from "@features/tasks/components";
 import { ColumnDialog } from "@features/columns/components";
 import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+import { LoadingTransition } from "@shared/components";
 import {
   useBoard,
   useCreateBoard,
@@ -230,12 +231,16 @@ export const BoardWorkspacePage = () => {
     setSelectedColumn(null);
   };
 
-  if (boardsQuery.isLoading || (selectedBoardId && isLoading)) {
-    return <BoardWorkspaceSkeleton />;
-  }
+  const isWorkspaceLoading =
+    boardsQuery.isLoading || Boolean(selectedBoardId && isLoading);
 
   if (!selectedBoardId) {
     return (
+      <LoadingTransition
+        loading={isWorkspaceLoading}
+        fallback={<BoardWorkspaceSkeleton />}
+        sx={{ height: "100%" }}
+      >
       <Box
         sx={{
           display: "flex",
@@ -266,18 +271,30 @@ export const BoardWorkspacePage = () => {
           onSubmit={handleBoardSubmit}
         />
       </Box>
+      </LoadingTransition>
     );
   }
 
   if (error || !board) {
     return (
+      <LoadingTransition
+        loading={isWorkspaceLoading}
+        fallback={<BoardWorkspaceSkeleton />}
+        sx={{ height: "100%" }}
+      >
       <Box sx={{ display: "grid", placeItems: "center", minHeight: "70vh" }}>
         <Typography color="error">Failed to load board</Typography>
       </Box>
+      </LoadingTransition>
     );
   }
 
   return (
+    <LoadingTransition
+      loading={isWorkspaceLoading}
+      fallback={<BoardWorkspaceSkeleton />}
+      sx={{ height: "100%", minHeight: 0 }}
+    >
     <Box
       sx={{
         height: "100%",
@@ -401,5 +418,6 @@ export const BoardWorkspacePage = () => {
         onConfirm={handleDeleteBoard}
       />
     </Box>
+    </LoadingTransition>
   );
 };

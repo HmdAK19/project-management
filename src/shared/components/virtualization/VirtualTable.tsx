@@ -11,6 +11,8 @@ import {
 } from "@mui/material";
 import { Virtuoso } from "react-virtuoso";
 
+import { LoadingTransition } from "@shared/components/feedback";
+
 type VirtualTableProps<T> = {
   data: T[];
   columns: { header: string; render: (item: T) => ReactNode }[];
@@ -43,26 +45,27 @@ export const VirtualTable = <T,>({
           </TableRow>
         </TableHead>
         <TableBody>
-          {isLoading && data.length === 0 ? (
-            <TableRow>
-              <TableCell colSpan={columns.length}>
-                <Stack spacing={1}>{<Skeletons count={5} />}</Stack>
-              </TableCell>
-            </TableRow>
-          ) : (
-            <Virtuoso
-              data={data}
-              itemContent={(index, item) => (
-                <TableRow key={getRowKey ? getRowKey(item, index) : index}>
-                  {columns.map((col, idx) => (
-                    <TableCell key={idx}>{col.render(item)}</TableCell>
-                  ))}
-                </TableRow>
-              )}
-              endReached={() => hasNextPage && loadMore?.()}
-              overscan={overscan}
-            />
-          )}
+          <TableRow>
+            <TableCell colSpan={columns.length} sx={{ p: 0, border: 0 }}>
+              <LoadingTransition
+                loading={isLoading && data.length === 0}
+                fallback={<Stack spacing={1} sx={{ p: 2 }}><Skeletons count={5} /></Stack>}
+              >
+                <Virtuoso
+                  data={data}
+                  itemContent={(index, item) => (
+                    <TableRow key={getRowKey ? getRowKey(item, index) : index}>
+                      {columns.map((col, idx) => (
+                        <TableCell key={idx}>{col.render(item)}</TableCell>
+                      ))}
+                    </TableRow>
+                  )}
+                  endReached={() => hasNextPage && loadMore?.()}
+                  overscan={overscan}
+                />
+              </LoadingTransition>
+            </TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     </TableContainer>

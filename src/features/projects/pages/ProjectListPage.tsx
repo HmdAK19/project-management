@@ -16,7 +16,7 @@ import {
 } from "@features/projects/components";
 import { useDeleteProject, useProjects } from "@features/projects/hooks";
 import type { Project } from "@features/projects/types";
-import { ConfirmDialog, ErrorView } from "@shared/components";
+import { ConfirmDialog, ErrorView, LoadingTransition } from "@shared/components";
 
 export default function ProjectListPage() {
   const navigate = useNavigate();
@@ -81,23 +81,25 @@ export default function ProjectListPage() {
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 1.5, mb: 2 }}>{[{ label: "Projects", value: projects.length, icon: <FolderKanban /> }, { label: "People", value: portfolio.members, icon: <Users /> }, { label: "Open work", value: portfolio.open, icon: <ListTodo /> }, { label: "Unassigned", value: portfolio.unassigned, icon: <CircleAlert />, warn: portfolio.unassigned > 0 }].map((metric) => <Card key={metric.label} variant="outlined" sx={{ p: 1.5, borderRadius: 2.5 }}><Stack direction="row" spacing={1.25} alignItems="center" color={metric.warn ? "warning.main" : "primary.main"}>{metric.icon}<Box><Typography variant="h6" lineHeight={1} fontWeight={850}>{metric.value}</Typography><Typography variant="caption" color="text.secondary">{metric.label}</Typography></Box></Stack></Card>)}</Box>
       <ProjectListToolbar projectCount={filteredProjects.length} query={query} onQueryChange={setQuery} category={category} categories={categories} sort={sort} onCategoryChange={setCategory} onSortChange={setSort} />
 
-      {isError ? <ErrorView error={error} title="Could not load projects" action={<Button onClick={() => refetch()}>Try again</Button>} /> : isLoading ? (
-        <ProjectListSkeleton />
-      ) : filteredProjects.length === 0 ? (
-        <ProjectListEmptyState hasQuery={Boolean(query)} onCreate={openCreateForm} />
-      ) : (
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))", xl: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              isRtl={isRtl}
-              project={project}
-              onOpen={(selected) => navigate(`/projects/${selected.id}/boards`)}
-              onManageTeam={(selected) => navigate(`/projects/${selected.id}/members`)}
-              onManage={openProjectMenu}
-            />
-          ))}
-        </Box>
+      {isError ? <ErrorView error={error} title="Could not load projects" action={<Button onClick={() => refetch()}>Try again</Button>} /> : (
+        <LoadingTransition loading={isLoading} fallback={<ProjectListSkeleton />}>
+          {filteredProjects.length === 0 ? (
+            <ProjectListEmptyState hasQuery={Boolean(query)} onCreate={openCreateForm} />
+          ) : (
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))", xl: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
+              {filteredProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  isRtl={isRtl}
+                  project={project}
+                  onOpen={(selected) => navigate(`/projects/${selected.id}/boards`)}
+                  onManageTeam={(selected) => navigate(`/projects/${selected.id}/members`)}
+                  onManage={openProjectMenu}
+                />
+              ))}
+            </Box>
+          )}
+        </LoadingTransition>
       )}
       {hasNextPage && <Box sx={{ textAlign: "center", mt: 2 }}><Button variant="outlined" loading={isFetchingNextPage} onClick={() => fetchNextPage()}>Load more projects</Button></Box>}
 

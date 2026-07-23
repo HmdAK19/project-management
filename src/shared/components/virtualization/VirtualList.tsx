@@ -2,6 +2,8 @@ import type { ElementType, ReactNode } from "react";
 import { Stack } from "@mui/material";
 import { Virtuoso } from "react-virtuoso";
 
+import { LoadingTransition } from "@shared/components/feedback";
+
 type VirtualListProps<T> = {
   data: T[];
   renderItem: (item: T, index: number) => ReactNode;
@@ -23,17 +25,18 @@ export const VirtualList = <T,>({
   size,
   skeletons: Skeletons,
 }: VirtualListProps<T>) => {
-  if (isLoading && data.length === 0) {
-    return <Stack spacing={1}>{<Skeletons count={5} />}</Stack>;
-  }
-
   return (
-    <Virtuoso
-      data={data}
-      itemContent={(index, item) => renderItem(item, index)}
-      endReached={() => hasNextPage && loadMore?.()}
-      overscan={overscan}
-      useWindowScroll={!size}
-    />
+    <LoadingTransition
+      loading={isLoading && data.length === 0}
+      fallback={<Stack spacing={1}><Skeletons count={5} /></Stack>}
+    >
+      <Virtuoso
+        data={data}
+        itemContent={(index, item) => renderItem(item, index)}
+        endReached={() => hasNextPage && loadMore?.()}
+        overscan={overscan}
+        useWindowScroll={!size}
+      />
+    </LoadingTransition>
   );
 };
