@@ -62,7 +62,7 @@ export const RouteTransition = () => {
           minWidth: 0,
           flexDirection: "column",
           transformOrigin: "50% 20%",
-          willChange: reduceMotion ? "auto" : "transform, opacity",
+          willChange: reduceMotion ? "auto" : "opacity",
         }}
       >
         {outlet}
