@@ -1,3 +1,4 @@
-export * from "@features/auth/hooks/api/useRegister";
-export * from "@features/auth/hooks/handlers/useLoginHandler";
-export * from "@features/auth/hooks/useAuth";
+export * from "./useAuth";
+export * from "./useLogin";
+export * from "./useLogout";
+export * from "./useRegister";

@@ -9,21 +9,28 @@ import { AuthContext } from "@features/auth/context/AuthContext";
 import { AUTH_SESSION_EXPIRED_EVENT } from "@features/auth/context/authEvents";
 import { authTokenStore } from "@shared/api/utils";
 import { refreshAccessToken } from "@features/auth/services";
+import { useLogin } from "@features/auth/hooks/useLogin";
+import { useLogout } from "@features/auth/hooks/useLogout";
 import type { UserInfo } from "@features/users/types";
 import type { LoginRequest } from "@features/auth/types";
-import {
-  login as loginUser,
-  logout as logoutUser,
-} from "@features/auth/services";
 import type { ApiError } from "@/shared/api/types";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<UserInfo | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isRoutePending, setIsRoutePending] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<ApiError>();
+  const [sessionError, setSessionError] = useState<ApiError>();
   const didInitialize = useRef(false);
+  const {
+    error: loginError,
+    isPending: isLoginPending,
+    mutateAsync: loginUser,
+  } = useLogin();
+  const {
+    error: logoutError,
+    isPending: isLogoutPending,
+    mutateAsync: logoutUser,
+  } = useLogout();
 
   const clearSession = useCallback(() => {
     authTokenStore.clearToken();
@@ -36,7 +43,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       authTokenStore.setToken(accessToken);
       setUser(userInfo);
       setIsAuthenticated(true);
-      setError(undefined);
+      setSessionError(undefined);
     },
     []
   );
@@ -50,7 +57,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       // Having no refresh cookie on the first visit is an expected anonymous state.
       const apiError = refreshError as ApiError;
       if (apiError.status && apiError.status !== 401) {
-        setError(apiError);
+        setSessionError(apiError);
       }
     } finally {
       setIsRoutePending(false);
@@ -59,38 +66,27 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = useCallback(
     async (data: LoginRequest): Promise<void> => {
-      setIsLoading(true);
-      setError(undefined);
-
+      setSessionError(undefined);
       try {
         const { accessToken, user: userInfo } = await loginUser(data);
         establishSession(accessToken, userInfo);
       } catch (loginError) {
         clearSession();
-        setError(loginError as ApiError);
         throw loginError;
-      } finally {
-        setIsLoading(false);
       }
     },
-    [clearSession, establishSession]
+    [clearSession, establishSession, loginUser]
   );
 
   const logout = useCallback(async (): Promise<void> => {
-    setIsLoading(true);
-    setError(undefined);
-
+    setSessionError(undefined);
     try {
       await logoutUser();
-    } catch (logoutError) {
-      setError(logoutError as ApiError);
-      throw logoutError;
     } finally {
       // Local credentials must always be removed, even if the server is offline.
       clearSession();
-      setIsLoading(false);
     }
-  }, [clearSession]);
+  }, [clearSession, logoutUser]);
 
   useEffect(() => {
     if (didInitialize.current) return;
@@ -117,19 +113,22 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       user,
       isAuthenticated,
       isRoutePending,
-      isLoading,
+      isLoading: isLoginPending || isLogoutPending,
       login,
       logout,
-      error,
+      error: sessionError ?? loginError ?? logoutError ?? undefined,
     }),
     [
       user,
       isAuthenticated,
       isRoutePending,
-      isLoading,
+      isLoginPending,
+      isLogoutPending,
       login,
       logout,
-      error,
+      sessionError,
+      loginError,
+      logoutError,
     ]
   );
 

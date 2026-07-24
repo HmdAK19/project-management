@@ -11,24 +11,40 @@ import {
   AuthHeader,
   LoginNotice,
 } from "@features/auth/components";
-import { useLoginHandler, useRegister } from "@features/auth/hooks";
+import { useAuth, useRegister } from "@features/auth/hooks";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "@shared/hooks/useToast";
+import { isApiError } from "@shared/api/utils";
+import { ROUTES } from "@shared/constants/routes";
 
 const MotionBox = motion(Box);
 
 const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
-
+  const navigate = useNavigate();
+  const { showToast } = useToast();
+  const { login, isLoading: isLoginLoading } = useAuth();
   const { mutateAsync: registerUser, isPending: isRegisterLoading } =
     useRegister();
-  const { loginUser, isLoading: isLoginLoading } = useLoginHandler();
 
-  const handleSubmitLogin = (data: LoginRequest) => loginUser(data);
+  const showAuthError = (error: unknown) => {
+    if (isApiError(error)) showToast(error.message, "error");
+  };
+  const handleSubmitLogin = async (data: LoginRequest) => {
+    try {
+      await login(data);
+      navigate(ROUTES.PROJECTS, { replace: true });
+    } catch (error) {
+      showAuthError(error);
+    }
+  };
   const handleSubmitRegister = async (data: RegisterRequest) => {
     try {
-      await registerUser(data);
+      const { message } = await registerUser(data);
+      showToast(message, "success");
       setIsLogin(true);
-    } catch {
-      // Error feedback is handled by the mutation.
+    } catch (error) {
+      showAuthError(error);
     }
   };
 
