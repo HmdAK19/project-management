@@ -2,23 +2,16 @@ import axiosClient from "@shared/api/axios/axiosClient";
 import {
   boardEndpoints,
   mapBoardResponse,
-  type BoardApiResponse,
 } from "@features/boards/api";
 import type {
   Board,
+  BoardApiResponse,
   CreateBoardRequest,
+  CreatedBoardResponse,
+  FavoriteBoardResponse,
   UpdateBoardRequest,
   BoardListResponse,
 } from "@features/boards/types";
-
-interface FavoriteBoardResponse {
-  id: string;
-  isFavorite: boolean;
-}
-
-interface CreatedBoardResponse {
-  id: string;
-}
 
 export const getBoards = async (
   projectId: string,

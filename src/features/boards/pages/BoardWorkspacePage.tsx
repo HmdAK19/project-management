@@ -41,7 +41,8 @@ import type { Task, CreateTaskRequest } from "@features/tasks/types";
 import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
 import { useAuth } from "@features/auth/hooks";
 import { useSprints } from "@features/sprints/hooks";
-import { filterBoardBySprint, type BoardSprintFilter } from "@features/boards/domain/filterBoardBySprint";
+import { filterBoardBySprint } from "@features/boards/domain/filterBoardBySprint";
+import type { BoardSprintFilter } from "@features/boards/types";
 
 export const BoardWorkspacePage = () => {
   const { user } = useAuth();

@@ -1,8 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-
-interface ActiveBoardState {
-  byProjectId: Record<string, string>;
-}
+import type { ActiveBoardState } from "@features/boards/types";
 
 const initialState: ActiveBoardState = { byProjectId: {} };
 

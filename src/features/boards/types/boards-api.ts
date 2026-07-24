@@ -42,3 +42,30 @@ export interface BoardApiResponse {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface FavoriteBoardResponse {
+  id: string;
+  isFavorite: boolean;
+}
+
+export interface CreatedBoardResponse {
+  id: string;
+}
+
+export interface CreateBoardRequest {
+  title: string;
+  description?: string;
+  type?: BoardType;
+  projectId: string;
+  backgroundColor?: string;
+}
+
+export interface UpdateBoardRequest extends Partial<CreateBoardRequest> {
+  id: string;
+}
+
+export interface BoardListResponse {
+  boards: Board[];
+  total: number;
+}
+import type { Board, BoardType } from "./board";

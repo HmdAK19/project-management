@@ -1,6 +1,4 @@
-import type { Board } from "@features/boards/types";
-
-export type BoardSprintFilter = "all" | "active" | "backlog" | `sprint:${string}`;
+import type { Board, BoardSprintFilter } from "@features/boards/types";
 
 export const filterBoardBySprint = (board: Board, filter: BoardSprintFilter, activeSprintId?: string): Board => {
   if (filter === "all") return board;

@@ -1,7 +1,7 @@
 import { Box, Chip, MenuItem, Select, Stack, Typography } from "@mui/material";
 import { CalendarRange, Filter } from "lucide-react";
 import type { Sprint } from "@features/sprints/types";
-import type { BoardSprintFilter } from "@features/boards/domain/filterBoardBySprint";
+import type { BoardSprintFilter } from "@features/boards/types";
 
 interface BoardSprintFilterBarProps {
   value: BoardSprintFilter;

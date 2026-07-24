@@ -1,4 +1,4 @@
-import type { BoardApiResponse, BoardApiTask } from "./contracts";
+import type { BoardApiResponse, BoardApiTask } from "@features/boards/types";
 import type { Board } from "@features/boards/types";
 import type {
   Task,
