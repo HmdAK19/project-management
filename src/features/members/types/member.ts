@@ -1,6 +1,5 @@
 import type { UserInfo } from "@features/users/types";
-
-export type ProjectRole = "ADMIN" | "MEMBER";
+import type { ProjectRole } from "./authorization";
 
 export interface ProjectMember {
   id: string;

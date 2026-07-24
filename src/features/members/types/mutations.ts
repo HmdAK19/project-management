@@ -1,4 +1,4 @@
-import type { ProjectRole } from "./member";
+import type { ProjectRole } from "./authorization";
 
 export interface AddMemberVariables {
   userId: string;

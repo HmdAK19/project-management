@@ -3,13 +3,14 @@ import { Navigate } from "react-router-dom";
 import MainLayout from "@app/layouts/mainLayout/MainLayout";
 import { ROUTES } from "@/shared/constants/routes";
 import { BoardWorkspaceSkeleton } from "@features/boards/components/BoardWorkspaceSkeleton";
+import type { ProjectPermission } from "@features/members/types";
 
 export type AppRoute = {
   path: string;
   element?: React.ReactNode;
   name?: string;
   auth?: boolean;
-  roles?: Array<"admin" | "member">;
+  permission?: ProjectPermission;
   children?: AppRoute[];
 };
 
@@ -76,16 +77,19 @@ export const routes: AppRoute[] = [
       {
         path: ":projectId/dashboard",
         name: "Project dashboard",
+        permission: "project.read",
         element: <DashboardPage />,
       },
       {
         path: ":projectId/analytics",
         name: "Project analytics",
+        permission: "project.read",
         element: <AnalyticsPage />,
       },
       {
         path: ":projectId/settings",
         name: "Project settings",
+        permission: "project.update",
         element: <SettingsPage />,
       },
       {
@@ -96,46 +100,55 @@ export const routes: AppRoute[] = [
       {
         path: ":projectId/boards",
         name: "Boards",
+        permission: "project.read",
         element: <BoardWorkspacePage />,
       },
       {
         path: ":projectId/boards/:boardId",
         name: "Board Workspace",
+        permission: "project.read",
         element: <BoardWorkspacePage />,
       },
       {
         path: ":projectId/sprints",
         name: "Sprint management",
+        permission: "project.read",
         element: <SprintManagementPage />,
       },
       {
         path: ":projectId/backlog",
         name: "Backlog management",
+        permission: "project.read",
         element: <BacklogManagementPage />,
       },
       {
         path: ":projectId/timeline",
         name: "Project timeline",
+        permission: "project.read",
         element: <TimelinePage />,
       },
       {
         path: ":projectId/issues",
         name: "All issues",
+        permission: "project.read",
         element: <AllIssuesPage />,
       },
       {
         path: ":projectId/members",
         name: "Team members",
+        permission: "member.manage",
         element: <TeamMembersPage />,
       },
       {
         path: ":projectId/activity",
         name: "Activity logs",
+        permission: "activity.read",
         element: <ActivityLogsPage />,
       },
       {
         path: ":projectId/documents",
         name: "Wiki, specs and documents",
+        permission: "project.read",
         element: <DocumentsPage />,
       },
     ],
