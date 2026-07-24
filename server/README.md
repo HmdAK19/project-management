@@ -80,3 +80,20 @@ const res = await fetch('http://localhost:4000/api/init');
 const { data } = await res.json();
 // data.tasks, data.projects, data.sprints, data.users, data.boards, data.logs
 ```
+
+## Create the first system administrator
+
+Public registration always creates a standard user. To create the first
+administrator, set a long random `ADMIN_BOOTSTRAP_SECRET`, register the user,
+and call the one-time endpoint:
+
+```bash
+curl -X POST http://localhost:4000/api/auth/bootstrap-admin \
+  -H "Content-Type: application/json" \
+  -H "x-bootstrap-secret: YOUR_SECRET" \
+  -d "{\"email\":\"admin@example.com\"}"
+```
+
+The endpoint is disabled after the first system administrator exists. Remove
+the secret afterward. Further administrators can be managed from
+**Account menu → User administration**.
