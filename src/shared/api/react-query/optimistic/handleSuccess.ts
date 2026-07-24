@@ -2,8 +2,8 @@ import type { QueryClient, QueryKey } from "@tanstack/react-query";
 
 export type SuccessParams<TVariables> = {
   invalidate?: readonly QueryKey[];
-  variableCallback?: (vars: TVariables) => void;
-  after?: (vars: TVariables) => void;
+  variableCallback?: (vars: TVariables) => void | Promise<void>;
+  after?: (vars: TVariables) => void | Promise<void>;
 };
 
 export const handleSuccess =
@@ -11,13 +11,15 @@ export const handleSuccess =
     queryClient: QueryClient,
     config: SuccessParams<TVariables> = {}
   ) =>
-  (_: TData, variables: TVariables) => {
+  async (_: TData, variables: TVariables) => {
     if (config.invalidate) {
-      config.invalidate.forEach((key) =>
-        queryClient.invalidateQueries({ queryKey: key })
+      await Promise.all(
+        config.invalidate.map((key) =>
+          queryClient.invalidateQueries({ queryKey: key }),
+        ),
       );
     }
 
-    config.variableCallback?.(variables);
-    config.after?.(variables);
+    await config.variableCallback?.(variables);
+    await config.after?.(variables);
   };

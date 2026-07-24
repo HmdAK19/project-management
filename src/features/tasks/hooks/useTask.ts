@@ -2,6 +2,11 @@ import type { AxiosError } from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useToast } from "@shared/hooks/useToast";
+import {
+  handleSuccess,
+  optimisticUpdate,
+  rollback,
+} from "@shared/api/react-query";
 import { boardKeys } from "@features/boards/api";
 import type { Board } from "@features/boards/types";
 import { columnKeys } from "@features/columns/api";
@@ -89,24 +94,22 @@ export const useMoveTask = (_projectId: string, boardId: string) => {
 
   return useMutation({
     mutationFn: (data: MoveTaskRequest) => moveTask(data),
-    onMutate: async (data) => {
-      await queryClient.cancelQueries({ queryKey: detailKey });
-      const previousBoard = queryClient.getQueryData<Board>(detailKey);
-      if (previousBoard) {
-        queryClient.setQueryData<Board>(
-          detailKey,
-          reorderBoardTasks(previousBoard, data),
-        );
-      }
-      return { previousBoard };
-    },
-    onError: (error: AxiosError, _data, context) => {
-      if (context?.previousBoard) {
-        queryClient.setQueryData(detailKey, context.previousBoard);
-      }
+    onMutate: (data) =>
+      optimisticUpdate<Board, MoveTaskRequest, MoveTaskRequest>({
+        queryClient,
+        queryKey: detailKey,
+        variables: data,
+        buildOptimisticItem: (variables) => variables,
+        updateCache: (board, variables) =>
+          board ? reorderBoardTasks(board, variables) : board,
+      }),
+    onError: (error: AxiosError, variables, context) => {
+      rollback<Board>(queryClient, detailKey)(error, variables, context);
       showToast(getErrorMessage(error, "Failed to move task"), "error");
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: detailKey }),
+    onSuccess: handleSuccess<void, MoveTaskRequest>(queryClient, {
+      invalidate: [detailKey],
+    }),
   });
 };
 

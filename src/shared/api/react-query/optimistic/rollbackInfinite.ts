@@ -1,4 +1,8 @@
-import { QueryClient, type InfiniteData, type QueryKey } from "@tanstack/react-query";
+import type {
+  InfiniteData,
+  QueryClient,
+  QueryKey,
+} from "@tanstack/react-query";
 
 export type RollbackContext<TPageData> = {
   previous: InfiniteData<TPageData> | undefined;
@@ -7,9 +11,9 @@ export type RollbackContext<TPageData> = {
 export const rollbackInfinite =
   <TPageData>(queryClient: QueryClient, queryKey: QueryKey) =>
   (_error: unknown, _variables: unknown, context: unknown) => {
-    const ctx = context as RollbackContext<TPageData>;
+    const ctx = context as RollbackContext<TPageData> | undefined;
 
-    if (ctx?.previous) {
+    if (ctx && ctx.previous !== undefined) {
       queryClient.setQueryData(queryKey, ctx.previous);
     }
   };

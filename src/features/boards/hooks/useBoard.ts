@@ -3,12 +3,18 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { boardKeys } from "@features/boards/api";
 import { createBoard, deleteBoard, getBoard, getBoards, toggleBoardFavorite, updateBoard } from "@features/boards/services";
+import {
+  handleSuccess,
+  optimisticUpdate,
+  rollback,
+} from "@shared/api/react-query";
 import type {
   Board,
+  BoardListResponse,
   CreateBoardRequest,
   UpdateBoardRequest,
 } from "@features/boards/types";
-import { useToast } from "@/shared/hooks/useToast";
+import { useToast } from "@shared/hooks/useToast";
 
 export const useBoards = (projectId: string) => {
   return useQuery({
@@ -29,15 +35,49 @@ export const useBoard = (boardId: string) => {
 export const useCreateBoard = (projectId: string) => {
   const { showToast } = useToast();
   const queryClient = useQueryClient();
+  const queryKey = boardKeys.list(projectId);
 
   return useMutation({
     mutationFn: (data: CreateBoardRequest) => createBoard(data),
-    onSuccess: async (newBoard) => {
-      await queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
-      showToast("Board created successfully", "success");
-      return newBoard;
-    },
-    onError: (error: AxiosError) => {
+    onMutate: (data) =>
+      optimisticUpdate<BoardListResponse, Board, CreateBoardRequest>({
+        queryClient,
+        queryKey,
+        variables: data,
+        buildOptimisticItem: (input) => {
+          const now = new Date().toISOString();
+          return {
+            ...input,
+            id: `optimistic-${crypto.randomUUID()}`,
+            type: input.type ?? "kanban",
+            columns: [],
+            isFavorite: false,
+            createdAt: now,
+            updatedAt: now,
+          };
+        },
+        updateCache: (response, board) =>
+          response
+            ? {
+                ...response,
+                boards: [...response.boards, board],
+                total: response.total + 1,
+              }
+            : response,
+      }),
+    onSuccess: handleSuccess<{ id: string }, CreateBoardRequest>(
+      queryClient,
+      {
+        invalidate: [queryKey],
+        after: () => showToast("Board created successfully", "success"),
+      },
+    ),
+    onError: (error: AxiosError, variables, context) => {
+      rollback<BoardListResponse>(queryClient, queryKey)(
+        error,
+        variables,
+        context,
+      );
       showToast(
         error.response?.data as string || "Failed to create board",
         "error"
@@ -49,17 +89,48 @@ export const useCreateBoard = (projectId: string) => {
 export const useUpdateBoard = (projectId: string) => {
   const { showToast } = useToast();
   const queryClient = useQueryClient();
+  const queryKey = boardKeys.list(projectId);
 
   return useMutation({
     mutationFn: (data: UpdateBoardRequest) => updateBoard(data),
-    onSuccess: async (_, variables) => {
-      await queryClient.invalidateQueries({
-        queryKey: boardKeys.detail(variables.id),
-      });
-      await queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
-      showToast("Board updated successfully", "success");
+    onMutate: (variables) =>
+      optimisticUpdate<
+        BoardListResponse,
+        UpdateBoardRequest,
+        UpdateBoardRequest
+      >({
+        queryClient,
+        queryKey,
+        variables,
+        buildOptimisticItem: (data) => data,
+        updateCache: (response, data) =>
+          response
+            ? {
+                ...response,
+                boards: response.boards.map((board) =>
+                  board.id === data.id
+                    ? {
+                        ...board,
+                        ...data,
+                        updatedAt: new Date().toISOString(),
+                      }
+                    : board,
+                ),
+              }
+            : response,
+      }),
+    onSuccess: async (data, variables) => {
+      await handleSuccess<void, UpdateBoardRequest>(queryClient, {
+        invalidate: [queryKey, boardKeys.detail(variables.id)],
+        after: () => showToast("Board updated successfully", "success"),
+      })(data, variables);
     },
-    onError: (error: AxiosError) => {
+    onError: (error: AxiosError, variables, context) => {
+      rollback<BoardListResponse>(queryClient, queryKey)(
+        error,
+        variables,
+        context,
+      );
       showToast(
         error.response?.data as string || "Failed to update board",
         "error"
@@ -71,15 +142,40 @@ export const useUpdateBoard = (projectId: string) => {
 export const useDeleteBoard = (projectId: string) => {
   const { showToast } = useToast();
   const queryClient = useQueryClient();
+  const queryKey = boardKeys.list(projectId);
 
   return useMutation({
     mutationFn: (boardId: string) => deleteBoard(boardId),
-    onSuccess: async (_, boardId) => {
-      queryClient.removeQueries({ queryKey: boardKeys.detail(boardId) });
-      await queryClient.invalidateQueries({ queryKey: boardKeys.list(projectId) });
-      showToast("Board deleted successfully", "success");
-    },
-    onError: (error: AxiosError) => {
+    onMutate: (boardId) =>
+      optimisticUpdate<BoardListResponse, string, string>({
+        queryClient,
+        queryKey,
+        variables: boardId,
+        buildOptimisticItem: (id) => id,
+        updateCache: (response, deletedBoardId) =>
+          response
+            ? {
+                ...response,
+                boards: response.boards.filter(
+                  (board) => board.id !== deletedBoardId,
+                ),
+                total: Math.max(0, response.total - 1),
+              }
+            : response,
+      }),
+    onSuccess: handleSuccess<void, string>(queryClient, {
+      invalidate: [queryKey],
+      after: (boardId) => {
+        queryClient.removeQueries({ queryKey: boardKeys.detail(boardId) });
+        showToast("Board deleted successfully", "success");
+      },
+    }),
+    onError: (error: AxiosError, variables, context) => {
+      rollback<BoardListResponse>(queryClient, queryKey)(
+        error,
+        variables,
+        context,
+      );
       showToast(
         error.response?.data as string || "Failed to delete board",
         "error"
