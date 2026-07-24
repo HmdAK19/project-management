@@ -10,6 +10,7 @@ import {
 import { boardKeys } from "@features/boards/api";
 import type { Board } from "@features/boards/types";
 import { columnKeys } from "@features/columns/api";
+import { reorderColumns } from "@features/columns/domain";
 import { createColumn, deleteColumn, getColumns, moveColumn, updateColumn } from "@features/columns/services";
 import type {
   Column,
@@ -177,13 +178,9 @@ export const useMoveColumn = (projectId: string, boardId: string) => {
         buildOptimisticItem: (data) => data,
         updateCache: (board, data) => {
           if (!board) return board;
-          const next = [...board.columns];
-          const [moved] = next.splice(data.sourceIndex, 1);
-          if (!moved) return board;
-          next.splice(data.destinationIndex, 0, moved);
           return {
             ...board,
-            columns: next.map((column, order) => ({ ...column, order })),
+            columns: reorderColumns(board.columns, data),
           };
         },
       }),
