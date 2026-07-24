@@ -2,7 +2,12 @@ import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Box, Button, Card, Chip, Divider, IconButton, InputAdornment, MenuItem, Select, Skeleton, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import { BookOpen, FilePlus2, FileText, Pencil, Search, Sparkles, Trash2 } from "lucide-react";
-import { ConfirmDialog, EmptyView, ErrorView } from "@shared/components";
+import {
+  ConfirmDialog,
+  EmptyView,
+  ErrorView,
+  InfiniteScrollTrigger,
+} from "@shared/components";
 import { DocumentContent, DocumentEditorDialog, documentTypeLabels } from "@features/documents/components";
 import { useDocumentMutations, useDocuments } from "@features/documents/hooks";
 import { DOCUMENT_TYPES, type DocumentInput, type DocumentType, type ProjectDocument } from "@features/documents/types";
@@ -17,7 +22,10 @@ export const DocumentsPage = () => {
   const query = useDocuments(projectId); const mutations = useDocumentMutations(projectId);
   const [search, setSearch] = useState(""); const [filter, setFilter] = useState<Filter>("ALL");
   const [selected, setSelected] = useState<ProjectDocument | null>(null); const [editorOpen, setEditorOpen] = useState(false); const [deleteTarget, setDeleteTarget] = useState<ProjectDocument | null>(null);
-  const documents = useMemo(() => query.data ?? [], [query.data]);
+  const documents = useMemo(
+    () => query.data?.pages.flatMap((page) => page.data) ?? [],
+    [query.data],
+  );
   const visible = useMemo(() => { const needle = search.trim().toLocaleLowerCase(); return documents.filter((document) => (filter === "ALL" || document.type === filter) && (!needle || `${document.title} ${document.content}`.toLocaleLowerCase().includes(needle))); }, [documents, filter, search]);
   const openCreate = () => { setSelected(null); setEditorOpen(true); }; const openEdit = (document: ProjectDocument) => { setSelected(document); setEditorOpen(true); };
   const submit = (input: DocumentInput) => { const options = { onSuccess: () => setEditorOpen(false) }; if (selected) mutations.update.mutate({ id: selected.id, input }, options); else mutations.create.mutate(input, options); };
@@ -47,6 +55,12 @@ export const DocumentsPage = () => {
           <Divider sx={{ my: 1.5 }} /><Stack direction="row" justifyContent="space-between" alignItems="center"><Typography variant="caption" color="text.secondary">Updated {dateLabel(document.updatedAt)}</Typography><Stack><Tooltip title="Edit"><IconButton size="small" onClick={() => openEdit(document)} aria-label={`Edit ${document.title}`}><Pencil size={16} /></IconButton></Tooltip><Tooltip title="Delete"><IconButton size="small" color="error" onClick={() => setDeleteTarget(document)} aria-label={`Delete ${document.title}`}><Trash2 size={16} /></IconButton></Tooltip></Stack></Stack>
         </Card>)}
       </Box> : <EmptyView size="lg" icon={documents.length ? <Search /> : <Sparkles />} title={documents.length ? "No documents match your search" : "Turn project knowledge into a shared resource"} description={documents.length ? "Try another phrase or clear the document type filter." : "Create a wiki page, product specification, meeting note, or architectural decision."} action={documents.length ? <Button onClick={() => { setSearch(""); setFilter("ALL"); }}>Clear filters</Button> : <Button variant="contained" startIcon={<FileText size={18} />} onClick={openCreate}>Create your first document</Button>} />}
+      <InfiniteScrollTrigger
+        hasNextPage={query.hasNextPage}
+        isFetchingNextPage={query.isFetchingNextPage}
+        onLoadMore={() => void query.fetchNextPage()}
+        label="Load more documents"
+      />
     </Card>
     <DocumentEditorDialog open={editorOpen} projectId={projectId} document={selected} busy={saving} onClose={() => setEditorOpen(false)} onSubmit={submit} />
     <ConfirmDialog open={Boolean(deleteTarget)} title="Delete document" message={`Delete “${deleteTarget?.title ?? ""}”? This action cannot be undone.`} confirmText="Delete document" cancelText="Cancel" confirmColor="error" loading={deleting} onClose={() => setDeleteTarget(null)} onConfirm={() => deleteTarget && mutations.remove.mutate(deleteTarget.id, { onSuccess: () => setDeleteTarget(null) })} />
