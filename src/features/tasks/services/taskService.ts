@@ -6,6 +6,7 @@ import type {
   UpdateTaskRequest,
   MoveTaskRequest,
   SprintTask,
+  SprintTaskApiResponse,
   SprintTaskPayload,
   UpdateSprintTaskPayload,
 } from "@features/tasks/types";
@@ -28,20 +29,6 @@ const fromApiPriority = (priority: string): SprintTask["priority"] =>
   priority === "CRITICAL"
     ? "urgent"
     : priority.toLowerCase() as SprintTask["priority"];
-
-interface SprintTaskApiResponse {
-  id: string;
-  key: string;
-  title: string;
-  description?: string | null;
-  priority: string;
-  status: string;
-  sprintId?: string | null;
-  assignee?: { name: string } | null;
-  assigneeId?: string | null;
-  dueDate?: string | null;
-  labels?: unknown;
-}
 
 const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
   id: task.id,

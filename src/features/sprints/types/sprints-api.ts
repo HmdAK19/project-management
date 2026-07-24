@@ -24,3 +24,22 @@ export interface SprintApiResponse {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface SprintPayload {
+  projectId: string;
+  name: string;
+  startDate?: string;
+  endDate?: string;
+  goal?: string;
+}
+
+export interface UpdateSprintPayload extends SprintPayload {
+  id: string;
+  status: SprintStatus;
+}
+
+export interface CompleteSprintPayload {
+  sprintId: string;
+  moveToSprintId?: string;
+}
+import type { SprintStatus } from "./sprint";

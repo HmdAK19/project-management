@@ -3,10 +3,7 @@ import { useEffect } from "react";
 
 import { taskKeys } from "@features/tasks/api";
 import { getBacklogTasks } from "@features/tasks/services";
-
-type BacklogTasksOptions = {
-  loadAll?: boolean;
-};
+import type { BacklogTasksOptions } from "@features/tasks/types";
 
 export const useBacklogTasks = (
   projectId: string,

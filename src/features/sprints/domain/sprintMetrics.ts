@@ -1,11 +1,4 @@
-import type { Sprint } from "@features/sprints/types";
-
-export interface SprintMetrics {
-  total: number;
-  completed: number;
-  remaining: number;
-  progress: number;
-}
+import type { Sprint, SprintMetrics } from "@features/sprints/types";
 
 export const getSprintMetrics = (sprint: Sprint): SprintMetrics => {
   const completed = sprint.tasks.filter((task) => task.status === "done").length;

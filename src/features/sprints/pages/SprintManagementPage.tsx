@@ -29,9 +29,13 @@ import {
   useUpdateSprint,
 } from "@features/sprints/hooks";
 import { sortSprints } from "@features/sprints/domain/sprintMetrics";
-import type { Sprint, SprintPayload, SprintStatus } from "@features/sprints/types";
+import type {
+  Sprint,
+  SprintFilter,
+  SprintPayload,
+  SprintStatus,
+} from "@features/sprints/types";
 
-type SprintFilter = "all" | SprintStatus;
 
 const statusOrder: Record<SprintStatus, number> = {
   active: 0,

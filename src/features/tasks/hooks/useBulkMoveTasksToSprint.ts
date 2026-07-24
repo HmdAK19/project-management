@@ -1,16 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { bulkMoveTasksToSprint } from "@features/tasks/services";
+import type { BulkMoveTasksToSprintVariables } from "@features/tasks/types";
 import { useToast } from "@shared/hooks/useToast";
 import {
   getSprintTaskErrorMessage,
   useSprintTaskInvalidation,
 } from "./sprintTaskMutationUtils";
-
-type BulkMoveTasksToSprintVariables = {
-  taskIds: string[];
-  sprintId?: string;
-};
 
 export const useBulkMoveTasksToSprint = (projectId: string) => {
   const { showToast } = useToast();
