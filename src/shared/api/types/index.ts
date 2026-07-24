@@ -39,3 +39,11 @@ export type MutationOptions<TData = unknown, TError = ApiError> = {
 };
 
 export type ApiResponse<T> = { success: boolean; data: T };
+
+export type PaginatedResponse<T> = {
+  data: T[];
+  hasNextPage: boolean;
+  limit: number;
+  page: number;
+  totalCount: number;
+};

@@ -7,3 +7,5 @@ export const API_ERROR_TYPE = {
   TIMEOUT: "TIMEOUT",
   UNKNOWN: "UNKNOWN",
 } as const;
+
+export const DEFAULT_PAGE_SIZE = 20;
