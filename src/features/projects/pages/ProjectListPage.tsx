@@ -16,7 +16,11 @@ import {
 } from "@features/projects/components";
 import { useDeleteProject, useProjects } from "@features/projects/hooks";
 import type { Project } from "@features/projects/types";
-import { ConfirmDialog, ErrorView } from "@shared/components";
+import {
+  ConfirmDialog,
+  ErrorView,
+  InfiniteScrollTrigger,
+} from "@shared/components";
 
 export default function ProjectListPage() {
   const navigate = useNavigate();
@@ -99,7 +103,12 @@ export default function ProjectListPage() {
           ))}
         </Box>
       )}
-      {hasNextPage && <Box sx={{ textAlign: "center", mt: 2 }}><Button variant="outlined" loading={isFetchingNextPage} onClick={() => fetchNextPage()}>Load more projects</Button></Box>}
+      <InfiniteScrollTrigger
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
+        onLoadMore={() => void fetchNextPage()}
+        label="Load more projects"
+      />
 
       <ProjectActionsMenu
         anchorEl={menuAnchor}

@@ -10,18 +10,17 @@ import type {
   GetProjectsResponse,
 } from "@features/projects/types";
 import type { ApiResponse } from "@shared/api/types";
-
-export const PAGE_SIZE = 10;
+import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 
 export const getProjects = async ({
   pageParam,
 }: QueryFunctionContext): Promise<GetProjectsResponse> => {
   const pParam = (pageParam as number) || 1;
-  const response: GetProjectsResponse = await axiosClient.get(
+  const response = await axiosClient.get<GetProjectsResponse>(
     projectEndpoints.root,
-    { params: { page: pParam, limit: PAGE_SIZE } },
+    { params: { page: pParam, limit: DEFAULT_PAGE_SIZE } },
   );
-  return response;
+  return response.data;
 };
 
 export const createProject = async ({
