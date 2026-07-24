@@ -1,4 +1,4 @@
 export * from "./components";
-export * from "./domain/issueView";
+export * from "./domain";
 export * from "./pages";
 export * from "./types";

@@ -1,3 +1,3 @@
 export * from "./components";
-export * from "./domain/filterBacklogTasks";
+export * from "./domain";
 export * from "./pages";
