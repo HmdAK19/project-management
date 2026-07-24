@@ -14,9 +14,10 @@ const priorityColor = { low: "default", medium: "info", high: "warning", urgent:
 
 export const SprintTaskManager = ({ projectId, sprint, sprints }: Props) => {
   const { user } = useAuth();
-  const backlog = useBacklogTasks(projectId); const createTask = useCreateSprintTask(projectId); const updateTask = useUpdateSprintTask(projectId); const moveTask = useMoveTaskToSprint(projectId); const deleteTask = useDeleteSprintTask(projectId);
+  const backlog = useBacklogTasks(projectId, { loadAll: true }); const createTask = useCreateSprintTask(projectId); const updateTask = useUpdateSprintTask(projectId); const moveTask = useMoveTaskToSprint(projectId); const deleteTask = useDeleteSprintTask(projectId);
   const [search, setSearch] = useState(""); const [dialogOpen, setDialogOpen] = useState(false); const [editing, setEditing] = useState<SprintTask | null>(null); const [deleting, setDeleting] = useState<SprintTask | null>(null); const [backlogTaskId, setBacklogTaskId] = useState("");
   const tasks = useMemo(() => sprint.tasks.filter((task) => `${task.key} ${task.title}`.toLowerCase().includes(search.toLowerCase())), [search, sprint.tasks]);
+  const backlogTasks = useMemo(() => backlog.data?.pages.flatMap((page) => page.data) ?? [], [backlog.data]);
   const destinations = sprints.filter((item) => item.id !== sprint.id && item.status !== "completed");
   const submit = (payload: SprintTaskPayload) => editing ? updateTask.mutate({ ...payload, id: editing.id }, { onSuccess: () => setDialogOpen(false) }) : createTask.mutate(payload, { onSuccess: () => setDialogOpen(false) });
   const busy = createTask.isPending || updateTask.isPending || moveTask.isPending || deleteTask.isPending;
@@ -24,7 +25,7 @@ export const SprintTaskManager = ({ projectId, sprint, sprints }: Props) => {
   return <Stack spacing={1.5}>
     <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
       <TextField size="small" placeholder="Search sprint tasks" value={search} onChange={(event) => setSearch(event.target.value)} sx={{ flex: "1 1 220px" }} slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search size={16} /></InputAdornment> } }} />
-      <Select size="small" displayEmpty value={backlogTaskId} onChange={(event) => setBacklogTaskId(event.target.value)} sx={{ minWidth: 210 }} renderValue={(value) => value ? backlog.data?.find((task) => task.id === value)?.title : "Choose from backlog"}>{(backlog.data ?? []).map((task) => <MenuItem key={task.id} value={task.id}>{task.key} · {task.title}</MenuItem>)}</Select>
+      <Select size="small" displayEmpty value={backlogTaskId} onChange={(event) => setBacklogTaskId(event.target.value)} sx={{ minWidth: 210 }} renderValue={(value) => value ? backlogTasks.find((task) => task.id === value)?.title : "Choose from backlog"}>{backlogTasks.map((task) => <MenuItem key={task.id} value={task.id}>{task.key} · {task.title}</MenuItem>)}</Select>
       <Button variant="outlined" startIcon={<Inbox size={16} />} disabled={!backlogTaskId || busy} onClick={() => moveTask.mutate({ taskId: backlogTaskId, sprintId: sprint.id }, { onSuccess: () => setBacklogTaskId("") })}>Add selected</Button>
       <Button variant="contained" startIcon={<Plus size={16} />} onClick={() => { setEditing(null); setDialogOpen(true); }}>New task</Button>
     </Box>

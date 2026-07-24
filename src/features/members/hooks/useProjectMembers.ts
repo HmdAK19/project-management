@@ -1,11 +1,18 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useEffect } from "react";
 
 import { useToast } from "@shared/hooks/useToast";
 import {
   handleSuccess,
-  optimisticUpdate,
-  rollback,
+  optimisticUpdateInfinite,
+  rollbackInfinite,
 } from "@shared/api/react-query";
+import type { PaginatedResponse } from "@shared/api/types";
 import { memberKeys } from "@features/members/api";
 import { userKeys } from "@features/users/api";
 import {
@@ -31,12 +38,37 @@ type UpdateMemberRoleVariables = {
 const message = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
 
-export const useProjectMembers = (projectId: string) =>
-  useQuery({
+export const useProjectMembers = (
+  projectId: string,
+  options: { loadAll?: boolean } = {},
+) => {
+  const query = useInfiniteQuery({
     queryKey: memberKeys.list(projectId),
-    queryFn: () => getProjectMembers(projectId),
+    queryFn: ({ pageParam }) => getProjectMembers(projectId, pageParam),
+    initialPageParam: 1,
+    getNextPageParam: (page) =>
+      page.hasNextPage ? page.page + 1 : undefined,
     enabled: Boolean(projectId),
   });
+  const { fetchNextPage, hasNextPage, isFetchingNextPage } = query;
+
+  useEffect(() => {
+    if (
+      options.loadAll &&
+      hasNextPage &&
+      !isFetchingNextPage
+    ) {
+      void fetchNextPage();
+    }
+  }, [
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    options.loadAll,
+  ]);
+
+  return query;
+};
 
 export const useAvailableUsers = () =>
   useQuery({ queryKey: userKeys.list(), queryFn: getAvailableUsers });
@@ -50,8 +82,8 @@ export const useAddProjectMember = (projectId: string) => {
     mutationFn: ({ userId, role }: AddMemberVariables) =>
       addProjectMember(projectId, userId, role),
     onMutate: (variables) =>
-      optimisticUpdate<
-        ProjectMember[],
+      optimisticUpdateInfinite<
+        PaginatedResponse<ProjectMember>,
         ProjectMember,
         AddMemberVariables
       >({
@@ -78,11 +110,28 @@ export const useAddProjectMember = (projectId: string) => {
             createdAt: new Date().toISOString(),
           };
         },
-        updateCache: (members, member) =>
-          members ? [...members, member] : members,
+        updateCache: (cache, member) => {
+          if (!cache) return cache;
+          const [firstPage, ...remainingPages] = cache.pages;
+          if (!firstPage) return cache;
+          return {
+            ...cache,
+            pages: [
+              {
+                ...firstPage,
+                data: [...firstPage.data, member],
+                totalCount: firstPage.totalCount + 1,
+              },
+              ...remainingPages,
+            ],
+          };
+        },
       }),
     onError: (error, variables, context) => {
-      rollback<ProjectMember[]>(queryClient, queryKey)(
+      rollbackInfinite<PaginatedResponse<ProjectMember>>(
+        queryClient,
+        queryKey,
+      )(
         error,
         variables,
         context,
@@ -108,8 +157,8 @@ export const useUpdateMemberRole = (projectId: string) => {
     mutationFn: ({ memberId, role }: UpdateMemberRoleVariables) =>
       updateProjectMemberRole(projectId, memberId, role),
     onMutate: (variables) =>
-      optimisticUpdate<
-        ProjectMember[],
+      optimisticUpdateInfinite<
+        PaginatedResponse<ProjectMember>,
         UpdateMemberRoleVariables,
         UpdateMemberRoleVariables
       >({
@@ -117,13 +166,24 @@ export const useUpdateMemberRole = (projectId: string) => {
         queryKey,
         variables,
         buildOptimisticItem: (data) => data,
-        updateCache: (members, { memberId, role }) =>
-          members?.map((member) =>
-            member.id === memberId ? { ...member, role } : member,
-          ),
+        updateCache: (cache, { memberId, role }) =>
+          cache
+            ? {
+                ...cache,
+                pages: cache.pages.map((page) => ({
+                  ...page,
+                  data: page.data.map((member) =>
+                    member.id === memberId ? { ...member, role } : member,
+                  ),
+                })),
+              }
+            : cache,
       }),
     onError: (error, variables, context) => {
-      rollback<ProjectMember[]>(queryClient, queryKey)(
+      rollbackInfinite<PaginatedResponse<ProjectMember>>(
+        queryClient,
+        queryKey,
+      )(
         error,
         variables,
         context,
@@ -148,16 +208,34 @@ export const useRemoveProjectMember = (projectId: string) => {
   return useMutation({
     mutationFn: (memberId: string) => removeProjectMember(projectId, memberId),
     onMutate: (memberId) =>
-      optimisticUpdate<ProjectMember[], string, string>({
+      optimisticUpdateInfinite<
+        PaginatedResponse<ProjectMember>,
+        string,
+        string
+      >({
         queryClient,
         queryKey,
         variables: memberId,
         buildOptimisticItem: (id) => id,
-        updateCache: (members, removedMemberId) =>
-          members?.filter((member) => member.id !== removedMemberId),
+        updateCache: (cache, removedMemberId) =>
+          cache
+            ? {
+                ...cache,
+                pages: cache.pages.map((page) => ({
+                  ...page,
+                  data: page.data.filter(
+                    (member) => member.id !== removedMemberId,
+                  ),
+                  totalCount: Math.max(0, page.totalCount - 1),
+                })),
+              }
+            : cache,
       }),
     onError: (error, variables, context) => {
-      rollback<ProjectMember[]>(queryClient, queryKey)(
+      rollbackInfinite<PaginatedResponse<ProjectMember>>(
+        queryClient,
+        queryKey,
+      )(
         error,
         variables,
         context,

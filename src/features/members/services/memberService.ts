@@ -3,10 +3,18 @@ import { memberEndpoints } from "@features/members/api";
 import type { UserInfo } from "@features/users/types";
 import { userEndpoints } from "@features/users/api";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
+import type { PaginatedResponse } from "@shared/api/types";
+import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 
-export const getProjectMembers = async (projectId: string) =>
+export const getProjectMembers = async (
+  projectId: string,
+  page: number,
+): Promise<PaginatedResponse<ProjectMember>> =>
   (
-    await axiosClient.get<ProjectMember[]>(memberEndpoints.root(projectId))
+    await axiosClient.get<PaginatedResponse<ProjectMember>>(
+      memberEndpoints.root(projectId),
+      { params: { page, limit: DEFAULT_PAGE_SIZE } },
+    )
   ).data;
 
 export const getAvailableUsers = async () =>

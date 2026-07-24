@@ -10,6 +10,8 @@ import type {
   UpdateSprintTaskPayload,
 } from "@features/tasks/types";
 import { normalizeTaskLabels } from "@features/tasks/domain/normalizeTaskLabels";
+import type { PaginatedResponse } from "@shared/api/types";
+import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 
 const toApiPriority = (priority: CreateTaskRequest["priority"]) =>
   priority === "urgent" ? "CRITICAL" : priority?.toUpperCase();
@@ -58,11 +60,22 @@ const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
 export const bulkMoveTasksToSprint = async (projectId: string, taskIds: string[], sprintId?: string): Promise<void> => {
     await axiosClient.post(taskEndpoints.bulkSprint, { projectId, taskIds, sprintId: sprintId || null });
 };
-export const getBacklogTasks = async (projectId: string): Promise<SprintTask[]> => {
-    const response = await axiosClient.get<SprintTaskApiResponse[]>(taskEndpoints.root, {
-      params: { projectId, sprintId: "backlog" },
+export const getBacklogTasks = async (
+  projectId: string,
+  page: number,
+): Promise<PaginatedResponse<SprintTask>> => {
+    const response = await axiosClient.get<PaginatedResponse<SprintTaskApiResponse>>(taskEndpoints.root, {
+      params: {
+        projectId,
+        sprintId: "backlog",
+        page,
+        limit: DEFAULT_PAGE_SIZE,
+      },
     });
-    return response.data.map(mapSprintTask);
+    return {
+      ...response.data,
+      data: response.data.data.map(mapSprintTask),
+    };
 };
 
 export const createSprintTask = async (data: SprintTaskPayload): Promise<void> => {

@@ -15,11 +15,13 @@ const initialFilters: IssueFilters = { query: "", status: "all", priority: "all"
 
 export const AllIssuesPage = () => {
   const { projectId = "" } = useParams<{ projectId: string }>();
-  const backlogQuery = useBacklogTasks(projectId);
+  const backlogQuery = useBacklogTasks(projectId, { loadAll: true });
   const sprintsQuery = useSprints(projectId);
-  const membersQuery = useProjectMembers(projectId);
+  const membersQuery = useProjectMembers(projectId, { loadAll: true });
   const [filters, setFilters] = useState(initialFilters);
-  const issues = useMemo(() => createIssueView(backlogQuery.data ?? [], sprintsQuery.data ?? []), [backlogQuery.data, sprintsQuery.data]);
+  const backlog = useMemo(() => backlogQuery.data?.pages.flatMap((page) => page.data) ?? [], [backlogQuery.data]);
+  const members = useMemo(() => membersQuery.data?.pages.flatMap((page) => page.data) ?? [], [membersQuery.data]);
+  const issues = useMemo(() => createIssueView(backlog, sprintsQuery.data ?? []), [backlog, sprintsQuery.data]);
   const visibleIssues = useMemo(() => filterAndSortIssues(issues, filters), [issues, filters]);
   const metrics = useMemo(() => issueMetrics(issues), [issues]);
   const loading = backlogQuery.isLoading || sprintsQuery.isLoading;
@@ -36,7 +38,7 @@ export const AllIssuesPage = () => {
       {[{ label: "All work", value: metrics.total, icon: <ListChecks size={19} />, color: "primary.main" }, { label: "In progress", value: metrics.active, icon: <CircleDot size={19} />, color: "info.main" }, { label: "Overdue", value: metrics.overdue, icon: <AlertTriangle size={19} />, color: metrics.overdue ? "error.main" : "text.secondary" }, { label: "Completed", value: metrics.completed, icon: <CheckCircle2 size={19} />, color: "success.main" }].map((metric) => <Card key={metric.label} variant="outlined" sx={{ p: 1.5, borderRadius: 2.5 }}><Stack direction="row" spacing={1.25} alignItems="center"><Box sx={{ color: metric.color, display: "flex" }}>{metric.icon}</Box><Box><Typography variant="h6" fontWeight={850} lineHeight={1}>{metric.value}</Typography><Typography variant="caption" color="text.secondary">{metric.label}</Typography></Box></Stack></Card>)}
     </Box>
     <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden", boxShadow: "0 10px 35px rgba(15, 23, 42, .04)" }}>
-      <IssueFiltersBar filters={filters} members={membersQuery.data ?? []} onChange={setFilters} />
+      <IssueFiltersBar filters={filters} members={members} onChange={setFilters} />
       {loading ? <Stack spacing={1} sx={{ p: 2 }}>{Array.from({ length: 7 }, (_, index) => <Skeleton key={index} variant="rounded" height={53} />)}</Stack> : visibleIssues.length ? <IssuesTable issues={visibleIssues} /> : <EmptyView size="lg" icon={<SlidersHorizontal />} title={hasFilters ? "No issues match these filters" : "No issues yet"} description={hasFilters ? "Adjust or clear the filters to see more work." : "Create your first issue in the backlog to start planning."} action={hasFilters ? <Button onClick={() => setFilters(initialFilters)}>Clear all filters</Button> : <Button variant="contained" href={`/projects/${projectId}/backlog`}>Create issue</Button>} />}
       {!loading && issues.length > 0 && <Box sx={{ px: 2, py: 1.25, borderTop: 1, borderColor: "divider" }}><Typography variant="caption" color="text.secondary">Showing {visibleIssues.length} of {issues.length} issues</Typography></Box>}
     </Card>

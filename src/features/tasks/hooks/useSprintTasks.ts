@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useEffect } from "react";
 
 import { useToast } from "@shared/hooks/useToast";
 import { sprintKeys } from "@features/sprints/api";
@@ -22,7 +27,37 @@ const useInvalidation = (projectId: string) => {
   ]);
 };
 
-export const useBacklogTasks = (projectId: string) => useQuery({ queryKey: taskKeys.backlog(projectId), queryFn: () => getBacklogTasks(projectId), enabled: Boolean(projectId) });
+export const useBacklogTasks = (
+  projectId: string,
+  options: { loadAll?: boolean } = {},
+) => {
+  const query = useInfiniteQuery({
+    queryKey: taskKeys.backlog(projectId),
+    queryFn: ({ pageParam }) => getBacklogTasks(projectId, pageParam),
+    initialPageParam: 1,
+    getNextPageParam: (page) =>
+      page.hasNextPage ? page.page + 1 : undefined,
+    enabled: Boolean(projectId),
+  });
+  const { fetchNextPage, hasNextPage, isFetchingNextPage } = query;
+
+  useEffect(() => {
+    if (
+      options.loadAll &&
+      hasNextPage &&
+      !isFetchingNextPage
+    ) {
+      void fetchNextPage();
+    }
+  }, [
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    options.loadAll,
+  ]);
+
+  return query;
+};
 export const useCreateSprintTask = (projectId: string) => {
   const { showToast } = useToast(); const invalidate = useInvalidation(projectId);
   return useMutation({ mutationFn: (payload: SprintTaskPayload) => createSprintTask(payload), onSuccess: async () => { await invalidate(); showToast("Task added to sprint", "success"); }, onError: (error) => showToast(message(error, "Failed to create task"), "error") });
