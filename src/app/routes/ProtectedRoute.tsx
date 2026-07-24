@@ -9,10 +9,11 @@ import type { ProjectPermission } from "@features/members/types";
 type Props = {
   children: React.ReactNode;
   permission?: ProjectPermission;
+  systemAdmin?: boolean;
 };
 
-export const ProtectedRoute = ({ children, permission }: Props) => {
-  const { isAuthenticated, isRoutePending } = useAuth();
+export const ProtectedRoute = ({ children, permission, systemAdmin }: Props) => {
+  const { isAuthenticated, isRoutePending, user } = useAuth();
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(permission ? projectId : "");
 
@@ -27,6 +28,15 @@ export const ProtectedRoute = ({ children, permission }: Props) => {
       <ErrorView
         title="Access denied"
         error={new Error("You do not have permission to view this page.")}
+      />
+    );
+  }
+
+  if (systemAdmin && user?.systemRole !== "SYSTEM_ADMIN") {
+    return (
+      <ErrorView
+        title="System administrator access required"
+        error={new Error("This area is restricted to system administrators.")}
       />
     );
   }

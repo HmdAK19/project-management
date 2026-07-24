@@ -10,3 +10,4 @@ export type UserInfo = {
   color?: string;
 };
 export type User = UserInfo;
+export * from "./users-api";

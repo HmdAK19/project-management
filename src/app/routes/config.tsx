@@ -11,6 +11,7 @@ export type AppRoute = {
   name?: string;
   auth?: boolean;
   permission?: ProjectPermission;
+  systemAdmin?: boolean;
   children?: AppRoute[];
 };
 
@@ -57,6 +58,11 @@ const AnalyticsPage = lazyLoadPage<object>(() =>
 const SettingsPage = lazyLoadPage<object>(() =>
   import("@features/settings/pages/SettingsPage").then((module) => ({ default: module.SettingsPage }))
 );
+const UserAdministrationPage = lazyLoadPage<object>(() =>
+  import("@features/users/pages/UserAdministrationPage").then((module) => ({
+    default: module.UserAdministrationPage,
+  }))
+);
 
 export const routes: AppRoute[] = [
   {
@@ -96,6 +102,12 @@ export const routes: AppRoute[] = [
         path: "all",
         name: "Project management",
         element: <ProjectListPage />,
+      },
+      {
+        path: "admin/users",
+        name: "User administration",
+        systemAdmin: true,
+        element: <UserAdministrationPage />,
       },
       {
         path: ":projectId/boards",
