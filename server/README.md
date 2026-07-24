@@ -37,6 +37,7 @@ server/
 cd server
 npm install
 npm run generate      # ساخت Prisma Client
+npm run migrate:deploy # اعمال migrationهای دیتابیس
 npm run seed          # درج داده‌های اولیه
 npm run dev           # اجرای سرور (http://localhost:4000)
 ```

@@ -10,6 +10,7 @@
     "seed": "tsx prisma/seed.ts",
     "studio": "prisma studio",
     "migrate": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
     "generate": "prisma generate",
     "test": "node test-api.mjs"
   },
