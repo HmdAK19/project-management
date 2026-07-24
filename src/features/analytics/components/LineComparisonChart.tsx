@@ -1,7 +1,7 @@
 import { Box, Typography, useTheme } from "@mui/material";
+import type { AnalyticsComparisonPoint } from "@features/analytics/types";
 
-interface Point { label: string; primary: number; secondary?: number; }
-interface Props { data: Point[]; primaryLabel: string; secondaryLabel?: string; empty: string; }
+interface Props { data: AnalyticsComparisonPoint[]; primaryLabel: string; secondaryLabel?: string; empty: string; }
 const pathFor = (values: number[], max: number) => values.map((value, index) => `${index ? "L" : "M"} ${(index / Math.max(values.length - 1, 1)) * 100} ${92 - (value / max) * 76}`).join(" ");
 
 export const LineComparisonChart = ({ data, primaryLabel, secondaryLabel, empty }: Props) => {

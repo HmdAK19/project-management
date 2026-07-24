@@ -1,5 +1,5 @@
 import { Box, Card, Chip, Typography } from "@mui/material";
-import type { DashboardMetrics } from "../domain/dashboardMetrics";
+import type { DashboardMetrics } from "@features/dashboard/types";
 
 interface ProgressRingProps { value: number; priorities: DashboardMetrics["byPriority"]; copy: { title: string; subtitle: string; complete: string; priorities: Record<string, string> }; }
 const COLORS: Record<string, string> = { urgent: "error.main", high: "warning.main", medium: "info.main", low: "success.main" };

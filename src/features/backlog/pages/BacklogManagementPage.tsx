@@ -5,7 +5,8 @@ import { AlertTriangle, Archive, CalendarClock, Layers3, Send } from "lucide-rea
 import { EmptyView, ErrorView, InfiniteScrollTrigger } from "@shared/components";
 import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
 import { BacklogTable, BacklogToolbar } from "@features/backlog/components";
-import { filterBacklogTasks, type BacklogFilters } from "@features/backlog/domain/filterBacklogTasks";
+import { filterBacklogTasks } from "@features/backlog/domain/filterBacklogTasks";
+import type { BacklogFilters } from "@features/backlog/types";
 import { SprintTaskDialog } from "@features/tasks/components";
 import { useBacklogTasks, useBulkMoveTasksToSprint, useCreateSprintTask, useDeleteSprintTask, useUpdateSprintTask } from "@features/tasks/hooks";
 import { useSprints } from "@features/sprints/hooks";

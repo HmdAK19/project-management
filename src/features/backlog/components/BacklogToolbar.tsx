@@ -1,6 +1,6 @@
 import { Box, Button, InputAdornment, MenuItem, TextField } from "@mui/material";
 import { Plus, Search, SlidersHorizontal } from "lucide-react";
-import type { BacklogFilters } from "@features/backlog/domain/filterBacklogTasks";
+import type { BacklogFilters } from "@features/backlog/types";
 
 interface Props { filters: BacklogFilters; onChange: (filters: BacklogFilters) => void; onCreate: () => void; }
 export const BacklogToolbar = ({ filters, onChange, onCreate }: Props) => <Box sx={{ display: "flex", gap: 1.25, flexWrap: "wrap", alignItems: "center", "& > *": { minHeight: 40 } }}>

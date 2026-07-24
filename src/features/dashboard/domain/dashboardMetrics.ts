@@ -1,15 +1,6 @@
 import type { Sprint } from "@features/sprints/types";
 import type { SprintTask, TaskStatus } from "@features/tasks/types";
-
-export interface DashboardMetrics {
-  total: number;
-  completed: number;
-  inProgress: number;
-  overdue: number;
-  progress: number;
-  byStatus: Array<{ status: TaskStatus; count: number }>;
-  byPriority: Array<{ priority: SprintTask["priority"]; count: number }>;
-}
+import type { DashboardMetrics } from "@features/dashboard/types";
 
 const STATUS_ORDER: TaskStatus[] = ["backlog", "todo", "in_progress", "review", "done"];
 const PRIORITY_ORDER: SprintTask["priority"][] = ["urgent", "high", "medium", "low"];

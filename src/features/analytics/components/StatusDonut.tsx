@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import type { AnalyticsSnapshot } from "../domain/projectAnalytics";
+import type { AnalyticsSnapshot } from "@features/analytics/types";
 
 interface Props { data: AnalyticsSnapshot["status"]; labels: Record<string, string>; totalLabel: string; }
 const colors = ["#64748B", "#3B82F6", "#06B6D4", "#F59E0B", "#10B981"];

@@ -1,17 +1,6 @@
 import type { Sprint } from "@features/sprints/types";
 import type { SprintTask, TaskStatus } from "@features/tasks/types";
-
-export interface AnalyticsSnapshot {
-  total: number;
-  completionRate: number;
-  velocity: number;
-  overdueRate: number;
-  activeSprint?: Sprint;
-  status: Array<{ key: TaskStatus; value: number }>;
-  velocityTrend: Array<{ label: string; planned: number; completed: number }>;
-  burnup: Array<{ label: string; scope: number; done: number }>;
-  assignees: Array<{ name: string; total: number; completed: number; load: number }>;
-}
+import type { AnalyticsSnapshot } from "@features/analytics/types";
 
 const statuses: TaskStatus[] = ["backlog", "todo", "in_progress", "review", "done"];
 

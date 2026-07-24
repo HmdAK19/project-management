@@ -1,5 +1,5 @@
 import { Avatar, Box, LinearProgress, Typography } from "@mui/material";
-import type { AnalyticsSnapshot } from "../domain/projectAnalytics";
+import type { AnalyticsSnapshot } from "@features/analytics/types";
 interface Props { data: AnalyticsSnapshot["assignees"]; empty: string; tasksLabel: string; }
 export const TeamCapacity = ({ data, empty, tasksLabel }: Props) => <Box sx={{ mt: 2 }}>
   {!data.length ? <Typography color="text.secondary" sx={{ py: 7, textAlign: "center" }}>{empty}</Typography> : data.map((member) => <Box key={member.name} sx={{ display: "grid", gridTemplateColumns: "34px minmax(85px,1fr) minmax(100px,2fr) auto", alignItems: "center", gap: 1.25, py: 1.15 }}>

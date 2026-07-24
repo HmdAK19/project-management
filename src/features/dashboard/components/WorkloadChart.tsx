@@ -1,5 +1,5 @@
 import { Box, Card, Typography } from "@mui/material";
-import type { DashboardMetrics } from "../domain/dashboardMetrics";
+import type { DashboardMetrics } from "@features/dashboard/types";
 
 interface WorkloadChartProps { data: DashboardMetrics["byStatus"]; labels: Record<string, string>; title: string; subtitle: string; }
 const COLORS = ["#8B5CF6", "#3B82F6", "#06B6D4", "#F59E0B", "#10B981"];
