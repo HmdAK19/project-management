@@ -10,9 +10,11 @@ import {
 } from "@shared/components";
 import { DocumentContent, DocumentEditorDialog, documentTypeLabels } from "@features/documents/components";
 import { useDocumentMutations, useDocuments } from "@features/documents/hooks";
+import {
+  filterDocuments,
+  type DocumentFilter,
+} from "@features/documents/domain";
 import { DOCUMENT_TYPES, type DocumentInput, type DocumentType, type ProjectDocument } from "@features/documents/types";
-
-type Filter = "ALL" | DocumentType;
 
 const typeColor: Record<DocumentType, "primary" | "secondary" | "info" | "warning" | "default"> = { WIKI: "primary", SPEC: "secondary", MEETING_NOTE: "info", DECISION: "warning", GENERAL: "default" };
 const dateLabel = (date: string) => new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: new Date(date).getFullYear() !== new Date().getFullYear() ? "numeric" : undefined }).format(new Date(date));
@@ -20,13 +22,16 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat(undefined, { month: 
 export const DocumentsPage = () => {
   const { projectId = "" } = useParams<{ projectId: string }>();
   const query = useDocuments(projectId); const mutations = useDocumentMutations(projectId);
-  const [search, setSearch] = useState(""); const [filter, setFilter] = useState<Filter>("ALL");
+  const [search, setSearch] = useState(""); const [filter, setFilter] = useState<DocumentFilter>("ALL");
   const [selected, setSelected] = useState<ProjectDocument | null>(null); const [editorOpen, setEditorOpen] = useState(false); const [deleteTarget, setDeleteTarget] = useState<ProjectDocument | null>(null);
   const documents = useMemo(
     () => query.data?.pages.flatMap((page) => page.data) ?? [],
     [query.data],
   );
-  const visible = useMemo(() => { const needle = search.trim().toLocaleLowerCase(); return documents.filter((document) => (filter === "ALL" || document.type === filter) && (!needle || `${document.title} ${document.content}`.toLocaleLowerCase().includes(needle))); }, [documents, filter, search]);
+  const visible = useMemo(
+    () => filterDocuments(documents, filter, search),
+    [documents, filter, search],
+  );
   const openCreate = () => { setSelected(null); setEditorOpen(true); }; const openEdit = (document: ProjectDocument) => { setSelected(document); setEditorOpen(true); };
   const submit = (input: DocumentInput) => { const options = { onSuccess: () => setEditorOpen(false) }; if (selected) mutations.update.mutate({ id: selected.id, input }, options); else mutations.create.mutate(input, options); };
   const deleting = mutations.remove.isPending; const saving = mutations.create.isPending || mutations.update.isPending;
@@ -44,7 +49,7 @@ export const DocumentsPage = () => {
     <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
       <Stack direction={{ xs: "column", md: "row" }} spacing={1.5} sx={{ p: 2 }}>
         <TextField size="small" fullWidth value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search titles and content…" slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search size={18} /></InputAdornment> } }} />
-        <Select size="small" value={filter} onChange={(e) => setFilter(e.target.value as Filter)} sx={{ minWidth: 190 }}><MenuItem value="ALL">All document types</MenuItem>{DOCUMENT_TYPES.map((type) => <MenuItem key={type} value={type}>{documentTypeLabels[type]}</MenuItem>)}</Select>
+        <Select size="small" value={filter} onChange={(e) => setFilter(e.target.value as DocumentFilter)} sx={{ minWidth: 190 }}><MenuItem value="ALL">All document types</MenuItem>{DOCUMENT_TYPES.map((type) => <MenuItem key={type} value={type}>{documentTypeLabels[type]}</MenuItem>)}</Select>
       </Stack>
       <Divider />
       {query.isLoading ? <Box sx={{ p: 2, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)", xl: "repeat(3, 1fr)" }, gap: 2 }}>{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} variant="rounded" height={240} />)}</Box> : visible.length ? <Box sx={{ p: 2, display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))", xl: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
