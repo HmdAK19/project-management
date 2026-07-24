@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { AlertTriangle, CheckCircle2, CircleDot, ListChecks, Plus, SlidersHorizontal } from "lucide-react";
 import { Box, Button, Card, Chip, Skeleton, Stack, Typography } from "@mui/material";
 import { EmptyView, ErrorView } from "@shared/components";
-import { useBacklogTasks } from "@features/tasks/hooks/useSprintTasks";
+import { useBacklogTasks } from "@features/tasks/hooks";
 import { useSprints } from "@features/sprints/hooks";
 import { createIssueView, filterAndSortIssues, issueMetrics } from "@features/issues/domain/issueView";
 import { IssueFiltersBar } from "@features/issues/components/IssueFiltersBar";
