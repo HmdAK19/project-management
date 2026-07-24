@@ -23,4 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-server
+server/.env
+server/prisma/*.db
+server/prisma/*.db-journal
