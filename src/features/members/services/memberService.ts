@@ -1,7 +1,6 @@
 import axiosClient from "@shared/api/axios/axiosClient";
 import { memberEndpoints } from "@features/members/api";
 import type { UserInfo } from "@features/users/types";
-import { userEndpoints } from "@features/users/api";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
 import type { PaginatedResponse } from "@shared/api/types";
 import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
@@ -17,8 +16,8 @@ export const getProjectMembers = async (
     )
   ).data;
 
-export const getAvailableUsers = async () =>
-  (await axiosClient.get<UserInfo[]>(userEndpoints.root)).data;
+export const getAvailableUsers = async (projectId: string) =>
+  (await axiosClient.get<UserInfo[]>(memberEndpoints.available(projectId))).data;
 
 export const addProjectMember = async (
   projectId: string,
@@ -50,3 +49,13 @@ export const removeProjectMember = async (
 ): Promise<void> => {
   await axiosClient.delete(memberEndpoints.byId(projectId, memberId));
 };
+
+export const transferProjectOwnership = async (
+  projectId: string,
+  memberId: string,
+) =>
+  (
+    await axiosClient.post<ProjectMember>(
+      memberEndpoints.transferOwnership(projectId, memberId),
+    )
+  ).data;
