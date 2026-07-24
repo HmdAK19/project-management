@@ -19,9 +19,8 @@ import {
   filterAndSortProjects,
   getProjectCategories,
   getProjectPortfolioMetrics,
-  type ProjectSort,
 } from "@features/projects/domain";
-import type { Project } from "@features/projects/types";
+import type { Project, ProjectSort } from "@features/projects/types";
 import {
   ConfirmDialog,
   ErrorView,

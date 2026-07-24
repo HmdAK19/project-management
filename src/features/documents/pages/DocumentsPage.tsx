@@ -12,9 +12,8 @@ import { DocumentContent, DocumentEditorDialog, documentTypeLabels } from "@feat
 import { useDocumentMutations, useDocuments } from "@features/documents/hooks";
 import {
   filterDocuments,
-  type DocumentFilter,
 } from "@features/documents/domain";
-import { DOCUMENT_TYPES, type DocumentInput, type DocumentType, type ProjectDocument } from "@features/documents/types";
+import { DOCUMENT_TYPES, type DocumentFilter, type DocumentInput, type DocumentType, type ProjectDocument } from "@features/documents/types";
 
 const typeColor: Record<DocumentType, "primary" | "secondary" | "info" | "warning" | "default"> = { WIKI: "primary", SPEC: "secondary", MEETING_NOTE: "info", DECISION: "warning", GENERAL: "default" };
 const dateLabel = (date: string) => new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: new Date(date).getFullYear() !== new Date().getFullYear() ? "numeric" : undefined }).format(new Date(date));

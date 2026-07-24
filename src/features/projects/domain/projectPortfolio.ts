@@ -1,12 +1,8 @@
-import type { Project } from "../types";
-
-export type ProjectSort = "name" | "updated" | "workload" | "team";
-
-export interface ProjectPortfolioMetrics {
-  members: number;
-  open: number;
-  unassigned: number;
-}
+import type {
+  Project,
+  ProjectPortfolioMetrics,
+  ProjectSort,
+} from "../types";
 
 export const filterAndSortProjects = (
   projects: Project[],

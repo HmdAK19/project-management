@@ -2,7 +2,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { memberKeys } from "@features/members/api";
 import { addProjectMember } from "@features/members/services";
-import type { ProjectMember, ProjectRole } from "@features/members/types";
+import type {
+  AddMemberVariables,
+  ProjectMember,
+} from "@features/members/types";
 import { userKeys } from "@features/users/api";
 import type { UserInfo } from "@features/users/types";
 import {
@@ -15,11 +18,6 @@ import {
   getMemberErrorMessage,
   rollbackMemberMutation,
 } from "./memberMutationUtils";
-
-type AddMemberVariables = {
-  userId: string;
-  role: ProjectRole;
-};
 
 export const useAddProjectMember = (projectId: string) => {
   const queryClient = useQueryClient();

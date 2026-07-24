@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { documentKeys } from "@features/documents/api";
 import { updateDocument } from "@features/documents/services";
 import type {
-  DocumentInput,
   ProjectDocument,
+  UpdateDocumentVariables,
 } from "@features/documents/types";
 import {
   handleSuccess,
@@ -16,11 +16,6 @@ import {
   getDocumentErrorMessage,
   rollbackDocumentMutation,
 } from "./documentMutationUtils";
-
-export type UpdateDocumentVariables = {
-  id: string;
-  input: DocumentInput;
-};
 
 export const useUpdateDocument = (projectId: string) => {
   const queryClient = useQueryClient();

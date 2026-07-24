@@ -1,12 +1,6 @@
 import type { UserInfo } from "@features/users/types";
 
-import type { ProjectMember } from "../types";
-
-export interface MemberMetrics {
-  administrators: number;
-  members: number;
-  openAssignments: number;
-}
+import type { MemberMetrics, ProjectMember } from "../types";
 
 export const getMemberOpenWork = (member: ProjectMember) =>
   Math.max(0, member.workload - member.completed);

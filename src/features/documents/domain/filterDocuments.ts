@@ -1,6 +1,7 @@
-import type { DocumentType, ProjectDocument } from "../types";
-
-export type DocumentFilter = "ALL" | DocumentType;
+import type {
+  DocumentFilter,
+  ProjectDocument,
+} from "../types";
 
 export const filterDocuments = (
   documents: ProjectDocument[],

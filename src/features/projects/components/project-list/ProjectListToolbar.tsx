@@ -10,7 +10,7 @@ import { ArrowUpDown, FolderKanban, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { ProjectSort } from "@features/projects/domain";
+import type { ProjectSort } from "@features/projects/types";
 
 type ProjectListToolbarProps = {
   projectCount: number;

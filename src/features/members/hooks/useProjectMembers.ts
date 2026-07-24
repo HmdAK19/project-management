@@ -3,10 +3,7 @@ import { useEffect } from "react";
 
 import { memberKeys } from "@features/members/api";
 import { getProjectMembers } from "@features/members/services";
-
-type ProjectMembersOptions = {
-  loadAll?: boolean;
-};
+import type { ProjectMembersOptions } from "@features/members/types";
 
 export const useProjectMembers = (
   projectId: string,

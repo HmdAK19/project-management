@@ -17,13 +17,8 @@ import {
   useCreateProject,
   useUpdateProject,
 } from "@features/projects/hooks";
-import type { Project } from "../types";
+import type { Project, ProjectFormValues } from "../types";
 import { useAvailableUsers } from "@features/members/hooks";
-
-type ProjectPayload = Pick<
-  Project,
-  "name" | "key" | "category" | "description" | "rgb" | "leadId"
->;
 
 const COLORS = [
   "#635BFF",
@@ -33,7 +28,7 @@ const COLORS = [
   "#2563EB",
   "#8B5CF6",
 ];
-const emptyForm: ProjectPayload = {
+const emptyForm: ProjectFormValues = {
   name: "",
   key: "",
   category: "",
@@ -49,7 +44,7 @@ export const ProjectForm = ({
   project?: Project;
   onClose: () => void;
 }) => {
-  const [form, setForm] = useState<ProjectPayload>(
+  const [form, setForm] = useState<ProjectFormValues>(
     project
       ? {
           name: project.name,
@@ -65,7 +60,7 @@ export const ProjectForm = ({
   const usersQuery = useAvailableUsers();
   const update = useUpdateProject();
   const saving = create.isPending || update.isPending;
-  const set = (field: keyof ProjectPayload, value: string) =>
+  const set = (field: keyof ProjectFormValues, value: string) =>
     setForm((old) => ({ ...old, [field]: value }));
   const submit = () => {
     if (!form.name.trim() || !form.key.trim()) return;
