@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useToast } from "@shared/hooks/useToast";
-import { memberKeys } from "@features/members/api/queryKeys";
-import { userKeys } from "@features/users/api/queryKeys";
+import { memberKeys } from "@features/members/api";
+import { userKeys } from "@features/users/api";
 import {
   addProjectMember,
   getAvailableUsers,

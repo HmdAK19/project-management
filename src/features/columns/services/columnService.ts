@@ -1,5 +1,5 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { columnEndpoints } from "@features/columns/api/endpoints";
+import { columnEndpoints } from "@features/columns/api";
 import type {
   Column,
   CreateColumnRequest,

@@ -1,7 +1,9 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { sprintEndpoints } from "@features/sprints/api/endpoints";
-import { mapSprintResponse } from "@features/sprints/api/mapSprintResponse";
-import type { SprintApiResponse } from "@features/sprints/api/contracts";
+import {
+  mapSprintResponse,
+  sprintEndpoints,
+  type SprintApiResponse,
+} from "@features/sprints/api";
 import type {
   CompleteSprintPayload,
   Sprint,

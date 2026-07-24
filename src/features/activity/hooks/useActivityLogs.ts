@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { activityKeys } from "@features/activity/api/queryKeys";
+import { activityKeys } from "@features/activity/api";
 import { getActivityLogs } from "@features/activity/services";
 
 const PAGE_SIZE = 30;

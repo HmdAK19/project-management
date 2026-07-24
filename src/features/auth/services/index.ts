@@ -5,7 +5,7 @@ import type {
   RegisterRequest,
   RegisterResponse,
 } from "@features/auth/types";
-import { authEndpoints } from "@features/auth/api/endpoints";
+import { authEndpoints } from "@features/auth/api";
 import axiosClient from "@shared/api/axios/axiosClient";
 import { refreshClient } from "@shared/api/axios/refreshClient";
 import { parseAxiosError } from "@shared/api/utils";

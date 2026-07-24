@@ -1,5 +1,5 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { taskEndpoints } from "@features/tasks/api/endpoints";
+import { taskEndpoints } from "@features/tasks/api";
 import type {
   Task,
   CreateTaskRequest,

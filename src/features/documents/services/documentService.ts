@@ -1,6 +1,6 @@
 import axiosClient from "@shared/api/axios/axiosClient";
 import type { ApiResponse } from "@shared/api/types";
-import { documentEndpoints } from "@features/documents/api/endpoints";
+import { documentEndpoints } from "@features/documents/api";
 import type { DocumentInput, ProjectDocument } from "@features/documents/types";
 
 const unwrap = <T,>(response: ApiResponse<T>): T => response.data;

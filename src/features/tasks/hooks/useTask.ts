@@ -2,9 +2,9 @@ import type { AxiosError } from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useToast } from "@shared/hooks/useToast";
-import { boardKeys } from "@features/boards/api/queryKeys";
+import { boardKeys } from "@features/boards/api";
 import type { Board } from "@features/boards/types";
-import { columnKeys } from "@features/columns/api/queryKeys";
+import { columnKeys } from "@features/columns/api";
 import { reorderBoardTasks } from "@features/tasks/domain/reorderBoardTasks";
 import {
   assignTask,
@@ -13,7 +13,7 @@ import {
   moveTask,
   updateTask,
 } from "@features/tasks/services";
-import { sprintKeys } from "@features/sprints/api/queryKeys";
+import { sprintKeys } from "@features/sprints/api";
 import type {
   CreateTaskRequest,
   MoveTaskRequest,

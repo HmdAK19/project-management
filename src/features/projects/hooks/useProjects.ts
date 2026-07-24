@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { projectKeys } from "@features/projects/api/queryKeys";
+import { projectKeys } from "@features/projects/api";
 import { getProjects } from "@features/projects/services";
 import type { GetProjectsResponse } from "@features/projects/types";
 

@@ -2,8 +2,8 @@ import type { AxiosError } from "axios";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useToast } from "@shared/hooks/useToast";
-import { boardKeys } from "@features/boards/api/queryKeys";
-import { columnKeys } from "@features/columns/api/queryKeys";
+import { boardKeys } from "@features/boards/api";
+import { columnKeys } from "@features/columns/api";
 import { createColumn, deleteColumn, getColumns, moveColumn, updateColumn } from "@features/columns/services";
 import type {
   Column,

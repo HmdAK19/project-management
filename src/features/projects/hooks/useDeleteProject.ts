@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { deleteProject } from "@features/projects/services";
-import { projectKeys } from "@features/projects/api/queryKeys";
+import { projectKeys } from "@features/projects/api";
 import type {
   DeleteProjectRequest,
   DeleteProjectResponse,

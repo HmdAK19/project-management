@@ -1,7 +1,7 @@
 import type { AxiosError } from "axios";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { boardKeys } from "@features/boards/api/queryKeys";
+import { boardKeys } from "@features/boards/api";
 import { createBoard, deleteBoard, getBoard, getBoards, toggleBoardFavorite, updateBoard } from "@features/boards/services";
 import type {
   Board,

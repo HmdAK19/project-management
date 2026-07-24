@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { documentKeys } from "@features/documents/api/queryKeys";
+import { documentKeys } from "@features/documents/api";
 import {
   createDocument,
   deleteDocument,

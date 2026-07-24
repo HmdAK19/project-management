@@ -1,7 +1,7 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { memberEndpoints } from "@features/members/api/endpoints";
+import { memberEndpoints } from "@features/members/api";
 import type { UserInfo } from "@features/users/types";
-import { userEndpoints } from "@features/users/api/endpoints";
+import { userEndpoints } from "@features/users/api";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
 
 export const getProjectMembers = async (projectId: string) =>

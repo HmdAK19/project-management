@@ -1,7 +1,7 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 
 import axiosClient from "@shared/api/axios/axiosClient";
-import { projectEndpoints } from "@features/projects/api/endpoints";
+import { projectEndpoints } from "@features/projects/api";
 import type {
   CreateProjectRequest,
   CreateProjectResponse,
