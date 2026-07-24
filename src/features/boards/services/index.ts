@@ -1,1 +1,1 @@
-export { boardService } from "./boardService";
+export * from "./boardService";

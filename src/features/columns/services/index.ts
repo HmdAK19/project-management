@@ -1,1 +1,1 @@
-export { columnService } from "./columnService";
+export * from "./columnService";

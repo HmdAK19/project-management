@@ -1,1 +1,1 @@
-export { sprintService } from "./sprintService";
+export * from "./sprintService";

@@ -1,7 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
 import { useToast } from "@shared/hooks/useToast";
 import { sprintKeys } from "@features/sprints/api/queryKeys";
-import { sprintService } from "@features/sprints/services";
+import {
+  completeSprint,
+  createSprint,
+  deleteSprint,
+  getSprints,
+  startSprint,
+  updateSprint,
+} from "@features/sprints/services";
 import type {
   CompleteSprintPayload,
   SprintPayload,
@@ -21,7 +29,7 @@ const useSprintMutation = (projectId: string) => {
 export const useSprints = (projectId: string) =>
   useQuery({
     queryKey: sprintKeys.list(projectId),
-    queryFn: () => sprintService.list(projectId),
+    queryFn: () => getSprints(projectId),
     enabled: Boolean(projectId),
   });
 
@@ -29,7 +37,7 @@ export const useCreateSprint = (projectId: string) => {
   const { showToast } = useToast();
   const invalidate = useSprintMutation(projectId);
   return useMutation({
-    mutationFn: (payload: SprintPayload) => sprintService.create(payload),
+    mutationFn: (payload: SprintPayload) => createSprint(payload),
     onSuccess: async () => {
       await invalidate();
       showToast("Sprint created successfully", "success");
@@ -42,7 +50,7 @@ export const useUpdateSprint = (projectId: string) => {
   const { showToast } = useToast();
   const invalidate = useSprintMutation(projectId);
   return useMutation({
-    mutationFn: (payload: UpdateSprintPayload) => sprintService.update(payload),
+    mutationFn: (payload: UpdateSprintPayload) => updateSprint(payload),
     onSuccess: async () => {
       await invalidate();
       showToast("Sprint updated successfully", "success");
@@ -55,7 +63,7 @@ export const useStartSprint = (projectId: string) => {
   const { showToast } = useToast();
   const invalidate = useSprintMutation(projectId);
   return useMutation({
-    mutationFn: sprintService.start,
+    mutationFn: startSprint,
     onSuccess: async () => {
       await invalidate();
       showToast("Sprint started", "success");
@@ -68,7 +76,7 @@ export const useCompleteSprint = (projectId: string) => {
   const { showToast } = useToast();
   const invalidate = useSprintMutation(projectId);
   return useMutation({
-    mutationFn: (payload: CompleteSprintPayload) => sprintService.complete(payload),
+    mutationFn: (payload: CompleteSprintPayload) => completeSprint(payload),
     onSuccess: async () => {
       await invalidate();
       showToast("Sprint completed", "success");
@@ -81,7 +89,7 @@ export const useDeleteSprint = (projectId: string) => {
   const { showToast } = useToast();
   const invalidate = useSprintMutation(projectId);
   return useMutation({
-    mutationFn: sprintService.delete,
+    mutationFn: deleteSprint,
     onSuccess: async () => {
       await invalidate();
       showToast("Sprint deleted", "success");

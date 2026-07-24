@@ -1,11 +1,18 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
-import { useToast } from "@/shared/hooks/useToast";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+import { useToast } from "@shared/hooks/useToast";
 import { boardKeys } from "@features/boards/api/queryKeys";
 import type { Board } from "@features/boards/types";
 import { columnKeys } from "@features/columns/api/queryKeys";
 import { reorderBoardTasks } from "@features/tasks/domain/reorderBoardTasks";
-import { taskService } from "@features/tasks/services";
+import {
+  assignTask,
+  createTask,
+  deleteTask,
+  moveTask,
+  updateTask,
+} from "@features/tasks/services";
 import { sprintKeys } from "@features/sprints/api/queryKeys";
 import type {
   CreateTaskRequest,
@@ -19,11 +26,14 @@ const getErrorMessage = (error: AxiosError, fallback: string) =>
 const useTaskInvalidation = (projectId: string, boardId: string) => {
   const queryClient = useQueryClient();
 
-  return () => Promise.all([
-    queryClient.invalidateQueries({ queryKey: columnKeys.list(projectId, boardId) }),
-    queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) }),
-    queryClient.invalidateQueries({ queryKey: sprintKeys.list(projectId) }),
-  ]);
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({
+        queryKey: columnKeys.list(projectId, boardId),
+      }),
+      queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) }),
+      queryClient.invalidateQueries({ queryKey: sprintKeys.list(projectId) }),
+    ]);
 };
 
 export const useCreateTask = (projectId: string, boardId: string) => {
@@ -31,7 +41,7 @@ export const useCreateTask = (projectId: string, boardId: string) => {
   const invalidate = useTaskInvalidation(projectId, boardId);
 
   return useMutation({
-    mutationFn: (data: CreateTaskRequest) => taskService.createTask(data),
+    mutationFn: (data: CreateTaskRequest) => createTask(data),
     onSuccess: async () => {
       await invalidate();
       showToast("Task created successfully", "success");
@@ -46,7 +56,7 @@ export const useUpdateTask = (projectId: string, boardId: string) => {
   const invalidate = useTaskInvalidation(projectId, boardId);
 
   return useMutation({
-    mutationFn: (data: UpdateTaskRequest) => taskService.updateTask(data),
+    mutationFn: (data: UpdateTaskRequest) => updateTask(data),
     onSuccess: async () => {
       await invalidate();
       showToast("Task updated successfully", "success");
@@ -62,7 +72,7 @@ export const useDeleteTask = (projectId: string, boardId: string) => {
 
   return useMutation({
     mutationFn: ({ columnId, taskId }: { columnId: string; taskId: string }) =>
-      taskService.deleteTask(projectId, boardId, columnId, taskId),
+      deleteTask(projectId, boardId, columnId, taskId),
     onSuccess: async () => {
       await invalidate();
       showToast("Task deleted successfully", "success");
@@ -78,12 +88,15 @@ export const useMoveTask = (_projectId: string, boardId: string) => {
   const detailKey = boardKeys.detail(boardId);
 
   return useMutation({
-    mutationFn: (data: MoveTaskRequest) => taskService.moveTask(data),
+    mutationFn: (data: MoveTaskRequest) => moveTask(data),
     onMutate: async (data) => {
       await queryClient.cancelQueries({ queryKey: detailKey });
       const previousBoard = queryClient.getQueryData<Board>(detailKey);
       if (previousBoard) {
-        queryClient.setQueryData<Board>(detailKey, reorderBoardTasks(previousBoard, data));
+        queryClient.setQueryData<Board>(
+          detailKey,
+          reorderBoardTasks(previousBoard, data),
+        );
       }
       return { previousBoard };
     },
@@ -102,11 +115,15 @@ export const useAssignTask = (projectId: string, boardId: string) => {
   const invalidate = useTaskInvalidation(projectId, boardId);
 
   return useMutation({
-    mutationFn: ({ columnId, taskId, assigneeId }: {
+    mutationFn: ({
+      columnId,
+      taskId,
+      assigneeId,
+    }: {
       columnId: string;
       taskId: string;
       assigneeId: string | null;
-    }) => taskService.assignTask(projectId, boardId, columnId, taskId, assigneeId),
+    }) => assignTask(projectId, boardId, columnId, taskId, assigneeId),
     onSuccess: async () => {
       await invalidate();
       showToast("Task assigned successfully", "success");

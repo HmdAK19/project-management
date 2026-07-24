@@ -1,4 +1,4 @@
-import axiosClient from "@/shared/api/axios/axiosClient";
+import axiosClient from "@shared/api/axios/axiosClient";
 import { taskEndpoints } from "@features/tasks/api/endpoints";
 import type {
   Task,
@@ -55,27 +55,26 @@ const mapSprintTask = (task: SprintTaskApiResponse): SprintTask => ({
   labels: normalizeTaskLabels(task.labels),
 });
 
-export const taskService = {
-  async bulkMoveToSprint(projectId: string, taskIds: string[], sprintId?: string): Promise<void> {
+export const bulkMoveTasksToSprint = async (projectId: string, taskIds: string[], sprintId?: string): Promise<void> => {
     await axiosClient.post(taskEndpoints.bulkSprint, { projectId, taskIds, sprintId: sprintId || null });
-  },
-  async getBacklogTasks(projectId: string): Promise<SprintTask[]> {
+};
+export const getBacklogTasks = async (projectId: string): Promise<SprintTask[]> => {
     const response = await axiosClient.get<SprintTaskApiResponse[]>(taskEndpoints.root, {
       params: { projectId, sprintId: "backlog" },
     });
     return response.data.map(mapSprintTask);
-  },
+};
 
-  async createSprintTask(data: SprintTaskPayload): Promise<void> {
+export const createSprintTask = async (data: SprintTaskPayload): Promise<void> => {
     await axiosClient.post(taskEndpoints.root, {
       ...data,
       priority: toApiPriority(data.priority),
       status: toApiStatus(data.status),
       type: "TASK",
     });
-  },
+};
 
-  async updateSprintTask(data: UpdateSprintTaskPayload): Promise<void> {
+export const updateSprintTask = async (data: UpdateSprintTaskPayload): Promise<void> => {
     const { id, ...payload } = data;
     await axiosClient.put(taskEndpoints.byId(id), {
       ...payload,
@@ -83,23 +82,23 @@ export const taskService = {
       status: toApiStatus(payload.status),
       sprintId: payload.sprintId || null,
     });
-  },
+};
 
-  async moveTaskToSprint(taskId: string, sprintId?: string): Promise<void> {
+export const moveTaskToSprint = async (taskId: string, sprintId?: string): Promise<void> => {
     await axiosClient.put(taskEndpoints.byId(taskId), { sprintId: sprintId || null });
-  },
+};
 
-  async deleteSprintTask(taskId: string): Promise<void> {
+export const deleteSprintTask = async (taskId: string): Promise<void> => {
     await axiosClient.delete(taskEndpoints.byId(taskId));
-  },
-  async getTasks(projectId: string, boardId: string, columnId: string): Promise<Task[]> {
+};
+export const getTasks = async (projectId: string, boardId: string, columnId: string): Promise<Task[]> => {
     const response = await axiosClient.get<Task[]>(taskEndpoints.root, {
       params: { projectId, boardId, columnId },
     });
     return response.data;
-  },
+};
 
-  async createTask(data: CreateTaskRequest): Promise<void> {
+export const createTask = async (data: CreateTaskRequest): Promise<void> => {
     await axiosClient.post(
       taskEndpoints.root,
       {
@@ -118,9 +117,9 @@ export const taskService = {
         labels: data.labels,
       },
     );
-  },
+};
 
-  async updateTask(data: UpdateTaskRequest): Promise<void> {
+export const updateTask = async (data: UpdateTaskRequest): Promise<void> => {
     const { id, projectId, boardId, columnId, ...payload } = data;
     if (!projectId || !boardId || !columnId) {
       throw new Error("projectId, boardId and columnId are required to update a task");
@@ -135,13 +134,13 @@ export const taskService = {
         status: payload.status ? toApiStatus(payload.status) : undefined,
       },
     );
-  },
+};
 
-  async deleteTask(_projectId: string, _boardId: string, _columnId: string, taskId: string): Promise<void> {
+export const deleteTask = async (_projectId: string, _boardId: string, _columnId: string, taskId: string): Promise<void> => {
     await axiosClient.delete(taskEndpoints.byId(taskId));
-  },
+};
 
-  async moveTask(data: MoveTaskRequest): Promise<void> {
+export const moveTask = async (data: MoveTaskRequest): Promise<void> => {
     await axiosClient.patch(
       taskEndpoints.move(data.taskId),
       {
@@ -149,19 +148,18 @@ export const taskService = {
         targetOrder: data.destinationIndex,
       },
     );
-  },
+};
 
-  async assignTask(
+export const assignTask = async (
     _projectId: string,
     _boardId: string,
     _columnId: string,
     taskId: string,
     assigneeId: string | null,
-  ): Promise<Task> {
+  ): Promise<Task> => {
     const response = await axiosClient.put<Task>(
       taskEndpoints.byId(taskId),
       { assigneeId },
     );
     return response.data;
-  },
 };

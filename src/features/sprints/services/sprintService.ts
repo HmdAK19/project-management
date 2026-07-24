@@ -12,45 +12,49 @@ import type {
 
 const toApiStatus = (status: SprintStatus) => status.toUpperCase();
 
-export const sprintService = {
-  async list(projectId: string): Promise<Sprint[]> {
-    const response = await axiosClient.get<SprintApiResponse[]>(
-      sprintEndpoints.root,
-      { params: { projectId } },
-    );
-    return response.data.map(mapSprintResponse);
-  },
+export const getSprints = async (projectId: string): Promise<Sprint[]> => {
+  const response = await axiosClient.get<SprintApiResponse[]>(
+    sprintEndpoints.root,
+    { params: { projectId } },
+  );
+  return response.data.map(mapSprintResponse);
+};
 
-  async create(payload: SprintPayload): Promise<Sprint> {
-    const response = await axiosClient.post<SprintApiResponse>(
-      sprintEndpoints.root,
-      { ...payload, status: "FUTURE" },
-    );
-    return mapSprintResponse(response.data);
-  },
+export const createSprint = async (
+  payload: SprintPayload,
+): Promise<Sprint> => {
+  const response = await axiosClient.post<SprintApiResponse>(
+    sprintEndpoints.root,
+    { ...payload, status: "FUTURE" },
+  );
+  return mapSprintResponse(response.data);
+};
 
-  async update(payload: UpdateSprintPayload): Promise<Sprint> {
-    const { id, status, ...data } = payload;
-    const response = await axiosClient.put<SprintApiResponse>(
-      sprintEndpoints.byId(id),
-      { ...data, status: toApiStatus(status) },
-    );
-    return mapSprintResponse(response.data);
-  },
+export const updateSprint = async (
+  payload: UpdateSprintPayload,
+): Promise<Sprint> => {
+  const { id, status, ...data } = payload;
+  const response = await axiosClient.put<SprintApiResponse>(
+    sprintEndpoints.byId(id),
+    { ...data, status: toApiStatus(status) },
+  );
+  return mapSprintResponse(response.data);
+};
 
-  async start(sprintId: string): Promise<void> {
-    await axiosClient.patch(sprintEndpoints.status(sprintId), {
-      status: "ACTIVE",
-    });
-  },
+export const startSprint = async (sprintId: string): Promise<void> => {
+  await axiosClient.patch(sprintEndpoints.status(sprintId), {
+    status: "ACTIVE",
+  });
+};
 
-  async complete(payload: CompleteSprintPayload): Promise<void> {
-    await axiosClient.post(sprintEndpoints.complete(payload.sprintId), {
-      moveToSprintId: payload.moveToSprintId,
-    });
-  },
+export const completeSprint = async (
+  payload: CompleteSprintPayload,
+): Promise<void> => {
+  await axiosClient.post(sprintEndpoints.complete(payload.sprintId), {
+    moveToSprintId: payload.moveToSprintId,
+  });
+};
 
-  async delete(sprintId: string): Promise<void> {
-    await axiosClient.delete(sprintEndpoints.byId(sprintId));
-  },
+export const deleteSprint = async (sprintId: string): Promise<void> => {
+  await axiosClient.delete(sprintEndpoints.byId(sprintId));
 };

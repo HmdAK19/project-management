@@ -5,17 +5,22 @@ import type { DocumentInput, ProjectDocument } from "@features/documents/types";
 const ROOT = "/wiki";
 const unwrap = <T,>(response: ApiResponse<T>): T => response.data;
 
-export const documentService = {
-  async list(projectId: string): Promise<ProjectDocument[]> {
-    return unwrap(await axiosClient.get(ROOT, { params: { projectId } }));
-  },
-  async create(input: DocumentInput): Promise<ProjectDocument> {
-    return unwrap(await axiosClient.post(ROOT, input));
-  },
-  async update(id: string, input: DocumentInput): Promise<ProjectDocument> {
-    return unwrap(await axiosClient.put(`${ROOT}/${id}`, input));
-  },
-  async remove(id: string): Promise<void> {
-    await axiosClient.delete(`${ROOT}/${id}`);
-  },
+export const getDocuments = async (
+  projectId: string,
+): Promise<ProjectDocument[]> =>
+  unwrap(await axiosClient.get(ROOT, { params: { projectId } }));
+
+export const createDocument = async (
+  input: DocumentInput,
+): Promise<ProjectDocument> =>
+  unwrap(await axiosClient.post(ROOT, input));
+
+export const updateDocument = async (
+  id: string,
+  input: DocumentInput,
+): Promise<ProjectDocument> =>
+  unwrap(await axiosClient.put(`${ROOT}/${id}`, input));
+
+export const deleteDocument = async (id: string): Promise<void> => {
+  await axiosClient.delete(`${ROOT}/${id}`);
 };
