@@ -3,4 +3,4 @@ export const taskEndpoints = {
   bulkSprint: "/tasks/bulk-sprint",
   byId: (taskId: string) => `/tasks/${taskId}`,
   move: (taskId: string) => `/tasks/${taskId}/move`,
-};
+} as const;

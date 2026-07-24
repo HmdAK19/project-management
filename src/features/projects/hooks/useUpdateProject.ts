@@ -1,18 +1,19 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { updateProject } from "@features/projects/services";
+import { projectKeys } from "@features/projects/api/queryKeys";
 import type {
   UpdateProjectRequest,
   CreateProjectResponse,
   GetProjectsResponse,
   Project,
 } from "@features/projects/types";
-import type { ApiError } from "@/shared/api/types";
+import type { ApiError } from "@shared/api/types";
 import {
   handleSuccess,
   optimisticUpdateInfinite,
   rollbackInfinite,
-} from "@/shared/api/react-query";
+} from "@shared/api/react-query";
 
 export const useUpdateProject = () => {
   const queryClient = useQueryClient();
@@ -23,7 +24,7 @@ export const useUpdateProject = () => {
       Project,
       UpdateProjectRequest
     >({
-      queryKey: ["projects"],
+      queryKey: projectKeys.list(),
       queryClient,
       variables,
       buildOptimisticItem: ({ data }) => {
@@ -56,11 +57,14 @@ export const useUpdateProject = () => {
   return useMutation<CreateProjectResponse, ApiError, UpdateProjectRequest>({
     mutationFn: updateProject,
     onMutate: handleOptimisticUpdate,
-    onError: rollbackInfinite<GetProjectsResponse>(queryClient, ["projects"]),
+    onError: rollbackInfinite<GetProjectsResponse>(
+      queryClient,
+      projectKeys.list(),
+    ),
     onSuccess: handleSuccess<CreateProjectResponse, UpdateProjectRequest>(
       queryClient,
       {
-        invalidate: [["projects"]],
+        invalidate: [projectKeys.list()],
         variableCallback: (vars) => vars.options?.onSuccess?.(),
       },
     ),

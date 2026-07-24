@@ -1,1 +1,9 @@
-export const memberKeys = { all: ["members"] as const, list: (projectId: string) => ["members", projectId] as const, users: ["users"] as const };
+export const memberKeys = {
+  all: ["members"] as const,
+  lists: () => [...memberKeys.all, "list"] as const,
+  list: (projectId: string) =>
+    [...memberKeys.lists(), { projectId }] as const,
+  details: () => [...memberKeys.all, "detail"] as const,
+  detail: (memberId: string) =>
+    [...memberKeys.details(), memberId] as const,
+};

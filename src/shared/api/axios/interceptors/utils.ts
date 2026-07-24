@@ -1,4 +1,4 @@
-import { ENDPOINTS } from "@shared/api/endpoints";
+import { authEndpoints } from "@features/auth/api/endpoints";
 
 export const isAuthRequest = (url?: string) =>
-  url && Object.values(ENDPOINTS.AUTH).some((path) => url.includes(path));
+  url && Object.values(authEndpoints).some((path) => url.includes(path));

@@ -6,7 +6,7 @@ const PAGE_SIZE = 30;
 
 export const useActivityLogs = (projectId: string) =>
   useInfiniteQuery({
-    queryKey: activityKeys.project(projectId),
+    queryKey: activityKeys.list(projectId),
     queryFn: ({ pageParam }) =>
       getActivityLogs(projectId, pageParam, PAGE_SIZE),
     initialPageParam: undefined as string | undefined,

@@ -1,5 +1,9 @@
 export const sprintKeys = {
   all: ["sprints"] as const,
-  list: (projectId: string) => [...sprintKeys.all, "list", projectId] as const,
-  detail: (sprintId: string) => [...sprintKeys.all, "detail", sprintId] as const,
+  lists: () => [...sprintKeys.all, "list"] as const,
+  list: (projectId: string) =>
+    [...sprintKeys.lists(), { projectId }] as const,
+  details: () => [...sprintKeys.all, "detail"] as const,
+  detail: (sprintId: string) =>
+    [...sprintKeys.details(), sprintId] as const,
 };

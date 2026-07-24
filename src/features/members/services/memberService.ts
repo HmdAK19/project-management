@@ -1,14 +1,16 @@
 import axiosClient from "@shared/api/axios/axiosClient";
+import { memberEndpoints } from "@features/members/api/endpoints";
 import type { UserInfo } from "@features/users/types";
+import { userEndpoints } from "@features/users/api/endpoints";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
 
-const endpoint = (projectId: string) => `/projects/${projectId}/members`;
-
 export const getProjectMembers = async (projectId: string) =>
-  (await axiosClient.get<ProjectMember[]>(endpoint(projectId))).data;
+  (
+    await axiosClient.get<ProjectMember[]>(memberEndpoints.root(projectId))
+  ).data;
 
 export const getAvailableUsers = async () =>
-  (await axiosClient.get<UserInfo[]>("/users")).data;
+  (await axiosClient.get<UserInfo[]>(userEndpoints.root)).data;
 
 export const addProjectMember = async (
   projectId: string,
@@ -16,7 +18,7 @@ export const addProjectMember = async (
   role: ProjectRole,
 ) =>
   (
-    await axiosClient.post<ProjectMember>(endpoint(projectId), {
+    await axiosClient.post<ProjectMember>(memberEndpoints.root(projectId), {
       userId,
       role,
     })
@@ -29,7 +31,7 @@ export const updateProjectMemberRole = async (
 ) =>
   (
     await axiosClient.patch<ProjectMember>(
-      `${endpoint(projectId)}/${memberId}`,
+      memberEndpoints.byId(projectId, memberId),
       { role },
     )
   ).data;
@@ -38,5 +40,5 @@ export const removeProjectMember = async (
   projectId: string,
   memberId: string,
 ): Promise<void> => {
-  await axiosClient.delete(`${endpoint(projectId)}/${memberId}`);
+  await axiosClient.delete(memberEndpoints.byId(projectId, memberId));
 };

@@ -1,17 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { deleteProject } from "@features/projects/services";
+import { projectKeys } from "@features/projects/api/queryKeys";
 import type {
   DeleteProjectRequest,
   DeleteProjectResponse,
   GetProjectsResponse,
 } from "@features/projects/types";
-import type { ApiError } from "@/shared/api/types";
+import type { ApiError } from "@shared/api/types";
 import {
   handleSuccess,
   optimisticUpdateInfinite,
   rollbackInfinite,
-} from "@/shared/api/react-query";
+} from "@shared/api/react-query";
 
 export const useDeleteProject = () => {
   const queryClient = useQueryClient();
@@ -19,7 +20,7 @@ export const useDeleteProject = () => {
   const handleOptimisticUpdate = async (variables: DeleteProjectRequest) =>
     optimisticUpdateInfinite<GetProjectsResponse, string, DeleteProjectRequest>(
       {
-        queryKey: ["projects"],
+        queryKey: projectKeys.list(),
         queryClient,
         variables,
         buildOptimisticItem: ({ id }) => id,
@@ -40,11 +41,14 @@ export const useDeleteProject = () => {
   return useMutation<DeleteProjectResponse, ApiError, DeleteProjectRequest>({
     mutationFn: deleteProject,
     onMutate: handleOptimisticUpdate,
-    onError: rollbackInfinite<GetProjectsResponse>(queryClient, ["projects"]),
+    onError: rollbackInfinite<GetProjectsResponse>(
+      queryClient,
+      projectKeys.list(),
+    ),
     onSuccess: handleSuccess<DeleteProjectResponse, DeleteProjectRequest>(
       queryClient,
       {
-        invalidate: [["projects"]],
+        invalidate: [projectKeys.list()],
         variableCallback: (vars) => vars.options?.onSuccess?.(),
       },
     ),

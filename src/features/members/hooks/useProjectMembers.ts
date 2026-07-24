@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useToast } from "@shared/hooks/useToast";
 import { memberKeys } from "@features/members/api/queryKeys";
+import { userKeys } from "@features/users/api/queryKeys";
 import {
   addProjectMember,
   getAvailableUsers,
@@ -22,7 +23,7 @@ export const useProjectMembers = (projectId: string) =>
   });
 
 export const useAvailableUsers = () =>
-  useQuery({ queryKey: memberKeys.users, queryFn: getAvailableUsers });
+  useQuery({ queryKey: userKeys.list(), queryFn: getAvailableUsers });
 
 export const useAddProjectMember = (projectId: string) => {
   const client = useQueryClient();

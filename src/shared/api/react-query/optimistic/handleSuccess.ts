@@ -1,7 +1,7 @@
-import { QueryClient } from "@tanstack/react-query";
+import type { QueryClient, QueryKey } from "@tanstack/react-query";
 
 export type SuccessParams<TVariables> = {
-  invalidate?: unknown[][];
+  invalidate?: readonly QueryKey[];
   variableCallback?: (vars: TVariables) => void;
   after?: (vars: TVariables) => void;
 };

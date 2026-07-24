@@ -5,4 +5,4 @@ export const columnEndpoints = {
     `/projects/${projectId}/boards/${boardId}/columns/${columnId}`,
   move: (projectId: string, boardId: string, columnId: string) =>
     `/projects/${projectId}/boards/${boardId}/columns/${columnId}/move`,
-};
+} as const;
