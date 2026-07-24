@@ -1,8 +1,12 @@
 import { Avatar, Box, Card, Chip, IconButton, LinearProgress, MenuItem, Select, Stack, Tooltip, Typography } from "@mui/material";
 import { Mail, ShieldCheck, Trash2 } from "lucide-react";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
+import {
+  getMemberCapacity,
+  getMemberOpenWork,
+} from "@features/members/domain";
 interface Props { member: ProjectMember; disabled: boolean; onRoleChange: (role: ProjectRole) => void; onRemove: () => void; }
 export const MemberCard = ({ member, disabled, onRoleChange, onRemove }: Props) => {
-  const openWork = Math.max(0, member.workload - member.completed); const capacity = Math.min(100, openWork * 20);
+  const openWork = getMemberOpenWork(member); const capacity = getMemberCapacity(member);
   return <Card variant="outlined" sx={{ p: 2.25, borderRadius: 3, transition: "transform .18s, box-shadow .18s", "&:hover": { transform: "translateY(-2px)", boxShadow: 3 } }}><Stack direction="row" spacing={1.5} alignItems="flex-start"><Avatar sx={{ width: 48, height: 48, bgcolor: member.user.color, fontWeight: 800 }}>{member.user.avatar}</Avatar><Box sx={{ flex: 1, minWidth: 0 }}><Typography fontWeight={800} noWrap>{member.user.name}</Typography><Stack direction="row" spacing={.6} alignItems="center"><Mail size={12} /><Typography variant="caption" color="text.secondary" noWrap>{member.user.email}</Typography></Stack></Box><Tooltip title="Remove member"><span><IconButton size="small" color="error" disabled={disabled} onClick={onRemove}><Trash2 size={16} /></IconButton></span></Tooltip></Stack><Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mt: 2 }}><Select size="small" value={member.role} disabled={disabled} onChange={(event) => onRoleChange(event.target.value as ProjectRole)} startAdornment={member.role === "ADMIN" ? <ShieldCheck size={14} /> : undefined} sx={{ height: 32, fontSize: 12, fontWeight: 700, gap: .5 }}><MenuItem value="ADMIN">Admin</MenuItem><MenuItem value="MEMBER">Member</MenuItem></Select><Chip size="small" label={`${member.workload} tasks`} variant="outlined" /></Stack><Box sx={{ mt: 2 }}><Stack direction="row" justifyContent="space-between"><Typography variant="caption" color="text.secondary">Current workload</Typography><Typography variant="caption" fontWeight={750}>{openWork} open · {member.completed} done</Typography></Stack><LinearProgress variant="determinate" value={capacity} color={capacity >= 80 ? "warning" : "primary"} sx={{ mt: .75, height: 6, borderRadius: 4 }} /></Box></Card>;
 };
