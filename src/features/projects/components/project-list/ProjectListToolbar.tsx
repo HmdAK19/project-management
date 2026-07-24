@@ -10,6 +10,7 @@ import { ArrowUpDown, FolderKanban, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+import type { ProjectSort } from "@features/projects/domain";
 
 type ProjectListToolbarProps = {
   projectCount: number;
@@ -17,9 +18,9 @@ type ProjectListToolbarProps = {
   onQueryChange: (query: string) => void;
   category: string;
   categories: string[];
-  sort: string;
+  sort: ProjectSort;
   onCategoryChange: (value: string) => void;
-  onSortChange: (value: string) => void;
+  onSortChange: (value: ProjectSort) => void;
 };
 
 export const ProjectListToolbar = ({
@@ -87,7 +88,9 @@ export const ProjectListToolbar = ({
           select
           size="small"
           value={sort}
-          onChange={(event) => onSortChange(event.target.value)}
+          onChange={(event) =>
+            onSortChange(event.target.value as ProjectSort)
+          }
           sx={{ minWidth: 145 }}
           slotProps={{
             input: {

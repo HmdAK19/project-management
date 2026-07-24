@@ -15,6 +15,12 @@ import {
   ProjectListToolbar,
 } from "@features/projects/components";
 import { useDeleteProject, useProjects } from "@features/projects/hooks";
+import {
+  filterAndSortProjects,
+  getProjectCategories,
+  getProjectPortfolioMetrics,
+  type ProjectSort,
+} from "@features/projects/domain";
 import type { Project } from "@features/projects/types";
 import {
   ConfirmDialog,
@@ -29,7 +35,7 @@ export default function ProjectListPage() {
   const deleteProject = useDeleteProject();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
-  const [sort, setSort] = useState("updated");
+  const [sort, setSort] = useState<ProjectSort>("updated");
   const [deletingProject, setDeletingProject] = useState<Project | null>(null);
   const [editingProject, setEditingProject] = useState<Project>();
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -40,17 +46,15 @@ export default function ProjectListPage() {
     () => data?.pages.flatMap((page) => page.data) ?? [],
     [data],
   );
-  const filteredProjects = useMemo(() => {
-    const normalizedQuery = query.toLowerCase();
-
-    return projects.filter((project) =>
-      `${project.name} ${project.key} ${project.category}`
-        .toLowerCase()
-        .includes(normalizedQuery),
-    ).filter((project) => category === "all" || project.category === category).sort((left, right) => sort === "name" ? left.name.localeCompare(right.name) : sort === "workload" ? (right.stats?.openTasks ?? 0) - (left.stats?.openTasks ?? 0) : sort === "team" ? (right.members?.length ?? 0) - (left.members?.length ?? 0) : (right.updatedAt ?? "").localeCompare(left.updatedAt ?? ""));
-  }, [projects, query, category, sort]);
-  const categories = useMemo(() => Array.from(new Set(projects.map((project) => project.category).filter(Boolean))).sort(), [projects]);
-  const portfolio = useMemo(() => ({ members: new Set(projects.flatMap((project) => project.members?.map((member) => member.userId) ?? [])).size, open: projects.reduce((sum, project) => sum + (project.stats?.openTasks ?? 0), 0), unassigned: projects.reduce((sum, project) => sum + (project.stats?.unassignedTasks ?? 0), 0) }), [projects]);
+  const filteredProjects = useMemo(
+    () => filterAndSortProjects(projects, query, category, sort),
+    [projects, query, category, sort],
+  );
+  const categories = useMemo(() => getProjectCategories(projects), [projects]);
+  const portfolio = useMemo(
+    () => getProjectPortfolioMetrics(projects),
+    [projects],
+  );
 
   const closeMenu = () => {
     setMenuAnchor(null);
