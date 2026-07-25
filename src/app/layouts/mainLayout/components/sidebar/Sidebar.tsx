@@ -13,6 +13,7 @@ import { CollapseToggle } from "./CollapseToggle";
 import { Link, useLocation } from "react-router-dom";
 import type { Project } from "@/features/projects/types";
 import { ROUTES } from "@shared/constants/routes";
+import { useProjectAuthorization } from "@features/members/hooks";
 
 interface SidebarProps {
   sidebarCollapsed: boolean;
@@ -77,6 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   const location = useLocation();
+  const authorization = useProjectAuthorization(currentProjectId);
 
   const handleNavigate = () => {
     closeMobileMenu();
@@ -186,7 +188,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </Typography>
             )}
 
-            {items.map((item) => {
+            {items.filter((item) => {
+              if (item.id === "sidebar-nav-teams") return authorization.can("member.manage");
+              if (item.id === "sidebar-nav-settings") return authorization.can("project.update");
+              return true;
+            }).map((item) => {
               const projectPathByNavId: Record<string, string> = currentProjectId
                   ? {
                     "sidebar-nav-dashboard": ROUTES.PROJECT_DASHBOARD(currentProjectId),

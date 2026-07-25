@@ -8,12 +8,14 @@ import { CommandPalette } from "./CommandPalette";
 import { NotificationCenter } from "./NotificationCenter";
 import { ProfileMenu } from "./ProfileMenu";
 import { QuickCreateMenu } from "./QuickCreateMenu";
+import { useProjectAuthorization } from "@features/members/hooks";
 
 interface Props { isRtl: boolean; projectId?: string; onCreateTask: () => void; }
 export const HeaderActions = ({ projectId, onCreateTask }: Props) => {
   const { lang, toggleLanguage } = useLanguage();
   const { mode, toggleColorModeWithAnimation } = useColorMode();
   const themeRef = useRef<HTMLButtonElement>(null);
+  const authorization = useProjectAuthorization(projectId ?? "");
   const toggleTheme = () => {
     const rect = themeRef.current?.getBoundingClientRect();
     if (rect) toggleColorModeWithAnimation(rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -24,7 +26,7 @@ export const HeaderActions = ({ projectId, onCreateTask }: Props) => {
     <NotificationCenter/>
     <Tooltip title={mode === "light" ? (lang === "fa" ? "تم تاریک" : "Dark mode") : (lang === "fa" ? "تم روشن" : "Light mode")}><IconButton ref={themeRef} onClick={toggleTheme} sx={{ display: { xs: "none", md: "inline-flex" }, width: 36, height: 36, borderRadius: 2.5, color: mode === "dark" ? "warning.main" : "text.secondary" }}><AnimatePresence mode="wait" initial={false}><motion.span key={mode} initial={{ rotate: -70, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 70, opacity: 0 }} style={{ display: "flex" }}>{mode === "light" ? <Moon size={18}/> : <Sun size={18}/>}</motion.span></AnimatePresence></IconButton></Tooltip>
     <Tooltip title={lang === "fa" ? "English" : "فارسی"}><Button size="small" onClick={toggleLanguage} sx={{ display: { xs: "none", lg: "inline-flex" }, minWidth: 34, height: 34, borderRadius: 2, fontSize: 10, color: "text.secondary" }}>{lang === "fa" ? "EN" : "FA"}</Button></Tooltip>
-    <QuickCreateMenu projectId={projectId} onCreateTask={onCreateTask}/>
+    {authorization.can("task.manage") && <QuickCreateMenu projectId={projectId} onCreateTask={onCreateTask}/>}
     <ProfileMenu/>
   </Box>;
 };
