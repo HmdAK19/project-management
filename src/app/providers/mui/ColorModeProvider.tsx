@@ -41,7 +41,7 @@ export const ColorModeProvider = ({
       const next = mode === "light" ? "dark" : "light";
 
       // Use View Transitions API for circular clip-path reveal
-      const transition = (document as any).startViewTransition?.(() => {
+      const transition = document.startViewTransition?.(() => {
         updateMode(next);
       });
 
