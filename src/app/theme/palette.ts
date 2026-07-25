@@ -108,10 +108,10 @@ const buildPalette = (mode: ColorMode) => {
     positive: { main: brand.success.main },
     negative: { main: brand.error.main },
     background: {
-      default: isDark ? "#080A0E" : "#F4F5F7",
-      paper: isDark ? "#141A23" : "#FFFFFF",
-      content: isDark ? "#0B0D10" : "#F4F5F7",
-      sidebar: isDark ? "#0D131F" : "#F4F5F7",
+      default: isDark ? "#070A11" : "#F5F7FB",
+      paper: isDark ? "#111722" : "#FFFFFF",
+      content: isDark ? "#090D15" : "#F5F7FB",
+      sidebar: isDark ? "#0B101A" : "#FBFCFE",
       neutral: isDark ? GREY[500_16] : GREY[200],
       subtle: isDark ? "rgba(0,0,0,0.20)" : GREY[50],
       overlay: "rgba(0,0,0,0.40)",
@@ -132,7 +132,7 @@ const buildPalette = (mode: ColorMode) => {
       secondary: isDark ? "#8A99AD" : "#5E6C84",
       disabled: isDark ? "#5E6C84" : "#A5B1C2",
     },
-    divider: isDark ? "#222B38" : "#EBECF0",
+    divider: isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.09)",
     action: {
       active: brand.primary.main,
       hover: isDark ? "rgba(255,255,255,0.08)" : "rgba(9,30,66,0.08)",

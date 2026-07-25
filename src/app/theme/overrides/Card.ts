@@ -1,4 +1,4 @@
-import type { Theme } from "@mui/material/styles";
+import { alpha, type Theme } from "@mui/material/styles";
 import type { TypographyVariant } from "@app/theme/types";
 
 export const Card = (theme: Theme) => {
@@ -6,14 +6,21 @@ export const Card = (theme: Theme) => {
     MuiCard: {
       styleOverrides: {
         root: {
-          borderRadius: 15,
-          padding: theme.spacing(1.5),
+          borderRadius: 20,
+          padding: theme.spacing(2),
           backgroundImage: "none",
           border: `1px solid ${theme.palette.divider}`,
-          boxShadow: theme.shadows[1],
-          transition: "box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms ease",
+          boxShadow: theme.palette.mode === "dark"
+            ? "0 14px 40px rgba(0,0,0,.18)"
+            : "0 12px 32px rgba(15,23,42,.045)",
+          transition: "transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease",
           zIndex: 0, // Fix Safari overflow: hidden with border radius
-          "&:hover": { boxShadow: theme.shadows[2] },
+          "&:hover": {
+            borderColor: alpha(theme.palette.primary.main, 0.24),
+            boxShadow: theme.palette.mode === "dark"
+              ? "0 18px 48px rgba(0,0,0,.28)"
+              : "0 18px 44px rgba(15,23,42,.08)",
+          },
         },
       },
     },

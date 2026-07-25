@@ -33,10 +33,11 @@ export const typography = (fontFamily: string | null) => {
       ...responsiveFontSizes({ sm: 29, md: 32, lg: 39 }),
     },
     h4: {
-      fontWeight: 700,
-      lineHeight: 1.5,
-      fontSize: pxToRem(31),
-      ...responsiveFontSizes({ sm: 24, md: 29, lg: 31 }),
+      fontWeight: 800,
+      lineHeight: 1.25,
+      letterSpacing: "-0.025em",
+      fontSize: pxToRem(30),
+      ...responsiveFontSizes({ sm: 24, md: 27, lg: 30 }),
     },
     h5: {
       fontWeight: 700,
@@ -77,14 +78,14 @@ export const typography = (fontFamily: string | null) => {
     body1: {
       lineHeight: 1.5,
       fontWeight: 400,
-      fontSize: pxToRem(18),
-      ...responsiveFontSizes({ sm: 14, md: 16, lg: 18 }),
+      fontSize: pxToRem(16),
+      ...responsiveFontSizes({ sm: 14, md: 15, lg: 16 }),
     },
     body2: {
       lineHeight: 22 / 16,
       fontWeight: 400,
-      fontSize: pxToRem(16),
-      ...responsiveFontSizes({ sm: 12, md: 14, lg: 16 }),
+      fontSize: pxToRem(14),
+      ...responsiveFontSizes({ sm: 13, md: 14, lg: 14 }),
     },
     body3: {
       lineHeight: 22 / 14,
@@ -101,8 +102,8 @@ export const typography = (fontFamily: string | null) => {
     caption: {
       lineHeight: 1.5,
       fontWeight: 400,
-      fontSize: pxToRem(10),
-      ...responsiveFontSizes({ sm: 10, md: 10, lg: 10 }),
+      fontSize: pxToRem(12),
+      ...responsiveFontSizes({ sm: 11, md: 12, lg: 12 }),
     },
     overline: {
       fontWeight: 700,

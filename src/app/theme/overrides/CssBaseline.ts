@@ -81,6 +81,10 @@ export const CssBaseline = (theme: Theme) => {
           minWidth: 0,
           overflowX: "hidden",
           overscrollBehavior: "none",
+          backgroundImage:
+            theme.palette.mode === "dark"
+              ? "radial-gradient(circle at 82% 0%, rgba(56,139,255,.08), transparent 32%)"
+              : "radial-gradient(circle at 82% 0%, rgba(0,82,204,.055), transparent 34%)",
         },
         "#root": {
           width: "100%",
@@ -92,6 +96,14 @@ export const CssBaseline = (theme: Theme) => {
         },
         "button, input, textarea, select": {
           font: "inherit",
+        },
+        "::selection": {
+          color: theme.palette.primary.contrastText,
+          backgroundColor: alpha(theme.palette.primary.main, 0.72),
+        },
+        ":focus-visible": {
+          outline: `2px solid ${alpha(theme.palette.primary.main, 0.8)}`,
+          outlineOffset: 2,
         },
         "@media (prefers-reduced-motion: reduce)": {
           "*, *::before, *::after": {

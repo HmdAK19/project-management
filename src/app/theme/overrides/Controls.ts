@@ -4,9 +4,20 @@ export const Controls = (theme: Theme) => ({
   MuiButton: {
     styleOverrides: {
       root: {
-        borderRadius: 8,
+        minHeight: 40,
+        borderRadius: 11,
+        paddingInline: theme.spacing(2),
+        fontWeight: 750,
         textTransform: "none" as const,
-        transition: "all 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        transition: "transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease",
+        "&:active": { transform: "translateY(1px)" },
+        "&.Mui-focusVisible": {
+          boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.22)}`,
+        },
+      },
+      containedPrimary: {
+        boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.22)}`,
+        "&:hover": { boxShadow: `0 10px 26px ${alpha(theme.palette.primary.main, 0.3)}` },
       },
     },
   },
@@ -20,7 +31,7 @@ export const Controls = (theme: Theme) => ({
     },
   },
   MuiChip: {
-    styleOverrides: { root: { borderRadius: 8, fontWeight: 700 } },
+    styleOverrides: { root: { borderRadius: 9, fontWeight: 700, minHeight: 26 } },
   },
   MuiDialog: {
     styleOverrides: {
@@ -42,7 +53,7 @@ export const Controls = (theme: Theme) => ({
   MuiOutlinedInput: {
     styleOverrides: {
       root: {
-        borderRadius: 10,
+        borderRadius: 12,
         backgroundColor: theme.palette.background.input,
         transition: "all 200ms ease",
         "&.Mui-focused": { backgroundColor: theme.palette.background.inputFocused },
@@ -54,6 +65,71 @@ export const Controls = (theme: Theme) => ({
     },
   },
   MuiSelect: { styleOverrides: { root: { borderRadius: 10 } } },
+  MuiIconButton: {
+    styleOverrides: {
+      root: {
+        borderRadius: 11,
+        transition: "background-color 160ms ease, transform 160ms ease",
+        "&:active": { transform: "scale(.96)" },
+        "&.Mui-focusVisible": {
+          boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.22)}`,
+        },
+      },
+    },
+  },
+  MuiMenu: {
+    styleOverrides: {
+      paper: {
+        marginTop: 6,
+        padding: 6,
+        borderRadius: 14,
+        border: `1px solid ${theme.palette.divider}`,
+        boxShadow: theme.shadows[3],
+      },
+    },
+  },
+  MuiMenuItem: {
+    styleOverrides: {
+      root: { minHeight: 40, borderRadius: 9, marginBlock: 2 },
+    },
+  },
+  MuiTabs: {
+    styleOverrides: {
+      root: {
+        minHeight: 42,
+        padding: 4,
+        borderRadius: 12,
+        backgroundColor: alpha(theme.palette.text.secondary, 0.06),
+      },
+      indicator: { height: 0 },
+    },
+  },
+  MuiTab: {
+    styleOverrides: {
+      root: {
+        minHeight: 34,
+        borderRadius: 9,
+        textTransform: "none" as const,
+        "&.Mui-selected": {
+          backgroundColor: theme.palette.background.paper,
+          boxShadow: theme.shadows[1],
+        },
+      },
+    },
+  },
+  MuiTableCell: {
+    styleOverrides: {
+      head: {
+        color: theme.palette.text.secondary,
+        fontSize: 12,
+        fontWeight: 800,
+        textTransform: "uppercase" as const,
+        letterSpacing: ".04em",
+        backgroundColor: alpha(theme.palette.text.secondary, 0.035),
+      },
+      root: { borderColor: theme.palette.divider },
+    },
+  },
   MuiTooltip: {
     styleOverrides: {
       tooltip: {
