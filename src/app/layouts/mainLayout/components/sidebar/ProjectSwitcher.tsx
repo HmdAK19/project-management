@@ -93,7 +93,7 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
               '& .MuiSelect-select': { py: '6px' },
             }}
           >
-            {projects.length === 0 && <MenuItem disabled value="">پروژه‌ای ندارید</MenuItem>}
+            {projects.length === 0 && <MenuItem disabled value="">برای شروع یک پروژه بسازید</MenuItem>}
             {projects.map((p) => (
               <MenuItem key={p.id} value={p.id} sx={{ fontSize: '12px' }}>
                 {p.key} · {p.name}

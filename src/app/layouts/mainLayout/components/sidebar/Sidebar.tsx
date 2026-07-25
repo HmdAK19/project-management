@@ -87,13 +87,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
   // Build section groups so we can render them in order
   const sections = useMemo(() => {
     const map = new Map<string, typeof NAV_ITEMS>();
-    for (const item of NAV_ITEMS) {
+    const visibleItems = currentProjectId
+      ? NAV_ITEMS
+      : NAV_ITEMS.filter((item) => item.id === "sidebar-nav-projects");
+    for (const item of visibleItems) {
       const arr = map.get(item.section) ?? [];
       arr.push(item);
       map.set(item.section, arr);
     }
     return map;
-  }, []);
+  }, [currentProjectId]);
 
   return (
     <Box
