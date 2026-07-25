@@ -30,7 +30,13 @@ export const Header: React.FC<HeaderProps> = ({
       gap: 2,
       px: { xs: 1.5, sm: 2, md: 3 },
       flexShrink: 0,
-      bgcolor: "background.paper",
+      bgcolor: "background.glassHeavy",
+      backdropFilter: "blur(18px) saturate(140%)",
+      WebkitBackdropFilter: "blur(18px) saturate(140%)",
+      boxShadow: (theme) =>
+        theme.palette.mode === "dark"
+          ? "0 8px 30px rgba(0,0,0,.12)"
+          : "0 8px 30px rgba(15,23,42,.035)",
       transition: "background-color 200ms ease, border-color 200ms ease",
     }}
   >

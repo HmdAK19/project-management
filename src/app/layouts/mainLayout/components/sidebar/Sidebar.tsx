@@ -32,19 +32,17 @@ const navButtonBase = {
   gap: 2,
   px: 2,
   py: 1.5,
-  minHeight: 40,
+  minHeight: 42,
   transition: "all 200ms ease",
   "& .MuiSvgIcon-root": {
     fontSize: "1.15rem",
     transition: "all 200ms ease",
   },
-  "&:hover": {
-    bgcolor: "action.hover",
-  },
+  "&:hover": { bgcolor: "action.hover", transform: "translateX(2px)" },
 };
 
 const navButtonActive = {
-  bgcolor: "action.selected",
+  bgcolor: "primary.lighter",
   color: "primary.main",
   "& .MuiSvgIcon-root": {
     color: "primary.main",
@@ -119,7 +117,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         borderLeft: isRtl ? 1 : 0,
         borderRight: !isRtl ? 1 : 0,
         borderColor: "divider",
-        bgcolor: "background.paper",
+      bgcolor: "background.sidebar",
+      backdropFilter: "blur(20px)",
         color: "text.primary",
         boxShadow: mobileMenuOpen ? 3 : "none",
         height: "100%",
@@ -157,8 +156,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         id="sidebar-nav"
         sx={{
           flex: 1,
-          px: isNavCollapsed ? 1 : 1.5,
-          py: 2,
+          px: isNavCollapsed ? 1 : 1.25,
+          py: 1.5,
           display: "flex",
           flexDirection: "column",
           gap: 0.25,

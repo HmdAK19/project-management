@@ -42,14 +42,14 @@ export const SidebarBrand: React.FC<SidebarBrandProps> = ({
         sx={{
           width: 32,
           height: 32,
-          borderRadius: 1.5,
-          bgcolor: "primary.main",
+          borderRadius: 2.25,
+          background: "linear-gradient(145deg, #0B63E5 0%, #635BFF 100%)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontWeight: "bold",
           color: "#ffffff",
-          boxShadow: "0 4px 10px rgba(0, 82, 204, 0.25)",
+          boxShadow: "0 8px 20px rgba(0, 82, 204, 0.28)",
           fontFamily: "Inter, system-ui",
           flexShrink: 0,
         }}

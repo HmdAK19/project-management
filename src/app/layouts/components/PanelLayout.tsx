@@ -29,6 +29,10 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
       transition: "background-color 200ms, color 200ms",
       bgcolor: "background.default",
       color: "text.primary",
+      backgroundImage: (theme) =>
+        theme.palette.mode === "dark"
+          ? "radial-gradient(circle at 78% -10%, rgba(56,139,255,.09), transparent 34%)"
+          : "radial-gradient(circle at 78% -10%, rgba(0,82,204,.07), transparent 35%)",
     }}
   >
     <MobileOverlay
@@ -45,7 +49,7 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
         flexDirection: "column",
         minWidth: 0,
         overflow: "hidden",
-        bgcolor: "background.content",
+        bgcolor: "transparent",
       }}
     >
       <Box
@@ -67,7 +71,8 @@ export const PanelLayout: React.FC<PanelLayoutProps> = ({
         </Box>
         <Box
           sx={{
-            p: { xs: 1, sm: 2, md: 3 },
+            px: { xs: 1.5, sm: 2.5, md: 3.5, xl: 5 },
+            py: { xs: 2, md: 3.5 },
             flex: 1,
             minHeight: 0,
             display: "flex",
