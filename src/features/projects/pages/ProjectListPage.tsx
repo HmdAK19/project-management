@@ -87,7 +87,7 @@ export default function ProjectListPage() {
 
   if (isError) {
     return (
-      <Box sx={{ maxWidth: 900, width: "100%", mx: "auto", py: 4 }}>
+      <Box sx={{ width: "100%", py: 4 }}>
         <ErrorView error={error} title="Could not load projects" action={<Button onClick={() => refetch()}>Try again</Button>} />
       </Box>
     );
@@ -95,7 +95,7 @@ export default function ProjectListPage() {
 
   if (isLoading) {
     return (
-      <Box sx={{ maxWidth: 1320, width: "100%", mx: "auto", py: { xs: 1, md: 2 } }}>
+      <Box sx={{ width: "100%", py: { xs: 1, md: 2 } }}>
         <ProjectListSkeleton />
       </Box>
     );
@@ -103,7 +103,7 @@ export default function ProjectListPage() {
 
   if (!projects.length) {
     return (
-      <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", maxWidth: 1240, mx: "auto", py: { xs: 1, md: 3 } }}>
+      <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", py: { xs: 1, md: 3 } }}>
         <WorkspaceOnboardingEmptyState userName={user?.name} onCreate={openCreateForm} />
         {isFormOpen && <ProjectForm onClose={() => setIsFormOpen(false)} />}
       </Box>
@@ -111,7 +111,7 @@ export default function ProjectListPage() {
   }
 
   return (
-    <Box dir={isRtl ? "rtl" : "ltr"} sx={{ maxWidth: 1320, mx: "auto", py: { xs: 1, md: 2 } }}>
+    <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", py: { xs: 1, md: 2 } }}>
       <ProjectListHeader onCreate={openCreateForm} />
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 1.5, mb: 2 }}>{[{ label: "Projects", value: projects.length, icon: <FolderKanban /> }, { label: "People", value: portfolio.members, icon: <Users /> }, { label: "Open work", value: portfolio.open, icon: <ListTodo /> }, { label: "Unassigned", value: portfolio.unassigned, icon: <CircleAlert />, warn: portfolio.unassigned > 0 }].map((metric) => <Card key={metric.label} variant="outlined" sx={{ p: 1.5, borderRadius: 2.5 }}><Stack direction="row" spacing={1.25} alignItems="center" color={metric.warn ? "warning.main" : "primary.main"}>{metric.icon}<Box><Typography variant="h6" lineHeight={1} fontWeight={850}>{metric.value}</Typography><Typography variant="caption" color="text.secondary">{metric.label}</Typography></Box></Stack></Card>)}</Box>
       <ProjectListToolbar projectCount={filteredProjects.length} query={query} onQueryChange={setQuery} category={category} categories={categories} sort={sort} onCategoryChange={setCategory} onSortChange={setSort} />
@@ -119,7 +119,16 @@ export default function ProjectListPage() {
       {filteredProjects.length === 0 ? (
         <ProjectListEmptyState hasQuery={Boolean(query)} onCreate={openCreateForm} />
       ) : (
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))", xl: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(auto-fill, minmax(300px, 1fr))",
+            },
+            gap: 2,
+          }}
+        >
           {filteredProjects.map((project) => (
             <ProjectCard
               key={project.id}
