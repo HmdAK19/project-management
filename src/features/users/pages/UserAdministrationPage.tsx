@@ -14,7 +14,7 @@ import { ShieldCheck, Users } from "lucide-react";
 import { useAuth } from "@features/auth";
 import { useUpdateSystemRole, useUsers } from "@features/users/hooks";
 import type { UserInfo } from "@features/users/types";
-import { EmptyView, ErrorView } from "@shared/components";
+import { EmptyView, ErrorView, PageHeader, PageShell } from "@shared/components";
 
 export const UserAdministrationPage = () => {
   const { user: currentUser } = useAuth();
@@ -26,14 +26,13 @@ export const UserAdministrationPage = () => {
   }
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 980, mx: "auto", pb: 4 }}>
-      <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 0.5 }}>
-        <ShieldCheck />
-        <Typography variant="h4" fontWeight={850}>User administration</Typography>
-      </Stack>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>
-        Manage system-wide administrators. Project access is managed separately inside each project.
-      </Typography>
+    <PageShell width="content">
+      <PageHeader
+        eyebrow="Administration"
+        icon={<ShieldCheck size={21} />}
+        title="User administration"
+        description="Manage system-wide administrators. Project access is managed separately inside each project."
+      />
 
       {users.isLoading ? (
         <Stack spacing={1.5}>{[1, 2, 3].map((item) => <Skeleton key={item} height={88} />)}</Stack>
@@ -72,6 +71,6 @@ export const UserAdministrationPage = () => {
       ) : (
         <EmptyView icon={<Users />} title="No users found" description="Registered users will appear here." />
       )}
-    </Box>
+    </PageShell>
   );
 };
