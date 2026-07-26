@@ -19,11 +19,7 @@ export interface AuthResponse {
 
 export type LoginResponse = AuthResponse;
 
-export interface RegisterResponse {
-  success: boolean;
-  message: string;
-  user: UserInfo;
-}
+export type RegisterResponse = AuthResponse;
 
 export interface LogoutResponse {
   success: boolean;

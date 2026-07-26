@@ -11,7 +11,7 @@ import {
   AuthHeader,
   LoginNotice,
 } from "@features/auth/components";
-import { useAuth, useRegister } from "@features/auth/hooks";
+import { useAuth } from "@features/auth/hooks";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@shared/hooks/useToast";
 import { isApiError } from "@shared/api/utils";
@@ -23,9 +23,7 @@ const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { login, isLoading: isLoginLoading } = useAuth();
-  const { mutateAsync: registerUser, isPending: isRegisterLoading } =
-    useRegister();
+  const { login, register, isLoading } = useAuth();
 
   const showAuthError = (error: unknown) => {
     if (isApiError(error)) showToast(error.message, "error");
@@ -40,9 +38,9 @@ const AuthPage: React.FC = () => {
   };
   const handleSubmitRegister = async (data: RegisterRequest) => {
     try {
-      const { message } = await registerUser(data);
-      showToast(message, "success");
-      setIsLogin(true);
+      await register(data);
+      showToast("Account created successfully.", "success");
+      navigate(ROUTES.PROJECTS, { replace: true });
     } catch (error) {
       showAuthError(error);
     }
@@ -112,12 +110,12 @@ const AuthPage: React.FC = () => {
                 {isLogin ? (
                   <LoginForm
                     onSubmit={handleSubmitLogin}
-                    loading={isLoginLoading}
+                    loading={isLoading}
                   />
                 ) : (
                   <RegisterForm
                     onSubmit={handleSubmitRegister}
-                    loading={isRegisterLoading}
+                    loading={isLoading}
                   />
                 )}
               </MotionBox>

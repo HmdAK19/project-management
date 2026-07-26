@@ -10,17 +10,14 @@ import {
   MenuItem,
   Typography,
 } from "@mui/material";
-import { LogOut, Settings, ShieldCheck, UserRound } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { LogOut, Settings, UserRound } from "lucide-react";
 
 import { useAuth } from "@features/auth/hooks";
-import { ROUTES } from "@shared/constants/routes";
 import { useLanguage } from "@shared/hooks/useLanguage";
 
 export const ProfileMenu = () => {
   const { user, logout } = useAuth();
   const { lang } = useLanguage();
-  const navigate = useNavigate();
   const fa = lang === "fa";
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const close = () => setAnchor(null);
@@ -57,18 +54,6 @@ export const ProfileMenu = () => {
           <Typography variant="caption" color="text.secondary">{user?.email}</Typography>
         </Box>
         <Divider sx={{ my: 0.75 }} />
-        {user?.systemRole === "SYSTEM_ADMIN" && (
-          <MenuItem
-            onClick={() => {
-              close();
-              navigate(ROUTES.ADMIN_USERS);
-            }}
-            sx={{ borderRadius: 2 }}
-          >
-            <ListItemIcon><ShieldCheck size={17} /></ListItemIcon>
-            <ListItemText>{fa ? "مدیریت کاربران" : "User administration"}</ListItemText>
-          </MenuItem>
-        )}
         <MenuItem sx={{ borderRadius: 2 }}>
           <ListItemIcon><Settings size={17} /></ListItemIcon>
           <ListItemText>{fa ? "تنظیمات حساب" : "Account settings"}</ListItemText>

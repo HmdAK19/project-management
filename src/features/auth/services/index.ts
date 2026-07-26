@@ -19,13 +19,19 @@ export const register = (data: RegisterRequest): Promise<RegisterResponse> =>
 export const logout = (): Promise<LogoutResponse> =>
   axiosClient.post(authEndpoints.logout);
 
-export const refreshAccessToken = async (): Promise<LoginResponse> => {
+export function refreshAccessToken(): Promise<LoginResponse>;
+export function refreshAccessToken(optional: true): Promise<LoginResponse | null>;
+export async function refreshAccessToken(
+  optional = false,
+): Promise<LoginResponse | null> {
   try {
     const response = await refreshClient.post<LoginResponse>(
       authEndpoints.refresh,
+      undefined,
+      optional ? { params: { optional: "true" } } : undefined,
     );
-    return response.data;
+    return response.status === 204 ? null : response.data;
   } catch (error) {
     throw parseAxiosError(error);
   }
-};
+}

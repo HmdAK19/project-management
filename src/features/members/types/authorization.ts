@@ -1,5 +1,3 @@
-export type SystemRole = "USER" | "SYSTEM_ADMIN";
-
 export type ProjectRole = "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";
 
 export type ProjectPermission =

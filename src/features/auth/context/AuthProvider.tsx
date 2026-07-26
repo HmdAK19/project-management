@@ -11,8 +11,9 @@ import { authTokenStore } from "@shared/api/utils";
 import { refreshAccessToken } from "@features/auth/services";
 import { useLogin } from "@features/auth/hooks/useLogin";
 import { useLogout } from "@features/auth/hooks/useLogout";
+import { useRegister } from "@features/auth/hooks/useRegister";
 import type { UserInfo } from "@features/users/types";
-import type { LoginRequest } from "@features/auth/types";
+import type { LoginRequest, RegisterRequest } from "@features/auth/types";
 import type { ApiError } from "@/shared/api/types";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -31,6 +32,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     isPending: isLogoutPending,
     mutateAsync: logoutUser,
   } = useLogout();
+  const {
+    error: registerError,
+    isPending: isRegisterPending,
+    mutateAsync: registerUser,
+  } = useRegister();
 
   const clearSession = useCallback(() => {
     authTokenStore.clearToken();
@@ -50,8 +56,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const refreshSession = useCallback(async () => {
     try {
-      const { accessToken, user: userInfo } = await refreshAccessToken();
-      establishSession(accessToken, userInfo);
+      const session = await refreshAccessToken(true);
+      if (session) establishSession(session.accessToken, session.user);
     } catch (refreshError) {
       clearSession();
       // Having no refresh cookie on the first visit is an expected anonymous state.
@@ -76,6 +82,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     },
     [clearSession, establishSession, loginUser]
+  );
+
+  const register = useCallback(
+    async (data: RegisterRequest): Promise<UserInfo> => {
+      setSessionError(undefined);
+      try {
+        const { accessToken, user: userInfo } = await registerUser(data);
+        establishSession(accessToken, userInfo);
+        return userInfo;
+      } catch (registrationError) {
+        clearSession();
+        throw registrationError;
+      }
+    },
+    [clearSession, establishSession, registerUser],
   );
 
   const logout = useCallback(async (): Promise<void> => {
@@ -113,21 +134,30 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       user,
       isAuthenticated,
       isRoutePending,
-      isLoading: isLoginPending || isLogoutPending,
+      isLoading: isLoginPending || isRegisterPending || isLogoutPending,
       login,
+      register,
       logout,
-      error: sessionError ?? loginError ?? logoutError ?? undefined,
+      error:
+        sessionError ??
+        loginError ??
+        registerError ??
+        logoutError ??
+        undefined,
     }),
     [
       user,
       isAuthenticated,
       isRoutePending,
       isLoginPending,
+      isRegisterPending,
       isLogoutPending,
       login,
+      register,
       logout,
       sessionError,
       loginError,
+      registerError,
       logoutError,
     ]
   );

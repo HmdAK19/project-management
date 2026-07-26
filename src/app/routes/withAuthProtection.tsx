@@ -3,11 +3,11 @@ import type { AppRoute } from "@app/routes/config";
 
 export const withAuthProtection = (routes: AppRoute[]): AppRoute[] =>
   routes.map((route) => {
-    if (route.auth || route.permission || route.systemAdmin) {
+    if (route.auth || route.permission) {
       return {
         ...route,
         element: (
-          <ProtectedRoute permission={route.permission} systemAdmin={route.systemAdmin}>
+          <ProtectedRoute permission={route.permission}>
             {route.element}
           </ProtectedRoute>
         ),

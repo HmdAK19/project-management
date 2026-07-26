@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { memberKeys } from "@features/members/api";
 import { getProjectMembers } from "@features/members/services";
 import type { ProjectMembersOptions } from "@features/members/types";
+import { isApiError } from "@shared/api/utils";
 
 export const useProjectMembers = (
   projectId: string,
@@ -16,6 +17,9 @@ export const useProjectMembers = (
     getNextPageParam: (page) =>
       page.hasNextPage ? page.page + 1 : undefined,
     enabled: Boolean(projectId),
+    retry: (failureCount, error) =>
+      !(isApiError(error) && (error.status === 403 || error.status === 404)) &&
+      failureCount < 2,
   });
   const { fetchNextPage, hasNextPage, isFetchingNextPage } = query;
 

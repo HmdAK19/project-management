@@ -8,7 +8,6 @@ import type { ProjectPermission } from "@features/members/types";
 export const useProjectAuthorization = (projectId: string) => {
   const { user } = useAuth();
   const membersQuery = useProjectMembers(projectId, { loadAll: true });
-  const isSystemAdmin = user?.systemRole === "SYSTEM_ADMIN";
   const membership = useMemo(
     () =>
       membersQuery.data?.pages
@@ -19,9 +18,9 @@ export const useProjectAuthorization = (projectId: string) => {
 
   return {
     role: membership?.role,
-    isSystemAdmin,
-    isLoading: !isSystemAdmin && membersQuery.isLoading,
+    membership,
+    isLoading: membersQuery.isLoading,
     can: (permission: ProjectPermission) =>
-      isSystemAdmin || hasProjectPermission(membership?.role, permission),
+      hasProjectPermission(membership?.role, permission),
   };
 };
