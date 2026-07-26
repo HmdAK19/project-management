@@ -15,8 +15,14 @@ import { useRegister } from "@features/auth/hooks/useRegister";
 import type { UserInfo } from "@features/users/types";
 import type { LoginRequest, RegisterRequest } from "@features/auth/types";
 import type { ApiError } from "@/shared/api/types";
+import { useQueryClient } from "@tanstack/react-query";
+import { useDispatch } from "react-redux";
+import type { AppDispatch } from "@app/store";
+import { clearActiveProject } from "@features/projects/store";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  const queryClient = useQueryClient();
+  const dispatch = useDispatch<AppDispatch>();
   const [user, setUser] = useState<UserInfo | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isRoutePending, setIsRoutePending] = useState(true);
@@ -40,9 +46,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const clearSession = useCallback(() => {
     authTokenStore.clearToken();
+    queryClient.clear();
+    dispatch(clearActiveProject());
     setUser(null);
     setIsAuthenticated(false);
-  }, []);
+  }, [dispatch, queryClient]);
 
   const establishSession = useCallback(
     (accessToken: string, userInfo: UserInfo) => {
