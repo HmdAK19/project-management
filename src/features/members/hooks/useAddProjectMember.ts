@@ -6,7 +6,6 @@ import type {
   AddMemberVariables,
   ProjectMember,
 } from "@features/members/types";
-import { userKeys } from "@features/users/api";
 import type { UserInfo } from "@features/users/types";
 import {
   handleSuccess,
@@ -38,7 +37,7 @@ export const useAddProjectMember = (projectId: string) => {
         variables,
         buildOptimisticItem: ({ userId, role }) => {
           const users =
-            queryClient.getQueryData<UserInfo[]>(userKeys.list()) ?? [];
+            queryClient.getQueryData<UserInfo[]>(memberKeys.available(projectId)) ?? [];
           const user = users.find((item) => item.id === userId) ?? {
             id: userId,
             name: "New member",

@@ -10,7 +10,6 @@ import type {
 } from "@features/projects/types";
 import type { ApiError } from "@shared/api/types";
 import {
-  handleSuccess,
   optimisticUpdateInfinite,
   rollbackInfinite,
 } from "@shared/api/react-query";
@@ -58,12 +57,9 @@ export const useCreateProject = () => {
       queryClient,
       projectKeys.list(),
     ),
-    onSuccess: handleSuccess<CreateProjectResponse, CreateProjectRequest>(
-      queryClient,
-      {
-        invalidate: [projectKeys.list()],
-        variableCallback: (vars) => vars.options?.onSuccess?.(),
-      },
-    ),
+    onSuccess: async (project, variables) => {
+      await queryClient.invalidateQueries({ queryKey: projectKeys.list() });
+      variables.options?.onSuccess?.(project);
+    },
   });
 };

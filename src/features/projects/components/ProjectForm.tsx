@@ -29,9 +29,10 @@ const emptyForm: ProjectFormValues = {
 interface Props {
   project?: Project;
   onClose: () => void;
+  onCreated?: (project: Project) => void;
 }
 
-export const ProjectForm = ({ project, onClose }: Props) => {
+export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
   const [form, setForm] = useState<ProjectFormValues>(
     project
       ? {
@@ -63,7 +64,15 @@ export const ProjectForm = ({ project, onClose }: Props) => {
       update.mutate({ data: { id: project.id, data }, options: { onSuccess: onClose } });
       return;
     }
-    create.mutate({ data, options: { onSuccess: onClose } });
+    create.mutate({
+      data,
+      options: {
+        onSuccess: (createdProject) => {
+          onClose();
+          onCreated?.(createdProject);
+        },
+      },
+    });
   };
 
   return (

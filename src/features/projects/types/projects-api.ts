@@ -6,7 +6,7 @@ export type GetProjectsResponse = PaginatedResponse<Project>;
 
 export type CreateProjectRequest = {
   data: Pick<Project, "name" | "key" | "category" | "description" | "rgb" | "leadId">;
-  options?: MutationOptions<void>;
+  options?: MutationOptions<CreateProjectResponse>;
 };
 export type CreateProjectResponse = Project;
 

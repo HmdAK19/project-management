@@ -1,18 +1,22 @@
 import { Menu, MenuItem } from "@mui/material";
-import { Pencil, Trash2, Users } from "lucide-react";
+import { LogOut, Pencil, Trash2, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 
 type ProjectActionsMenuProps = {
   anchorEl: HTMLElement | null;
+  canDelete: boolean;
+  canLeave: boolean;
+  canManage: boolean;
   onClose: () => void;
   onDelete: () => void;
   onEdit: () => void;
   onManageTeam: () => void;
+  onLeave: () => void;
 };
 
-export const ProjectActionsMenu = ({ anchorEl, onClose, onDelete, onEdit, onManageTeam }: ProjectActionsMenuProps) => {
+export const ProjectActionsMenu = ({ anchorEl, canDelete, canLeave, canManage, onClose, onDelete, onEdit, onManageTeam, onLeave }: ProjectActionsMenuProps) => {
   const { t } = useTranslation(NAMESPACES.project);
   const itemSx = {
     gap: 1.25,
@@ -22,18 +26,22 @@ export const ProjectActionsMenu = ({ anchorEl, onClose, onDelete, onEdit, onMana
 
   return (
     <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onClose}>
-      <MenuItem onClick={onEdit} sx={itemSx}>
+      {canManage && <MenuItem onClick={onEdit} sx={itemSx}>
         <Pencil size={16} />
         <span>{t("list.edit")}</span>
-      </MenuItem>
-      <MenuItem onClick={onManageTeam} sx={itemSx}>
+      </MenuItem>}
+      {canManage && <MenuItem onClick={onManageTeam} sx={itemSx}>
         <Users size={16} />
         <span>Manage team</span>
-      </MenuItem>
-      <MenuItem onClick={onDelete} sx={{ ...itemSx, color: "error.main" }}>
+      </MenuItem>}
+      {canDelete && <MenuItem onClick={onDelete} sx={{ ...itemSx, color: "error.main" }}>
         <Trash2 size={16} />
         <span>{t("list.delete")}</span>
-      </MenuItem>
+      </MenuItem>}
+      {canLeave && <MenuItem onClick={onLeave} sx={{ ...itemSx, color: "error.main" }}>
+        <LogOut size={16} />
+        <span>Leave project</span>
+      </MenuItem>}
     </Menu>
   );
 };

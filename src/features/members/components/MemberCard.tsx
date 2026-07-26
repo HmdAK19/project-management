@@ -90,11 +90,14 @@ export const MemberCard = ({
             size="small"
             value={member.role}
             disabled={disabled}
+            renderValue={(value) => roleLabels[value as ProjectRole]}
             onChange={(event) => onRoleChange(event.target.value as ProjectRole)}
             startAdornment={member.role === "ADMIN" ? <ShieldCheck size={14} /> : undefined}
             sx={{ height: 32, fontSize: 12, fontWeight: 700, gap: 0.5 }}
           >
-            {canAssignAdmin && <MenuItem value="ADMIN">Admin</MenuItem>}
+            {(canAssignAdmin || member.role === "ADMIN") && (
+              <MenuItem value="ADMIN">Admin</MenuItem>
+            )}
             <MenuItem value="MEMBER">Member</MenuItem>
             <MenuItem value="VIEWER">Viewer</MenuItem>
           </Select>

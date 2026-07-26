@@ -28,6 +28,8 @@ import {
   InfiniteScrollTrigger,
 } from "@shared/components";
 import { useAuth } from "@features/auth";
+import { ROUTES } from "@shared/constants/routes";
+import { useLeaveProject } from "@features/members/hooks";
 
 export default function ProjectListPage() {
   const navigate = useNavigate();
@@ -35,10 +37,12 @@ export default function ProjectListPage() {
   const { t, i18n } = useTranslation(NAMESPACES.project);
   const { data, isLoading, isError, error, refetch, hasNextPage, fetchNextPage, isFetchingNextPage } = useProjects();
   const deleteProject = useDeleteProject();
+  const leaveProject = useLeaveProject();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState<ProjectSort>("updated");
   const [deletingProject, setDeletingProject] = useState<Project | null>(null);
+  const [leavingProject, setLeavingProject] = useState<Project | null>(null);
   const [editingProject, setEditingProject] = useState<Project>();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
@@ -57,6 +61,9 @@ export default function ProjectListPage() {
     () => getProjectPortfolioMetrics(projects),
     [projects],
   );
+  const selectedRole = selectedProject?.members?.find(
+    (member) => member.userId === user?.id,
+  )?.role;
 
   const closeMenu = () => {
     setMenuAnchor(null);
@@ -104,8 +111,18 @@ export default function ProjectListPage() {
   if (!projects.length) {
     return (
       <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", py: { xs: 1, md: 3 } }}>
-        <WorkspaceOnboardingEmptyState userName={user?.name} onCreate={openCreateForm} />
-        {isFormOpen && <ProjectForm onClose={() => setIsFormOpen(false)} />}
+        <WorkspaceOnboardingEmptyState
+          userName={user?.name}
+          onCreate={openCreateForm}
+        />
+        {isFormOpen && (
+          <ProjectForm
+            onClose={() => setIsFormOpen(false)}
+            onCreated={(project) =>
+              navigate(ROUTES.PROJECT_DASHBOARD(project.id), { replace: true })
+            }
+          />
+        )}
       </Box>
     );
   }
@@ -134,6 +151,12 @@ export default function ProjectListPage() {
               key={project.id}
               isRtl={isRtl}
               project={project}
+              hasActions={project.members?.some(
+                (member) => member.userId === user?.id && member.role !== "VIEWER",
+              ) ?? false}
+              canManageTeam={project.members?.some(
+                (member) => member.userId === user?.id && (member.role === "OWNER" || member.role === "ADMIN"),
+              ) ?? false}
               onOpen={(selected) => navigate(`/projects/${selected.id}/boards`)}
               onManageTeam={(selected) => navigate(`/projects/${selected.id}/members`)}
               onManage={openProjectMenu}
@@ -150,10 +173,17 @@ export default function ProjectListPage() {
 
       <ProjectActionsMenu
         anchorEl={menuAnchor}
+        canManage={selectedRole === "OWNER" || selectedRole === "ADMIN"}
+        canDelete={selectedRole === "OWNER"}
+        canLeave={selectedRole === "ADMIN" || selectedRole === "MEMBER"}
         onClose={closeMenu}
         onEdit={editSelectedProject}
         onDelete={deleteSelectedProject}
         onManageTeam={manageSelectedTeam}
+        onLeave={() => {
+          setLeavingProject(selectedProject);
+          closeMenu();
+        }}
       />
       {isFormOpen && (
         <ProjectForm
@@ -162,6 +192,22 @@ export default function ProjectListPage() {
         />
       )}
       <ConfirmDialog open={Boolean(deletingProject)} title="Delete project" message={t("list.deleteConfirmation", { name: deletingProject?.name ?? "" })} confirmText="Delete project" cancelText="Cancel" confirmColor="error" loading={deleteProject.isPending} onClose={() => setDeletingProject(null)} onConfirm={() => deletingProject && deleteProject.mutate({ id: deletingProject.id, options: { onSuccess: () => setDeletingProject(null) } })} />
+      <ConfirmDialog
+        open={Boolean(leavingProject)}
+        title="Leave project"
+        message={`Leave "${leavingProject?.name ?? "this project"}"? Your open assignments will become unassigned and you will immediately lose access.`}
+        confirmText="Leave project"
+        cancelText="Cancel"
+        confirmColor="error"
+        loading={leaveProject.isPending}
+        onClose={() => setLeavingProject(null)}
+        onConfirm={() =>
+          leavingProject &&
+          leaveProject.mutate(leavingProject.id, {
+            onSuccess: () => setLeavingProject(null),
+          })
+        }
+      />
     </Box>
   );
 }

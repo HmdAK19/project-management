@@ -63,7 +63,10 @@ const content = {
   },
 } as const;
 
-export const WorkspaceOnboardingEmptyState = ({ userName, onCreate }: Props) => {
+export const WorkspaceOnboardingEmptyState = ({
+  userName,
+  onCreate,
+}: Props) => {
   const theme = useTheme();
   const { lang } = useLanguage();
   const copy = content[lang === "fa" ? "fa" : "en"];
@@ -103,13 +106,15 @@ export const WorkspaceOnboardingEmptyState = ({ userName, onCreate }: Props) => 
         }}
       >
         <Box>
-          <Chip
-            icon={<Sparkles size={14} />}
-            label={copy.eyebrow}
-            color="primary"
-            variant="outlined"
-            sx={{ mb: 2, bgcolor: alpha(theme.palette.background.paper, 0.7) }}
-          />
+          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mb: 2 }}>
+            <Chip
+              icon={<Sparkles size={14} />}
+              label={copy.eyebrow}
+              color="primary"
+              variant="outlined"
+              sx={{ bgcolor: alpha(theme.palette.background.paper, 0.7) }}
+            />
+          </Stack>
           <Typography
             id="workspace-onboarding-title"
             component="h1"

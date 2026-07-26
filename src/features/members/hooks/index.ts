@@ -5,3 +5,4 @@ export * from "./useUpdateMemberRole";
 export * from "./useRemoveProjectMember";
 export * from "./useProjectAuthorization";
 export * from "./useTransferProjectOwnership";
+export * from "./useLeaveProject";

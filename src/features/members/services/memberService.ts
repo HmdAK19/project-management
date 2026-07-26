@@ -50,6 +50,10 @@ export const removeProjectMember = async (
   await axiosClient.delete(memberEndpoints.byId(projectId, memberId));
 };
 
+export const leaveProject = async (projectId: string): Promise<void> => {
+  await axiosClient.delete(memberEndpoints.me(projectId));
+};
+
 export const transferProjectOwnership = async (
   projectId: string,
   memberId: string,
