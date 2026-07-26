@@ -4,6 +4,8 @@ import { Box, Chip, IconButton, Typography } from "@mui/material";
 import { ChevronRight, Menu } from "lucide-react";
 import { NAMESPACES } from "@app/i18n";
 import type { Project } from "@/features/projects/types";
+import { ProjectRoleBadge } from "@features/members/components";
+import { useProjectAuthorization } from "@features/members/hooks";
 
 interface BreadcrumbProps {
   isRtl: boolean;
@@ -17,6 +19,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
   onOpenMobileMenu,
 }) => {
   const { t } = useTranslation(NAMESPACES.layout);
+  const authorization = useProjectAuthorization(activeProject?.id ?? "");
 
   return (
     <Box
@@ -80,6 +83,12 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
       >
         {activeProject?.name || t("breadcrumb.projectNotSpecified")}
       </Typography>
+      <Box sx={{ display: { xs: "none", sm: "block" }, flexShrink: 0 }}>
+        <ProjectRoleBadge role={authorization.role} />
+      </Box>
+      <Box sx={{ display: { xs: "block", sm: "none" }, flexShrink: 0 }}>
+        <ProjectRoleBadge role={authorization.role} compact />
+      </Box>
       {activeProject && (
         <Chip
           label={(activeProject.stats?.openTasks ?? 0) > 12 ? (isRtl ? "نیازمند توجه" : "At risk") : (isRtl ? "در مسیر" : "On track")}

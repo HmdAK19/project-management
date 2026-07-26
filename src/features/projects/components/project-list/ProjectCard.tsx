@@ -21,12 +21,15 @@ import {
 } from "lucide-react";
 import type { Project } from "@features/projects/types";
 import { getProjectProgress } from "@features/projects/domain";
+import { ProjectRoleBadge } from "@features/members/components";
+import type { ProjectRole } from "@features/members/types";
 
 type Props = {
   isRtl: boolean;
   project: Project;
   hasActions: boolean;
   canManageTeam: boolean;
+  currentUserRole?: ProjectRole;
   onManage: (event: React.MouseEvent<HTMLElement>, project: Project) => void;
   onOpen: (project: Project) => void;
   onManageTeam: (project: Project) => void;
@@ -36,6 +39,7 @@ export const ProjectCard = ({
   project,
   hasActions,
   canManageTeam,
+  currentUserRole,
   onManage,
   onOpen,
   onManageTeam,
@@ -96,6 +100,7 @@ export const ProjectCard = ({
           {project.key.slice(0, 3)}
         </Avatar>
         <Stack direction="row" spacing={0.75}>
+          <ProjectRoleBadge role={currentUserRole} />
           <Chip
             size="small"
             label={project.category || "Uncategorized"}

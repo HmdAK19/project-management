@@ -157,6 +157,9 @@ export default function ProjectListPage() {
               canManageTeam={project.members?.some(
                 (member) => member.userId === user?.id && (member.role === "OWNER" || member.role === "ADMIN"),
               ) ?? false}
+              currentUserRole={project.members?.find(
+                (member) => member.userId === user?.id,
+              )?.role}
               onOpen={(selected) => navigate(`/projects/${selected.id}/boards`)}
               onManageTeam={(selected) => navigate(`/projects/${selected.id}/members`)}
               onManage={openProjectMenu}
