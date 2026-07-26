@@ -5,6 +5,7 @@ import { LanguageProvider } from "@app/providers/language/LanguageProvider";
 import { ToastProvider } from "@app/providers/toast/ToastProvider";
 import { AuthProvider } from "@/features/auth/context/AuthProvider";
 import { ReduxProvider } from "@app/providers/ReduxProvider";
+import { PersianDateProvider } from "@app/providers/PersianDateProvider";
 
 interface Props {
   children: ReactNode;
@@ -15,13 +16,15 @@ export const AppProviders = ({ children }: Props) => {
     // <I18nProvider>
     <LanguageProvider>
       <MuiProviders>
-        <ToastProvider>
-          <ReactQueryProvider>
-            <ReduxProvider>
-              <AuthProvider>{children}</AuthProvider>
-            </ReduxProvider>
-          </ReactQueryProvider>
-        </ToastProvider>
+        <PersianDateProvider>
+          <ToastProvider>
+            <ReactQueryProvider>
+              <ReduxProvider>
+                <AuthProvider>{children}</AuthProvider>
+              </ReduxProvider>
+            </ReactQueryProvider>
+          </ToastProvider>
+        </PersianDateProvider>
       </MuiProviders>
     </LanguageProvider>
     // </I18nProvider>
