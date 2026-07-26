@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Box, Button, DialogActions, Stack, TextField } from "@mui/material";
-import { BaseDialog } from "@shared/components";
+import { BaseDialog, PersianDatePicker } from "@shared/components";
 import type { Sprint, SprintPayload } from "@features/sprints/types";
 
 interface SprintDialogProps {
@@ -69,21 +69,19 @@ export const SprintDialog = ({
           onChange={(event) => setGoal(event.target.value)}
         />
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
-          <TextField
-            type="date"
+          <PersianDatePicker
             label="Start date"
             value={startDate}
-            onChange={(event) => setStartDate(event.target.value)}
-            slotProps={{ inputLabel: { shrink: true } }}
+            onChange={setStartDate}
+            maxDate={endDate || undefined}
           />
-          <TextField
-            type="date"
+          <PersianDatePicker
             label="End date"
             value={endDate}
+            minDate={startDate || undefined}
             error={invalidRange}
             helperText={invalidRange ? "End date must be after start date" : undefined}
-            onChange={(event) => setEndDate(event.target.value)}
-            slotProps={{ inputLabel: { shrink: true } }}
+            onChange={setEndDate}
           />
         </Box>
         <DialogActions sx={{ px: 0, pb: 0 }}>

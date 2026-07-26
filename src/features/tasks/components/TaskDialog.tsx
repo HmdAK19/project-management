@@ -25,6 +25,7 @@ import type {
 } from "@features/tasks/types";
 import type { Sprint } from "@features/sprints/types";
 import { MemberSelect } from "@features/members/components";
+import { PersianDatePicker } from "@shared/components";
 
 interface TaskDialogProps {
   open: boolean;
@@ -75,6 +76,7 @@ export const TaskDialog = ({
         labels: task.labels || [],
         sprintId: task.sprintId,
         assigneeId: task.assigneeId,
+        dueDate: task.dueDate?.slice(0, 10),
       });
     } else {
       setFormData(initialFormData);
@@ -242,6 +244,14 @@ export const TaskDialog = ({
               </MenuItem>
             </Select>
           </FormControl>
+
+          <PersianDatePicker
+            label="Due date"
+            value={formData.dueDate}
+            onChange={(dueDate) =>
+              setFormData({ ...formData, dueDate: dueDate || undefined })
+            }
+          />
 
           <FormControl fullWidth>
             <InputLabel>Planning</InputLabel>
