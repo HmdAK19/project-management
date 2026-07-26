@@ -3,6 +3,7 @@ import type { ChipProps } from "@mui/material";
 import { Calendar, CalendarRange, Tag } from "lucide-react";
 import type { Task } from "@features/tasks/types";
 import { PriorityDot, AssigneeAvatar } from "./PriorityBadge";
+import { formatPersianDate } from "@shared/utils/date";
 
 interface TaskCardMetaProps {
   task: Task;
@@ -32,10 +33,7 @@ export const TaskCardMeta = ({
     if (diffDays <= 7) return { text: `${diffDays} days`, color: "info" };
 
     return {
-      text: date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      }),
+      text: formatPersianDate(date, { month: "short", day: "numeric" }),
       color: "default",
     };
   };

@@ -4,6 +4,7 @@ import type {
   ActivityGroup,
   ActivityLog,
 } from "@features/activity/types";
+import { formatPersianDate } from "@shared/utils/date";
 
 export const categoryOf = (log: ActivityLog): ActivityCategory => {
   const value = `${log.action} ${log.details}`.toLowerCase();
@@ -45,10 +46,7 @@ export const filterActivity = (
     );
 };
 
-export const groupActivity = (
-  logs: ActivityLog[],
-  locale?: string,
-): ActivityGroup[] =>
+export const groupActivity = (logs: ActivityLog[]): ActivityGroup[] =>
   Array.from(
     logs
       .reduce((groups, log) => {
@@ -65,7 +63,7 @@ export const groupActivity = (
             ? "Today"
             : date.toDateString() === yesterday.toDateString()
               ? "Yesterday"
-              : date.toLocaleDateString(locale, {
+              : formatPersianDate(date, {
                   weekday: "long",
                   month: "short",
                   day: "numeric",

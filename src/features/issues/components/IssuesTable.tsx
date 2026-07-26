@@ -15,6 +15,7 @@ import { Calendar, Layers3, ListTodo } from "lucide-react";
 import { PriorityBadge } from "@features/tasks/components/ui";
 import type { IssueItem } from "@features/issues/types";
 import { normalizeTaskLabels } from "@features/tasks/domain/normalizeTaskLabels";
+import { formatPersianDate } from "@shared/utils/date";
 
 const statusColor = {
   backlog: "default",
@@ -131,7 +132,7 @@ export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => (
                     noWrap
                   >
                     {issue.dueDate
-                      ? new Date(issue.dueDate).toLocaleDateString()
+                      ? formatPersianDate(issue.dueDate)
                       : "No date"}
                   </Typography>
                 </Stack>

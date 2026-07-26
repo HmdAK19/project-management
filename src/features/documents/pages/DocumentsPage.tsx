@@ -46,6 +46,7 @@ import {
   type ProjectDocument,
 } from "@features/documents/types";
 import { useProjectAuthorization } from "@features/members/hooks";
+import { formatPersianDate } from "@shared/utils/date";
 
 const typeColor: Record<
   DocumentType,
@@ -57,15 +58,7 @@ const typeColor: Record<
   DECISION: "warning",
   GENERAL: "default",
 };
-const dateLabel = (date: string) =>
-  new Intl.DateTimeFormat(undefined, {
-    month: "short",
-    day: "numeric",
-    year:
-      new Date(date).getFullYear() !== new Date().getFullYear()
-        ? "numeric"
-        : undefined,
-  }).format(new Date(date));
+const dateLabel = (date: string) => formatPersianDate(date);
 
 export const DocumentsPage = () => {
   const { projectId = "" } = useParams<{ projectId: string }>();

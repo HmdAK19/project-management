@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import { Pencil, Trash2 } from "lucide-react";
 import type { SprintTask } from "@features/tasks/types";
+import { formatPersianDate } from "@shared/utils/date";
 
 interface Props {
   tasks: SprintTask[];
@@ -138,11 +139,7 @@ export const BacklogTable = ({
               </TableCell>
               <TableCell>
                 {task.dueDate ? (
-                  new Intl.DateTimeFormat(undefined, {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  }).format(new Date(task.dueDate))
+                  formatPersianDate(task.dueDate)
                 ) : (
                   <Typography variant="caption" color="text.secondary">
                     Not set

@@ -29,6 +29,7 @@ import type { ReactNode } from "react";
 import { Menu, MenuItem } from "@mui/material";
 import { getSprintMetrics } from "@features/sprints/domain/sprintMetrics";
 import type { Sprint } from "@features/sprints/types";
+import { formatPersianDate } from "@shared/utils/date";
 
 interface SprintCardProps {
   sprint: Sprint;
@@ -51,10 +52,7 @@ const formatRange = (sprint: Sprint) => {
   if (!sprint.startDate && !sprint.endDate) return "Dates not scheduled";
   const format = (value?: string) =>
     value
-      ? new Intl.DateTimeFormat(undefined, {
-          month: "short",
-          day: "numeric",
-        }).format(new Date(value))
+      ? formatPersianDate(value, { month: "short", day: "numeric" })
       : "Open";
   return `${format(sprint.startDate)} — ${format(sprint.endDate)}`;
 };
