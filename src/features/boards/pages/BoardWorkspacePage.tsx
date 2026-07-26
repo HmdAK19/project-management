@@ -43,6 +43,7 @@ import { useAuth } from "@features/auth/hooks";
 import { useSprints } from "@features/sprints/hooks";
 import { filterBoardBySprint } from "@features/boards/domain/filterBoardBySprint";
 import type { BoardSprintFilter } from "@features/boards/types";
+import { useProjectAuthorization } from "@features/members/hooks";
 
 export const BoardWorkspacePage = () => {
   const { user } = useAuth();
@@ -50,6 +51,9 @@ export const BoardWorkspacePage = () => {
     projectId: string;
     boardId: string;
   }>();
+  const authorization = useProjectAuthorization(projectId || "");
+  const canManageTasks = authorization.can("task.manage");
+  const canManageBoard = authorization.can("board.manage");
   const {
     boards,
     boardsQuery,
@@ -250,22 +254,24 @@ export const BoardWorkspacePage = () => {
         <Kanban size={56} />
         <Typography variant="h5" fontWeight={700}>No boards yet</Typography>
         <Typography color="text.secondary">
-          Create the first board for this project to start planning work.
+          {canManageBoard
+            ? "Create the first board for this project to start planning work."
+            : "No board has been created for this project yet."}
         </Typography>
-        <Button
+        {canManageBoard && <Button
           variant="contained"
           startIcon={<Plus size={18} />}
           onClick={() => setBoardDialogMode("create")}
         >
           Create board
-        </Button>
-        <BoardDialog
+        </Button>}
+        {canManageBoard && <BoardDialog
           open={boardDialogMode === "create"}
           projectId={projectId || ""}
           loading={createBoard.isPending}
           onClose={() => setBoardDialogMode(null)}
           onSubmit={handleBoardSubmit}
-        />
+        />}
       </Box>
     );
   }
@@ -302,10 +308,10 @@ export const BoardWorkspacePage = () => {
           toggleFavorite.isPending
         }
         onSelect={handleSelectBoard}
-        onCreate={() => setBoardDialogMode("create")}
-        onEdit={() => setBoardDialogMode("edit")}
-        onDelete={() => setBoardDeleteOpen(true)}
-        onToggleFavorite={() => toggleFavorite.mutate(board.id)}
+        onCreate={canManageBoard ? () => setBoardDialogMode("create") : undefined}
+        onEdit={canManageBoard ? () => setBoardDialogMode("edit") : undefined}
+        onDelete={canManageBoard ? () => setBoardDeleteOpen(true) : undefined}
+        onToggleFavorite={canManageBoard ? () => toggleFavorite.mutate(board.id) : undefined}
       />
 
       <BoardSprintFilterBar
@@ -320,15 +326,16 @@ export const BoardWorkspacePage = () => {
       <Box sx={{ flex: 1, overflow: "hidden" }}>
         <BoardCanvas
           board={filteredBoard ?? board}
-          taskDragDisabled={sprintFilter !== "all"}
+          taskDragDisabled={!canManageTasks || sprintFilter !== "all"}
+          columnDragDisabled={!canManageBoard}
           onMoveTask={handleMoveTask}
           onMoveColumn={handleMoveColumn}
-          onAddColumn={handleAddColumn}
-          onEditColumn={handleEditColumn}
-          onDeleteColumn={handleDeleteColumn}
-          onAddTask={handleAddTask}
-          onEditTask={handleEditTask}
-          onDeleteTask={handleDeleteTask}
+          onAddColumn={canManageBoard ? handleAddColumn : undefined}
+          onEditColumn={canManageBoard ? handleEditColumn : undefined}
+          onDeleteColumn={canManageBoard ? handleDeleteColumn : undefined}
+          onAddTask={canManageTasks ? handleAddTask : undefined}
+          onEditTask={canManageTasks ? handleEditTask : undefined}
+          onDeleteTask={canManageTasks ? handleDeleteTask : undefined}
         />
       </Box>
 

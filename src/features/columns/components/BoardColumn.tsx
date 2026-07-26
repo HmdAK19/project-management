@@ -16,6 +16,7 @@ interface BoardColumnProps {
   onEditTask?: (task: Task) => void;
   onDeleteTask?: (task: Task) => void;
   taskDragDisabled?: boolean;
+  columnDragDisabled?: boolean;
 }
 
 export const BoardColumn = ({
@@ -27,11 +28,12 @@ export const BoardColumn = ({
   onEditTask,
   onDeleteTask,
   taskDragDisabled = false,
+  columnDragDisabled = false,
 }: BoardColumnProps) => {
   const theme = useTheme();
 
   return (
-    <Draggable draggableId={column.id} index={index}>
+    <Draggable draggableId={column.id} index={index} isDragDisabled={columnDragDisabled}>
       {(provided, snapshot) => (
         <Box
           ref={provided.innerRef}
@@ -85,9 +87,9 @@ export const BoardColumn = ({
               title={column.title}
               taskCount={column.tasks?.length}
               color={column.color}
-              onEdit={() => onEditColumn?.(column)}
-              onDelete={() => onDeleteColumn?.(column)}
-              onAddTask={() => onAddTask?.(column)}
+              onEdit={onEditColumn ? () => onEditColumn(column) : undefined}
+              onDelete={onDeleteColumn ? () => onDeleteColumn(column) : undefined}
+              onAddTask={onAddTask ? () => onAddTask(column) : undefined}
             />
           </Box>
 
@@ -145,7 +147,7 @@ export const BoardColumn = ({
             )}
           </Droppable>
 
-          <Box sx={{ p: 1.25, pt: 0.5, bgcolor: "background.paper", borderTop: 1, borderColor: "divider" }}>
+          {onAddTask && <Box sx={{ p: 1.25, pt: 0.5, bgcolor: "background.paper", borderTop: 1, borderColor: "divider" }}>
             <Button
               fullWidth
               size="small"
@@ -163,7 +165,7 @@ export const BoardColumn = ({
             >
               Add task
             </Button>
-          </Box>
+          </Box>}
         </Box>
       )}
     </Draggable>

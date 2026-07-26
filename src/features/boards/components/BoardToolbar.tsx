@@ -17,10 +17,10 @@ interface BoardToolbarProps {
   board: Board;
   busy?: boolean;
   onSelect: (boardId: string) => void;
-  onCreate: () => void;
-  onEdit: () => void;
-  onDelete: () => void;
-  onToggleFavorite: () => void;
+  onCreate?: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
+  onToggleFavorite?: () => void;
 }
 
 export const BoardToolbar = ({
@@ -83,10 +83,10 @@ export const BoardToolbar = ({
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "space-between", sm: "flex-end" }, gap: 0.5 }}>
-        <Button variant="contained" startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy} sx={{ minHeight: 40, boxShadow: "none" }}>
+        {onCreate && <Button variant="contained" startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy} sx={{ minHeight: 40, boxShadow: "none" }}>
           New board
-        </Button>
-        <Tooltip title={board.isFavorite ? "Remove from favorites" : "Add to favorites"}>
+        </Button>}
+        {onToggleFavorite && <Tooltip title={board.isFavorite ? "Remove from favorites" : "Add to favorites"}>
           <IconButton
             onClick={onToggleFavorite}
             disabled={busy}
@@ -94,17 +94,17 @@ export const BoardToolbar = ({
           >
             <Star size={20} fill={board.isFavorite ? "currentColor" : "none"} />
           </IconButton>
-        </Tooltip>
-        <IconButton onClick={(event) => setAnchorEl(event.currentTarget)} disabled={busy}>
+        </Tooltip>}
+        {onEdit && onDelete && <IconButton onClick={(event) => setAnchorEl(event.currentTarget)} disabled={busy}>
           <EllipsisVertical size={20} />
-        </IconButton>
+        </IconButton>}
         <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenu}>
-          <MenuItem onClick={() => runAction(onEdit)} sx={{ gap: 1 }}>
+          {onEdit && <MenuItem onClick={() => runAction(onEdit)} sx={{ gap: 1 }}>
             <Pencil size={16} /> Edit board
-          </MenuItem>
-          <MenuItem onClick={() => runAction(onDelete)} sx={{ gap: 1, color: "error.main" }}>
+          </MenuItem>}
+          {onDelete && <MenuItem onClick={() => runAction(onDelete)} sx={{ gap: 1, color: "error.main" }}>
             <Trash2 size={16} /> Delete board
-          </MenuItem>
+          </MenuItem>}
         </Menu>
       </Box>
     </Box>

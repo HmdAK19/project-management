@@ -28,6 +28,7 @@ interface BoardCanvasProps {
   onEditTask?: (task: Task) => void;
   onDeleteTask?: (task: Task) => void;
   taskDragDisabled?: boolean;
+  columnDragDisabled?: boolean;
 }
 
 export const BoardCanvas = ({
@@ -41,6 +42,7 @@ export const BoardCanvas = ({
   onEditTask,
   onDeleteTask,
   taskDragDisabled = false,
+  columnDragDisabled = false,
 }: BoardCanvasProps) => {
   const theme = useTheme();
   const [columns, setColumns] = useState(board.columns);
@@ -65,6 +67,7 @@ export const BoardCanvas = ({
 
     // Moving columns
     if (type === "COLUMN") {
+      if (columnDragDisabled) return;
       const reorderedColumns = Array.from(columns);
       const [removedColumn] = reorderedColumns.splice(source.index, 1);
       reorderedColumns.splice(destination.index, 0, removedColumn);
@@ -157,6 +160,7 @@ export const BoardCanvas = ({
                 onEditTask={onEditTask}
                 onDeleteTask={onDeleteTask}
                 taskDragDisabled={taskDragDisabled}
+                columnDragDisabled={columnDragDisabled}
               />
             ))}
             {provided.placeholder}

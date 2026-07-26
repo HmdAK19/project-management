@@ -18,6 +18,7 @@ import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@shared/constants/routes";
 import { useLanguage } from "@shared/hooks/useLanguage";
+import { useProjectAuthorization } from "@features/members/hooks";
 
 interface Props {
   projectId?: string;
@@ -28,6 +29,7 @@ export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const navigate = useNavigate();
   const { lang } = useLanguage();
+  const authorization = useProjectAuthorization(projectId ?? "");
   const fa = lang === "fa";
   const close = () => setAnchor(null);
   const run = (action: () => void) => {
@@ -80,14 +82,14 @@ export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
           <ListItemIcon><Bug size={18} /></ListItemIcon>
           <ListItemText>{fa ? "ثبت باگ" : "Report bug"}</ListItemText>
         </MenuItem>
-        <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_SPRINTS)} sx={{ borderRadius: 2 }}>
+        {authorization.can("sprint.manage") && <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_SPRINTS)} sx={{ borderRadius: 2 }}>
           <ListItemIcon><CalendarPlus size={18} /></ListItemIcon>
           <ListItemText>{fa ? "اسپرینت جدید" : "New sprint"}</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_MEMBERS)} sx={{ borderRadius: 2 }}>
+        </MenuItem>}
+        {authorization.can("member.manage") && <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_MEMBERS)} sx={{ borderRadius: 2 }}>
           <ListItemIcon><UserPlus size={18} /></ListItemIcon>
           <ListItemText>{fa ? "دعوت عضو" : "Invite member"}</ListItemText>
-        </MenuItem>
+        </MenuItem>}
       </Menu>
     </>
   );

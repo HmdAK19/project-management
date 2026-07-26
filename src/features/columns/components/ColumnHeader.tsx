@@ -26,6 +26,7 @@ export const ColumnHeader = ({
 }: ColumnHeaderProps) => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const hasMenuActions = Boolean(onEdit || onDelete || onCopyLink);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     event.stopPropagation();
@@ -106,7 +107,7 @@ export const ColumnHeader = ({
           </IconButton>
         )}
 
-        <IconButton
+        {hasMenuActions && <IconButton
           size="small"
           onClick={handleClick}
           sx={{
@@ -115,9 +116,9 @@ export const ColumnHeader = ({
           }}
         >
           <EllipsisVertical size={18} strokeWidth={2.5} />
-        </IconButton>
+        </IconButton>}
 
-        <Menu
+        {hasMenuActions && <Menu
           anchorEl={anchorEl}
           open={open}
           onClose={handleClose}
@@ -157,7 +158,7 @@ export const ColumnHeader = ({
               <Trash size={16} /> Delete
             </MenuItem>
           )}
-        </Menu>
+        </Menu>}
       </Box>
     </Box>
   );
