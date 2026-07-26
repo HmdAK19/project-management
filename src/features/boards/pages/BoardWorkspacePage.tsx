@@ -29,7 +29,7 @@ import {
   useUpdateTask,
   useDeleteTask,
   useMoveTask,
-} from "@features/tasks/hooks/useTask";
+} from "@features/tasks/hooks";
 import {
   useCreateColumn,
   useUpdateColumn,
