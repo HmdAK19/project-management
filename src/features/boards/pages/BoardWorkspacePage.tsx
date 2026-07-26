@@ -35,7 +35,7 @@ import {
   useUpdateColumn,
   useDeleteColumn,
   useMoveColumn,
-} from "@features/columns/hooks/useColumn";
+} from "@features/columns/hooks";
 import type { CreateBoardRequest } from "@features/boards/types";
 import type { Task, CreateTaskRequest } from "@features/tasks/types";
 import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
