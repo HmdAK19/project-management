@@ -11,6 +11,7 @@ export type AppRoute = {
   name?: string;
   auth?: boolean;
   permission?: ProjectPermission;
+  pendingFallback?: React.ReactNode;
   children?: AppRoute[];
 };
 
@@ -100,12 +101,14 @@ export const routes: AppRoute[] = [
         path: ":projectId/boards",
         name: "Boards",
         permission: "project.read",
+        pendingFallback: <BoardWorkspaceSkeleton />,
         element: <BoardWorkspacePage />,
       },
       {
         path: ":projectId/boards/:boardId",
         name: "Board Workspace",
         permission: "project.read",
+        pendingFallback: <BoardWorkspaceSkeleton />,
         element: <BoardWorkspacePage />,
       },
       {

@@ -7,7 +7,10 @@ export const withAuthProtection = (routes: AppRoute[]): AppRoute[] =>
       return {
         ...route,
         element: (
-          <ProtectedRoute permission={route.permission}>
+          <ProtectedRoute
+            permission={route.permission}
+            pendingFallback={route.pendingFallback}
+          >
             {route.element}
           </ProtectedRoute>
         ),
