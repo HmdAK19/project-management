@@ -13,6 +13,8 @@ import {
   Typography,
 } from "@mui/material";
 import { Pencil, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import type { SprintTask } from "@features/tasks/types";
 import { formatPersianDate } from "@shared/utils/date";
 
@@ -31,13 +33,6 @@ const priorityColor = {
   high: "warning",
   urgent: "error",
 } as const;
-const statusLabel = {
-  backlog: "Backlog",
-  todo: "To do",
-  in_progress: "In progress",
-  review: "Review",
-  done: "Done",
-} as const;
 export const BacklogTable = ({
   tasks,
   selected,
@@ -47,6 +42,7 @@ export const BacklogTable = ({
   onEdit,
   onDelete,
 }: Props) => {
+  const { t } = useTranslation(NAMESPACES.backlog);
   const allSelected =
     tasks.length > 0 && tasks.every((task) => selected.includes(task.id));
   const toggleAll = () =>
@@ -72,12 +68,14 @@ export const BacklogTable = ({
                 />
               </TableCell>
             )}
-            <TableCell>Work item</TableCell>
-            <TableCell>Priority</TableCell>
-            <TableCell>Status</TableCell>
-            <TableCell>Due date</TableCell>
-            <TableCell>Assignee</TableCell>
-            {!readOnly && <TableCell align="right">Actions</TableCell>}
+            <TableCell>{t("table.workItem")}</TableCell>
+            <TableCell>{t("table.priority")}</TableCell>
+            <TableCell>{t("table.status")}</TableCell>
+            <TableCell>{t("table.dueDate")}</TableCell>
+            <TableCell>{t("table.assignee")}</TableCell>
+            {!readOnly && (
+              <TableCell align="right">{t("table.actions")}</TableCell>
+            )}
           </TableRow>
         </TableHead>
         <TableBody>
@@ -126,7 +124,7 @@ export const BacklogTable = ({
                 <Chip
                   size="small"
                   color={priorityColor[task.priority]}
-                  label={task.priority}
+                  label={t(`priority.${task.priority}`)}
                   sx={{ textTransform: "capitalize" }}
                 />
               </TableCell>
@@ -134,7 +132,7 @@ export const BacklogTable = ({
                 <Chip
                   size="small"
                   variant="outlined"
-                  label={statusLabel[task.status]}
+                  label={t(`status.${task.status}`)}
                 />
               </TableCell>
               <TableCell>
@@ -142,25 +140,25 @@ export const BacklogTable = ({
                   formatPersianDate(task.dueDate)
                 ) : (
                   <Typography variant="caption" color="text.secondary">
-                    Not set
+                    {t("table.notSet")}
                   </Typography>
                 )}
               </TableCell>
               <TableCell>
                 {task.assigneeName ?? (
                   <Typography variant="caption" color="text.secondary">
-                    Unassigned
+                    {t("table.unassigned")}
                   </Typography>
                 )}
               </TableCell>
               {!readOnly && (
                 <TableCell align="right">
-                  <Tooltip title="Edit">
+                  <Tooltip title={t("table.edit")}>
                     <IconButton size="small" onClick={() => onEdit(task)}>
                       <Pencil size={16} />
                     </IconButton>
                   </Tooltip>
-                  <Tooltip title="Delete">
+                  <Tooltip title={t("table.delete")}>
                     <IconButton
                       size="small"
                       color="error"

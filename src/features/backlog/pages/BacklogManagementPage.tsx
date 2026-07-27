@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { useParams } from "react-router-dom";
 import {
   Box,
@@ -48,6 +50,7 @@ const initialFilters: BacklogFilters = {
   status: "all",
 };
 export const BacklogManagementPage = () => {
+  const { t } = useTranslation(NAMESPACES.backlog);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(projectId);
   const canManageTasks = authorization.can("task.manage");
@@ -103,19 +106,17 @@ export const BacklogManagementPage = () => {
     return (
       <ErrorView
         error={backlog.error}
-        title="Could not load backlog"
-        action={<Button onClick={() => backlog.refetch()}>Try again</Button>}
+        title={t("loadError")}
+        action={<Button onClick={() => backlog.refetch()}>{t("retry")}</Button>}
       />
     );
   return (
     <Box sx={{ width: "100%", maxWidth: 1320, mx: "auto", pb: 4 }}>
       <Box sx={{ mb: 3 }}>
         <Typography variant="h4" fontWeight={800}>
-          Backlog
+          {t("title")}
         </Typography>
-        <Typography color="text.secondary">
-          Refine, prioritize and schedule work before it enters a sprint.
-        </Typography>
+        <Typography color="text.secondary">{t("description")}</Typography>
       </Box>
       <Box
         sx={{
@@ -130,7 +131,7 @@ export const BacklogManagementPage = () => {
             <Archive color="var(--mui-palette-primary-main)" />
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Unscheduled work
+                {t("metrics.unscheduled")}
               </Typography>
               <Typography variant="h6" fontWeight={750}>
                 {tasks.length}
@@ -143,7 +144,7 @@ export const BacklogManagementPage = () => {
             <AlertTriangle color="var(--mui-palette-error-main)" />
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Urgent items
+                {t("metrics.urgent")}
               </Typography>
               <Typography variant="h6" fontWeight={750}>
                 {urgent}
@@ -156,7 +157,7 @@ export const BacklogManagementPage = () => {
             <CalendarClock color="var(--mui-palette-warning-main)" />
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Due within 7 days
+                {t("metrics.dueSoon")}
               </Typography>
               <Typography variant="h6" fontWeight={750}>
                 {dueSoon}
@@ -195,7 +196,10 @@ export const BacklogManagementPage = () => {
             }}
           >
             <Checkbox checked onChange={() => setSelected([])} />
-            <Chip label={`${selected.length} selected`} color="primary" />
+            <Chip
+              label={t("selection.count", { count: selected.length })}
+              color="primary"
+            />
             <Select
               size="small"
               displayEmpty
@@ -204,7 +208,7 @@ export const BacklogManagementPage = () => {
               sx={{ minWidth: 210 }}
             >
               <MenuItem value="" disabled>
-                Choose destination sprint
+                {t("selection.destination")}
               </MenuItem>
               {availableSprints.map((sprint) => (
                 <MenuItem key={sprint.id} value={sprint.id}>
@@ -220,10 +224,10 @@ export const BacklogManagementPage = () => {
               loading={bulkMove.isPending}
               onClick={planSelected}
             >
-              Plan selected
+              {t("selection.plan")}
             </Button>
             <Button size="small" onClick={() => setSelected([])}>
-              Clear
+              {t("selection.clear")}
             </Button>
           </Box>
         )}
@@ -250,20 +254,16 @@ export const BacklogManagementPage = () => {
           <EmptyView
             size="lg"
             icon={<Layers3 />}
-            title={
-              tasks.length
-                ? "No tasks match these filters"
-                : "Your backlog is clear"
-            }
+            title={tasks.length ? t("empty.filteredTitle") : t("empty.title")}
             description={
               tasks.length
-                ? "Reset filters or try a broader search."
-                : "Capture unscheduled work here, then plan it into a sprint when it is ready."
+                ? t("empty.filteredDescription")
+                : t("empty.description")
             }
             action={
               !tasks.length && canManageTasks ? (
                 <Button variant="contained" onClick={() => setDialogOpen(true)}>
-                  Create backlog task
+                  {t("empty.create")}
                 </Button>
               ) : undefined
             }
@@ -273,7 +273,7 @@ export const BacklogManagementPage = () => {
           hasNextPage={backlog.hasNextPage}
           isFetchingNextPage={backlog.isFetchingNextPage}
           onLoadMore={() => void backlog.fetchNextPage()}
-          label="Load more backlog tasks"
+          label={t("loadMore")}
         />
       </Paper>
       {canManageTasks && (
@@ -291,10 +291,10 @@ export const BacklogManagementPage = () => {
           />
           <ConfirmDialog
             open={Boolean(deleting)}
-            title="Delete backlog task"
+            title={t("deleteDialog.title")}
             message={`Delete “${deleting?.title ?? ""}”? This cannot be undone.`}
-            confirmText="Delete task"
-            cancelText="Cancel"
+            confirmText={t("deleteDialog.confirm")}
+            cancelText={t("deleteDialog.cancel")}
             confirmColor="error"
             loading={deleteTask.isPending}
             onClose={() => setDeleting(null)}
