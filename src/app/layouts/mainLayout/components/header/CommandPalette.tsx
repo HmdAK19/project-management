@@ -23,7 +23,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@shared/constants/routes";
-import { useLanguage } from "@shared/hooks/useLanguage";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { useProjectAuthorization } from "@features/members/hooks";
 
 interface Props {
@@ -31,10 +32,9 @@ interface Props {
 }
 export const CommandPalette = ({ projectId }: Props) => {
   const navigate = useNavigate();
-  const { lang } = useLanguage();
+  const { t } = useTranslation(NAMESPACES.layout);
   const authorization = useProjectAuthorization(projectId ?? "");
   const canManageMembers = authorization.can("member.manage");
-  const fa = lang === "fa";
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   useEffect(() => {
@@ -52,48 +52,48 @@ export const CommandPalette = ({ projectId }: Props) => {
       projectId
         ? [
             {
-              label: fa ? "داشبورد پروژه" : "Project dashboard",
-              hint: fa ? "نمای کلی" : "Overview",
+              label: t("header.command.dashboard"),
+              hint: t("header.command.overview"),
               icon: <FolderKanban size={18} />,
               path: ROUTES.PROJECT_DASHBOARD(projectId),
             },
             {
-              label: fa ? "برد کانبان" : "Kanban board",
-              hint: fa ? "مدیریت جریان کار" : "Manage workflow",
+              label: t("header.command.board"),
+              hint: t("header.command.workflow"),
               icon: <Kanban size={18} />,
               path: ROUTES.PROJECT_BOARDS(projectId),
             },
             {
-              label: fa ? "اسپرینت‌ها" : "Sprints",
-              hint: fa ? "برنامه‌ریزی تحویل" : "Plan delivery",
+              label: t("header.command.sprints"),
+              hint: t("header.command.delivery"),
               icon: <CalendarRange size={18} />,
               path: ROUTES.PROJECT_SPRINTS(projectId),
             },
             {
-              label: fa ? "تحلیل‌ها" : "Analytics",
-              hint: fa ? "روند و عملکرد" : "Trends and performance",
+              label: t("header.command.analytics"),
+              hint: t("header.command.performance"),
               icon: <BarChart3 size={18} />,
               path: ROUTES.PROJECT_ANALYTICS(projectId),
             },
         ...(canManageMembers
               ? [
                   {
-                    label: fa ? "اعضای تیم" : "Team members",
-                    hint: fa ? "افراد و دسترسی‌ها" : "People and access",
+                    label: t("header.command.members"),
+                    hint: t("header.command.access"),
                     icon: <Users size={18} />,
                     path: ROUTES.PROJECT_MEMBERS(projectId),
                   },
                 ]
               : []),
             {
-              label: fa ? "فعالیت‌ها" : "Activity",
-              hint: fa ? "تغییرات اخیر" : "Recent changes",
+              label: t("header.command.activity"),
+              hint: t("header.command.changes"),
               icon: <Activity size={18} />,
               path: ROUTES.PROJECT_ACTIVITY(projectId),
             },
           ]
         : [],
-    [canManageMembers, fa, projectId],
+    [canManageMembers, projectId, t],
   );
   const filtered = items.filter((item) =>
     `${item.label} ${item.hint}`.toLowerCase().includes(query.toLowerCase()),
@@ -133,7 +133,7 @@ export const CommandPalette = ({ projectId }: Props) => {
             whiteSpace: "nowrap",
           }}
         >
-          {fa ? "جست‌وجو و اجرای دستور…" : "Search or run a command…"}
+          {t("header.command.trigger")}
         </Box>
         <Box
           component="kbd"
@@ -176,9 +176,7 @@ export const CommandPalette = ({ projectId }: Props) => {
           <TextField
             autoFocus
             fullWidth
-            placeholder={
-              fa ? "نام صفحه یا عملیات را وارد کنید…" : "Type a page or action…"
-            }
+            placeholder={t("header.command.placeholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             slotProps={{
@@ -219,7 +217,7 @@ export const CommandPalette = ({ projectId }: Props) => {
                 textAlign="center"
                 sx={{ py: 5, fontSize: 13 }}
               >
-                {fa ? "نتیجه‌ای پیدا نشد." : "No matching command found."}
+                {t("header.command.empty")}
               </Typography>
             )}
           </List>

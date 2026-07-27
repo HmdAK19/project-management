@@ -13,12 +13,12 @@ import {
 import { LogOut, Settings, UserRound } from "lucide-react";
 
 import { useAuth } from "@features/auth/hooks";
-import { useLanguage } from "@shared/hooks/useLanguage";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 export const ProfileMenu = () => {
   const { user, logout } = useAuth();
-  const { lang } = useLanguage();
-  const fa = lang === "fa";
+  const { t } = useTranslation(NAMESPACES.layout);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const close = () => setAnchor(null);
 
@@ -26,7 +26,7 @@ export const ProfileMenu = () => {
     <Box>
       <IconButton
         onClick={(event) => setAnchor(event.currentTarget)}
-        aria-label={fa ? "منوی حساب" : "Account menu"}
+        aria-label={t("header.profile.accountMenu")}
         sx={{ p: 0.25 }}
       >
         <Avatar
@@ -49,21 +49,21 @@ export const ProfileMenu = () => {
       >
         <Box sx={{ px: 1.5, py: 1 }}>
           <Typography variant="body2" fontWeight={900}>
-            {user?.name ?? (fa ? "کاربر" : "User")}
+            {user?.name ?? t("header.profile.user")}
           </Typography>
           <Typography variant="caption" color="text.secondary">{user?.email}</Typography>
         </Box>
         <Divider sx={{ my: 0.75 }} />
         <MenuItem sx={{ borderRadius: 2 }}>
           <ListItemIcon><Settings size={17} /></ListItemIcon>
-          <ListItemText>{fa ? "تنظیمات حساب" : "Account settings"}</ListItemText>
+          <ListItemText>{t("header.profile.settings")}</ListItemText>
         </MenuItem>
         <MenuItem
           onClick={() => void logout()}
           sx={{ borderRadius: 2, color: "error.main" }}
         >
           <ListItemIcon sx={{ color: "error.main" }}><LogOut size={17} /></ListItemIcon>
-          <ListItemText>{fa ? "خروج" : "Sign out"}</ListItemText>
+          <ListItemText>{t("header.profile.signOut")}</ListItemText>
         </MenuItem>
       </Menu>
     </Box>

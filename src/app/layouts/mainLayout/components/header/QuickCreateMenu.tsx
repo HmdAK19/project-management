@@ -17,7 +17,8 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@shared/constants/routes";
-import { useLanguage } from "@shared/hooks/useLanguage";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { useProjectAuthorization } from "@features/members/hooks";
 
 interface Props {
@@ -28,9 +29,8 @@ interface Props {
 export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const navigate = useNavigate();
-  const { lang } = useLanguage();
+  const { t } = useTranslation(NAMESPACES.layout);
   const authorization = useProjectAuthorization(projectId ?? "");
-  const fa = lang === "fa";
   const close = () => setAnchor(null);
   const run = (action: () => void) => {
     close();
@@ -66,7 +66,7 @@ export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
           boxShadow: "0 8px 18px -10px rgba(37,99,235,.8)",
         }}
       >
-        {projectId ? (fa ? "ایجاد" : "Create") : (fa ? "شروع" : "Get started")}
+        {projectId ? t("header.quickCreate.create") : t("header.quickCreate.getStarted")}
       </Button>
       <Menu
         anchorEl={anchor}
@@ -76,19 +76,19 @@ export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
       >
         <MenuItem onClick={() => run(onCreateTask)} sx={{ borderRadius: 2 }}>
           <ListItemIcon><ListPlus size={18} /></ListItemIcon>
-          <ListItemText>{fa ? "وظیفه جدید" : "New task"}</ListItemText>
+          <ListItemText>{t("header.quickCreate.task")}</ListItemText>
         </MenuItem>
         <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_ISSUES)} sx={{ borderRadius: 2 }}>
           <ListItemIcon><Bug size={18} /></ListItemIcon>
-          <ListItemText>{fa ? "ثبت باگ" : "Report bug"}</ListItemText>
+          <ListItemText>{t("header.quickCreate.bug")}</ListItemText>
         </MenuItem>
         {authorization.can("sprint.manage") && <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_SPRINTS)} sx={{ borderRadius: 2 }}>
           <ListItemIcon><CalendarPlus size={18} /></ListItemIcon>
-          <ListItemText>{fa ? "اسپرینت جدید" : "New sprint"}</ListItemText>
+          <ListItemText>{t("header.quickCreate.sprint")}</ListItemText>
         </MenuItem>}
         {authorization.can("member.manage") && <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_MEMBERS)} sx={{ borderRadius: 2 }}>
           <ListItemIcon><UserPlus size={18} /></ListItemIcon>
-          <ListItemText>{fa ? "دعوت عضو" : "Invite member"}</ListItemText>
+          <ListItemText>{t("header.quickCreate.member")}</ListItemText>
         </MenuItem>}
       </Menu>
     </>
