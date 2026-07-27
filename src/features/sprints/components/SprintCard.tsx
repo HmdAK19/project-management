@@ -30,6 +30,8 @@ import { Menu, MenuItem } from "@mui/material";
 import { getSprintMetrics } from "@features/sprints/domain/sprintMetrics";
 import type { Sprint } from "@features/sprints/types";
 import { formatPersianDate } from "@shared/utils/date";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface SprintCardProps {
   sprint: Sprint;
@@ -48,12 +50,12 @@ const statusColor = {
   completed: "default",
 } as const;
 
-const formatRange = (sprint: Sprint) => {
-  if (!sprint.startDate && !sprint.endDate) return "Dates not scheduled";
+const formatRange = (sprint: Sprint, translate: (key: string) => string) => {
+  if (!sprint.startDate && !sprint.endDate) return translate("card.datesNotScheduled");
   const format = (value?: string) =>
     value
       ? formatPersianDate(value, { month: "short", day: "numeric" })
-      : "Open";
+      : translate("card.open");
   return `${format(sprint.startDate)} — ${format(sprint.endDate)}`;
 };
 
@@ -68,6 +70,7 @@ export const SprintCard = ({
   taskContent,
 }: SprintCardProps) => {
   const theme = useTheme();
+  const { t } = useTranslation(NAMESPACES.sprints);
   const metrics = getSprintMetrics(sprint);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [tasksOpen, setTasksOpen] = useState(sprint.status === "active");
@@ -110,7 +113,7 @@ export const SprintCard = ({
               <Chip
                 size="small"
                 color={statusColor[sprint.status]}
-                label={sprint.status}
+                label={t(`status.${sprint.status}`)}
                 sx={{ textTransform: "capitalize" }}
               />
             </Box>
@@ -119,7 +122,7 @@ export const SprintCard = ({
               color="text.secondary"
               sx={{ display: "flex", alignItems: "center", gap: 0.75 }}
             >
-              <CalendarDays size={15} /> {formatRange(sprint)}
+              <CalendarDays size={15} /> {formatRange(sprint, (key) => t(key))}
             </Typography>
           </Box>
           {onEdit && onDelete && (
@@ -144,7 +147,7 @@ export const SprintCard = ({
                 }}
                 sx={{ gap: 1 }}
               >
-                <Pencil size={16} /> Edit
+                <Pencil size={16} /> {t("card.edit")}
               </MenuItem>
               <MenuItem
                 onClick={() => {
@@ -153,7 +156,7 @@ export const SprintCard = ({
                 }}
                 sx={{ gap: 1, color: "error.main" }}
               >
-                <Trash2 size={16} /> Delete
+                <Trash2 size={16} /> {t("card.delete")}
               </MenuItem>
             </Menu>
           )}
@@ -204,7 +207,7 @@ export const SprintCard = ({
           }}
         >
           <Box sx={{ display: "flex", gap: 2 }}>
-            <Tooltip title="Total tasks">
+            <Tooltip title={t("card.totalTasks")}>
               <Typography
                 variant="body2"
                 sx={{ display: "flex", gap: 0.5, alignItems: "center" }}
@@ -212,7 +215,7 @@ export const SprintCard = ({
                 <Users size={16} /> {metrics.total}
               </Typography>
             </Tooltip>
-            <Tooltip title="Completed tasks">
+            <Tooltip title={t("card.completedTasks")}>
               <Typography
                 variant="body2"
                 sx={{
@@ -240,7 +243,7 @@ export const SprintCard = ({
             }
             onClick={() => setTasksOpen((value) => !value)}
           >
-            {tasksOpen ? "Hide tasks" : onEdit ? "Manage tasks" : "View tasks"}
+            {tasksOpen ? t("card.hideTasks") : onEdit ? t("card.manageTasks") : t("card.viewTasks")}
           </Button>
           {sprint.status === "future" && onStart && (
             <Button

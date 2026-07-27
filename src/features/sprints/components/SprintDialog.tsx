@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { Box, Button, DialogActions, Stack, TextField } from "@mui/material";
 import { BaseDialog, PersianDatePicker } from "@shared/components";
 import type { Sprint, SprintPayload } from "@features/sprints/types";
@@ -20,6 +22,7 @@ export const SprintDialog = ({
   onClose,
   onSubmit,
 }: SprintDialogProps) => {
+  const { t } = useTranslation(NAMESPACES.sprints);
   const [name, setName] = useState("");
   const [goal, setGoal] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -48,51 +51,59 @@ export const SprintDialog = ({
     <BaseDialog
       open={open}
       onClose={onClose}
-      title={sprint ? "Edit sprint" : "Plan a new sprint"}
+      title={sprint ? t("dialog.edit") : t("dialog.create")}
       maxWidth="sm"
     >
       <Stack spacing={2.25}>
         <TextField
           autoFocus
           required
-          label="Sprint name"
-          placeholder="e.g. Sprint 12 — Checkout polish"
+          label={t("dialog.name")}
+          placeholder={t("dialog.namePlaceholder")}
           value={name}
           onChange={(event) => setName(event.target.value)}
         />
         <TextField
           multiline
           minRows={3}
-          label="Sprint goal"
-          placeholder="What outcome should the team achieve?"
+          label={t("dialog.goal")}
+          placeholder={t("dialog.goalPlaceholder")}
           value={goal}
           onChange={(event) => setGoal(event.target.value)}
         />
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+            gap: 2,
+          }}
+        >
           <PersianDatePicker
-            label="Start date"
+            label={t("dialog.startDate")}
             value={startDate}
             onChange={setStartDate}
             maxDate={endDate || undefined}
           />
           <PersianDatePicker
-            label="End date"
+            label={t("dialog.endDate")}
             value={endDate}
             minDate={startDate || undefined}
             error={invalidRange}
-            helperText={invalidRange ? "End date must be after start date" : undefined}
+            helperText={invalidRange ? t("dialog.invalidRange") : undefined}
             onChange={setEndDate}
           />
         </Box>
         <DialogActions sx={{ px: 0, pb: 0 }}>
-          <Button variant="outlined" onClick={onClose} disabled={loading}>Cancel</Button>
+          <Button variant="outlined" onClick={onClose} disabled={loading}>
+            Cancel
+          </Button>
           <Button
             variant="contained"
             onClick={submit}
             loading={loading}
             disabled={!name.trim() || invalidRange || loading}
           >
-            {sprint ? "Save changes" : "Create sprint"}
+            {sprint ? t("dialog.save") : t("dialog.submit")}
           </Button>
         </DialogActions>
       </Stack>

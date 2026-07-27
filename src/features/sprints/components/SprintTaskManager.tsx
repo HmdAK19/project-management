@@ -25,6 +25,8 @@ import {
 import type { Sprint } from "@features/sprints/types";
 import type { SprintTask, SprintTaskPayload } from "@features/tasks/types";
 import { useAuth } from "@features/auth/hooks";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface Props {
   projectId: string;
@@ -32,13 +34,6 @@ interface Props {
   sprints: Sprint[];
   readOnly?: boolean;
 }
-const statusLabel: Record<SprintTask["status"], string> = {
-  backlog: "Backlog",
-  todo: "To do",
-  in_progress: "In progress",
-  review: "Review",
-  done: "Done",
-};
 const priorityColor = {
   low: "default",
   medium: "info",
@@ -52,6 +47,7 @@ export const SprintTaskManager = ({
   sprints,
   readOnly = false,
 }: Props) => {
+  const { t } = useTranslation([NAMESPACES.sprints, NAMESPACES.tasks]);
   const { user } = useAuth();
   const backlog = useBacklogTasks(projectId, { loadAll: true });
   const createTask = useCreateSprintTask(projectId);
@@ -99,7 +95,7 @@ export const SprintTaskManager = ({
       >
         <TextField
           size="small"
-          placeholder="Search sprint tasks"
+          placeholder={t("manager.search")}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           sx={{ flex: "1 1 220px" }}
@@ -124,7 +120,7 @@ export const SprintTaskManager = ({
               renderValue={(value) =>
                 value
                   ? backlogTasks.find((task) => task.id === value)?.title
-                  : "Choose from backlog"
+                  : t("manager.chooseBacklog")
               }
             >
               {backlogTasks.map((task) => (
@@ -144,7 +140,7 @@ export const SprintTaskManager = ({
                 )
               }
             >
-              Add selected
+              {t("manager.addSelected")}
             </Button>
             <Button
               variant="contained"
@@ -154,7 +150,7 @@ export const SprintTaskManager = ({
                 setDialogOpen(true);
               }}
             >
-              New task
+              {t("manager.newTask")}
             </Button>
           </>
         )}
@@ -172,11 +168,11 @@ export const SprintTaskManager = ({
         >
           <Typography fontWeight={600}>
             {sprint.tasks.length
-              ? "No matching tasks"
-              : "This sprint has no tasks yet"}
+              ? t("manager.noMatches")
+              : t("manager.empty")}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Create a task or bring one in from the backlog.
+            {t("manager.emptyDescription")}
           </Typography>
         </Box>
       ) : (
@@ -209,7 +205,7 @@ export const SprintTaskManager = ({
               </Box>
               <Chip
                 size="small"
-                label={task.priority}
+                label={t(`priority.${task.priority}`, { ns: NAMESPACES.tasks })}
                 color={priorityColor[task.priority]}
                 sx={{
                   textTransform: "capitalize",
@@ -219,7 +215,7 @@ export const SprintTaskManager = ({
               <Chip
                 size="small"
                 variant="outlined"
-                label={statusLabel[task.status]}
+                label={t(`status.${task.status}`, { ns: NAMESPACES.tasks })}
                 sx={{ display: { xs: "none", md: "flex" } }}
               />
               {!readOnly && (
@@ -236,7 +232,7 @@ export const SprintTaskManager = ({
                     }
                     sx={{ minWidth: 120, mr: 0.5 }}
                   >
-                    <MenuItem value="">Backlog</MenuItem>
+                    <MenuItem value="">{t("manager.backlog")}</MenuItem>
                     <MenuItem value={sprint.id}>{sprint.name}</MenuItem>
                     {destinations.map((item) => (
                       <MenuItem key={item.id} value={item.id}>
@@ -244,7 +240,7 @@ export const SprintTaskManager = ({
                       </MenuItem>
                     ))}
                   </Select>
-                  <Tooltip title="Edit">
+                  <Tooltip title={t("manager.edit")}>
                     <IconButton
                       size="small"
                       onClick={() => {
@@ -255,7 +251,7 @@ export const SprintTaskManager = ({
                       <Pencil size={16} />
                     </IconButton>
                   </Tooltip>
-                  <Tooltip title="Delete">
+                  <Tooltip title={t("manager.delete")}>
                     <IconButton
                       size="small"
                       color="error"
@@ -284,10 +280,10 @@ export const SprintTaskManager = ({
           />
           <ConfirmDialog
             open={Boolean(deleting)}
-            title="Delete task"
-            message={`Delete “${deleting?.title ?? ""}”? This cannot be undone.`}
-            confirmText="Delete task"
-            cancelText="Cancel"
+            title={t("manager.deleteTitle")}
+            message={t("manager.deleteMessage", { title: deleting?.title ?? "" })}
+            confirmText={t("manager.deleteConfirm")}
+            cancelText={t("manager.cancel")}
             confirmColor="error"
             loading={deleteTask.isPending}
             onClose={() => setDeleting(null)}

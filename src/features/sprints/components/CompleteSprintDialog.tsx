@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Button, DialogActions, FormControl, InputLabel, MenuItem, Select, Stack, Typography } from "@mui/material";
 import { BaseDialog } from "@shared/components";
 import type { Sprint } from "@features/sprints/types";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface CompleteSprintDialogProps {
   open: boolean;
@@ -20,32 +22,33 @@ export const CompleteSprintDialog = ({
   onClose,
   onConfirm,
 }: CompleteSprintDialogProps) => {
+  const { t } = useTranslation(NAMESPACES.sprints);
   const [destination, setDestination] = useState("");
   useEffect(() => setDestination(""), [open]);
 
   return (
-    <BaseDialog open={open} onClose={onClose} title="Complete sprint" maxWidth="sm">
+    <BaseDialog open={open} onClose={onClose} title={t("complete.title")} maxWidth="sm">
       <Stack spacing={2.5}>
         <Typography>
-          Complete <strong>{sprint?.name}</strong>. Choose where unfinished work should go.
+          {t("complete.description", { name: sprint?.name })}
         </Typography>
         <FormControl fullWidth>
-          <InputLabel>Unfinished tasks</InputLabel>
+          <InputLabel>{t("complete.unfinished")}</InputLabel>
           <Select
-            label="Unfinished tasks"
+            label={t("complete.unfinished")}
             value={destination}
             onChange={(event) => setDestination(event.target.value)}
           >
-            <MenuItem value="">Move to backlog (no sprint)</MenuItem>
+            <MenuItem value="">{t("complete.backlog")}</MenuItem>
             {futureSprints.map((option) => (
               <MenuItem key={option.id} value={option.id}>{option.name}</MenuItem>
             ))}
           </Select>
         </FormControl>
         <DialogActions sx={{ px: 0, pb: 0 }}>
-          <Button variant="outlined" onClick={onClose} disabled={loading}>Cancel</Button>
+          <Button variant="outlined" onClick={onClose} disabled={loading}>{t("complete.cancel")}</Button>
           <Button variant="contained" color="success" loading={loading} onClick={() => onConfirm(destination || undefined)}>
-            Complete sprint
+            {t("complete.confirm")}
           </Button>
         </DialogActions>
       </Stack>

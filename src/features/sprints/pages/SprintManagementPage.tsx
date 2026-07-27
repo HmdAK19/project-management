@@ -42,6 +42,8 @@ import type {
   SprintStatus,
 } from "@features/sprints/types";
 import { useProjectAuthorization } from "@features/members/hooks";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 const statusOrder: Record<SprintStatus, number> = {
   active: 0,
@@ -50,6 +52,7 @@ const statusOrder: Record<SprintStatus, number> = {
 };
 
 export const SprintManagementPage = () => {
+  const { t } = useTranslation(NAMESPACES.sprints);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(projectId);
   const canManageSprints = authorization.can("sprint.manage");
@@ -110,9 +113,9 @@ export const SprintManagementPage = () => {
     return (
       <ErrorView
         error={sprintsQuery.error}
-        title="Could not load sprints"
+        title={t("page.loadError")}
         action={
-          <Button onClick={() => sprintsQuery.refetch()}>Try again</Button>
+          <Button onClick={() => sprintsQuery.refetch()}>{t("page.retry")}</Button>
         }
       />
     );
@@ -132,11 +135,10 @@ export const SprintManagementPage = () => {
       >
         <Box>
           <Typography variant="h4" fontWeight={800}>
-            Sprint management
+            {t("page.title")}
           </Typography>
           <Typography color="text.secondary">
-            Plan focused iterations, track delivery and move unfinished work
-            safely.
+            {t("page.description")}
           </Typography>
         </Box>
         {canManageSprints && (
@@ -145,7 +147,7 @@ export const SprintManagementPage = () => {
             startIcon={<Plus size={18} />}
             onClick={openCreate}
           >
-            Plan sprint
+            {t("page.plan")}
           </Button>
         )}
       </Box>
@@ -163,10 +165,10 @@ export const SprintManagementPage = () => {
             <CircleDot color="var(--mui-palette-success-main)" />
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Active sprint
+                {t("page.activeSprint")}
               </Typography>
               <Typography fontWeight={700}>
-                {activeSprint?.name ?? "None"}
+                {activeSprint?.name ?? t("page.none")}
               </Typography>
             </Box>
           </Stack>
@@ -176,11 +178,10 @@ export const SprintManagementPage = () => {
             <CalendarRange color="var(--mui-palette-primary-main)" />
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Planned next
+                {t("page.plannedNext")}
               </Typography>
               <Typography fontWeight={700}>
-                {futureSprints.length} sprint
-                {futureSprints.length === 1 ? "" : "s"}
+                {t("page.plannedCount", { count: futureSprints.length })}
               </Typography>
             </Box>
           </Stack>
@@ -190,9 +191,9 @@ export const SprintManagementPage = () => {
             <CheckCircle2 color="var(--mui-palette-info-main)" />
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Committed work
+                {t("page.committedWork")}
               </Typography>
-              <Typography fontWeight={700}>{taskCount} tasks</Typography>
+              <Typography fontWeight={700}>{t("page.taskCount", { count: taskCount })}</Typography>
             </Box>
           </Stack>
         </Card>
@@ -214,18 +215,18 @@ export const SprintManagementPage = () => {
           variant="scrollable"
           allowScrollButtonsMobile
         >
-          <Tab value="all" label={`All (${sprints.length})`} />
-          <Tab value="active" label={`Active (${activeSprint ? 1 : 0})`} />
-          <Tab value="future" label={`Future (${futureSprints.length})`} />
+          <Tab value="all" label={t("page.tabs.all", { count: sprints.length })} />
+          <Tab value="active" label={t("page.tabs.active", { count: activeSprint ? 1 : 0 })} />
+          <Tab value="future" label={t("page.tabs.future", { count: futureSprints.length })} />
           <Tab
             value="completed"
-            label={`Completed (${sprints.filter((sprint) => sprint.status === "completed").length})`}
+            label={t("page.tabs.completed", { count: sprints.filter((sprint) => sprint.status === "completed").length })}
           />
         </Tabs>
         {activeSprint && (
           <Chip
             icon={<Rocket size={15} />}
-            label="Sprint in progress"
+            label={t("page.inProgress")}
             color="success"
             sx={{ display: { xs: "none", md: "flex" } }}
           />
@@ -244,13 +245,13 @@ export const SprintManagementPage = () => {
           icon={<CalendarRange />}
           title={
             sprints.length
-              ? "No sprints in this view"
-              : "Plan your first sprint"
+              ? t("page.noFiltered")
+              : t("page.empty")
           }
           description={
             sprints.length
-              ? "Choose another status filter."
-              : "Define a goal and timebox so the team can focus on a clear outcome."
+              ? t("page.chooseFilter")
+              : t("page.emptyDescription")
           }
           action={
             !sprints.length && canManageSprints ? (
@@ -259,7 +260,7 @@ export const SprintManagementPage = () => {
                 startIcon={<Plus size={18} />}
                 onClick={openCreate}
               >
-                Plan sprint
+                {t("page.plan")}
               </Button>
             ) : undefined
           }
@@ -330,10 +331,10 @@ export const SprintManagementPage = () => {
       />
       <ConfirmDialog
         open={Boolean(deletingSprint)}
-        title="Delete sprint"
-        message={`Delete "${deletingSprint?.name ?? ""}"? Its tasks will return to the backlog.`}
-        confirmText="Delete sprint"
-        cancelText="Cancel"
+        title={t("page.deleteTitle")}
+        message={t("page.deleteMessage", { name: deletingSprint?.name ?? "" })}
+        confirmText={t("page.deleteConfirm")}
+        cancelText={t("page.cancel")}
         confirmColor="error"
         loading={deleteSprint.isPending}
         onClose={() => setDeletingSprint(null)}
