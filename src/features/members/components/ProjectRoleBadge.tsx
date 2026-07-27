@@ -1,31 +1,25 @@
 import { Chip, Tooltip } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import type { ChipProps } from "@mui/material";
 
 import type { ProjectRole } from "@features/members/types";
 
 const rolePresentation: Record<
   ProjectRole,
-  { color: ChipProps["color"]; description: string; label: string }
+  { color: ChipProps["color"] }
 > = {
   OWNER: {
     color: "warning",
-    label: "Owner",
-    description: "Full project control, including ownership and deletion.",
   },
   ADMIN: {
     color: "primary",
-    label: "Admin",
-    description: "Can manage project settings, members, boards and sprints.",
   },
   MEMBER: {
     color: "success",
-    label: "Member",
-    description: "Can create and manage project work and documents.",
   },
   VIEWER: {
     color: "default",
-    label: "Viewer",
-    description: "Read-only access to this project.",
   },
 };
 
@@ -38,18 +32,19 @@ export const ProjectRoleBadge = ({
   role,
   compact = false,
 }: ProjectRoleBadgeProps) => {
+  const { t } = useTranslation(NAMESPACES.members);
   if (!role) return null;
 
   const presentation = rolePresentation[role];
 
   return (
-    <Tooltip title={presentation.description} arrow>
+    <Tooltip title={t(`roleBadge.${role}`)} arrow>
       <Chip
         size="small"
         color={presentation.color}
         variant={role === "VIEWER" ? "outlined" : "filled"}
-        label={presentation.label}
-        aria-label={`Your project role: ${presentation.label}`}
+        label={t(`roles.${role}`)}
+        aria-label={t("roleBadge.aria", { role: t(`roles.${role}`) })}
         sx={{
           height: 23,
           minWidth: compact ? 48 : undefined,

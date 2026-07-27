@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { useParams } from "react-router-dom";
 import {
   Box,
@@ -28,10 +30,7 @@ import {
   useTransferProjectOwnership,
   useUpdateMemberRole,
 } from "@features/members/hooks";
-import type {
-  ProjectMember,
-  ProjectRole,
-} from "@features/members/types";
+import type { ProjectMember, ProjectRole } from "@features/members/types";
 import {
   ConfirmDialog,
   EmptyView,
@@ -49,6 +48,7 @@ const canManageMember = (
       (memberRole === "MEMBER" || memberRole === "VIEWER");
 
 export const TeamMembersPage = () => {
+  const { t } = useTranslation(NAMESPACES.members);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const { user } = useAuth();
   const membersQuery = useProjectMembers(projectId);
@@ -66,9 +66,7 @@ export const TeamMembersPage = () => {
     () => membersQuery.data?.pages.flatMap((page) => page.data) ?? [],
     [membersQuery.data],
   );
-  const actorRole = members.find(
-    (member) => member.userId === user?.id,
-  )?.role;
+  const actorRole = members.find((member) => member.userId === user?.id)?.role;
   const available = useMemo(
     () => getUsersAvailableForProject(usersQuery.data ?? [], members),
     [members, usersQuery.data],
@@ -80,17 +78,16 @@ export const TeamMembersPage = () => {
   const metrics = useMemo(() => getMemberMetrics(members), [members]);
   const isOwner = actorRole === "OWNER";
   const busy =
-    add.isPending ||
-    update.isPending ||
-    remove.isPending ||
-    transfer.isPending;
+    add.isPending || update.isPending || remove.isPending || transfer.isPending;
 
   if (membersQuery.isError) {
     return (
       <ErrorView
         error={membersQuery.error}
-        title="Could not load team members"
-        action={<Button onClick={() => membersQuery.refetch()}>Try again</Button>}
+        title={t("loadError")}
+        action={
+          <Button onClick={() => membersQuery.refetch()}>{t("retry")}</Button>
+        }
       />
     );
   }
@@ -107,25 +104,23 @@ export const TeamMembersPage = () => {
         <Box>
           <Stack direction="row" spacing={1} alignItems="center">
             <Typography component="h1" variant="h4" fontWeight={850}>
-              Team members
+              {t("title")}
             </Typography>
             <Chip
               size="small"
               icon={isOwner ? <Crown size={13} /> : <ShieldCheck size={13} />}
-              label={isOwner ? "Project owner" : "Project admin"}
+              label={isOwner ? t("owner") : t("admin")}
               color={isOwner ? "primary" : "default"}
             />
           </Stack>
-          <Typography color="text.secondary">
-            Give each person only the access they need for this project.
-          </Typography>
+          <Typography color="text.secondary">{t("description")}</Typography>
         </Box>
         <Button
           variant="contained"
           startIcon={<UserPlus size={18} />}
           onClick={() => setDialogOpen(true)}
         >
-          Add member
+          {t("add")}
         </Button>
       </Stack>
 
@@ -138,19 +133,27 @@ export const TeamMembersPage = () => {
         }}
       >
         {[
-          { label: "Project members", value: metrics.members, icon: <Users /> },
           {
-            label: "Administrators",
+            label: t("metrics.members"),
+            value: metrics.members,
+            icon: <Users />,
+          },
+          {
+            label: t("metrics.admins"),
             value: metrics.administrators,
             icon: <ShieldCheck />,
           },
           {
-            label: "Open assignments",
+            label: t("metrics.assignments"),
             value: metrics.openAssignments,
             icon: <UserPlus />,
           },
         ].map((metric) => (
-          <Card key={metric.label} variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <Card
+            key={metric.label}
+            variant="outlined"
+            sx={{ p: 2, borderRadius: 3 }}
+          >
             <Stack direction="row" spacing={1.5} alignItems="center">
               <Box sx={{ color: "primary.main", display: "flex" }}>
                 {metric.icon}
@@ -170,7 +173,7 @@ export const TeamMembersPage = () => {
 
       <TextField
         size="small"
-        placeholder="Search team members..."
+        placeholder={t("search")}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         slotProps={{
@@ -237,11 +240,11 @@ export const TeamMembersPage = () => {
         <EmptyView
           size="lg"
           icon={<Users />}
-          title={members.length ? "No members match your search" : "Build your project team"}
+          title={members.length ? t("empty.filteredTitle") : t("empty.title")}
           description={
             members.length
-              ? "Try another name or email."
-              : "Add registered users and give them the right project role."
+              ? t("empty.filteredDescription")
+              : t("empty.description")
           }
         />
       )}
@@ -250,7 +253,7 @@ export const TeamMembersPage = () => {
         hasNextPage={membersQuery.hasNextPage}
         isFetchingNextPage={membersQuery.isFetchingNextPage}
         onLoadMore={() => void membersQuery.fetchNextPage()}
-        label="Load more members"
+        label={t("loadMore")}
       />
       <AddMemberDialog
         open={dialogOpen}
@@ -267,10 +270,12 @@ export const TeamMembersPage = () => {
       />
       <ConfirmDialog
         open={Boolean(removing)}
-        title="Remove project member"
-        message={`Remove ${removing?.user.name ?? "this member"} from the project? Their open tasks will become unassigned.`}
-        confirmText="Remove member"
-        cancelText="Cancel"
+        title={t("removeDialog.title")}
+        message={t("removeDialog.message", {
+          name: removing?.user.name ?? t("removeDialog.fallbackName"),
+        })}
+        confirmText={t("removeDialog.confirm")}
+        cancelText={t("removeDialog.cancel")}
         confirmColor="error"
         loading={remove.isPending}
         onClose={() => setRemoving(null)}
@@ -283,10 +288,12 @@ export const TeamMembersPage = () => {
       />
       <ConfirmDialog
         open={Boolean(newOwner)}
-        title="Transfer project ownership"
-        message={`Make ${newOwner?.user.name ?? "this member"} the project owner? You will become an administrator.`}
-        confirmText="Transfer ownership"
-        cancelText="Cancel"
+        title={t("transferDialog.title")}
+        message={t("transferDialog.message", {
+          name: newOwner?.user.name ?? t("transferDialog.fallbackName"),
+        })}
+        confirmText={t("transferDialog.confirm")}
+        cancelText={t("removeDialog.cancel")}
         loading={transfer.isPending}
         onClose={() => setNewOwner(null)}
         onConfirm={() =>

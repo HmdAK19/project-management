@@ -15,6 +15,8 @@ import {
   Typography,
 } from "@mui/material";
 import { Search, UserPlus } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 import type { ProjectRole } from "@features/members/types";
 import type { UserInfo } from "@features/users/types";
@@ -28,14 +30,24 @@ interface Props {
   onAdd: (userId: string, role: ProjectRole) => void;
 }
 
-export const AddMemberDialog = ({ open, users, loading, canAssignAdmin = false, onClose, onAdd }: Props) => {
+export const AddMemberDialog = ({
+  open,
+  users,
+  loading,
+  canAssignAdmin = false,
+  onClose,
+  onAdd,
+}: Props) => {
+  const { t } = useTranslation(NAMESPACES.members);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("");
   const [role, setRole] = useState<ProjectRole>("MEMBER");
   const visible = useMemo(
     () =>
       users.filter((user) =>
-        `${user.name} ${user.email}`.toLowerCase().includes(query.toLowerCase()),
+        `${user.name} ${user.email}`
+          .toLowerCase()
+          .includes(query.toLowerCase()),
       ),
     [users, query],
   );
@@ -54,9 +66,9 @@ export const AddMemberDialog = ({ open, users, loading, canAssignAdmin = false, 
         <Box sx={{ display: "flex", gap: 1.25, alignItems: "center" }}>
           <UserPlus size={21} />
           <Box>
-            <Typography fontWeight={800}>Add project member</Typography>
+            <Typography fontWeight={800}>{t("addDialog.title")}</Typography>
             <Typography variant="caption" color="text.secondary">
-              Choose a user and the minimum access they need.
+              {t("addDialog.subtitle")}
             </Typography>
           </Box>
         </Box>
@@ -66,19 +78,23 @@ export const AddMemberDialog = ({ open, users, loading, canAssignAdmin = false, 
           fullWidth
           size="small"
           autoFocus
-          placeholder="Search people..."
+          placeholder={t("addDialog.search")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           slotProps={{
             input: {
               startAdornment: (
-                <InputAdornment position="start"><Search size={17} /></InputAdornment>
+                <InputAdornment position="start">
+                  <Search size={17} />
+                </InputAdornment>
               ),
             },
           }}
           sx={{ mb: 1.5 }}
         />
-        <Box sx={{ display: "grid", gap: 0.75, maxHeight: 280, overflow: "auto" }}>
+        <Box
+          sx={{ display: "grid", gap: 0.75, maxHeight: 280, overflow: "auto" }}
+        >
           {visible.map((user) => (
             <Box
               key={user.id}
@@ -90,36 +106,56 @@ export const AddMemberDialog = ({ open, users, loading, canAssignAdmin = false, 
                 p: 1.25,
                 border: 1,
                 borderColor: selected === user.id ? "primary.main" : "divider",
-                bgcolor: selected === user.id ? "action.selected" : "transparent",
+                bgcolor:
+                  selected === user.id ? "action.selected" : "transparent",
                 borderRadius: 2,
                 cursor: "pointer",
               }}
             >
-              <Avatar sx={{ width: 36, height: 36, bgcolor: user.color }}>{user.avatar}</Avatar>
+              <Avatar sx={{ width: 36, height: 36, bgcolor: user.color }}>
+                {user.avatar}
+              </Avatar>
               <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography variant="body2" fontWeight={750}>{user.name}</Typography>
-                <Typography variant="caption" color="text.secondary" noWrap>{user.email}</Typography>
+                <Typography variant="body2" fontWeight={750}>
+                  {user.name}
+                </Typography>
+                <Typography variant="caption" color="text.secondary" noWrap>
+                  {user.email}
+                </Typography>
               </Box>
             </Box>
           ))}
         </Box>
         {!users.length && (
           <Typography color="text.secondary" textAlign="center" sx={{ py: 4 }}>
-            Everyone is already a member of this project.
+            {t("addDialog.allAdded")}
           </Typography>
         )}
         <FormControl fullWidth size="small" sx={{ mt: 2 }}>
-          <Select value={role} onChange={(event) => setRole(event.target.value as ProjectRole)}>
-            <MenuItem value="MEMBER">Member — create and update work</MenuItem>
-            <MenuItem value="VIEWER">Viewer — read-only access</MenuItem>
-            {canAssignAdmin && <MenuItem value="ADMIN">Admin — manage project and members</MenuItem>}
+          <Select
+            value={role}
+            onChange={(event) => setRole(event.target.value as ProjectRole)}
+          >
+              <MenuItem value="MEMBER">{t("addDialog.memberDescription")}</MenuItem>
+              <MenuItem value="VIEWER">{t("addDialog.viewerDescription")}</MenuItem>
+            {canAssignAdmin && (
+              <MenuItem value="ADMIN">
+                Admin — manage project and members
+              </MenuItem>
+            )}
           </Select>
         </FormControl>
       </DialogContent>
       <DialogActions>
-        <Button onClick={close} disabled={loading}>Cancel</Button>
-        <Button variant="contained" disabled={!selected || loading} onClick={() => onAdd(selected, role)}>
-          Add member
+        <Button onClick={close} disabled={loading}>
+          {t("addDialog.cancel")}
+        </Button>
+        <Button
+          variant="contained"
+          disabled={!selected || loading}
+          onClick={() => onAdd(selected, role)}
+        >
+          {t("addDialog.submit")}
         </Button>
       </DialogActions>
     </Dialog>
