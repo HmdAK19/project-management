@@ -3,6 +3,8 @@ import React from "react";
 import type { BoxProps } from "@mui/material";
 import { EllipsisVertical, Pencil, Trash, Copy, Plus } from "lucide-react";
 import { Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface ColumnHeaderProps extends BoxProps {
   title: string;
@@ -24,6 +26,7 @@ export const ColumnHeader = ({
   onCopyLink,
   ...boxProps
 }: ColumnHeaderProps) => {
+  const { t } = useTranslation(NAMESPACES.column);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const hasMenuActions = Boolean(onEdit || onDelete || onCopyLink);
@@ -139,7 +142,7 @@ export const ColumnHeader = ({
               onClick={() => handleAction(onEdit)}
               sx={{ gap: 1.5, fontSize: "0.875rem" }}
             >
-              <Pencil size={16} /> Edit
+              <Pencil size={16} /> {t("board.edit")}
             </MenuItem>
           )}
           {onCopyLink && (
@@ -147,7 +150,7 @@ export const ColumnHeader = ({
               onClick={() => handleAction(onCopyLink)}
               sx={{ gap: 1.5, fontSize: "0.875rem" }}
             >
-              <Copy size={16} /> Copy Link
+              <Copy size={16} /> {t("board.copyLink")}
             </MenuItem>
           )}
           {onDelete && (
@@ -155,7 +158,7 @@ export const ColumnHeader = ({
               onClick={() => handleAction(onDelete)}
               sx={{ gap: 1.5, fontSize: "0.875rem", color: "error.main" }}
             >
-              <Trash size={16} /> Delete
+              <Trash size={16} /> {t("board.delete")}
             </MenuItem>
           )}
         </Menu>}

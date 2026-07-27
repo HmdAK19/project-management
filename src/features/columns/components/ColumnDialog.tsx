@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 import {
   Dialog,
@@ -15,7 +17,10 @@ import {
 } from "@mui/material";
 import { X } from "lucide-react";
 
-import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
+import type {
+  Column as ColumnType,
+  CreateColumnRequest,
+} from "@features/columns/types";
 
 interface ColumnDialogProps {
   open: boolean;
@@ -56,6 +61,7 @@ export const ColumnDialog = ({
   loading = false,
 }: ColumnDialogProps) => {
   const theme = useTheme();
+  const { t } = useTranslation(NAMESPACES.column);
   const [title, setTitle] = useState("");
   const [color, setColor] = useState(COLUMN_COLORS[7].value); // Default teal
 
@@ -110,7 +116,7 @@ export const ColumnDialog = ({
         }}
       >
         <Typography variant="h6" sx={{ fontWeight: 600 }}>
-          {isEditMode ? "Edit Column" : "Create New Column"}
+          {isEditMode ? t("dialog.edit") : t("dialog.create")}
         </Typography>
         <IconButton onClick={onClose} size="small">
           <X size={20} />
@@ -121,13 +127,13 @@ export const ColumnDialog = ({
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
           {/* Title */}
           <TextField
-            label="Column Title"
+            label={t("dialog.title")}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             fullWidth
             required
             autoFocus
-            placeholder="e.g., To Do, In Progress, Done"
+            placeholder={t("dialog.placeholder")}
           />
 
           {/* Color Picker */}
@@ -192,7 +198,7 @@ export const ColumnDialog = ({
               }}
             />
             <Typography variant="body2" sx={{ fontWeight: 500 }}>
-              {title || "Column Preview"}
+              {title || t("dialog.preview")}
             </Typography>
           </Box>
         </Box>
@@ -208,7 +214,7 @@ export const ColumnDialog = ({
           disabled={!title.trim() || loading}
           loading={loading}
         >
-          {isEditMode ? "Save Changes" : "Create Column"}
+          {isEditMode ? t("dialog.save") : t("dialog.submit")}
         </Button>
       </DialogActions>
     </Dialog>

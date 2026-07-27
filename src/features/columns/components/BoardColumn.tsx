@@ -6,6 +6,8 @@ import type { Column as ColumnType } from "@features/columns/types";
 import type { Task } from "@features/tasks/types";
 import { TaskCard } from "@features/tasks/components";
 import { ColumnHeader } from "./ColumnHeader";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface BoardColumnProps {
   column: ColumnType;
@@ -30,6 +32,7 @@ export const BoardColumn = ({
   taskDragDisabled = false,
   columnDragDisabled = false,
 }: BoardColumnProps) => {
+  const { t } = useTranslation(NAMESPACES.column);
   const theme = useTheme();
 
   return (
@@ -139,7 +142,7 @@ export const BoardColumn = ({
                     }}
                   >
                     <Typography variant="caption" sx={{ mb: 1 }}>
-                      No tasks yet
+                      {t("board.empty")}
                     </Typography>
                   </Box>
                 )}
@@ -163,7 +166,7 @@ export const BoardColumn = ({
                 },
               }}
             >
-              Add task
+              {t("board.addTask")}
             </Button>
           </Box>}
         </Box>
