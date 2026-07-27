@@ -12,4 +12,8 @@ export const useLogin = (
     ...options,
     mutationKey: ["auth", "login"],
     mutationFn: login,
+    meta: {
+      ...options?.meta,
+      suppressGlobalErrorToast: true,
+    },
   });

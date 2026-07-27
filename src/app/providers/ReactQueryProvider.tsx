@@ -9,22 +9,26 @@ import {
 } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { i18n, NAMESPACES } from "@app/i18n";
+import { translateApiError } from "@shared/api/errors";
+
+const getLocalizedErrorMessage = (error: unknown) =>
+  translateApiError(
+    i18n.getFixedT(i18n.language, NAMESPACES.common),
+    error as ApiError,
+  );
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: (error: unknown) => {
-      const apiError = error as ApiError;
-      const message = apiError?.message || "خطا در دریافت داده‌ها";
-
-      toastBridge.error(message);
+      toastBridge.error(getLocalizedErrorMessage(error));
     },
   }),
   mutationCache: new MutationCache({
-    onError: (error: unknown) => {
-      const apiError = error as ApiError;
-      const message = apiError?.message || "خطا در انجام عملیات";
+    onError: (error, _variables, _onMutateResult, mutation) => {
+      if (mutation.options.meta?.suppressGlobalErrorToast) return;
 
-      toastBridge.error(message);
+      toastBridge.error(getLocalizedErrorMessage(error));
     },
   }),
 });

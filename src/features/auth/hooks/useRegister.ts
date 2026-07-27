@@ -12,4 +12,8 @@ export const useRegister = (
     ...options,
     mutationKey: ["auth", "register"],
     mutationFn: register,
+    meta: {
+      ...options?.meta,
+      suppressGlobalErrorToast: true,
+    },
   });
