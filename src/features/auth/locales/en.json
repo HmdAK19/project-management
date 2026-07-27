@@ -20,5 +20,13 @@
   },
   "feedback": {
     "accountCreated": "Account created successfully."
+  },
+  "content": {
+    "welcomeBack": "Welcome back",
+    "loginDescription": "Access your workspace and continue where your team left off.",
+    "createWorkspace": "Create workspace",
+    "registerDescription": "Set up your account and bring planning, delivery and insights together.",
+    "signUpPrompt": "Don't have an account? Sign up.",
+    "signInPrompt": "Already have an account? Sign in."
   }
 }

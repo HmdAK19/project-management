@@ -12,11 +12,11 @@
     "nav": {
       "projects": "پروژه‌ها",
       "dashboard": "داشبورد",
-      "kanbanBoard": "بورد کانبان",
+      "kanbanBoard": "برد کانبان",
       "backlog": "بک‌لاگ",
-      "sprints": "مدیریت اسپرینت",
+      "sprints": "اسپرینت‌ها",
       "timeline": "تایم‌لاین",
-      "list": "همه مسائل",
+      "list": "همه موارد",
       "analytics": "تحلیل‌ها",
       "activity": "گزارش فعالیت‌ها",
       "teams": "تیم‌ها",
@@ -30,7 +30,51 @@
     "themeToggleLight": "تغییر به تم روشن",
     "helpTooltip": "راهنما",
     "switchLanguage": "تغییر زبان",
-    "navMenu": "منوی ناوبری"
+    "navMenu": "منوی ناوبری",
+    "profile": {
+      "accountMenu": "منوی حساب",
+      "user": "کاربر",
+      "settings": "تنظیمات حساب",
+      "signOut": "خروج"
+    },
+    "quickCreate": {
+      "create": "ایجاد",
+      "getStarted": "شروع",
+      "task": "تسک جدید",
+      "bug": "ثبت باگ",
+      "sprint": "اسپرینت جدید",
+      "member": "دعوت عضو"
+    },
+    "notifications": {
+      "title": "اعلان‌ها",
+      "aria": "اعلان‌ها",
+      "caughtUp": "همه موارد خوانده شده‌اند",
+      "updates": "۳ مورد جدید",
+      "markRead": "خواندن همه",
+      "ago": "{{count}} ساعت پیش",
+      "items": [
+        "موعد تحویل ۲ تسک نزدیک است",
+        "اسپرینت فعال ۷۸٪ پیشرفت دارد",
+        "یک فعالیت جدید در پروژه ثبت شد"
+      ]
+    },
+    "command": {
+      "dashboard": "داشبورد پروژه",
+      "overview": "نمای کلی",
+      "board": "برد کانبان",
+      "workflow": "مدیریت جریان کار",
+      "sprints": "اسپرینت‌ها",
+      "delivery": "برنامه‌ریزی تحویل",
+      "analytics": "تحلیل‌ها",
+      "performance": "روند و عملکرد",
+      "members": "اعضای تیم",
+      "access": "افراد و دسترسی‌ها",
+      "activity": "فعالیت‌ها",
+      "changes": "تغییرات اخیر",
+      "trigger": "جست‌وجو و اجرای دستور…",
+      "placeholder": "نام صفحه یا عملیات را وارد کنید…",
+      "empty": "نتیجه‌ای پیدا نشد."
+    }
   },
   "breadcrumb": {
     "uncategorized": "دسته‌بندی نشده",

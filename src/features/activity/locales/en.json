@@ -1,0 +1,32 @@
+{
+  "title": "Activity logs",
+  "badge": "Audit trail",
+  "description": "A clear history of who changed what and when across this project.",
+  "loadError": "Could not load activity logs",
+  "retry": "Try again",
+  "metrics": {
+    "events": "Events loaded",
+    "contributors": "Contributors",
+    "today": "Today"
+  },
+  "toolbar": {
+    "search": "Search actions, details or task keys...",
+    "all": "All activity",
+    "tasks": "Tasks",
+    "sprints": "Sprints",
+    "team": "Team",
+    "project": "Project",
+    "other": "Other",
+    "everyone": "Everyone"
+  },
+  "empty": {
+    "filteredTitle": "No activity matches these filters",
+    "title": "No activity recorded yet",
+    "filteredDescription": "Clear or adjust the filters to broaden the history.",
+    "description": "Changes made to this project will appear here in chronological order.",
+    "clear": "Clear filters"
+  },
+  "loadOlder": "Load older activity",
+  "system": "System",
+  "noDetails": "No additional details were recorded."
+}

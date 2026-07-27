@@ -1,0 +1,89 @@
+{
+  "dialog": {
+    "edit": "Edit sprint",
+    "create": "Plan a new sprint",
+    "name": "Sprint name",
+    "namePlaceholder": "e.g. Sprint 12 — Checkout polish",
+    "goal": "Sprint goal",
+    "goalPlaceholder": "What outcome should the team achieve?",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "invalidRange": "End date must be after start date",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "submit": "Create sprint"
+  },
+  "complete": {
+    "title": "Complete sprint",
+    "description": "Complete {{name}}. Choose where unfinished work should go.",
+    "unfinished": "Unfinished tasks",
+    "backlog": "Move to backlog (no sprint)",
+    "cancel": "Cancel",
+    "confirm": "Complete sprint"
+  },
+  "manager": {
+    "search": "Search sprint tasks",
+    "chooseBacklog": "Choose from backlog",
+    "addSelected": "Add selected",
+    "newTask": "New task",
+    "noMatches": "No matching tasks",
+    "empty": "This sprint has no tasks yet",
+    "emptyDescription": "Create a task or bring one in from the backlog.",
+    "backlog": "Backlog",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete task",
+    "deleteMessage": "Delete ?{{title}}?? This cannot be undone.",
+    "deleteConfirm": "Delete task",
+    "cancel": "Cancel"
+  },
+  "status": {
+    "active": "Active",
+    "future": "Future",
+    "completed": "Completed"
+  },
+  "card": {
+    "datesNotScheduled": "Dates not scheduled",
+    "open": "Open",
+    "edit": "Edit",
+    "delete": "Delete",
+    "progress": "Progress",
+    "totalTasks": "Total tasks",
+    "completedTasks": "Completed tasks",
+    "hideTasks": "Hide tasks",
+    "manageTasks": "Manage tasks",
+    "viewTasks": "View tasks",
+    "start": "Start sprint",
+    "complete": "Complete"
+  },
+  "page": {
+    "loadError": "Could not load sprints",
+    "retry": "Try again",
+    "title": "Sprint",
+    "description": "Plan focused iterations, track delivery and move unfinished work safely.",
+    "plan": "Plan sprint",
+    "activeSprint": "Active sprint",
+    "none": "None",
+    "plannedNext": "Planned next",
+    "plannedCount_one": "{{count}} sprint",
+    "plannedCount_other": "{{count}} sprints",
+    "committedWork": "Committed work",
+    "taskCount_one": "{{count}} task",
+    "taskCount_other": "{{count}} tasks",
+    "tabs": {
+      "all": "All ({{count}})",
+      "active": "Active ({{count}})",
+      "future": "Future ({{count}})",
+      "completed": "Completed ({{count}})"
+    },
+    "inProgress": "Sprint in progress",
+    "noFiltered": "No sprints in this view",
+    "empty": "Plan your first sprint",
+    "chooseFilter": "Choose another status filter.",
+    "emptyDescription": "Define a goal and timebox so the team can focus on a clear outcome.",
+    "deleteTitle": "Delete sprint",
+    "deleteMessage": "Delete ?{{name}}?? Its tasks will return to the backlog.",
+    "deleteConfirm": "Delete sprint",
+    "cancel": "Cancel"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "dialog": {
+    "edit": "Edit column",
+    "create": "Create new column",
+    "title": "Column title",
+    "placeholder": "e.g. To Do, In Progress, Done",
+    "preview": "Column preview",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "submit": "Create column"
+  },
+  "board": {
+    "empty": "No tasks yet",
+    "addTask": "Add task",
+    "edit": "Edit",
+    "copyLink": "Copy link",
+    "delete": "Delete"
+  }
+}

@@ -40,5 +40,50 @@
     "medium": "Medium",
     "high": "High",
     "urgent": "Urgent"
+  },
+  "dialog": {
+    "name": "Board name",
+    "description": "Description",
+    "cancel": "Cancel",
+    "save": "Save changes"
+  },
+  "filter": {
+    "title": "Sprint view",
+    "description": "Filter planning context without changing task status.",
+    "aria": "Filter board by sprint",
+    "all": "All board tasks",
+    "backlog": "Backlog ? Unscheduled",
+    "active": "Active sprint",
+    "none": "None",
+    "status": {
+      "planned": "Planned",
+      "active": "Active"
+    }
+  },
+  "toolbar": {
+    "active": "Active board",
+    "noDescription": "No description",
+    "defaultBoardFor": "Default board for {{project}}",
+    "new": "New board",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "edit": "Edit board",
+    "delete": "Delete board"
+  },
+  "workspace": {
+    "empty": "No boards yet",
+    "emptyManage": "Create the first board for this project to start planning work.",
+    "emptyReadOnly": "No board has been created for this project yet.",
+    "create": "Create board",
+    "loadError": "Failed to load board",
+    "deleteTaskTitle": "Delete task",
+    "deleteColumnTitle": "Delete column",
+    "deleteTaskMessage": "Are you sure you want to delete ?{{title}}?? This action cannot be undone.",
+    "deleteColumnMessage": "Are you sure you want to delete ?{{title}}? and all its tasks? This action cannot be undone.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "deleteBoardTitle": "Delete board",
+    "deleteBoardMessage": "Are you sure you want to delete ?{{title}}?? This action cannot be undone.",
+    "deleteBoard": "Delete board"
   }
 }

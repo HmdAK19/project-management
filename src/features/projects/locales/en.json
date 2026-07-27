@@ -4,7 +4,7 @@
     "title": "Projects",
     "description": "Create and organize projects, then enter their workspace with one click.",
     "create": "New project",
-    "searchPlaceholder": "Search by name, key, or category…",
+    "searchPlaceholder": "Search by name, key, or category...",
     "projectCount_one": "{{count}} project",
     "projectCount_other": "{{count}} projects",
     "noResultsTitle": "No results found",
@@ -17,6 +17,84 @@
     "manage": "Manage project",
     "edit": "Edit project",
     "delete": "Delete project",
-    "deleteConfirmation": "Delete project “{{name}}” and all of its data?"
+    "deleteConfirmation": "Delete project “{{name}}” and all of its data?",
+    "loadError": "Could not load projects",
+    "retry": "Try again",
+    "loadMore": "Load more projects",
+    "metrics": {
+      "projects": "Projects",
+      "people": "People",
+      "open": "Open work",
+      "unassigned": "Unassigned"
+    },
+    "allCategories": "All categories",
+    "sort": {
+      "updated": "Recently updated",
+      "name": "Project name",
+      "workload": "Most open work",
+      "team": "Largest team"
+    },
+    "portfolio": "Portfolio overview",
+    "uncategorized": "Uncategorized",
+    "actions": "Project actions",
+    "manageTeam": "Manage team",
+    "leave": "Leave project",
+    "membersLead": "{{count}} members · Lead: {{lead}}",
+    "notSet": "Not set",
+    "noLead": "No lead",
+    "deleteTitle": "Delete project",
+    "deleteConfirm": "Delete project",
+    "cancel": "Cancel",
+    "leaveTitle": "Leave project",
+    "leaveMessage": "Leave “{{name}}”? Your open assignments will become unassigned and you will immediately lose access.",
+    "thisProject": "this project",
+    "leaveConfirm": "Leave project",
+    "deliveryProgress": "Delivery progress",
+    "openProject": "Open"
+  },
+  "form": {
+    "edit": "Edit project",
+    "create": "Create a new project",
+    "ownershipHint": "The project creator automatically becomes its owner. Ownership can be transferred from the members section.",
+    "name": "Project name",
+    "key": "Project key",
+    "keyHint": "For example: WEB or MOBILE",
+    "category": "Category",
+    "categoryPlaceholder": "For example: Product, Marketing or Design",
+    "description": "Short description",
+    "color": "Project color",
+    "colorAria": "Select color {{color}}",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "save": "Save changes",
+    "submit": "Create project"
+  },
+  "onboarding": {
+    "eyebrow": "Your workspace is ready",
+    "title": "Welcome{{name}}. Let’s build something great.",
+    "description": "Create your first project to bring tasks, teammates, documents, and delivery progress into one focused workspace.",
+    "action": "Create your first project",
+    "note": "It takes less than a minute. You’ll become the project owner.",
+    "preview": "What happens next",
+    "steps": {
+      "create": {
+        "title": "Create a project",
+        "text": "Choose a clear name, key, and color."
+      },
+      "workflow": {
+        "title": "Shape the workflow",
+        "text": "Set up boards and organize upcoming work."
+      },
+      "team": {
+        "title": "Invite your team",
+        "text": "Add people with the right level of access."
+      },
+      "deliver": {
+        "title": "Start delivering",
+        "text": "Create tasks and track progress in one place."
+      }
+    },
+    "private": "Private by default",
+    "privateText": "Only people you add can access the project."
   }
 }

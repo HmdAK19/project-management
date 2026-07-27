@@ -1,0 +1,76 @@
+{
+  "title": "Team members",
+  "description": "Give each person only the access they need for this project.",
+  "add": "Add member",
+  "loadError": "Could not load team members",
+  "retry": "Try again",
+  "owner": "Project owner",
+  "admin": "Project admin",
+  "metrics": {
+    "members": "Project members",
+    "admins": "Administrators",
+    "assignments": "Open assignments"
+  },
+  "search": "Search team members...",
+  "empty": {
+    "filteredTitle": "No members match your search",
+    "title": "Build your project team",
+    "filteredDescription": "Try another name or email.",
+    "description": "Add registered users and give them the right project role."
+  },
+  "loadMore": "Load more members",
+  "roles": {
+    "OWNER": "Owner",
+    "ADMIN": "Admin",
+    "MEMBER": "Member",
+    "VIEWER": "Viewer"
+  },
+  "card": {
+    "ownerAria": "Project owner",
+    "transferHint": "Transfer ownership before removal",
+    "remove": "Remove member",
+    "workload": "Current workload",
+    "openTasks": "{{count}} open tasks",
+    "tasks": "{{count}} tasks",
+    "makeOwner": "Make project owner",
+    "progress": "{{open}} open · {{done}} done"
+  },
+  "select": {
+    "label": "Assignee",
+    "unassigned": "Unassigned"
+  },
+  "addDialog": {
+    "title": "Add project member",
+    "subtitle": "Choose a user and the minimum access they need.",
+    "search": "Search people...",
+    "member": "Member — create and update work",
+    "viewer": "Viewer — read-only access",
+    "admin": "Admin — manage project and members",
+    "allAdded": "Everyone is already a member of this project.",
+    "cancel": "Cancel",
+    "submit": "Add member",
+    "memberDescription": "Member ? create and update work",
+    "viewerDescription": "Viewer ? read-only access"
+  },
+  "removeDialog": {
+    "title": "Remove project member",
+    "message": "Remove {{name}} from the project? Their open tasks will become unassigned.",
+    "fallbackName": "this member",
+    "confirm": "Remove member",
+    "cancel": "Cancel"
+  },
+  "transferDialog": {
+    "title": "Transfer project ownership",
+    "message": "Make {{name}} the project owner? You will become an administrator.",
+    "fallbackName": "this member",
+    "confirm": "Transfer ownership",
+    "cancel": "Cancel"
+  },
+  "roleBadge": {
+    "aria": "Your project role: {{role}}",
+    "OWNER": "Full project control, including ownership and deletion.",
+    "ADMIN": "Can manage project settings, members, boards and sprints.",
+    "MEMBER": "Can create and manage project work and documents.",
+    "VIEWER": "Read-only access to this project."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "loadError": "Could not load backlog",
+  "retry": "Try again",
+  "title": "Backlog",
+  "description": "Refine, prioritize and schedule work before it enters a sprint.",
+  "metrics": {
+    "unscheduled": "Unscheduled work",
+    "urgent": "Urgent items",
+    "dueSoon": "Due within 7 days"
+  },
+  "selection": {
+    "count": "{{count}} selected",
+    "destination": "Choose destination sprint",
+    "plan": "Plan selected",
+    "clear": "Clear"
+  },
+  "toolbar": {
+    "search": "Search by key, title or description",
+    "priority": "Priority",
+    "allPriorities": "All priorities",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "reset": "Reset",
+    "create": "Create task"
+  },
+  "table": {
+    "workItem": "Work item",
+    "priority": "Priority",
+    "status": "Status",
+    "dueDate": "Due date",
+    "assignee": "Assignee",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "unassigned": "Unassigned",
+    "notSet": "Not set"
+  },
+  "status": { "backlog": "Backlog", "todo": "To do", "in_progress": "In progress", "review": "Review", "done": "Done" },
+  "priority": { "all": "All priorities", "urgent": "Urgent", "high": "High", "medium": "Medium", "low": "Low" },
+  "empty": {
+    "filteredTitle": "No tasks match these filters",
+    "title": "Your backlog is clear",
+    "filteredDescription": "Reset filters or try a broader search.",
+    "description": "Capture unscheduled work here, then plan it into a sprint when it is ready."
+    ,"create": "Create backlog task"
+  },
+  "loadMore": "Load more backlog tasks",
+  "deleteDialog": {
+    "title": "Delete backlog task",
+    "message": "Delete “{{title}}”? This cannot be undone.",
+    "confirm": "Delete task",
+    "cancel": "Cancel"
+  }
+}

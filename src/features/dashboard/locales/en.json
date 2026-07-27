@@ -1,0 +1,35 @@
+{
+  "hello": "Your project pulse, at a glance",
+  "intro": "Focus on what matters—team progress and delivery health are clear in one place.",
+  "sprint": "Open sprints",
+  "total": "Total tasks",
+  "completed": "Completed",
+  "active": "In progress",
+  "overdue": "Overdue",
+  "totalHelp": "Across all sprints",
+  "completeHelp": "Current delivery rate",
+  "activeHelp": "In progress or review",
+  "overdueHelp": "Needs immediate attention",
+  "flow": "Work flow",
+  "flowSub": "Tasks distributed across stages",
+  "health": "Delivery health",
+  "healthSub": "Overall progress and priority mix",
+  "complete": "complete",
+  "recent": "Work to watch",
+  "empty": "Create your first sprint to see insights here.",
+  "insight": "Smart suggestion",
+  "insightText": "Review urgent and overdue work first to keep delivery flowing.",
+  "status": {
+    "backlog": "Backlog",
+    "todo": "To do",
+    "in_progress": "In progress",
+    "review": "Review",
+    "done": "Done"
+  },
+  "priorities": {
+    "urgent": "Urgent",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  }
+}

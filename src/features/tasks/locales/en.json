@@ -1,0 +1,52 @@
+{
+  "dialog": {
+    "edit": "Edit task",
+    "create": "Create task",
+    "createBacklog": "Create backlog task",
+    "addToSprint": "Add task to sprint",
+    "title": "Task title",
+    "titlePlaceholder": "Enter task title...",
+    "description": "Description",
+    "descriptionPlaceholder": "Add a detailed description...",
+    "status": "Status",
+    "priority": "Priority",
+    "dueDate": "Due date",
+    "planning": "Planning",
+    "noSprint": "Backlog · No sprint",
+    "addLabel": "Add label...",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "add": "Add task",
+    "labels": "Labels",
+    "submit": "Create task"
+  },
+  "status": {
+    "backlog": "Backlog",
+    "todo": "To do",
+    "in_progress": "In progress",
+    "review": "Review",
+    "done": "Done"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "meta": {
+    "overdue": "Overdue",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "priority": "Priority: {{priority}}",
+    "sprint": "Sprint: {{name}}",
+    "notScheduled": "Not scheduled in a sprint",
+    "unassigned": "Unassigned"
+  },
+  "card": {
+    "assignTo": "Assign to",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks"
+  }
+}

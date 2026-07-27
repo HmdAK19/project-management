@@ -1,0 +1,58 @@
+{
+  "title": "Wiki, specs & documents",
+  "description": "A shared source of truth for your project decisions and knowledge.",
+  "new": "New document",
+  "loadError": "Could not load documents",
+  "retry": "Try again",
+  "search": "Search titles and content...",
+  "allTypes": "All document types",
+  "status": {
+    "draft": "Draft",
+    "published": "Published"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "empty": {
+    "filteredTitle": "No documents match your search",
+    "title": "Turn project knowledge into a shared resource",
+    "filteredDescription": "Try another phrase or clear the document type filter.",
+    "description": "Create a wiki page, product specification, meeting note, or architectural decision."
+  },
+  "loadMore": "Load more documents",
+  "deleteDialog": {
+    "title": "Delete document",
+    "message": "Delete “{{title}}”? This action cannot be undone.",
+    "confirm": "Delete document",
+    "cancel": "Cancel"
+  },
+  "editor": {
+    "edit": "Edit document",
+    "create": "Create a document",
+    "subtitle": "Keep the knowledge close to the work.",
+    "title": "Title",
+    "titleInvalid": "Use at least 3 characters",
+    "titleHint": "A clear, searchable name",
+    "type": "Type",
+    "status": "Status",
+    "write": "Write",
+    "preview": "Preview",
+    "placeholder": "Start writing… Markdown is supported.",
+    "formatHint": "# Heading · **bold** · `code` · - list · > quote",
+    "characters": "{{count}} characters",
+    "untitled": "Untitled document",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "submit": "Create document",
+    "emptyContent": "This document has no content yet.",
+    "contentPlaceholder": "Start writing? Markdown is supported."
+  },
+  "types": {
+    "WIKI": "Wiki",
+    "SPEC": "Specification",
+    "MEETING_NOTE": "Meeting note",
+    "DECISION": "Decision record"
+  },
+  "searchPlaceholder": "Search titles and content?"
+}

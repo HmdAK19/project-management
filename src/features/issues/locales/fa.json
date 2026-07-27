@@ -1,0 +1,64 @@
+{
+  "title": "همه موارد",
+  "total": "مجموع {{count}}",
+  "description": "نمایی متمرکز از تمام کارهای این پروژه.",
+  "create": "ایجاد مسئله",
+  "loadError": "موارد پروژه بارگذاری نشدند",
+  "retry": "تلاش دوباره",
+  "metrics": {
+    "all": "همه کارها",
+    "active": "در حال انجام",
+    "overdue": "عقب‌افتاده",
+    "completed": "انجام‌شده"
+  },
+  "filters": {
+    "search": "جستجوی عنوان، کلید، مسئول یا برچسب",
+    "all": "همه",
+    "statusOption": "وضعیت: {{value}}",
+    "priorityOption": "اولویت: {{value}}",
+    "everywhere": "همه بخش‌ها",
+    "backlog": "بک‌لاگ",
+    "sprints": "اسپرینت‌ها",
+    "allAssignees": "همه مسئولان",
+    "unassigned": "بدون مسئول",
+    "updated": "آخرین به‌روزرسانی",
+    "dueDate": "موعد تحویل",
+    "priority": "اولویت",
+    "title": "عنوان"
+  },
+  "status": {
+    "all": "همه",
+    "backlog": "بک‌لاگ",
+    "todo": "برای انجام",
+    "in_progress": "در حال انجام",
+    "review": "بازبینی",
+    "done": "انجام‌شده"
+  },
+  "priority": {
+    "all": "همه",
+    "urgent": "فوری",
+    "high": "بالا",
+    "medium": "متوسط",
+    "low": "کم"
+  },
+  "table": {
+    "aria": "همه موارد پروژه",
+    "key": "کلید",
+    "issue": "مسئله",
+    "status": "وضعیت",
+    "priority": "اولویت",
+    "assignee": "مسئول",
+    "location": "محل",
+    "dueDate": "موعد تحویل",
+    "unassigned": "بدون مسئول",
+    "backlog": "بک‌لاگ",
+    "noDate": "بدون تاریخ"
+  },
+  "empty": {
+    "filteredTitle": "مسئله‌ای مطابق این فیلترها پیدا نشد",
+    "title": "هنوز مسئله‌ای وجود ندارد",
+    "filteredDescription": "فیلترها را تنظیم یا پاک کنید.",
+    "description": "برای شروع برنامه‌ریزی، اولین مسئله را در بک‌لاگ ایجاد کنید.",
+    "clear": "پاک کردن فیلترها"
+  }
+}

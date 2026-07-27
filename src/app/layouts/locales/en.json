@@ -14,7 +14,7 @@
       "dashboard": "Dashboard",
       "kanbanBoard": "Kanban Board",
       "backlog": "Backlog",
-      "sprints": "Sprint",
+      "sprints": "Sprints",
       "timeline": "Timeline",
       "list": "All issues",
       "analytics": "Analytics",
@@ -30,7 +30,51 @@
     "themeToggleLight": "Switch to light theme",
     "helpTooltip": "Help",
     "switchLanguage": "Switch language",
-    "navMenu": "Navigation Menu"
+    "navMenu": "Navigation Menu",
+    "profile": {
+      "accountMenu": "Account menu",
+      "user": "User",
+      "settings": "Account settings",
+      "signOut": "Sign out"
+    },
+    "quickCreate": {
+      "create": "Create",
+      "getStarted": "Get started",
+      "task": "New task",
+      "bug": "Report bug",
+      "sprint": "New sprint",
+      "member": "Invite member"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "aria": "Notifications",
+      "caughtUp": "You're all caught up",
+      "updates": "3 new updates",
+      "markRead": "Mark all read",
+      "ago": "{{count}}h ago",
+      "items": [
+        "2 tasks are nearing their due date",
+        "Active sprint is 78% complete",
+        "A new project activity was recorded"
+      ]
+    },
+    "command": {
+      "dashboard": "Project dashboard",
+      "overview": "Overview",
+      "board": "Kanban board",
+      "workflow": "Manage workflow",
+      "sprints": "Sprints",
+      "delivery": "Plan delivery",
+      "analytics": "Analytics",
+      "performance": "Trends and performance",
+      "members": "Team members",
+      "access": "People and access",
+      "activity": "Activity",
+      "changes": "Recent changes",
+      "trigger": "Search or run a command?",
+      "placeholder": "Type a page or action?",
+      "empty": "No matching command found."
+    }
   },
   "breadcrumb": {
     "uncategorized": "Uncategorized",

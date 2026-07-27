@@ -1,0 +1,50 @@
+{
+  "dialog": {
+    "edit": "ویرایش وظیفه",
+    "create": "ایجاد وظیفه",
+    "createBacklog": "ایجاد وظیفه در بک‌لاگ",
+    "addToSprint": "افزودن وظیفه به اسپرینت",
+    "title": "عنوان وظیفه",
+    "titlePlaceholder": "عنوان وظیفه را وارد کنید...",
+    "description": "توضیحات",
+    "descriptionPlaceholder": "توضیحات کامل را اضافه کنید...",
+    "status": "وضعیت",
+    "priority": "اولویت",
+    "dueDate": "موعد تحویل",
+    "planning": "برنامه‌ریزی",
+    "noSprint": "بک‌لاگ · بدون اسپرینت",
+    "addLabel": "افزودن برچسب...",
+    "cancel": "انصراف",
+    "save": "ذخیره تغییرات",
+    "add": "افزودن وظیفه",
+    "labels": "برچسب‌ها",
+    "submit": "ایجاد تسک"
+  },
+  "status": {
+    "backlog": "بک‌لاگ",
+    "todo": "برای انجام",
+    "in_progress": "در حال انجام",
+    "review": "بازبینی",
+    "done": "انجام‌شده"
+  },
+  "priority": {
+    "low": "کم",
+    "medium": "متوسط",
+    "high": "بالا",
+    "urgent": "فوری"
+  },
+  "meta": {
+    "overdue": "گذشته از موعد",
+    "today": "امروز",
+    "tomorrow": "فردا",
+    "days": "{{count}} روز",
+    "priority": "اولویت: {{priority}}",
+    "sprint": "اسپرینت: {{name}}",
+    "notScheduled": "در اسپرینتی برنامه‌ریزی نشده",
+    "unassigned": "بدون مسئول"
+  },
+  "card": {
+    "assignTo": "واگذاری به",
+    "openTasks": "{{count}} تسک باز"
+  }
+}

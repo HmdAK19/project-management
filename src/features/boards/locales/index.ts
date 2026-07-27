@@ -1,4 +1,2 @@
-export default {
-  en: () => import("./en.json"),
-  fa: () => import("./fa.json"),
-};
+export { default as en } from "./en.json";
+export { default as fa } from "./fa.json";
