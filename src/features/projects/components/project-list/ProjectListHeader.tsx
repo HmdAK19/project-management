@@ -20,7 +20,7 @@ export const ProjectListHeader = ({ onCreate }: ProjectListHeaderProps) => {
           <Typography variant="overline" color="primary.main" fontWeight={800}>
             {t("list.workspace")}
           </Typography>
-          <Chip icon={<Sparkles size={12} />} label="Portfolio overview" size="small" variant="outlined" sx={{ height: 22, fontSize: 10 }} />
+          <Chip icon={<Sparkles size={12} />} label={t("list.portfolio")} size="small" variant="outlined" sx={{ height: 22, fontSize: 10 }} />
         </Stack>
         <Typography variant="h4" fontWeight={850}>{t("list.title")}</Typography>
         <Typography color="text.secondary" sx={{ mt: 0.5 }}>{t("list.description")}</Typography>

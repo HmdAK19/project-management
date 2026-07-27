@@ -23,6 +23,8 @@ import type { Project } from "@features/projects/types";
 import { getProjectProgress } from "@features/projects/domain";
 import { ProjectRoleBadge } from "@features/members/components";
 import type { ProjectRole } from "@features/members/types";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 type Props = {
   isRtl: boolean;
@@ -44,6 +46,7 @@ export const ProjectCard = ({
   onOpen,
   onManageTeam,
 }: Props) => {
+  const { t } = useTranslation(NAMESPACES.project);
   const theme = useTheme();
   const color = project.rgb || theme.palette.primary.main;
   const stats = project.stats ?? {
@@ -103,11 +106,11 @@ export const ProjectCard = ({
           <ProjectRoleBadge role={currentUserRole} />
           <Chip
             size="small"
-            label={project.category || "Uncategorized"}
+            label={project.category || t("list.uncategorized")}
             sx={{ bgcolor: alpha(color, 0.09), color, fontWeight: 750 }}
           />
           {hasActions && (
-            <Tooltip title="Project actions">
+            <Tooltip title={t("list.actions")}>
               <IconButton
                 size="small"
                 onClick={(event) => onManage(event, project)}
@@ -140,13 +143,13 @@ export const ProjectCard = ({
           }}
         >
           {project.description ||
-            "A fresh workspace ready for planning and delivery."}
+            t("list.defaultDescription")}
         </Typography>
       </Box>
       <Box sx={{ mt: 2 }}>
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="caption" color="text.secondary">
-            Delivery progress
+            {t("list.deliveryProgress")}
           </Typography>
           <Typography variant="caption" fontWeight={850}>
             {progress}%
@@ -172,7 +175,7 @@ export const ProjectCard = ({
               {stats.openTasks}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              open
+              {t("list.open")}
             </Typography>
           </Box>
         </Stack>
@@ -188,7 +191,7 @@ export const ProjectCard = ({
               {stats.unassignedTasks}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              unassigned
+              {t("list.unassigned")}
             </Typography>
           </Box>
         </Stack>
@@ -200,7 +203,7 @@ export const ProjectCard = ({
         sx={{ mt: "auto", pt: 2, borderTop: 1, borderColor: "divider" }}
       >
         <Tooltip
-          title={`${project.members?.length ?? 0} members · Lead: ${project.lead?.name ?? "Not set"}`}
+          title={t("list.membersLead", { count: project.members?.length ?? 0, lead: project.lead?.name ?? t("list.notSet") })}
         >
             <Stack
               direction="row"
@@ -244,7 +247,7 @@ export const ProjectCard = ({
               </Avatar>
             )}
             <Typography variant="caption" color="text.secondary" sx={{ ms: 1 }}>
-              {project.lead?.name ?? "No lead"}
+              {project.lead?.name ?? t("list.noLead")}
             </Typography>
           </Stack>
         </Tooltip>
@@ -253,7 +256,7 @@ export const ProjectCard = ({
           onClick={() => onOpen(project)}
           endIcon={<ArrowUpRight size={15} />}
         >
-          Open
+          {t("list.openProject")}
         </Button>
       </Stack>
     </Card>

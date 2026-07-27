@@ -95,7 +95,7 @@ export default function ProjectListPage() {
   if (isError) {
     return (
       <Box sx={{ width: "100%", py: 4 }}>
-        <ErrorView error={error} title="Could not load projects" action={<Button onClick={() => refetch()}>Try again</Button>} />
+        <ErrorView error={error} title={t("list.loadError")} action={<Button onClick={() => refetch()}>{t("list.retry")}</Button>} />
       </Box>
     );
   }
@@ -130,7 +130,7 @@ export default function ProjectListPage() {
   return (
     <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", py: { xs: 1, md: 2 } }}>
       <ProjectListHeader onCreate={openCreateForm} />
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 1.5, mb: 2 }}>{[{ label: "Projects", value: projects.length, icon: <FolderKanban /> }, { label: "People", value: portfolio.members, icon: <Users /> }, { label: "Open work", value: portfolio.open, icon: <ListTodo /> }, { label: "Unassigned", value: portfolio.unassigned, icon: <CircleAlert />, warn: portfolio.unassigned > 0 }].map((metric) => <Card key={metric.label} variant="outlined" sx={{ p: 1.5, borderRadius: 2.5 }}><Stack direction="row" spacing={1.25} alignItems="center" color={metric.warn ? "warning.main" : "primary.main"}>{metric.icon}<Box><Typography variant="h6" lineHeight={1} fontWeight={850}>{metric.value}</Typography><Typography variant="caption" color="text.secondary">{metric.label}</Typography></Box></Stack></Card>)}</Box>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 1.5, mb: 2 }}>{[{ key: "projects", value: projects.length, icon: <FolderKanban /> }, { key: "people", value: portfolio.members, icon: <Users /> }, { key: "open", value: portfolio.open, icon: <ListTodo /> }, { key: "unassigned", value: portfolio.unassigned, icon: <CircleAlert />, warn: portfolio.unassigned > 0 }].map((metric) => <Card key={metric.key} variant="outlined" sx={{ p: 1.5, borderRadius: 2.5 }}><Stack direction="row" spacing={1.25} alignItems="center" color={metric.warn ? "warning.main" : "primary.main"}>{metric.icon}<Box><Typography variant="h6" lineHeight={1} fontWeight={850}>{metric.value}</Typography><Typography variant="caption" color="text.secondary">{t(`list.metrics.${metric.key}`)}</Typography></Box></Stack></Card>)}</Box>
       <ProjectListToolbar projectCount={filteredProjects.length} query={query} onQueryChange={setQuery} category={category} categories={categories} sort={sort} onCategoryChange={setCategory} onSortChange={setSort} />
 
       {filteredProjects.length === 0 ? (
@@ -171,7 +171,7 @@ export default function ProjectListPage() {
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         onLoadMore={() => void fetchNextPage()}
-        label="Load more projects"
+        label={t("list.loadMore")}
       />
 
       <ProjectActionsMenu
@@ -194,13 +194,13 @@ export default function ProjectListPage() {
           onClose={() => setIsFormOpen(false)}
         />
       )}
-      <ConfirmDialog open={Boolean(deletingProject)} title="Delete project" message={t("list.deleteConfirmation", { name: deletingProject?.name ?? "" })} confirmText="Delete project" cancelText="Cancel" confirmColor="error" loading={deleteProject.isPending} onClose={() => setDeletingProject(null)} onConfirm={() => deletingProject && deleteProject.mutate({ id: deletingProject.id, options: { onSuccess: () => setDeletingProject(null) } })} />
+      <ConfirmDialog open={Boolean(deletingProject)} title={t("list.deleteTitle")} message={t("list.deleteConfirmation", { name: deletingProject?.name ?? "" })} confirmText={t("list.deleteConfirm")} cancelText={t("list.cancel")} confirmColor="error" loading={deleteProject.isPending} onClose={() => setDeletingProject(null)} onConfirm={() => deletingProject && deleteProject.mutate({ id: deletingProject.id, options: { onSuccess: () => setDeletingProject(null) } })} />
       <ConfirmDialog
         open={Boolean(leavingProject)}
-        title="Leave project"
-        message={`Leave "${leavingProject?.name ?? "this project"}"? Your open assignments will become unassigned and you will immediately lose access.`}
-        confirmText="Leave project"
-        cancelText="Cancel"
+        title={t("list.leaveTitle")}
+        message={t("list.leaveMessage", { name: leavingProject?.name ?? t("list.thisProject") })}
+        confirmText={t("list.leaveConfirm")}
+        cancelText={t("list.cancel")}
         confirmColor="error"
         loading={leaveProject.isPending}
         onClose={() => setLeavingProject(null)}

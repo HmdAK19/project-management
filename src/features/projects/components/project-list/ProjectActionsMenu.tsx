@@ -32,7 +32,7 @@ export const ProjectActionsMenu = ({ anchorEl, canDelete, canLeave, canManage, o
       </MenuItem>}
       {canManage && <MenuItem onClick={onManageTeam} sx={itemSx}>
         <Users size={16} />
-        <span>Manage team</span>
+        <span>{t("list.manageTeam")}</span>
       </MenuItem>}
       {canDelete && <MenuItem onClick={onDelete} sx={{ ...itemSx, color: "error.main" }}>
         <Trash2 size={16} />
@@ -40,7 +40,7 @@ export const ProjectActionsMenu = ({ anchorEl, canDelete, canLeave, canManage, o
       </MenuItem>}
       {canLeave && <MenuItem onClick={onLeave} sx={{ ...itemSx, color: "error.main" }}>
         <LogOut size={16} />
-        <span>Leave project</span>
+        <span>{t("list.leave")}</span>
       </MenuItem>}
     </Menu>
   );

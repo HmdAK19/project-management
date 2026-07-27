@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import {
   Box,
   Button,
@@ -16,7 +18,14 @@ import {
 import { useCreateProject, useUpdateProject } from "@features/projects/hooks";
 import type { Project, ProjectFormValues } from "@features/projects/types";
 
-const COLORS = ["#635BFF", "#0F9D8A", "#F97316", "#E5484D", "#2563EB", "#8B5CF6"];
+const COLORS = [
+  "#635BFF",
+  "#0F9D8A",
+  "#F97316",
+  "#E5484D",
+  "#2563EB",
+  "#8B5CF6",
+];
 const emptyForm: ProjectFormValues = {
   name: "",
   key: "",
@@ -33,6 +42,7 @@ interface Props {
 }
 
 export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
+  const { t } = useTranslation(NAMESPACES.project);
   const [form, setForm] = useState<ProjectFormValues>(
     project
       ? {
@@ -61,7 +71,10 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
       leadId: project?.leadId,
     };
     if (project) {
-      update.mutate({ data: { id: project.id, data }, options: { onSuccess: onClose } });
+      update.mutate({
+        data: { id: project.id, data },
+        options: { onSuccess: onClose },
+      });
       return;
     }
     create.mutate({
@@ -76,43 +89,49 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
   };
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 4 } }}>
+    <Dialog
+      open
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      PaperProps={{ sx: { borderRadius: 4 } }}
+    >
       <DialogTitle sx={{ fontWeight: 800 }}>
-        {project ? "ویرایش پروژه" : "ساخت پروژه جدید"}
+        {project ? t("form.edit") : t("form.create")}
       </DialogTitle>
       <DialogContent>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-          سازنده‌ی پروژه به‌صورت خودکار مالک آن می‌شود. انتقال مالکیت از بخش اعضا انجام می‌شود.
+          {t("form.ownershipHint")}
         </Typography>
         <Stack spacing={2.25}>
           <TextField
             autoFocus
             required
-            label="نام پروژه"
+            label={t("form.name")}
             value={form.name}
             onChange={(event) => set("name", event.target.value)}
             fullWidth
           />
           <TextField
             required
-            label="کلید پروژه"
+            label={t("form.key")}
             value={form.key}
             onChange={(event) =>
               set("key", event.target.value.toUpperCase().replace(/\s/g, ""))
             }
-            helperText="مثال: WEB یا MOBILE"
+            helperText={t("form.keyHint")}
             inputProps={{ maxLength: 10 }}
             fullWidth
           />
           <TextField
-            label="دسته‌بندی"
+            label={t("form.category")}
             value={form.category}
             onChange={(event) => set("category", event.target.value)}
-            placeholder="مثلاً محصول، بازاریابی یا طراحی"
+            placeholder={t("form.categoryPlaceholder")}
             fullWidth
           />
           <TextField
-            label="توضیح کوتاه"
+            label={t("form.description")}
             value={form.description || ""}
             onChange={(event) => set("description", event.target.value)}
             multiline
@@ -120,12 +139,14 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
             fullWidth
           />
           <Box>
-            <Typography variant="body2" fontWeight={700} sx={{ mb: 1 }}>رنگ پروژه</Typography>
+            <Typography variant="body2" fontWeight={700} sx={{ mb: 1 }}>
+              {t("form.color")}
+            </Typography>
             <Stack direction="row" spacing={1}>
               {COLORS.map((color) => (
                 <Tooltip title={color} key={color}>
                   <IconButton
-                    aria-label={`انتخاب رنگ ${color}`}
+                    aria-label={t("form.colorAria", { color })}
                     onClick={() => set("rgb", color)}
                     sx={{
                       width: 30,
@@ -133,7 +154,8 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
                       bgcolor: color,
                       border: form.rgb === color ? 3 : 0,
                       borderColor: "background.paper",
-                      outline: form.rgb === color ? `2px solid ${color}` : "none",
+                      outline:
+                        form.rgb === color ? `2px solid ${color}` : "none",
                       "&:hover": { bgcolor: color, transform: "scale(1.08)" },
                     }}
                   />
@@ -144,13 +166,17 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
         </Stack>
       </DialogContent>
       <DialogActions sx={{ p: 2.5, pt: 1 }}>
-        <Button onClick={onClose}>انصراف</Button>
+        <Button onClick={onClose}>{t("form.cancel")}</Button>
         <Button
           variant="contained"
           onClick={submit}
           disabled={saving || !form.name.trim() || !form.key.trim()}
         >
-          {saving ? "در حال ذخیره…" : project ? "ذخیره تغییرات" : "ساخت پروژه"}
+          {saving
+            ? t("form.saving")
+            : project
+              ? t("form.save")
+              : t("form.submit")}
         </Button>
       </DialogActions>
     </Dialog>

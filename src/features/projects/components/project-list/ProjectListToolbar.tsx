@@ -77,7 +77,7 @@ export const ProjectListToolbar = ({
           onChange={(event) => onCategoryChange(event.target.value)}
           sx={{ minWidth: 145 }}
         >
-          <MenuItem value="all">All categories</MenuItem>
+          <MenuItem value="all">{t("list.allCategories")}</MenuItem>
           {categories?.map((item) => (
             <MenuItem key={item} value={item}>
               {item}
@@ -102,10 +102,10 @@ export const ProjectListToolbar = ({
             },
           }}
         >
-          <MenuItem value="updated">Recently updated</MenuItem>
-          <MenuItem value="name">Project name</MenuItem>
-          <MenuItem value="workload">Most open work</MenuItem>
-          <MenuItem value="team">Largest team</MenuItem>
+          <MenuItem value="updated">{t("list.sort.updated")}</MenuItem>
+          <MenuItem value="name">{t("list.sort.name")}</MenuItem>
+          <MenuItem value="workload">{t("list.sort.workload")}</MenuItem>
+          <MenuItem value="team">{t("list.sort.team")}</MenuItem>
         </TextField>
         <Chip
           icon={<FolderKanban size={15} />}
