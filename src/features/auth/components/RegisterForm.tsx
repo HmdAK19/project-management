@@ -49,11 +49,11 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
   return (
     <Box component="form" onSubmit={handleSubmit(onSubmit)}>
       <Box sx={{ mb: 3 }}>
-        <Typography variant="overline" color="primary.main" sx={{ fontWeight: 900, letterSpacing: ".14em" }}>CREATE WORKSPACE</Typography>
+        <Typography variant="overline" color="primary.main" sx={{ fontWeight: 900, letterSpacing: ".14em" }}>{t("content.createWorkspace")}</Typography>
         <Typography variant="h5" fontWeight={900} sx={{ mt: .5 }}>
           {t("form.signUpTitle")}
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>Set up your account and bring planning, delivery and insights together.</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>{t("content.registerDescription")}</Typography>
       </Box>
       <Stack spacing={2.1}>
         {formError && <FormAlert message={formError} variant="error" />}

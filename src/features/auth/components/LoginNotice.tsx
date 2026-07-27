@@ -1,12 +1,16 @@
 import React from "react";
 import { Box, Button } from "@mui/material";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface LoginNoticeProps {
   onButtonClick: () => void;
   isLogin: boolean;
 }
 
-export const LoginNotice: React.FC<LoginNoticeProps> = ({ onButtonClick, isLogin }) => (
+export const LoginNotice: React.FC<LoginNoticeProps> = ({ onButtonClick, isLogin }) => {
+ const { t } = useTranslation(NAMESPACES.auth);
+ return (
   <Box
     sx={{
       bgcolor: (theme) => theme.palette.mode === "dark"
@@ -39,9 +43,8 @@ export const LoginNotice: React.FC<LoginNoticeProps> = ({ onButtonClick, isLogin
       }}
       fullWidth
     >
-      {isLogin
-        ? "Don't have an account? Sign up."
-        : "Already have an account? Sign in."}
+      {isLogin ? t("content.signUpPrompt") : t("content.signInPrompt")}
     </Button>
   </Box>
-);
+ );
+};

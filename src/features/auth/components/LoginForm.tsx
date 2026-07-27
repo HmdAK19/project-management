@@ -48,11 +48,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       sx={{ display: "flex", flexDirection: "column" }}
     >
       <Box sx={{ mb: 3 }}>
-        <Typography variant="overline" color="primary.main" sx={{ fontWeight: 900, letterSpacing: ".14em" }}>WELCOME BACK</Typography>
+        <Typography variant="overline" color="primary.main" sx={{ fontWeight: 900, letterSpacing: ".14em" }}>{t("content.welcomeBack")}</Typography>
         <Typography variant="h5" fontWeight={900} sx={{ mt: .5 }}>
           {t("form.signInTitle")}
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>Access your workspace and continue where your team left off.</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>{t("content.loginDescription")}</Typography>
       </Box>
       <Stack spacing={2.25}>
         {formError && <FormAlert message={formError} variant="error" />}
