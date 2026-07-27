@@ -17,6 +17,8 @@ import { TaskCardMeta } from "./ui";
 import { useProjectMembers } from "@features/members/hooks";
 import { useAssignTask } from "@features/tasks/hooks";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface TaskCardProps {
   task: Task;
@@ -27,6 +29,7 @@ interface TaskCardProps {
 }
 
 export const TaskCard = ({ task, index, onEdit, onDelete, dragDisabled = false }: TaskCardProps) => {
+  const { t } = useTranslation(NAMESPACES.tasks);
   const theme = useTheme();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const members = useProjectMembers(task.projectId, { loadAll: true });
@@ -103,7 +106,7 @@ export const TaskCard = ({ task, index, onEdit, onDelete, dragDisabled = false }
 
               {/* Meta Information */}
               <TaskCardMeta task={task} onAssigneeClick={(event) => setAnchor(event.currentTarget)} />
-              <Popover open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: "bottom", horizontal: "right" }} onClick={(event) => event.stopPropagation()}><Box sx={{ width: 240, py: .75 }}><Typography variant="caption" fontWeight={800} color="text.secondary" sx={{ px: 1.5, py: .5, display: "block" }}>ASSIGN TO</Typography><ListItemButton selected={!task.assigneeId} onClick={() => chooseAssignee(null)}><Avatar sx={{ width: 28, height: 28, mr: 1.25, fontSize: 11 }}>—</Avatar><Typography variant="body2">Unassigned</Typography></ListItemButton>{projectMembers.map((member) => <ListItemButton key={member.id} selected={task.assigneeId === member.userId} onClick={() => chooseAssignee(member.userId)}><Avatar sx={{ width: 28, height: 28, mr: 1.25, fontSize: 10, bgcolor: member.user.color }}>{member.user.avatar}</Avatar><Box><Typography variant="body2">{member.user.name}</Typography><Typography variant="caption" color="text.secondary">{Math.max(0, member.workload - member.completed)} open tasks</Typography></Box></ListItemButton>)}</Box></Popover>
+              <Popover open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: "bottom", horizontal: "right" }} onClick={(event) => event.stopPropagation()}><Box sx={{ width: 240, py: .75 }}><Typography variant="caption" fontWeight={800} color="text.secondary" sx={{ px: 1.5, py: .5, display: "block" }}>{t("card.assignTo")}</Typography><ListItemButton selected={!task.assigneeId} onClick={() => chooseAssignee(null)}><Avatar sx={{ width: 28, height: 28, mr: 1.25, fontSize: 11 }}>—</Avatar><Typography variant="body2">{t("meta.unassigned")}</Typography></ListItemButton>{projectMembers.map((member) => <ListItemButton key={member.id} selected={task.assigneeId === member.userId} onClick={() => chooseAssignee(member.userId)}><Avatar sx={{ width: 28, height: 28, mr: 1.25, fontSize: 10, bgcolor: member.user.color }}>{member.user.avatar}</Avatar><Box><Typography variant="body2">{member.user.name}</Typography><Typography variant="caption" color="text.secondary">{t("card.openTasks", { count: Math.max(0, member.workload - member.completed) })}</Typography></Box></ListItemButton>)}</Box></Popover>
 
               {/* Action Buttons - visible on hover */}
               <Box

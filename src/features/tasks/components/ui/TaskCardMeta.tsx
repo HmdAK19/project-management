@@ -4,6 +4,8 @@ import { Calendar, CalendarRange, Tag } from "lucide-react";
 import type { Task } from "@features/tasks/types";
 import { PriorityDot, AssigneeAvatar } from "./PriorityBadge";
 import { formatPersianDate } from "@shared/utils/date";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface TaskCardMetaProps {
   task: Task;
@@ -19,6 +21,7 @@ export const TaskCardMeta = ({
   showDueDate = true,
   onAssigneeClick,
 }: TaskCardMetaProps & { onAssigneeClick?: (event: React.MouseEvent<HTMLElement>) => void }) => {
+  const { t } = useTranslation(NAMESPACES.tasks);
   const formatDate = (
     dateString: string,
   ): { text: string; color: ChipProps["color"] } => {
@@ -27,10 +30,10 @@ export const TaskCardMeta = ({
     const diffTime = date.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-    if (diffDays < 0) return { text: "Overdue", color: "error" };
-    if (diffDays === 0) return { text: "Today", color: "warning" };
-    if (diffDays === 1) return { text: "Tomorrow", color: "warning" };
-    if (diffDays <= 7) return { text: `${diffDays} days`, color: "info" };
+    if (diffDays < 0) return { text: t("meta.overdue"), color: "error" };
+    if (diffDays === 0) return { text: t("meta.today"), color: "warning" };
+    if (diffDays === 1) return { text: t("meta.tomorrow"), color: "warning" };
+    if (diffDays <= 7) return { text: t("meta.days", { count: diffDays }), color: "info" };
 
     return {
       text: formatPersianDate(date, { month: "short", day: "numeric" }),
@@ -49,7 +52,7 @@ export const TaskCardMeta = ({
       }}
     >
       {/* Priority */}
-      <Tooltip title={`Priority: ${task.priority}`}>
+      <Tooltip title={t("meta.priority", { priority: t(`priority.${task.priority}`) })}>
         <Box sx={{ display: "flex", alignItems: "center" }}>
           <PriorityDot priority={task.priority} />
         </Box>
@@ -72,10 +75,10 @@ export const TaskCardMeta = ({
         />
       )}
 
-      <Tooltip title={task.sprintName ? `Sprint: ${task.sprintName}` : "Not scheduled in a sprint"}>
+      <Tooltip title={task.sprintName ? t("meta.sprint", { name: task.sprintName }) : t("meta.notScheduled")}>
         <Chip
           icon={<CalendarRange size={13} />}
-          label={task.sprintName ?? "Backlog"}
+          label={task.sprintName ?? t("status.backlog")}
           size="small"
           variant={task.sprintName ? "filled" : "outlined"}
           color={task.sprintName ? "primary" : "default"}
@@ -104,7 +107,7 @@ export const TaskCardMeta = ({
 
       {/* Assignee */}
       {showAssignee && (
-        <Tooltip title={task.assigneeName || "Unassigned"}>
+        <Tooltip title={task.assigneeName || t("meta.unassigned")}>
           <Box onClick={(event) => { if (onAssigneeClick) { event.stopPropagation(); onAssigneeClick(event); } }} sx={{ cursor: onAssigneeClick ? "pointer" : "default" }}>
             <AssigneeAvatar name={task.assigneeName} size={24} />
           </Box>

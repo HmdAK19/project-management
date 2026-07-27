@@ -1,6 +1,8 @@
 import { Box, useTheme, alpha } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import type { TaskPriority } from "@features/tasks/types";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 type PriorityColors = {
   [key in TaskPriority]: string;
@@ -23,18 +25,12 @@ export const PriorityBadge = ({
   sx?: SxProps<Theme>;
 }) => {
   const theme = useTheme();
+  const { t } = useTranslation(NAMESPACES.tasks);
   const colors = getPriorityColors(theme);
 
   const sizeMap = {
     small: { width: 8, height: 8, fontSize: "0.7rem" },
     medium: { width: 12, height: 12, fontSize: "0.8rem" },
-  };
-
-  const priorityLabels: Record<TaskPriority, string> = {
-    low: "Low",
-    medium: "Medium",
-    high: "High",
-    urgent: "Urgent",
   };
 
   return (
@@ -66,7 +62,7 @@ export const PriorityBadge = ({
           letterSpacing: "0.5px",
         }}
       >
-        {priorityLabels[priority]}
+        {t(`priority.${priority}`)}
       </Box>
     </Box>
   );

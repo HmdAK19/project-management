@@ -26,6 +26,8 @@ import type {
 import type { Sprint } from "@features/sprints/types";
 import { MemberSelect } from "@features/members/components";
 import { PersianDatePicker } from "@shared/components";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface TaskDialogProps {
   open: boolean;
@@ -61,6 +63,7 @@ export const TaskDialog = ({
   loading = false,
   sprints = [],
 }: TaskDialogProps) => {
+  const { t } = useTranslation(NAMESPACES.tasks);
   const theme = useTheme();
   const [formData, setFormData] = useState(initialFormData);
   const [labelInput, setLabelInput] = useState("");
@@ -141,7 +144,7 @@ export const TaskDialog = ({
         }}
       >
         <Typography variant="h6" sx={{ fontWeight: 600 }}>
-          {isEditMode ? "Edit Task" : "Create New Task"}
+          {isEditMode ? t("dialog.edit") : t("dialog.create")}
         </Typography>
         <IconButton onClick={onClose} size="small">
           <X size={20} />
@@ -152,7 +155,7 @@ export const TaskDialog = ({
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
           {/* Title */}
           <TextField
-            label="Task Title"
+            label={t("dialog.title")}
             value={formData.title}
             onChange={(e) =>
               setFormData({ ...formData, title: e.target.value })
@@ -160,12 +163,12 @@ export const TaskDialog = ({
             fullWidth
             required
             autoFocus
-            placeholder="Enter task title..."
+            placeholder={t("dialog.titlePlaceholder")}
           />
 
           {/* Description */}
           <TextField
-            label="Description"
+            label={t("dialog.description")}
             value={formData.description}
             onChange={(e) =>
               setFormData({ ...formData, description: e.target.value })
@@ -173,13 +176,13 @@ export const TaskDialog = ({
             fullWidth
             multiline
             rows={4}
-            placeholder="Add a detailed description..."
+            placeholder={t("dialog.descriptionPlaceholder")}
           />
 
           {/* Priority */}
           <MemberSelect projectId={projectId} value={formData.assigneeId} onChange={(assigneeId) => setFormData({ ...formData, assigneeId })} />
           <FormControl fullWidth>
-            <InputLabel>Priority</InputLabel>
+            <InputLabel>{t("dialog.priority")}</InputLabel>
             <Select
               value={formData.priority}
               onChange={(e) =>
@@ -188,7 +191,7 @@ export const TaskDialog = ({
                   priority: e.target.value as TaskPriority,
                 })
               }
-              label="Priority"
+              label={t("dialog.priority")}
             >
               <MenuItem value="low">
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -200,7 +203,7 @@ export const TaskDialog = ({
                       bgcolor: "success.main",
                     }}
                   />
-                  Low
+                  {t("priority.low")}
                 </Box>
               </MenuItem>
               <MenuItem value="medium">
@@ -213,7 +216,7 @@ export const TaskDialog = ({
                       bgcolor: "info.main",
                     }}
                   />
-                  Medium
+                  {t("priority.medium")}
                 </Box>
               </MenuItem>
               <MenuItem value="high">
@@ -226,7 +229,7 @@ export const TaskDialog = ({
                       bgcolor: "warning.main",
                     }}
                   />
-                  High
+                  {t("priority.high")}
                 </Box>
               </MenuItem>
               <MenuItem value="urgent">
@@ -239,14 +242,14 @@ export const TaskDialog = ({
                       bgcolor: "error.main",
                     }}
                   />
-                  Urgent
+                  {t("priority.urgent")}
                 </Box>
               </MenuItem>
             </Select>
           </FormControl>
 
           <PersianDatePicker
-            label="Due date"
+            label={t("dialog.dueDate")}
             value={formData.dueDate}
             onChange={(dueDate) =>
               setFormData({ ...formData, dueDate: dueDate || undefined })
@@ -254,16 +257,16 @@ export const TaskDialog = ({
           />
 
           <FormControl fullWidth>
-            <InputLabel>Planning</InputLabel>
+            <InputLabel>{t("dialog.planning")}</InputLabel>
             <Select
               value={formData.sprintId ?? ""}
               onChange={(event) => setFormData({ ...formData, sprintId: event.target.value || undefined })}
-              label="Planning"
+              label={t("dialog.planning")}
             >
-              <MenuItem value="">Backlog · No sprint</MenuItem>
+              <MenuItem value="">{t("dialog.noSprint")}</MenuItem>
               {sprints.filter((sprint) => sprint.status !== "completed").map((sprint) => (
                 <MenuItem key={sprint.id} value={sprint.id}>
-                  {sprint.name} · {sprint.status}
+                  {sprint.name} ? {t(`status.${sprint.status}`)}
                 </MenuItem>
               ))}
             </Select>
@@ -275,14 +278,14 @@ export const TaskDialog = ({
               variant="caption"
               sx={{ color: "text.secondary", mb: 1, display: "block" }}
             >
-              Labels
+              {t("dialog.labels")}
             </Typography>
             <Box sx={{ display: "flex", gap: 1, mb: 1.5 }}>
               <TextField
                 size="small"
                 value={labelInput}
                 onChange={(e) => setLabelInput(e.target.value)}
-                placeholder="Add label..."
+                placeholder={t("dialog.addLabel")}
                 onKeyPress={(e) => e.key === "Enter" && handleAddLabel()}
                 sx={{ flex: 1 }}
               />
@@ -320,7 +323,7 @@ export const TaskDialog = ({
 
       <DialogActions sx={{ px: 3, pb: 3, gap: 1 }}>
         <Button onClick={onClose} variant="outlined" disabled={loading}>
-          Cancel
+          {t("dialog.cancel")}
         </Button>
         <Button
           onClick={handleSubmit}
@@ -328,7 +331,7 @@ export const TaskDialog = ({
           disabled={!formData.title?.trim() || loading}
           loading={loading}
         >
-          {isEditMode ? "Save Changes" : "Create Task"}
+          {isEditMode ? t("dialog.save") : t("dialog.submit")}
         </Button>
       </DialogActions>
     </Dialog>
