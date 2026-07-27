@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { useParams } from "react-router-dom";
 import {
   Box,
@@ -61,6 +63,7 @@ const typeColor: Record<
 const dateLabel = (date: string) => formatPersianDate(date);
 
 export const DocumentsPage = () => {
+  const { t } = useTranslation(NAMESPACES.documents);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(projectId);
   const canManageDocuments = authorization.can("document.manage");
@@ -101,8 +104,8 @@ export const DocumentsPage = () => {
     return (
       <ErrorView
         error={query.error}
-        title="Could not load documents"
-        action={<Button onClick={() => query.refetch()}>Try again</Button>}
+        title={t("loadError")}
+        action={<Button onClick={() => query.refetch()}>{t("retry")}</Button>}
       />
     );
   return (
@@ -157,14 +160,11 @@ export const DocumentsPage = () => {
             <Box>
               <Stack direction="row" spacing={1} alignItems="center">
                 <Typography variant="h4" fontWeight={900}>
-                  Wiki, specs & documents
+                  {t("title")}
                 </Typography>
                 <Chip size="small" label={documents.length} />
               </Stack>
-              <Typography color="text.secondary">
-                A shared source of truth for your project decisions and
-                knowledge.
-              </Typography>
+              <Typography color="text.secondary">{t("description")}</Typography>
             </Box>
           </Stack>
           {canManageDocuments && (
@@ -174,7 +174,7 @@ export const DocumentsPage = () => {
               startIcon={<FilePlus2 size={19} />}
               onClick={openCreate}
             >
-              New document
+              {t("new")}
             </Button>
           )}
         </Stack>
@@ -191,7 +191,7 @@ export const DocumentsPage = () => {
             fullWidth
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search titles and content…"
+            placeholder={t("searchPlaceholder")}
             slotProps={{
               input: {
                 startAdornment: (
@@ -208,7 +208,7 @@ export const DocumentsPage = () => {
             onChange={(e) => setFilter(e.target.value as DocumentFilter)}
             sx={{ minWidth: 190 }}
           >
-            <MenuItem value="ALL">All document types</MenuItem>
+            <MenuItem value="ALL">{t("allTypes")}</MenuItem>
             {DOCUMENT_TYPES.map((type) => (
               <MenuItem key={type} value={type}>
                 {documentTypeLabels[type]}
@@ -283,7 +283,9 @@ export const DocumentsPage = () => {
                       size="small"
                       variant="outlined"
                       label={
-                        document.status === "DRAFT" ? "Draft" : "Published"
+                        document.status === "DRAFT"
+                          ? t("status.draft")
+                          : t("status.published")
                       }
                     />
                   </Stack>
@@ -327,21 +329,21 @@ export const DocumentsPage = () => {
                   </Typography>
                   {canManageDocuments && (
                     <Stack>
-                      <Tooltip title="Edit">
+                      <Tooltip title={t("actions.edit")}>
                         <IconButton
                           size="small"
                           onClick={() => openEdit(document)}
-                          aria-label={`Edit ${document.title}`}
+                          aria-label={`${t("actions.edit")} ${document.title}`}
                         >
                           <Pencil size={16} />
                         </IconButton>
                       </Tooltip>
-                      <Tooltip title="Delete">
+                      <Tooltip title={t("actions.delete")}>
                         <IconButton
                           size="small"
                           color="error"
                           onClick={() => setDeleteTarget(document)}
-                          aria-label={`Delete ${document.title}`}
+                          aria-label={`${t("actions.delete")} ${document.title}`}
                         >
                           <Trash2 size={16} />
                         </IconButton>
@@ -357,14 +359,12 @@ export const DocumentsPage = () => {
             size="lg"
             icon={documents.length ? <Search /> : <Sparkles />}
             title={
-              documents.length
-                ? "No documents match your search"
-                : "Turn project knowledge into a shared resource"
+              documents.length ? t("empty.filteredTitle") : t("empty.title")
             }
             description={
               documents.length
-                ? "Try another phrase or clear the document type filter."
-                : "Create a wiki page, product specification, meeting note, or architectural decision."
+                ? t("empty.filteredDescription")
+                : t("empty.description")
             }
             action={
               documents.length ? (
@@ -392,7 +392,7 @@ export const DocumentsPage = () => {
           hasNextPage={query.hasNextPage}
           isFetchingNextPage={query.isFetchingNextPage}
           onLoadMore={() => void query.fetchNextPage()}
-          label="Load more documents"
+          label={t("loadMore")}
         />
       </Card>
       {canManageDocuments && (
@@ -407,10 +407,10 @@ export const DocumentsPage = () => {
           />
           <ConfirmDialog
             open={Boolean(deleteTarget)}
-            title="Delete document"
+            title={t("deleteDialog.title")}
             message={`Delete “${deleteTarget?.title ?? ""}”? This action cannot be undone.`}
-            confirmText="Delete document"
-            cancelText="Cancel"
+            confirmText={t("deleteDialog.confirm")}
+            cancelText={t("deleteDialog.cancel")}
             confirmColor="error"
             loading={deleting}
             onClose={() => setDeleteTarget(null)}
