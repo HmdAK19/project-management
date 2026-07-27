@@ -15,38 +15,48 @@ import { useAuth } from "@features/auth/hooks";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@shared/hooks/useToast";
 import { isApiError } from "@shared/api/utils";
+import type { ApiError } from "@shared/api/types";
 import { ROUTES } from "@shared/constants/routes";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 const MotionBox = motion(Box);
 
 const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
+  const [authError, setAuthError] = useState<ApiError | null>(null);
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { t } = useTranslation(NAMESPACES.auth);
   const { login, register, isLoading } = useAuth();
 
-  const showAuthError = (error: unknown) => {
-    if (isApiError(error)) showToast(error.message, "error");
+  const captureAuthError = (error: unknown) => {
+    setAuthError(isApiError(error) ? error : null);
   };
   const handleSubmitLogin = async (data: LoginRequest) => {
+    setAuthError(null);
     try {
       await login(data);
       navigate(ROUTES.PROJECTS, { replace: true });
     } catch (error) {
-      showAuthError(error);
+      captureAuthError(error);
     }
   };
   const handleSubmitRegister = async (data: RegisterRequest) => {
+    setAuthError(null);
     try {
       await register(data);
-      showToast("Account created successfully.", "success");
+      showToast(t("feedback.accountCreated"), "success");
       navigate(ROUTES.PROJECTS, { replace: true });
     } catch (error) {
-      showAuthError(error);
+      captureAuthError(error);
     }
   };
 
-  const handleToggle = () => setIsLogin((prev) => !prev);
+  const handleToggle = () => {
+    setAuthError(null);
+    setIsLogin((prev) => !prev);
+  };
 
   return (
     <Box
@@ -59,7 +69,10 @@ const AuthPage: React.FC = () => {
         p: { xs: 1.25, sm: 2.5, md: 4 },
         position: "relative",
         overflow: "hidden",
-        background: (theme) => theme.palette.mode === "dark" ? "radial-gradient(circle at 15% 15%, rgba(59,130,246,.13), transparent 34%), radial-gradient(circle at 85% 85%, rgba(139,92,246,.12), transparent 35%), #080A0E" : "radial-gradient(circle at 15% 15%, rgba(59,130,246,.10), transparent 34%), radial-gradient(circle at 85% 85%, rgba(139,92,246,.10), transparent 35%), #F7F9FC",
+        background: (theme) =>
+          theme.palette.mode === "dark"
+            ? "radial-gradient(circle at 15% 15%, rgba(59,130,246,.13), transparent 34%), radial-gradient(circle at 85% 85%, rgba(139,92,246,.12), transparent 35%), #080A0E"
+            : "radial-gradient(circle at 15% 15%, rgba(59,130,246,.10), transparent 34%), radial-gradient(circle at 85% 85%, rgba(139,92,246,.10), transparent 35%), #F7F9FC",
         color: "text.primary",
         transition: "all 1s",
       }}
@@ -72,7 +85,10 @@ const AuthPage: React.FC = () => {
           maxWidth: 1100,
           p: 0,
           borderRadius: { xs: 3, sm: 5 },
-          boxShadow: (theme) => theme.palette.mode === "dark" ? "0 32px 80px -24px rgba(0,0,0,.72)" : "0 32px 80px -28px rgba(30,64,175,.28)",
+          boxShadow: (theme) =>
+            theme.palette.mode === "dark"
+              ? "0 32px 80px -24px rgba(0,0,0,.72)"
+              : "0 32px 80px -28px rgba(30,64,175,.28)",
           overflow: "hidden",
           display: "grid",
           gridTemplateColumns: { xs: "1fr", lg: "repeat(12, minmax(0, 1fr))" },
@@ -98,7 +114,15 @@ const AuthPage: React.FC = () => {
         >
           <AuthHeader />
 
-          <Box sx={{ my: "auto", py: { xs: 3, sm: 4.5 }, maxWidth: 510, width: "100%", mx: "auto" }}>
+          <Box
+            sx={{
+              my: "auto",
+              py: { xs: 3, sm: 4.5 },
+              maxWidth: 510,
+              width: "100%",
+              mx: "auto",
+            }}
+          >
             <AnimatePresence mode="wait">
               <MotionBox
                 key={isLogin ? "login" : "register"}
@@ -111,11 +135,13 @@ const AuthPage: React.FC = () => {
                   <LoginForm
                     onSubmit={handleSubmitLogin}
                     loading={isLoading}
+                    error={authError}
                   />
                 ) : (
                   <RegisterForm
                     onSubmit={handleSubmitRegister}
                     loading={isLoading}
+                    error={authError}
                   />
                 )}
               </MotionBox>

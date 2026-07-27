@@ -13,6 +13,8 @@ export const FormAlert: React.FC<FormAlertProps> = ({ message, variant }) => {
 
   return (
     <Box
+      role={isError ? "alert" : "status"}
+      aria-live={isError ? "assertive" : "polite"}
       sx={{
         p: 1.5,
         borderRadius: 2.5,

@@ -7,23 +7,43 @@ import { Button, Box, Stack, Typography } from "@mui/material";
 import { IconTextField } from "./IconTextField";
 import { Lock, Mail, UserIcon } from "lucide-react";
 import { NAMESPACES } from "@app/i18n";
+import type { ApiError } from "@shared/api/types";
+import { useAuthFormError } from "@features/auth/hooks/useAuthFormError";
+import { FormAlert } from "./FormAlert";
+
+const REGISTER_FIELDS = [
+  "name",
+  "email",
+  "password",
+  "confirmPassword",
+] as const;
 
 type RegisterFormProps = {
   onSubmit: SubmitHandler<RegisterRequest>;
   loading?: boolean;
+  error?: ApiError | null;
 };
 
 export const RegisterForm: React.FC<RegisterFormProps> = ({
   onSubmit,
   loading,
+  error,
 }) => {
   const { t } = useTranslation(NAMESPACES.auth);
   const {
     register,
     handleSubmit,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<RegisterRequest>({
     resolver: yupResolver(registerSchema),
+  });
+  const formError = useAuthFormError<RegisterRequest>({
+    error,
+    fields: REGISTER_FIELDS,
+    setError,
+    clearErrors,
   });
 
   return (
@@ -36,6 +56,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
         <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>Set up your account and bring planning, delivery and insights together.</Typography>
       </Box>
       <Stack spacing={2.1}>
+        {formError && <FormAlert message={formError} variant="error" />}
         <IconTextField
           {...register("name")}
           error={!!errors.name}

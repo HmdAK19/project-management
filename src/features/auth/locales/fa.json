@@ -17,5 +17,8 @@
     "passwordMin": "رمز عبور حداقل باید ۸ کاراکتر باشد",
     "passwordMismatch": "رمزها مطابقت ندارند",
     "confirmPasswordRequired": "تأیید رمز عبور الزامی است"
+  },
+  "feedback": {
+    "accountCreated": "حساب کاربری با موفقیت ایجاد شد."
   }
 }

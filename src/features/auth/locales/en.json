@@ -17,5 +17,8 @@
     "passwordMin": "Password must be at least 8 characters",
     "passwordMismatch": "Passwords do not match",
     "confirmPasswordRequired": "Confirm password is required"
+  },
+  "feedback": {
+    "accountCreated": "Account created successfully."
   }
 }
