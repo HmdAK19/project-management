@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { useParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -41,6 +43,7 @@ const initialFilters: IssueFilters = {
 };
 
 export const AllIssuesPage = () => {
+  const { t } = useTranslation(NAMESPACES.issues);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(projectId);
   const canManageTasks = authorization.can("task.manage");
@@ -78,7 +81,7 @@ export const AllIssuesPage = () => {
     return (
       <ErrorView
         error={error}
-        title="Could not load project issues"
+        title={t("loadError")}
         action={
           <Button
             onClick={() => {
@@ -86,7 +89,7 @@ export const AllIssuesPage = () => {
               void sprintsQuery.refetch();
             }}
           >
-            Try again
+            {t("retry")}
           </Button>
         }
       />
@@ -106,16 +109,16 @@ export const AllIssuesPage = () => {
         <Box>
           <Stack direction="row" spacing={1.25} alignItems="center">
             <Typography variant="h4" fontWeight={850}>
-              All issues
+              {t("title")}
             </Typography>
             <Chip
               size="small"
-              label={`${metrics.total} total`}
+              label={t("total", { count: metrics.total })}
               variant="outlined"
             />
           </Stack>
           <Typography color="text.secondary" sx={{ mt: 0.4 }}>
-            One focused view for every piece of work in this project.
+            {t("description")}
           </Typography>
         </Box>
         {canManageTasks && (
@@ -124,7 +127,7 @@ export const AllIssuesPage = () => {
             href={`/projects/${projectId}/backlog`}
             startIcon={<Plus size={18} />}
           >
-            Create issue
+            {t("create")}
           </Button>
         )}
       </Box>
@@ -138,25 +141,25 @@ export const AllIssuesPage = () => {
       >
         {[
           {
-            label: "All work",
+            label: t("metrics.all"),
             value: metrics.total,
             icon: <ListChecks size={19} />,
             color: "primary.main",
           },
           {
-            label: "In progress",
+            label: t("metrics.active"),
             value: metrics.active,
             icon: <CircleDot size={19} />,
             color: "info.main",
           },
           {
-            label: "Overdue",
+            label: t("metrics.overdue"),
             value: metrics.overdue,
             icon: <AlertTriangle size={19} />,
             color: metrics.overdue ? "error.main" : "text.secondary",
           },
           {
-            label: "Completed",
+            label: t("metrics.completed"),
             value: metrics.completed,
             icon: <CheckCircle2 size={19} />,
             color: "success.main",
@@ -208,13 +211,11 @@ export const AllIssuesPage = () => {
           <EmptyView
             size="lg"
             icon={<SlidersHorizontal />}
-            title={
-              hasFilters ? "No issues match these filters" : "No issues yet"
-            }
+            title={hasFilters ? t("empty.filteredTitle") : t("empty.title")}
             description={
               hasFilters
-                ? "Adjust or clear the filters to see more work."
-                : "Create your first issue in the backlog to start planning."
+                ? t("empty.filteredDescription")
+                : t("empty.description")
             }
             action={
               hasFilters ? (
@@ -226,7 +227,7 @@ export const AllIssuesPage = () => {
                   variant="contained"
                   href={`/projects/${projectId}/backlog`}
                 >
-                  Create issue
+                  {t("create")}
                 </Button>
               ) : undefined
             }
