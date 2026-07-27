@@ -6,6 +6,8 @@ import type { Board } from "@features/boards/types";
 import type { Column as ColumnType } from "@features/columns/types";
 import type { Task } from "@features/tasks/types";
 import { BoardColumn } from "@features/columns/components";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface BoardCanvasProps {
   board: Board;
@@ -44,8 +46,11 @@ export const BoardCanvas = ({
   taskDragDisabled = false,
   columnDragDisabled = false,
 }: BoardCanvasProps) => {
+  const { t, i18n } = useTranslation(NAMESPACES.column);
+  const isRtl = i18n.dir() === "rtl";
   const theme = useTheme();
   const [columns, setColumns] = useState(board.columns);
+  const renderedColumns = isRtl ? [...columns].reverse() : columns;
 
   useEffect(() => {
     setColumns(board.columns);
@@ -68,12 +73,22 @@ export const BoardCanvas = ({
     // Moving columns
     if (type === "COLUMN") {
       if (columnDragDisabled) return;
-      const reorderedColumns = Array.from(columns);
-      const [removedColumn] = reorderedColumns.splice(source.index, 1);
-      reorderedColumns.splice(destination.index, 0, removedColumn);
+      const reorderedRenderedColumns = Array.from(renderedColumns);
+      const [removedColumn] = reorderedRenderedColumns.splice(source.index, 1);
+      reorderedRenderedColumns.splice(destination.index, 0, removedColumn);
+
+      const reorderedColumns = isRtl
+        ? reorderedRenderedColumns.reverse()
+        : reorderedRenderedColumns;
+      const sourceIndex = columns.findIndex(
+        (column) => column.id === removedColumn.id,
+      );
+      const destinationIndex = reorderedColumns.findIndex(
+        (column) => column.id === removedColumn.id,
+      );
 
       setColumns(reorderedColumns);
-      onMoveColumn(removedColumn.id, source.index, destination.index);
+      onMoveColumn(removedColumn.id, sourceIndex, destinationIndex);
       return;
     }
 
@@ -133,6 +148,7 @@ export const BoardCanvas = ({
       <Droppable droppableId="board" type="COLUMN" direction="horizontal">
         {(provided) => (
           <Box
+            dir="ltr"
             ref={provided.innerRef}
             {...provided.droppableProps}
             sx={{
@@ -149,11 +165,12 @@ export const BoardCanvas = ({
               backgroundImage: `radial-gradient(circle at top, ${alpha(theme.palette.primary.main, 0.045)}, transparent 34%)`,
             }}
           >
-            {columns.map((column, index) => (
+            {renderedColumns.map((column, index) => (
               <BoardColumn
                 key={column.id}
                 column={column}
                 index={index}
+                contentDirection={isRtl ? "rtl" : "ltr"}
                 onEditColumn={onEditColumn}
                 onDeleteColumn={onDeleteColumn}
                 onAddTask={onAddTask}
@@ -195,7 +212,7 @@ export const BoardCanvas = ({
                     },
                   }}
                 >
-                  Add Column
+                  {t("board.addColumn")}
                 </Button>
               </Box>
             )}

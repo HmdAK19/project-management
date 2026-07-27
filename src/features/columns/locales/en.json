@@ -12,6 +12,7 @@
   "board": {
     "empty": "No tasks yet",
     "addTask": "Add task",
+    "addColumn": "Add column",
     "edit": "Edit",
     "copyLink": "Copy link",
     "delete": "Delete"

@@ -19,6 +19,7 @@ interface BoardColumnProps {
   onDeleteTask?: (task: Task) => void;
   taskDragDisabled?: boolean;
   columnDragDisabled?: boolean;
+  contentDirection?: "ltr" | "rtl";
 }
 
 export const BoardColumn = ({
@@ -31,6 +32,7 @@ export const BoardColumn = ({
   onDeleteTask,
   taskDragDisabled = false,
   columnDragDisabled = false,
+  contentDirection = "ltr",
 }: BoardColumnProps) => {
   const { t } = useTranslation(NAMESPACES.column);
   const theme = useTheme();
@@ -39,6 +41,7 @@ export const BoardColumn = ({
     <Draggable draggableId={column.id} index={index} isDragDisabled={columnDragDisabled}>
       {(provided, snapshot) => (
         <Box
+          dir={contentDirection}
           ref={provided.innerRef}
           {...provided.draggableProps}
           sx={{
