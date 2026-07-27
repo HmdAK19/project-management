@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 import { Box, Button, DialogActions, TextField } from "@mui/material";
 import { BaseDialog } from "@shared/components";
 import type { Board, CreateBoardRequest } from "@features/boards/types";
@@ -20,6 +22,7 @@ export const BoardDialog = ({
   onClose,
   onSubmit,
 }: BoardDialogProps) => {
+  const { t } = useTranslation(NAMESPACES.board);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
@@ -42,7 +45,7 @@ export const BoardDialog = ({
     <BaseDialog
       open={open}
       onClose={onClose}
-      title={board ? "Edit board" : "Create board"}
+      title={board ? t("board.edit") : t("board.create")}
       maxWidth="sm"
     >
       <Box>
@@ -50,7 +53,7 @@ export const BoardDialog = ({
           autoFocus
           fullWidth
           required
-          label="Board name"
+          label={t("dialog.name")}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           sx={{ mb: 2 }}
@@ -59,7 +62,7 @@ export const BoardDialog = ({
           fullWidth
           multiline
           minRows={3}
-          label="Description"
+          label={t("dialog.description")}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
         />
@@ -74,7 +77,7 @@ export const BoardDialog = ({
           disabled={!title.trim() || loading}
           loading={loading}
         >
-          {board ? "Save changes" : "Create board"}
+          {board ? t("dialog.save") : t("board.create")}
         </Button>
       </DialogActions>
     </BaseDialog>

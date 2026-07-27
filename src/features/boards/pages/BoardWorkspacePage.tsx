@@ -44,8 +44,11 @@ import { useSprints } from "@features/sprints/hooks";
 import { filterBoardBySprint } from "@features/boards/domain/filterBoardBySprint";
 import type { BoardSprintFilter } from "@features/boards/types";
 import { useProjectAuthorization } from "@features/members/hooks";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 export const BoardWorkspacePage = () => {
+  const { t } = useTranslation(NAMESPACES.board);
   const { user } = useAuth();
   const { projectId, boardId } = useParams<{
     projectId: string;
@@ -252,18 +255,18 @@ export const BoardWorkspacePage = () => {
         }}
       >
         <Kanban size={56} />
-        <Typography variant="h5" fontWeight={700}>No boards yet</Typography>
+        <Typography variant="h5" fontWeight={700}>{t("workspace.empty")}</Typography>
         <Typography color="text.secondary">
           {canManageBoard
-            ? "Create the first board for this project to start planning work."
-            : "No board has been created for this project yet."}
+            ? t("workspace.emptyManage")
+            : t("workspace.emptyReadOnly")}
         </Typography>
         {canManageBoard && <Button
           variant="contained"
           startIcon={<Plus size={18} />}
           onClick={() => setBoardDialogMode("create")}
         >
-          Create board
+          {t("workspace.create")}
         </Button>}
         {canManageBoard && <BoardDialog
           open={boardDialogMode === "create"}
@@ -279,7 +282,7 @@ export const BoardWorkspacePage = () => {
   if (error || !board) {
     return (
       <Box sx={{ display: "grid", placeItems: "center", minHeight: "70vh" }}>
-        <Typography color="error">Failed to load board</Typography>
+        <Typography color="error">{t("workspace.loadError")}</Typography>
       </Box>
     );
   }
@@ -375,14 +378,14 @@ export const BoardWorkspacePage = () => {
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         open={deleteConfirm.open}
-        title={deleteConfirm.type === "task" ? "Delete Task" : "Delete Column"}
+        title={deleteConfirm.type === "task" ? t("workspace.deleteTaskTitle") : t("workspace.deleteColumnTitle")}
         message={
           deleteConfirm.type === "task"
-            ? `Are you sure you want to delete "${(deleteConfirm.item as Task)?.title}"? This action cannot be undone.`
-            : `Are you sure you want to delete "${(deleteConfirm.item as ColumnType)?.title}" and all its tasks? This action cannot be undone.`
+            ? t("workspace.deleteTaskMessage", { title: (deleteConfirm.item as Task)?.title })
+            : t("workspace.deleteColumnMessage", { title: (deleteConfirm.item as ColumnType)?.title })
         }
-        confirmText="Delete"
-        cancelText="Cancel"
+        confirmText={t("workspace.delete")}
+        cancelText={t("workspace.cancel")}
         confirmColor="error"
         onConfirm={handleConfirmDelete}
         onClose={() =>
@@ -402,10 +405,10 @@ export const BoardWorkspacePage = () => {
 
       <ConfirmDialog
         open={boardDeleteOpen}
-        title="Delete board"
-        message={`Are you sure you want to delete "${board.title}"? This action cannot be undone.`}
-        confirmText="Delete board"
-        cancelText="Cancel"
+        title={t("workspace.deleteBoardTitle")}
+        message={t("workspace.deleteBoardMessage", { title: board.title })}
+        confirmText={t("workspace.deleteBoard")}
+        cancelText={t("workspace.cancel")}
         confirmColor="error"
         loading={deleteBoard.isPending}
         onClose={() => setBoardDeleteOpen(false)}

@@ -2,6 +2,8 @@ import { Box, Chip, MenuItem, Select, Stack, Typography } from "@mui/material";
 import { CalendarRange, Filter } from "lucide-react";
 import type { Sprint } from "@features/sprints/types";
 import type { BoardSprintFilter } from "@features/boards/types";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface BoardSprintFilterBarProps {
   value: BoardSprintFilter;
@@ -18,6 +20,7 @@ export const BoardSprintFilterBar = ({
   totalCount,
   onChange,
 }: BoardSprintFilterBarProps) => {
+  const { t } = useTranslation(NAMESPACES.board);
   const activeSprint = sprints.find((sprint) => sprint.status === "active");
   const availableSprints = sprints.filter(
     (sprint) => sprint.status !== "completed",
@@ -43,14 +46,14 @@ export const BoardSprintFilterBar = ({
         <Filter size={17} />
         <Box>
           <Typography variant="body2" fontWeight={700}>
-            Sprint view
+            {t("filter.title")}
           </Typography>
           <Typography
             variant="caption"
             color="text.secondary"
             sx={{ display: { xs: "none", md: "block" } }}
           >
-            Filter planning context without changing task status.
+            {t("filter.description")}
           </Typography>
         </Box>
       </Stack>
@@ -79,17 +82,17 @@ export const BoardSprintFilterBar = ({
           startAdornment={
             <CalendarRange size={16} style={{ marginInlineEnd: 8 }} />
           }
-          aria-label="Filter board by sprint"
+          aria-label={t("filter.aria")}
         >
-          <MenuItem value="all">All board tasks</MenuItem>
-          <MenuItem value="backlog">Backlog · Unscheduled</MenuItem>
+          <MenuItem value="all">{t("filter.all")}</MenuItem>
+          <MenuItem value="backlog">{t("filter.backlog")}</MenuItem>
           <MenuItem value="active" disabled={!activeSprint}>
-            Active sprint
-            {activeSprint ? ` · ${activeSprint.name}` : " · None"}
+            {t("filter.active")}
+            {activeSprint ? ` ? ${activeSprint.name}` : ` ? ${t("filter.none")}`}
           </MenuItem>
           {availableSprints.map((sprint) => (
             <MenuItem key={sprint.id} value={`sprint:${sprint.id}`}>
-              {sprint.name} · {sprint.status}
+              {sprint.name} ? {t(`filter.status.${sprint.status}`)}
             </MenuItem>
           ))}
         </Select>

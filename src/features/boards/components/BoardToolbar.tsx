@@ -11,6 +11,8 @@ import {
 import { EllipsisVertical, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { useState } from "react";
 import type { Board } from "@features/boards/types";
+import { useTranslation } from "react-i18next";
+import { NAMESPACES } from "@app/i18n";
 
 interface BoardToolbarProps {
   boards: Board[];
@@ -33,7 +35,14 @@ export const BoardToolbar = ({
   onDelete,
   onToggleFavorite,
 }: BoardToolbarProps) => {
+  const { t } = useTranslation(NAMESPACES.board);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const defaultDescriptionMatch = board.description?.match(
+    /^Default board for (.+)$/,
+  );
+  const description = defaultDescriptionMatch
+    ? t("toolbar.defaultBoardFor", { project: defaultDescriptionMatch[1] })
+    : board.description || t("toolbar.noDescription");
   const closeMenu = () => setAnchorEl(null);
   const runAction = (action: () => void) => {
     closeMenu();
@@ -58,7 +67,7 @@ export const BoardToolbar = ({
           size="small"
           value={board.id}
           onChange={(event) => onSelect(event.target.value)}
-          aria-label="Active board"
+          aria-label={t("toolbar.active")}
           sx={{
             minWidth: { xs: 0, sm: 240 },
             maxWidth: 360,
@@ -74,19 +83,19 @@ export const BoardToolbar = ({
         </Select>
         <Box sx={{ minWidth: 0, display: { xs: "none", md: "block" } }}>
           <Typography variant="caption" color="text.secondary" fontWeight={600}>
-            Active board
+            {t("toolbar.active")}
           </Typography>
           <Typography variant="body2" noWrap>
-            {board.description || "No description"}
+            {description}
           </Typography>
         </Box>
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "space-between", sm: "flex-end" }, gap: 0.5 }}>
         {onCreate && <Button variant="contained" startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy} sx={{ minHeight: 40, boxShadow: "none" }}>
-          New board
+          {t("toolbar.new")}
         </Button>}
-        {onToggleFavorite && <Tooltip title={board.isFavorite ? "Remove from favorites" : "Add to favorites"}>
+        {onToggleFavorite && <Tooltip title={board.isFavorite ? t("toolbar.unfavorite") : t("toolbar.favorite")}>
           <IconButton
             onClick={onToggleFavorite}
             disabled={busy}
@@ -100,10 +109,10 @@ export const BoardToolbar = ({
         </IconButton>}
         <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenu}>
           {onEdit && <MenuItem onClick={() => runAction(onEdit)} sx={{ gap: 1 }}>
-            <Pencil size={16} /> Edit board
+            <Pencil size={16} /> {t("toolbar.edit")}
           </MenuItem>}
           {onDelete && <MenuItem onClick={() => runAction(onDelete)} sx={{ gap: 1, color: "error.main" }}>
-            <Trash2 size={16} /> Delete board
+            <Trash2 size={16} /> {t("toolbar.delete")}
           </MenuItem>}
         </Menu>
       </Box>
