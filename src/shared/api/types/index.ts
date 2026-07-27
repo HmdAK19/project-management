@@ -10,10 +10,20 @@ export type AuthToken = string | null;
 
 export type ApiErrorType = (typeof API_ERROR_TYPE)[keyof typeof API_ERROR_TYPE];
 
+export type ApiErrorParams = Record<string, string | number | boolean>;
+
+export interface ApiFieldError {
+  field: string;
+  code: string;
+  params?: ApiErrorParams;
+}
+
 export interface ApiError {
   type: ApiErrorType;
   code?: string | null;
   message: string;
+  params?: ApiErrorParams;
+  fields?: ApiFieldError[];
   details?: unknown;
   status?: number;
   timestamp: string;
@@ -23,10 +33,14 @@ export interface ApiError {
 export interface ApiErrorResponse {
   code?: string;
   message?: string;
+  params?: ApiErrorParams;
+  fields?: ApiFieldError[];
   details?: unknown;
   error?: {
     code?: string;
     message?: string;
+    params?: ApiErrorParams;
+    fields?: ApiFieldError[];
     details?: unknown;
   };
 }

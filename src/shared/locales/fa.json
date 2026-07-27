@@ -19,5 +19,33 @@
     "errorTitle": "خطایی رخ داده است",
     "errorFetchInfo": "خطا در دریافت اطلاعات",
     "emptyTitle": "موردی یافت نشد"
+  },
+  "errors": {
+    "fallback": "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید.",
+    "codes": {
+      "NETWORK_ERROR": "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.",
+      "REQUEST_TIMEOUT": "زمان درخواست بیش از حد طول کشید. لطفاً دوباره تلاش کنید.",
+      "UNKNOWN_ERROR": "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید.",
+      "INTERNAL_SERVER_ERROR": "خطایی در سرور رخ داد. لطفاً کمی بعد دوباره تلاش کنید.",
+      "VALIDATION_FAILED": "لطفاً اطلاعات واردشده را بررسی کنید.",
+      "RESOURCE_NOT_FOUND": "{{resource}} پیدا نشد.",
+      "CONFLICT": "این عملیات با اطلاعات موجود تداخل دارد.",
+      "AUTHENTICATION_REQUIRED": "برای ادامه وارد حساب کاربری شوید.",
+      "ACCESS_DENIED": "اجازه انجام این عملیات را ندارید.",
+      "AUTH_INVALID_CREDENTIALS": "ایمیل یا رمز عبور اشتباه است.",
+      "AUTH_EMAIL_ALREADY_EXISTS": "حسابی با این ایمیل قبلاً ایجاد شده است.",
+      "AUTH_REFRESH_TOKEN_MISSING": "نشست شما در دسترس نیست. دوباره وارد شوید.",
+      "AUTH_REFRESH_TOKEN_INVALID": "نشست شما معتبر نیست. دوباره وارد شوید.",
+      "AUTH_REFRESH_TOKEN_REUSED": "برای حفظ امنیت، دوباره وارد حساب شوید.",
+      "AUTH_REFRESH_TOKEN_EXPIRED": "نشست شما منقضی شده است. دوباره وارد شوید.",
+      "AUTH_ACCESS_TOKEN_INVALID": "نشست شما معتبر نیست. دوباره وارد شوید.",
+      "AUTH_ACCESS_TOKEN_EXPIRED": "نشست شما منقضی شده است. دوباره وارد شوید.",
+      "AUTH_USER_NOT_FOUND": "این حساب کاربری دیگر در دسترس نیست.",
+      "AUTH_NAME_REQUIRED": "وارد کردن نام الزامی است.",
+      "AUTH_EMAIL_REQUIRED": "وارد کردن ایمیل الزامی است.",
+      "AUTH_PASSWORD_REQUIRED": "وارد کردن رمز عبور الزامی است.",
+      "AUTH_PASSWORD_TOO_SHORT": "رمز عبور باید حداقل {{min}} کاراکتر باشد.",
+      "AUTH_PASSWORD_CONFIRMATION_MISMATCH": "تأیید رمز عبور مطابقت ندارد."
+    }
   }
 }

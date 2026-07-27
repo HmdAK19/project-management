@@ -1,6 +1,7 @@
 import type { ApiAxiosError, ApiError, ApiErrorType } from "@shared/api/types";
 import { API_ERROR_TYPE } from "@shared/api/constants";
 import { isApiError } from "@shared/api/utils/typeGuards/isApiError";
+import { CLIENT_ERROR_CODES } from "@shared/api/errors";
 
 export const parseAxiosError = (error: unknown): ApiError => {
   if (isApiError(error)) return error;
@@ -10,6 +11,7 @@ export const parseAxiosError = (error: unknown): ApiError => {
   if (!error || typeof error !== "object") {
     return {
       type: API_ERROR_TYPE.UNKNOWN,
+      code: CLIENT_ERROR_CODES.UNKNOWN_ERROR,
       message: "Unexpected error occurred.",
       timestamp,
     };
@@ -20,6 +22,7 @@ export const parseAxiosError = (error: unknown): ApiError => {
   if (axiosError.code === "ERR_NETWORK") {
     return {
       type: API_ERROR_TYPE.NETWORK,
+      code: CLIENT_ERROR_CODES.NETWORK_ERROR,
       message: "Network error.",
       timestamp,
     };
@@ -27,6 +30,7 @@ export const parseAxiosError = (error: unknown): ApiError => {
   if (axiosError.code === "ECONNABORTED" || axiosError.code === "ETIMEDOUT") {
     return {
       type: API_ERROR_TYPE.TIMEOUT,
+      code: CLIENT_ERROR_CODES.REQUEST_TIMEOUT,
       message: "Request timed out.",
       timestamp,
     };
@@ -44,6 +48,8 @@ export const parseAxiosError = (error: unknown): ApiError => {
       axiosError.message ??
       "Unexpected error occurred.",
     details: backendError?.details,
+    params: backendError?.params,
+    fields: backendError?.fields,
     status,
     originalError: axiosError,
     timestamp,
