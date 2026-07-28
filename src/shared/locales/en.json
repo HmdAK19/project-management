@@ -20,6 +20,12 @@
     "errorFetchInfo": "Failed to fetch information",
     "emptyTitle": "Nothing found"
   },
+  "pwa": {
+    "offlineReady": "The app is ready to work offline.",
+    "updateReady": "A new version is available.",
+    "reload": "Update now",
+    "dismiss": "Dismiss"
+  },
   "errors": {
     "fallback": "An unexpected error occurred. Please try again.",
     "codes": {
