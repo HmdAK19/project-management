@@ -8,7 +8,7 @@ import type { ProjectPermission } from "@features/members/types";
 export type AppRoute = {
   path: string;
   element?: React.ReactNode;
-  name?: string;
+  titleKey?: string;
   auth?: boolean;
   permission?: ProjectPermission;
   pendingFallback?: React.ReactNode;
@@ -65,91 +65,91 @@ export const routes: AppRoute[] = [
   },
   {
     path: ROUTES.AUTH,
-    name: "Auth",
+    titleKey: "metadata.pages.auth",
     element: <AuthPage />,
   },
   {
     path: ROUTES.PROJECTS,
-    name: "Projects",
+    titleKey: "metadata.pages.projects",
     auth: true,
     element: <MainLayout />,
     children: [
       {
         path: ":projectId/dashboard",
-        name: "Project dashboard",
+        titleKey: "metadata.pages.dashboard",
         permission: "project.read",
         element: <DashboardPage />,
       },
       {
         path: ":projectId/analytics",
-        name: "Project analytics",
+        titleKey: "metadata.pages.analytics",
         permission: "project.read",
         element: <AnalyticsPage />,
       },
       {
         path: ":projectId/settings",
-        name: "Project settings",
+        titleKey: "metadata.pages.settings",
         permission: "project.update",
         element: <SettingsPage />,
       },
       {
         path: "all",
-        name: "Project management",
+        titleKey: "metadata.pages.projects",
         element: <ProjectListPage />,
       },
       {
         path: ":projectId/boards",
-        name: "Boards",
+        titleKey: "metadata.pages.boards",
         permission: "project.read",
         pendingFallback: <BoardWorkspaceSkeleton />,
         element: <BoardWorkspacePage />,
       },
       {
         path: ":projectId/boards/:boardId",
-        name: "Board Workspace",
+        titleKey: "metadata.pages.boardWorkspace",
         permission: "project.read",
         pendingFallback: <BoardWorkspaceSkeleton />,
         element: <BoardWorkspacePage />,
       },
       {
         path: ":projectId/sprints",
-        name: "Sprint management",
+        titleKey: "metadata.pages.sprints",
         permission: "project.read",
         element: <SprintManagementPage />,
       },
       {
         path: ":projectId/backlog",
-        name: "Backlog management",
+        titleKey: "metadata.pages.backlog",
         permission: "project.read",
         element: <BacklogManagementPage />,
       },
       {
         path: ":projectId/timeline",
-        name: "Project timeline",
+        titleKey: "metadata.pages.timeline",
         permission: "project.read",
         element: <TimelinePage />,
       },
       {
         path: ":projectId/issues",
-        name: "All issues",
+        titleKey: "metadata.pages.issues",
         permission: "project.read",
         element: <AllIssuesPage />,
       },
       {
         path: ":projectId/members",
-        name: "Team members",
+        titleKey: "metadata.pages.members",
         permission: "member.manage",
         element: <TeamMembersPage />,
       },
       {
         path: ":projectId/activity",
-        name: "Activity logs",
+        titleKey: "metadata.pages.activity",
         permission: "activity.read",
         element: <ActivityLogsPage />,
       },
       {
         path: ":projectId/documents",
-        name: "Wiki, specs and documents",
+        titleKey: "metadata.pages.documents",
         permission: "project.read",
         element: <DocumentsPage />,
       },

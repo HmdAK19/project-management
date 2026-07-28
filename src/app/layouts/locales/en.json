@@ -3,6 +3,27 @@
     "workspaceTitle": "Project Manager",
     "workspaceSub": "Workspace"
   },
+  "metadata": {
+    "titleTemplate": "{{page}} | {{app}}",
+    "appName": "Project Manager",
+    "pages": {
+      "default": "Project Manager",
+      "auth": "Sign in",
+      "projects": "Projects",
+      "dashboard": "Dashboard",
+      "analytics": "Analytics",
+      "settings": "Project Settings",
+      "boards": "Boards",
+      "boardWorkspace": "Board Workspace",
+      "sprints": "Sprints",
+      "backlog": "Backlog",
+      "timeline": "Timeline",
+      "issues": "All Issues",
+      "members": "Team Members",
+      "activity": "Activity Logs",
+      "documents": "Documents"
+    }
+  },
   "sidebar": {
     "collapse": "Collapse Menu",
     "expand": "Expand Menu",

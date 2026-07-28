@@ -3,6 +3,27 @@
     "workspaceTitle": "مدیریت پروژه",
     "workspaceSub": "فضای کار"
   },
+  "metadata": {
+    "titleTemplate": "{{page}} | {{app}}",
+    "appName": "مدیریت پروژه",
+    "pages": {
+      "default": "مدیریت پروژه",
+      "auth": "ورود",
+      "projects": "پروژه‌ها",
+      "dashboard": "داشبورد",
+      "analytics": "تحلیل‌ها",
+      "settings": "تنظیمات پروژه",
+      "boards": "بردها",
+      "boardWorkspace": "فضای کاری برد",
+      "sprints": "اسپرینت‌ها",
+      "backlog": "بک‌لاگ",
+      "timeline": "تایم‌لاین",
+      "issues": "همه موارد",
+      "members": "اعضای تیم",
+      "activity": "گزارش فعالیت‌ها",
+      "documents": "مستندات"
+    }
+  },
   "sidebar": {
     "collapse": "جمع کردن منو",
     "expand": "باز کردن منو",
