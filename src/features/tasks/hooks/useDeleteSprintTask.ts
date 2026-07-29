@@ -1,13 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { sprintKeys } from "@features/sprints/api";
+import { sprintKeys } from "@features/sprints";
 import { taskKeys } from "@features/tasks/api";
 import { deleteSprintTask } from "@features/tasks/services";
 import { useToast } from "@shared/hooks/useToast";
 import { handleSuccess } from "@shared/api/react-query";
-import {
-  getSprintTaskErrorMessage,
-} from "./sprintTaskMutationUtils";
+import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
 
 export const useDeleteSprintTask = (projectId: string) => {
   const { showToast } = useToast();

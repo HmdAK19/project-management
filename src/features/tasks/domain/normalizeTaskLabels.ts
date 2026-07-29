@@ -8,11 +8,16 @@ export const normalizeTaskLabels = (value: unknown): string[] => {
   try {
     const parsed: unknown = JSON.parse(value);
     if (Array.isArray(parsed)) {
-      return parsed.filter((label): label is string => typeof label === "string");
+      return parsed.filter(
+        (label): label is string => typeof label === "string",
+      );
     }
   } catch {
     // Older records may contain comma-separated labels instead of JSON.
   }
 
-  return value.split(",").map((label) => label.trim()).filter(Boolean);
+  return value
+    .split(",")
+    .map((label) => label.trim())
+    .filter(Boolean);
 };

@@ -1,16 +1,23 @@
 import type { AxiosError } from "axios";
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { createTask } from "@features/tasks/services";
 import type { CreateTaskRequest, Task } from "@features/tasks/types";
-import { handleSuccess, optimisticUpdate, rollback } from "@shared/api/react-query";
+import {
+  handleSuccess,
+  optimisticUpdate,
+  rollback,
+} from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
 import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
 
 export const useCreateTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
-  const { invalidate, queryClient, queryKey } = useTaskCache(projectId, boardId);
+  const { invalidate, queryClient, queryKey } = useTaskCache(
+    projectId,
+    boardId,
+  );
 
   return useMutation({
     mutationFn: createTask,

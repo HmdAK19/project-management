@@ -1,10 +1,14 @@
 import type { AxiosError } from "axios";
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { assignTask } from "@features/tasks/services";
 import type { Task } from "@features/tasks/types";
-import { handleSuccess, optimisticUpdate, rollback } from "@shared/api/react-query";
+import {
+  handleSuccess,
+  optimisticUpdate,
+  rollback,
+} from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
 import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
 
@@ -16,7 +20,10 @@ type AssignTaskVariables = {
 
 export const useAssignTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
-  const { invalidate, queryClient, queryKey } = useTaskCache(projectId, boardId);
+  const { invalidate, queryClient, queryKey } = useTaskCache(
+    projectId,
+    boardId,
+  );
 
   return useMutation({
     mutationFn: ({ columnId, taskId, assigneeId }: AssignTaskVariables) =>
@@ -34,7 +41,9 @@ export const useAssignTask = (projectId: string, boardId: string) => {
                 columns: board.columns.map((column) => ({
                   ...column,
                   tasks: column.tasks.map((task) =>
-                    task.id === taskId ? { ...task, assigneeId: assigneeId ?? undefined } : task,
+                    task.id === taskId
+                      ? { ...task, assigneeId: assigneeId ?? undefined }
+                      : task,
                   ),
                 })),
               }

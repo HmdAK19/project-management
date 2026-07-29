@@ -1,9 +1,9 @@
 import type { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { boardKeys } from "@features/boards/api";
-import { columnKeys } from "@features/columns/api";
-import { sprintKeys } from "@features/sprints/api";
+import { boardKeys } from "@features/boards";
+import { columnKeys } from "@features/columns";
+import { sprintKeys } from "@features/sprints";
 
 export const getTaskErrorMessage = (error: AxiosError, fallback: string) =>
   typeof error.response?.data === "string" ? error.response.data : fallback;

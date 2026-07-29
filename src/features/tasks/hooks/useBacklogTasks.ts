@@ -1,5 +1,6 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
+
+import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { taskKeys } from "@features/tasks/api";
 import { getBacklogTasks } from "@features/tasks/services";
@@ -13,8 +14,7 @@ export const useBacklogTasks = (
     queryKey: taskKeys.backlog(projectId),
     queryFn: ({ pageParam }) => getBacklogTasks(projectId, pageParam),
     initialPageParam: 1,
-    getNextPageParam: (page) =>
-      page.hasNextPage ? page.page + 1 : undefined,
+    getNextPageParam: (page) => (page.hasNextPage ? page.page + 1 : undefined),
     enabled: Boolean(projectId),
   });
   const { fetchNextPage, hasNextPage, isFetchingNextPage } = query;

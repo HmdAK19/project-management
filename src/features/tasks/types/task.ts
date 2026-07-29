@@ -1,12 +1,7 @@
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 
 export type TaskPriority = "low" | "medium" | "high" | "urgent";
-export type TaskStatus =
-  | "backlog"
-  | "todo"
-  | "in_progress"
-  | "review"
-  | "done";
+export type TaskStatus = "backlog" | "todo" | "in_progress" | "review" | "done";
 
 export interface Task {
   id: string;

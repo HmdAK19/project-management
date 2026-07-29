@@ -1,16 +1,23 @@
 import type { AxiosError } from "axios";
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { updateTask } from "@features/tasks/services";
 import type { UpdateTaskRequest } from "@features/tasks/types";
-import { handleSuccess, optimisticUpdate, rollback } from "@shared/api/react-query";
+import {
+  handleSuccess,
+  optimisticUpdate,
+  rollback,
+} from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
 import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
 
 export const useUpdateTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
-  const { invalidate, queryClient, queryKey } = useTaskCache(projectId, boardId);
+  const { invalidate, queryClient, queryKey } = useTaskCache(
+    projectId,
+    boardId,
+  );
 
   return useMutation({
     mutationFn: updateTask,
@@ -28,7 +35,11 @@ export const useUpdateTask = (projectId: string, boardId: string) => {
                   ...column,
                   tasks: column.tasks.map((task) =>
                     task.id === input.id
-                      ? { ...task, ...input, updatedAt: new Date().toISOString() }
+                      ? {
+                          ...task,
+                          ...input,
+                          updatedAt: new Date().toISOString(),
+                        }
                       : task,
                   ),
                 })),

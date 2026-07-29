@@ -1,2 +1,2 @@
-export * from "./normalizeTaskLabels";
-export * from "./reorderBoardTasks";
+export { normalizeTaskLabels } from "./normalizeTaskLabels";
+export { reorderBoardTasks } from "./reorderBoardTasks";

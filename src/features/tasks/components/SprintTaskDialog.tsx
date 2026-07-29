@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import {
   Box,
   Button,
@@ -9,6 +8,8 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
+
+import { NAMESPACES } from "@app/i18n";
 import { BaseDialog, PersianDatePicker } from "@shared/components";
 import type {
   SprintTask,
@@ -16,7 +17,8 @@ import type {
   TaskPriority,
   TaskStatus,
 } from "@features/tasks/types";
-import { MemberSelect } from "@features/members/components";
+import { MemberSelect } from "@features/members";
+import { componentStyles } from "./SprintTaskDialog.styles";
 
 interface Props {
   open: boolean;
@@ -47,6 +49,7 @@ export const SprintTaskDialog = ({
   const [status, setStatus] = useState<TaskStatus>("todo");
   const [dueDate, setDueDate] = useState("");
   const [assigneeId, setAssigneeId] = useState<string | undefined>();
+
   useEffect(() => {
     setTitle(task?.title ?? "");
     setDescription(task?.description ?? "");
@@ -55,6 +58,7 @@ export const SprintTaskDialog = ({
     setDueDate(task?.dueDate?.slice(0, 10) ?? "");
     setAssigneeId(task?.assigneeId);
   }, [open, task]);
+
   const submit = () => {
     if (title.trim() && reporterId)
       onSubmit({
@@ -69,6 +73,7 @@ export const SprintTaskDialog = ({
         assigneeId,
       });
   };
+
   return (
     <BaseDialog
       open={open}
@@ -97,13 +102,7 @@ export const SprintTaskDialog = ({
           value={description}
           onChange={(event) => setDescription(event.target.value)}
         />
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-            gap: 2,
-          }}
-        >
+        <Box sx={componentStyles.root}>
           <TextField
             select
             label={t("dialog.status")}
@@ -140,7 +139,7 @@ export const SprintTaskDialog = ({
           value={assigneeId}
           onChange={setAssigneeId}
         />
-        <DialogActions sx={{ px: 0, pb: 0 }}>
+        <DialogActions sx={componentStyles.dialogActions}>
           <Button variant="outlined" onClick={onClose}>
             {t("dialog.cancel")}
           </Button>

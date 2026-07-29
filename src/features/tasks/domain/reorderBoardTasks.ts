@@ -1,4 +1,4 @@
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import type { MoveTaskRequest } from "@features/tasks/types";
 
 export const reorderBoardTasks = (

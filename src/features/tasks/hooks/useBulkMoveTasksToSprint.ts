@@ -1,14 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { sprintKeys } from "@features/sprints/api";
+import { sprintKeys } from "@features/sprints";
 import { taskKeys } from "@features/tasks/api";
 import { bulkMoveTasksToSprint } from "@features/tasks/services";
 import type { BulkMoveTasksToSprintVariables } from "@features/tasks/types";
 import { handleSuccess } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
-import {
-  getSprintTaskErrorMessage,
-} from "./sprintTaskMutationUtils";
+import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
 
 export const useBulkMoveTasksToSprint = (projectId: string) => {
   const { showToast } = useToast();
@@ -26,10 +24,7 @@ export const useBulkMoveTasksToSprint = (projectId: string) => {
     ),
     onError: (error) =>
       showToast(
-        getSprintTaskErrorMessage(
-          error,
-          "Failed to plan selected tasks",
-        ),
+        getSprintTaskErrorMessage(error, "Failed to plan selected tasks"),
         "error",
       ),
   });

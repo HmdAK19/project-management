@@ -1,9 +1,13 @@
 import type { AxiosError } from "axios";
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { deleteTask } from "@features/tasks/services";
-import { handleSuccess, optimisticUpdate, rollback } from "@shared/api/react-query";
+import {
+  handleSuccess,
+  optimisticUpdate,
+  rollback,
+} from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
 import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
 
@@ -11,7 +15,10 @@ type DeleteTaskVariables = { columnId: string; taskId: string };
 
 export const useDeleteTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
-  const { invalidate, queryClient, queryKey } = useTaskCache(projectId, boardId);
+  const { invalidate, queryClient, queryKey } = useTaskCache(
+    projectId,
+    boardId,
+  );
 
   return useMutation({
     mutationFn: ({ columnId, taskId }: DeleteTaskVariables) =>
@@ -30,7 +37,9 @@ export const useDeleteTask = (projectId: string, boardId: string) => {
                   column.id === columnId
                     ? {
                         ...column,
-                        tasks: column.tasks.filter((task) => task.id !== taskId),
+                        tasks: column.tasks.filter(
+                          (task) => task.id !== taskId,
+                        ),
                       }
                     : column,
                 ),

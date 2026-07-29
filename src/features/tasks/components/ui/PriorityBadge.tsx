@@ -3,6 +3,7 @@ import type { SxProps, Theme } from "@mui/material";
 import type { TaskPriority } from "@features/tasks/types";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./PriorityBadge.styles";
 
 type PriorityColors = {
   [key in TaskPriority]: string;
@@ -127,22 +128,7 @@ export const LabelChip = ({
     >
       {label}
       {onDelete && (
-        <Box
-          component="button"
-          onClick={onDelete}
-          sx={{
-            ml: 0.5,
-            border: "none",
-            bgcolor: "transparent",
-            cursor: "pointer",
-            p: 0,
-            display: "flex",
-            alignItems: "center",
-            color: "inherit",
-            opacity: 0.7,
-            "&:hover": { opacity: 1 },
-          }}
-        >
+        <Box component="button" onClick={onDelete} sx={componentStyles.root}>
           ×
         </Box>
       )}
@@ -178,7 +164,9 @@ export const AssigneeAvatar = ({
       theme.palette.info.main,
       theme.palette.success.main,
     ];
-    const index = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const index = name
+      .split("")
+      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
     return colors[index % colors.length];
   };
 

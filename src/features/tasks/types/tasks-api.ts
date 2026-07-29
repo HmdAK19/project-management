@@ -62,10 +62,6 @@ export interface TaskListResponse {
   tasks: Task[];
   total: number;
 }
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 
-import type {
-  Task,
-  TaskPriority,
-  TaskStatus,
-} from "./task";
+import type { Task, TaskPriority, TaskStatus } from "./task";

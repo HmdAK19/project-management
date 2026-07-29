@@ -6,6 +6,5 @@ export const taskKeys = {
   backlog: (projectId: string) =>
     [...taskKeys.lists(), "backlog", { projectId }] as const,
   details: () => [...taskKeys.all, "detail"] as const,
-  detail: (taskId: string) =>
-    [...taskKeys.details(), taskId] as const,
+  detail: (taskId: string) => [...taskKeys.details(), taskId] as const,
 };
