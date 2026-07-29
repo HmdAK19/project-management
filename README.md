@@ -10,12 +10,12 @@ with other registered users through project-scoped roles.
 The application deliberately has no platform-wide administrator role. Access is
 isolated per project:
 
-| Role | Capabilities |
-| --- | --- |
-| Owner | Full project control, deletion, role management, and ownership transfer |
-| Admin | Project settings, members below admin level, boards, sprints, tasks, and documents |
-| Member | Tasks, comments, and project documents |
-| Viewer | Read-only project and activity access |
+| Role   | Capabilities                                                                       |
+| ------ | ---------------------------------------------------------------------------------- |
+| Owner  | Full project control, deletion, role management, and ownership transfer            |
+| Admin  | Project settings, members below admin level, boards, sprints, tasks, and documents |
+| Member | Tasks, comments, and project documents                                             |
+| Viewer | Read-only project and activity access                                              |
 
 Authorization is enforced by the API as well as reflected in the interface.
 Changing a URL or calling an endpoint directly does not bypass project
