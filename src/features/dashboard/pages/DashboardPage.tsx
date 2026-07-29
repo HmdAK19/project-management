@@ -18,7 +18,7 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
-import { useSprints } from "@features/sprints/hooks";
+import { useSprints } from "@features/sprints";
 import { ROUTES } from "@shared/constants/routes";
 import {
   buildDashboardMetrics,
@@ -28,6 +28,7 @@ import { MetricCard } from "../components/MetricCard";
 import { WorkloadChart } from "../components/WorkloadChart";
 import { ProgressRing } from "../components/ProgressRing";
 import { RecentWork } from "../components/RecentWork";
+import { componentStyles } from "./DashboardPage.styles";
 
 export const DashboardPage = () => {
   const { projectId = "" } = useParams();
@@ -38,7 +39,7 @@ export const DashboardPage = () => {
   const recent = useMemo(() => getRecentTasks(sprints), [sprints]);
   if (isLoading)
     return (
-      <Box sx={{ p: { xs: 2, md: 3 } }}>
+      <Box sx={componentStyles.root}>
         <Skeleton height={100} />
         <Grid container spacing={2}>
           {[1, 2, 3, 4].map((i) => (
@@ -50,28 +51,10 @@ export const DashboardPage = () => {
       </Box>
     );
   return (
-    <Box
-      component="main"
-      sx={{
-        maxWidth: 1500,
-        mx: "auto",
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        gap: { xs: 2, md: 3 },
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: { xs: "flex-start", sm: "center" },
-          justifyContent: "space-between",
-          gap: 2,
-        }}
-      >
-        <Box sx={{ display: "grid", gap: 0.75 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+    <Box component="main" sx={componentStyles.mainContainer}>
+      <Box sx={componentStyles.helloContainer}>
+        <Box sx={componentStyles.primaryHelloContainer}>
+          <Box sx={componentStyles.secondaryHelloContainer}>
             <Sparkles size={20} color="#8B5CF6" />
             <Typography component="h1" variant="h5">
               {t("hello")}
@@ -80,7 +63,7 @@ export const DashboardPage = () => {
           <Typography
             color="text.secondary"
             variant="body2"
-            sx={{ fontSize: 13 }}
+            sx={componentStyles.hello}
           >
             {t("intro")}
           </Typography>
@@ -167,7 +150,7 @@ export const DashboardPage = () => {
           />
         </Grid>
       </Grid>
-      <Grid container spacing={2} sx={{ mt: 0.25 }}>
+      <Grid container spacing={2} sx={componentStyles.recentGrid}>
         <Grid size={{ xs: 12, lg: 8 }}>
           <RecentWork
             items={recent}
@@ -183,45 +166,20 @@ export const DashboardPage = () => {
           />
         </Grid>
         <Grid size={{ xs: 12, lg: 4 }}>
-          <Box
-            sx={{
-              height: "100%",
-              p: 2.5,
-              borderRadius: 3.5,
-              color: "white",
-              background:
-                "linear-gradient(135deg,#312E81 0%,#5B21B6 55%,#7C3AED 100%)",
-              boxShadow: 4,
-            }}
-          >
+          <Box sx={componentStyles.insightContainer}>
             <Sparkles />
-            <Typography variant="h6" sx={{ mt: 2 }}>
+            <Typography variant="h6" sx={componentStyles.insight}>
               {t("insight")}
             </Typography>
-            <Typography
-              variant="body2"
-              sx={{ mt: 1, opacity: 0.82, fontSize: 13 }}
-            >
+            <Typography variant="body2" sx={componentStyles.primaryInsight}>
               {t("insightText")}
             </Typography>
             <LinearProgress
               variant="determinate"
               value={metrics.progress}
-              sx={{
-                mt: 3,
-                height: 7,
-                borderRadius: 9,
-                bgcolor: "rgba(255,255,255,.18)",
-                "& .MuiLinearProgress-bar": {
-                  bgcolor: "white",
-                  borderRadius: 9,
-                },
-              }}
+              sx={componentStyles.linearProgress}
             />
-            <Typography
-              variant="caption"
-              sx={{ display: "block", mt: 1, opacity: 0.8 }}
-            >
+            <Typography variant="caption" sx={componentStyles.complete}>
               {metrics.progress}٪ {t("complete")}
             </Typography>
           </Box>

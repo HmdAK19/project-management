@@ -1,4 +1,4 @@
-import type { SprintTask, TaskStatus } from "@features/tasks/types";
+import type { SprintTask, TaskStatus } from "@features/tasks";
 
 export interface DashboardMetrics {
   total: number;
