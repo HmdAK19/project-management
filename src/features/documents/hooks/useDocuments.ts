@@ -8,7 +8,6 @@ export const useDocuments = (projectId: string) =>
     queryKey: documentKeys.list(projectId),
     queryFn: ({ pageParam }) => getDocuments(projectId, pageParam),
     initialPageParam: 1,
-    getNextPageParam: (page) =>
-      page.hasNextPage ? page.page + 1 : undefined,
+    getNextPageParam: (page) => (page.hasNextPage ? page.page + 1 : undefined),
     enabled: Boolean(projectId),
   });

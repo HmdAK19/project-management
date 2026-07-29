@@ -5,7 +5,7 @@ import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 import { documentEndpoints } from "@features/documents/api";
 import type { DocumentInput, ProjectDocument } from "@features/documents/types";
 
-const unwrap = <T,>(response: ApiResponse<T>): T => response.data;
+const unwrap = <T>(response: ApiResponse<T>): T => response.data;
 
 export const getDocuments = async (
   projectId: string,

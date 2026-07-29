@@ -21,6 +21,7 @@ import {
 } from "@mui/material";
 import { FilePenLine, Save } from "lucide-react";
 import { DocumentContent } from "./DocumentContent";
+import { componentStyles } from "./DocumentEditorDialog.styles";
 import {
   DOCUMENT_TYPES,
   type DocumentInput,
@@ -95,11 +96,11 @@ export const DocumentEditorDialog = ({
           </Box>
         </Stack>
       </DialogTitle>
-      <DialogContent dividers sx={{ p: 0 }}>
+      <DialogContent dividers sx={componentStyles.root}>
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={1.5}
-          sx={{ p: 2 }}
+          sx={componentStyles.titleGroup}
         >
           <TextField
             autoFocus
@@ -112,7 +113,7 @@ export const DocumentEditorDialog = ({
               title && !valid ? t("editor.titleInvalid") : t("editor.titleHint")
             }
           />
-          <FormControl sx={{ minWidth: 180 }}>
+          <FormControl sx={componentStyles.titleInvalidControl}>
             <InputLabel>{t("editor.type")}</InputLabel>
             <Select
               label={t("editor.type")}
@@ -126,7 +127,7 @@ export const DocumentEditorDialog = ({
               ))}
             </Select>
           </FormControl>
-          <FormControl sx={{ minWidth: 140 }}>
+          <FormControl sx={componentStyles.statusControl}>
             <InputLabel>{t("editor.status")}</InputLabel>
             <Select
               label={t("editor.status")}
@@ -141,13 +142,13 @@ export const DocumentEditorDialog = ({
         <Tabs
           value={tab}
           onChange={(_, value: number) => setTab(value)}
-          sx={{ px: 2, borderBottom: 1, borderColor: "divider" }}
+          sx={componentStyles.tabs}
         >
           <Tab label={t("editor.write")} />
           <Tab label={t("editor.preview")} />
         </Tabs>
         {tab === 0 ? (
-          <Box sx={{ p: 2 }}>
+          <Box sx={componentStyles.titleGroup}>
             <TextField
               fullWidth
               multiline
@@ -173,7 +174,7 @@ export const DocumentEditorDialog = ({
             </Stack>
           </Box>
         ) : (
-          <Box sx={{ p: 3, minHeight: 390 }}>
+          <Box sx={componentStyles.documentEditorDialogSection}>
             <Stack direction="row" spacing={1} mb={2}>
               <Chip size="small" label={t(`types.${type}`)} />
               <Chip
@@ -191,7 +192,7 @@ export const DocumentEditorDialog = ({
           </Box>
         )}
       </DialogContent>
-      <DialogActions sx={{ p: 2 }}>
+      <DialogActions sx={componentStyles.titleGroup}>
         <Button onClick={onClose} disabled={busy}>
           Cancel
         </Button>

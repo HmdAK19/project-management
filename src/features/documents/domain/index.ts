@@ -1,1 +1,1 @@
-export * from "./filterDocuments";
+export { filterDocuments } from "./filterDocuments";

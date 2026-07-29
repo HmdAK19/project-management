@@ -2,10 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { documentKeys } from "@features/documents/api";
 import { createDocument } from "@features/documents/services";
-import type {
-  DocumentInput,
-  ProjectDocument,
-} from "@features/documents/types";
+import type { DocumentInput, ProjectDocument } from "@features/documents/types";
 import {
   handleSuccess,
   optimisticUpdateInfinite,

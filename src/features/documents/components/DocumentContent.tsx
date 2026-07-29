@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
 import { Box, Divider, Link, Typography } from "@mui/material";
+import { componentStyles } from "./DocumentContent.styles";
 
 interface Props {
   content: string;
@@ -14,18 +15,7 @@ const renderInline = (text: string) => {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
     if (part.startsWith("`") && part.endsWith("`"))
       return (
-        <Box
-          key={index}
-          component="code"
-          sx={{
-            px: 0.6,
-            py: 0.15,
-            borderRadius: 1,
-            bgcolor: "action.hover",
-            fontFamily: "monospace",
-            fontSize: ".9em",
-          }}
-        >
+        <Box key={index} component="code" sx={componentStyles.root}>
           {part.slice(1, -1)}
         </Box>
       );
@@ -48,9 +38,10 @@ export const DocumentContent = ({ content, compact = false }: Props) => {
     );
   const lines = content.split("\n");
   return (
-    <Box sx={{ overflowWrap: "anywhere", "& > :first-of-type": { mt: 0 } }}>
+    <Box sx={componentStyles.emptyContentContainer}>
       {lines.slice(0, compact ? 6 : undefined).map((line, index) => {
-        if (line === "---") return <Divider key={index} sx={{ my: 2 }} />;
+        if (line === "---")
+          return <Divider key={index} sx={componentStyles.sectionDivider} />;
         if (line.startsWith("### "))
           return (
             <Typography
@@ -86,7 +77,7 @@ export const DocumentContent = ({ content, compact = false }: Props) => {
             <Typography
               key={index}
               component="div"
-              sx={{ display: "flex", gap: 1, my: 0.6, pl: 1 }}
+              sx={componentStyles.primaryDescriptionText}
             >
               <Box component="span" color="primary.main">
                 •
@@ -99,16 +90,7 @@ export const DocumentContent = ({ content, compact = false }: Props) => {
             <Typography
               key={index}
               component="blockquote"
-              sx={{
-                m: 0,
-                my: 1.25,
-                px: 2,
-                py: 1,
-                borderInlineStart: 3,
-                borderColor: "primary.main",
-                bgcolor: "action.hover",
-                borderRadius: 1,
-              }}
+              sx={componentStyles.descriptionText}
             >
               {renderInline(line.slice(2))}
             </Typography>

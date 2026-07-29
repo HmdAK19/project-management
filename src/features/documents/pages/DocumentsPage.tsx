@@ -1,72 +1,33 @@
 import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
+import { Box, Button, Card, Divider } from "@mui/material";
 import { useParams } from "react-router-dom";
-import {
-  Box,
-  Button,
-  Card,
-  Chip,
-  Divider,
-  IconButton,
-  InputAdornment,
-  MenuItem,
-  Select,
-  Skeleton,
-  Stack,
-  TextField,
-  Tooltip,
-  Typography,
-} from "@mui/material";
-import {
-  BookOpen,
-  FilePlus2,
-  FileText,
-  Pencil,
-  Search,
-  Sparkles,
-  Trash2,
-} from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
+import { DocumentCollection } from "@features/documents/components";
+import { DocumentEditorDialog } from "@features/documents/components";
+import { DocumentFilters } from "@features/documents/components";
+import { DocumentLibraryHeader } from "@features/documents/components";
+import { filterDocuments } from "@features/documents/domain";
+import { useDocumentMutations, useDocuments } from "@features/documents/hooks";
+import type {
+  DocumentFilter,
+  DocumentInput,
+  ProjectDocument,
+} from "@features/documents/types";
+import { useProjectAuthorization } from "@features/members";
 import {
   ConfirmDialog,
-  EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
-import {
-  DocumentContent,
-  DocumentEditorDialog,
-  documentTypeLabels,
-} from "@features/documents/components";
-import { useDocumentMutations, useDocuments } from "@features/documents/hooks";
-import { filterDocuments } from "@features/documents/domain";
-import {
-  DOCUMENT_TYPES,
-  type DocumentFilter,
-  type DocumentInput,
-  type DocumentType,
-  type ProjectDocument,
-} from "@features/documents/types";
-import { useProjectAuthorization } from "@features/members/hooks";
-import { formatPersianDate } from "@shared/utils/date";
-
-const typeColor: Record<
-  DocumentType,
-  "primary" | "secondary" | "info" | "warning" | "default"
-> = {
-  WIKI: "primary",
-  SPEC: "secondary",
-  MEETING_NOTE: "info",
-  DECISION: "warning",
-  GENERAL: "default",
-};
-const dateLabel = (date: string) => formatPersianDate(date);
+import { componentStyles } from "./DocumentsPage.styles";
 
 export const DocumentsPage = () => {
   const { t } = useTranslation(NAMESPACES.documents);
   const { projectId = "" } = useParams<{ projectId: string }>();
-  const authorization = useProjectAuthorization(projectId);
-  const canManageDocuments = authorization.can("document.manage");
+  const canManage = useProjectAuthorization(projectId).can("document.manage");
   const query = useDocuments(projectId);
   const mutations = useDocumentMutations(projectId);
   const [search, setSearch] = useState("");
@@ -97,8 +58,6 @@ export const DocumentsPage = () => {
     if (selected) mutations.update.mutate({ id: selected.id, input }, options);
     else mutations.create.mutate(input, options);
   };
-  const deleting = mutations.remove.isPending;
-  const saving = mutations.create.isPending || mutations.update.isPending;
 
   if (query.isError)
     return (
@@ -108,286 +67,35 @@ export const DocumentsPage = () => {
         action={<Button onClick={() => query.refetch()}>{t("retry")}</Button>}
       />
     );
+
   return (
-    <Box sx={{ width: "100%", pb: 5 }}>
-      <Card
-        variant="outlined"
-        sx={{
-          mb: 2.5,
-          p: { xs: 2, md: 3 },
-          borderRadius: 3,
-          overflow: "hidden",
-          position: "relative",
-          background: (theme) =>
-            `linear-gradient(125deg, ${theme.palette.primary.main}12, ${theme.palette.background.paper} 52%, ${theme.palette.secondary.main}10)`,
-        }}
-      >
-        <Box
-          sx={{
-            position: "absolute",
-            width: 180,
-            height: 180,
-            borderRadius: "50%",
-            bgcolor: "primary.main",
-            opacity: 0.05,
-            top: -90,
-            right: -30,
+    <Box sx={componentStyles.root}>
+      <DocumentLibraryHeader
+        count={documents.length}
+        canCreate={canManage}
+        onCreate={openCreate}
+      />
+      <Card variant="outlined" sx={componentStyles.libraryPanel}>
+        <DocumentFilters
+          search={search}
+          filter={filter}
+          onSearchChange={setSearch}
+          onFilterChange={setFilter}
+        />
+        <Divider />
+        <DocumentCollection
+          documents={visible}
+          totalCount={documents.length}
+          isLoading={query.isLoading}
+          canManage={canManage}
+          onCreate={openCreate}
+          onEdit={openEdit}
+          onDelete={setDeleteTarget}
+          onClearFilters={() => {
+            setSearch("");
+            setFilter("ALL");
           }}
         />
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          justifyContent="space-between"
-          alignItems={{ sm: "center" }}
-          spacing={2}
-          position="relative"
-        >
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <Box
-              sx={{
-                display: "grid",
-                placeItems: "center",
-                width: 48,
-                height: 48,
-                borderRadius: 2.5,
-                color: "primary.main",
-                bgcolor: "primary.main",
-                backgroundColor:
-                  "color-mix(in srgb, currentColor 12%, transparent)",
-              }}
-            >
-              <BookOpen />
-            </Box>
-            <Box>
-              <Stack direction="row" spacing={1} alignItems="center">
-                <Typography variant="h4" fontWeight={900}>
-                  {t("title")}
-                </Typography>
-                <Chip size="small" label={documents.length} />
-              </Stack>
-              <Typography color="text.secondary">{t("description")}</Typography>
-            </Box>
-          </Stack>
-          {canManageDocuments && (
-            <Button
-              variant="contained"
-              size="large"
-              startIcon={<FilePlus2 size={19} />}
-              onClick={openCreate}
-            >
-              {t("new")}
-            </Button>
-          )}
-        </Stack>
-      </Card>
-
-      <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          spacing={1.5}
-          sx={{ p: 2 }}
-        >
-          <TextField
-            size="small"
-            fullWidth
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t("searchPlaceholder")}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search size={18} />
-                  </InputAdornment>
-                ),
-              },
-            }}
-          />
-          <Select
-            size="small"
-            value={filter}
-            onChange={(e) => setFilter(e.target.value as DocumentFilter)}
-            sx={{ minWidth: 190 }}
-          >
-            <MenuItem value="ALL">{t("allTypes")}</MenuItem>
-            {DOCUMENT_TYPES.map((type) => (
-              <MenuItem key={type} value={type}>
-                {documentTypeLabels[type]}
-              </MenuItem>
-            ))}
-          </Select>
-        </Stack>
-        <Divider />
-        {query.isLoading ? (
-          <Box
-            sx={{
-              p: 2,
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                md: "repeat(2, 1fr)",
-                xl: "repeat(3, 1fr)",
-              },
-              gap: 2,
-            }}
-          >
-            {Array.from({ length: 6 }, (_, i) => (
-              <Skeleton key={i} variant="rounded" height={240} />
-            ))}
-          </Box>
-        ) : visible.length ? (
-          <Box
-            sx={{
-              p: 2,
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                md: "repeat(2, minmax(0, 1fr))",
-                xl: "repeat(3, minmax(0, 1fr))",
-              },
-              gap: 2,
-            }}
-          >
-            {visible.map((document) => (
-              <Card
-                key={document.id}
-                variant="outlined"
-                tabIndex={0}
-                sx={{
-                  p: 2.25,
-                  borderRadius: 2.5,
-                  minHeight: 235,
-                  display: "flex",
-                  flexDirection: "column",
-                  transition:
-                    "transform .18s ease, box-shadow .18s ease, border-color .18s ease",
-                  "&:hover, &:focus-within": {
-                    transform: "translateY(-2px)",
-                    boxShadow: 4,
-                    borderColor: "primary.light",
-                  },
-                }}
-              >
-                <Stack
-                  direction="row"
-                  alignItems="flex-start"
-                  justifyContent="space-between"
-                  spacing={1}
-                >
-                  <Stack direction="row" spacing={1} flexWrap="wrap">
-                    <Chip
-                      size="small"
-                      color={typeColor[document.type]}
-                      label={documentTypeLabels[document.type]}
-                    />
-                    <Chip
-                      size="small"
-                      variant="outlined"
-                      label={
-                        document.status === "DRAFT"
-                          ? t("status.draft")
-                          : t("status.published")
-                      }
-                    />
-                  </Stack>
-                  <FileText size={19} aria-hidden color="currentColor" />
-                </Stack>
-                <Typography
-                  variant="h6"
-                  fontWeight={850}
-                  mt={1.5}
-                  mb={0.5}
-                  sx={{
-                    display: "-webkit-box",
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                  }}
-                >
-                  {document.title}
-                </Typography>
-                <Box
-                  sx={{
-                    color: "text.secondary",
-                    fontSize: ".9rem",
-                    flex: 1,
-                    maxHeight: 86,
-                    overflow: "hidden",
-                    maskImage:
-                      "linear-gradient(to bottom, black 60%, transparent)",
-                  }}
-                >
-                  <DocumentContent content={document.content} compact />
-                </Box>
-                <Divider sx={{ my: 1.5 }} />
-                <Stack
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                >
-                  <Typography variant="caption" color="text.secondary">
-                    Updated {dateLabel(document.updatedAt)}
-                  </Typography>
-                  {canManageDocuments && (
-                    <Stack>
-                      <Tooltip title={t("actions.edit")}>
-                        <IconButton
-                          size="small"
-                          onClick={() => openEdit(document)}
-                          aria-label={`${t("actions.edit")} ${document.title}`}
-                        >
-                          <Pencil size={16} />
-                        </IconButton>
-                      </Tooltip>
-                      <Tooltip title={t("actions.delete")}>
-                        <IconButton
-                          size="small"
-                          color="error"
-                          onClick={() => setDeleteTarget(document)}
-                          aria-label={`${t("actions.delete")} ${document.title}`}
-                        >
-                          <Trash2 size={16} />
-                        </IconButton>
-                      </Tooltip>
-                    </Stack>
-                  )}
-                </Stack>
-              </Card>
-            ))}
-          </Box>
-        ) : (
-          <EmptyView
-            size="lg"
-            icon={documents.length ? <Search /> : <Sparkles />}
-            title={
-              documents.length ? t("empty.filteredTitle") : t("empty.title")
-            }
-            description={
-              documents.length
-                ? t("empty.filteredDescription")
-                : t("empty.description")
-            }
-            action={
-              documents.length ? (
-                <Button
-                  onClick={() => {
-                    setSearch("");
-                    setFilter("ALL");
-                  }}
-                >
-                  Clear filters
-                </Button>
-              ) : canManageDocuments ? (
-                <Button
-                  variant="contained"
-                  startIcon={<FileText size={18} />}
-                  onClick={openCreate}
-                >
-                  Create your first document
-                </Button>
-              ) : undefined
-            }
-          />
-        )}
         <InfiniteScrollTrigger
           hasNextPage={query.hasNextPage}
           isFetchingNextPage={query.isFetchingNextPage}
@@ -395,13 +103,13 @@ export const DocumentsPage = () => {
           label={t("loadMore")}
         />
       </Card>
-      {canManageDocuments && (
+      {canManage && (
         <>
           <DocumentEditorDialog
             open={editorOpen}
             projectId={projectId}
             document={selected}
-            busy={saving}
+            busy={mutations.create.isPending || mutations.update.isPending}
             onClose={() => setEditorOpen(false)}
             onSubmit={submit}
           />
@@ -412,7 +120,7 @@ export const DocumentsPage = () => {
             confirmText={t("deleteDialog.confirm")}
             cancelText={t("deleteDialog.cancel")}
             confirmColor="error"
-            loading={deleting}
+            loading={mutations.remove.isPending}
             onClose={() => setDeleteTarget(null)}
             onConfirm={() =>
               deleteTarget &&
