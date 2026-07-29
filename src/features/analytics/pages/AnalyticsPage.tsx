@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+
 import {
   Box,
   Chip,
@@ -13,16 +14,20 @@ import {
 import { Activity, Gauge, Target, TimerReset } from "lucide-react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
-import { useSprints } from "@features/sprints/hooks";
-import { MetricCard } from "@features/dashboard/components/MetricCard";
-import { buildProjectAnalytics } from "../domain/projectAnalytics";
-import { AnalyticsCard } from "../components/AnalyticsCard";
-import { LineComparisonChart } from "../components/LineComparisonChart";
-import { StatusDonut } from "../components/StatusDonut";
-import { TeamCapacity } from "../components/TeamCapacity";
 
-export const AnalyticsPage = () => {
+import { NAMESPACES } from "@app/i18n";
+import { useSprints } from "@features/sprints";
+import { MetricCard } from "@features/dashboard";
+import {
+  buildProjectAnalytics,
+  AnalyticsCard,
+  LineComparisonChart,
+  StatusDonut,
+  TeamCapacity,
+} from "@features/analytics";
+import { componentStyles } from "./AnalyticsPage.styles";
+
+const AnalyticsPage = () => {
   const { projectId = "" } = useParams();
   const { t } = useTranslation(NAMESPACES.analytics);
   const { data: sprints = [], isLoading } = useSprints(projectId);
@@ -35,9 +40,10 @@ export const AnalyticsPage = () => {
     [sprintId, sprints],
   );
   const analytics = useMemo(() => buildProjectAnalytics(selected), [selected]);
+
   if (isLoading)
     return (
-      <Box sx={{ p: 3 }}>
+      <Box sx={componentStyles.root}>
         <Skeleton height={90} />
         <Grid container spacing={2}>
           {[1, 2, 3, 4].map((item) => (
@@ -48,32 +54,16 @@ export const AnalyticsPage = () => {
         </Grid>
       </Box>
     );
+
   const predictability = analytics.total
     ? Math.max(0, 100 - analytics.overdueRate)
     : 0;
+
   return (
-    <Box
-      component="main"
-      sx={{
-        maxWidth: 1500,
-        mx: "auto",
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        gap: { xs: 2, md: 3 },
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          gap: 2,
-        }}
-      >
+    <Box component="main" sx={componentStyles.mainContainer}>
+      <Box sx={componentStyles.titleContainer}>
         <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Box sx={componentStyles.primaryTitleContainer}>
             <Activity size={21} color="#8B5CF6" />
             <Typography component="h1" variant="h5">
               {t("title")}
@@ -82,12 +72,12 @@ export const AnalyticsPage = () => {
           <Typography
             variant="body2"
             color="text.secondary"
-            sx={{ mt: 0.75, fontSize: 13 }}
+            sx={componentStyles.title}
           >
             {t("intro")}
           </Typography>
         </Box>
-        <FormControl size="small" sx={{ minWidth: 190 }}>
+        <FormControl size="small" sx={componentStyles.introControl}>
           <InputLabel id="analytics-scope">{t("filter")}</InputLabel>
           <Select
             labelId="analytics-scope"
@@ -209,3 +199,5 @@ export const AnalyticsPage = () => {
     </Box>
   );
 };
+
+export default AnalyticsPage;

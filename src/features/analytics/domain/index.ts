@@ -1,1 +1,1 @@
-export * from "./projectAnalytics";
+export { buildProjectAnalytics } from "./projectAnalytics";

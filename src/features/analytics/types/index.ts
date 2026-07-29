@@ -1,5 +1,5 @@
-import type { Sprint } from "@features/sprints/types";
-import type { TaskStatus } from "@features/tasks/types";
+import type { Sprint } from "@features/sprints";
+import type { TaskStatus } from "@features/tasks";
 
 export interface AnalyticsSnapshot {
   total: number;

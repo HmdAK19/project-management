@@ -1,16 +1,31 @@
 import type { ReactNode } from "react";
-import { Card, Typography } from "@mui/material";
+import { Box, Card, Typography } from "@mui/material";
+import { componentStyles } from "./AnalyticsCard.styles";
 
-interface Props { title: string; subtitle?: string; action?: ReactNode; children: ReactNode; }
+interface Props {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+  children: ReactNode;
+}
+
 export const AnalyticsCard = ({ title, subtitle, action, children }: Props) => (
-  <Card component="section" sx={{ p: { xs: 2, md: 2.5 }, height: "100%", minWidth: 0 }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}>
+  <Card component="section" sx={componentStyles.root}>
+    <Box sx={componentStyles.header}>
       <div>
         <Typography variant="h6">{title}</Typography>
-        {subtitle && <Typography variant="body2" color="text.secondary" sx={{ mt: .25, fontSize: 13 }}>{subtitle}</Typography>}
+        {subtitle && (
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={componentStyles.descriptionText}
+          >
+            {subtitle}
+          </Typography>
+        )}
       </div>
       {action}
-    </div>
+    </Box>
     {children}
   </Card>
 );
