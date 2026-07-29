@@ -16,7 +16,17 @@ type ProjectActionsMenuProps = {
   onLeave: () => void;
 };
 
-export const ProjectActionsMenu = ({ anchorEl, canDelete, canLeave, canManage, onClose, onDelete, onEdit, onManageTeam, onLeave }: ProjectActionsMenuProps) => {
+export const ProjectActionsMenu = ({
+  anchorEl,
+  canDelete,
+  canLeave,
+  canManage,
+  onClose,
+  onDelete,
+  onEdit,
+  onManageTeam,
+  onLeave,
+}: ProjectActionsMenuProps) => {
   const { t } = useTranslation(NAMESPACES.project);
   const itemSx = {
     gap: 1.25,
@@ -26,22 +36,30 @@ export const ProjectActionsMenu = ({ anchorEl, canDelete, canLeave, canManage, o
 
   return (
     <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onClose}>
-      {canManage && <MenuItem onClick={onEdit} sx={itemSx}>
-        <Pencil size={16} />
-        <span>{t("list.edit")}</span>
-      </MenuItem>}
-      {canManage && <MenuItem onClick={onManageTeam} sx={itemSx}>
-        <Users size={16} />
-        <span>{t("list.manageTeam")}</span>
-      </MenuItem>}
-      {canDelete && <MenuItem onClick={onDelete} sx={{ ...itemSx, color: "error.main" }}>
-        <Trash2 size={16} />
-        <span>{t("list.delete")}</span>
-      </MenuItem>}
-      {canLeave && <MenuItem onClick={onLeave} sx={{ ...itemSx, color: "error.main" }}>
-        <LogOut size={16} />
-        <span>{t("list.leave")}</span>
-      </MenuItem>}
+      {canManage && (
+        <MenuItem onClick={onEdit} sx={itemSx}>
+          <Pencil size={16} />
+          <span>{t("list.edit")}</span>
+        </MenuItem>
+      )}
+      {canManage && (
+        <MenuItem onClick={onManageTeam} sx={itemSx}>
+          <Users size={16} />
+          <span>{t("list.manageTeam")}</span>
+        </MenuItem>
+      )}
+      {canDelete && (
+        <MenuItem onClick={onDelete} sx={{ ...itemSx, color: "error.main" }}>
+          <Trash2 size={16} />
+          <span>{t("list.delete")}</span>
+        </MenuItem>
+      )}
+      {canLeave && (
+        <MenuItem onClick={onLeave} sx={{ ...itemSx, color: "error.main" }}>
+          <LogOut size={16} />
+          <span>{t("list.leave")}</span>
+        </MenuItem>
+      )}
     </Menu>
   );
 };

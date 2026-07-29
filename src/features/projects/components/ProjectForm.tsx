@@ -17,6 +17,7 @@ import {
 
 import { useCreateProject, useUpdateProject } from "@features/projects/hooks";
 import type { Project, ProjectFormValues } from "@features/projects/types";
+import { componentStyles } from "./ProjectForm.styles";
 
 const COLORS = [
   "#635BFF",
@@ -96,11 +97,15 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
       maxWidth="sm"
       PaperProps={{ sx: { borderRadius: 4 } }}
     >
-      <DialogTitle sx={{ fontWeight: 800 }}>
+      <DialogTitle sx={componentStyles.root}>
         {project ? t("form.edit") : t("form.create")}
       </DialogTitle>
       <DialogContent>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={componentStyles.edit}
+        >
           {t("form.ownershipHint")}
         </Typography>
         <Stack spacing={2.25}>
@@ -139,7 +144,11 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
             fullWidth
           />
           <Box>
-            <Typography variant="body2" fontWeight={700} sx={{ mb: 1 }}>
+            <Typography
+              variant="body2"
+              fontWeight={700}
+              sx={componentStyles.color}
+            >
               {t("form.color")}
             </Typography>
             <Stack direction="row" spacing={1}>
@@ -165,7 +174,7 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
           </Box>
         </Stack>
       </DialogContent>
-      <DialogActions sx={{ p: 2.5, pt: 1 }}>
+      <DialogActions sx={componentStyles.dialogActions}>
         <Button onClick={onClose}>{t("form.cancel")}</Button>
         <Button
           variant="contained"

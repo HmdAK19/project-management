@@ -21,6 +21,7 @@ import {
 
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./WorkspaceOnboardingEmptyState.styles";
 
 interface Props {
   userName?: string;
@@ -65,25 +66,14 @@ export const WorkspaceOnboardingEmptyState = ({
         },
       }}
     >
-      <Box
-        sx={{
-          position: "relative",
-          display: "grid",
-          gridTemplateColumns: {
-            xs: "1fr",
-            lg: "minmax(0, .9fr) minmax(420px, 1.1fr)",
-          },
-          gap: { xs: 4, lg: 6 },
-          alignItems: "center",
-        }}
-      >
+      <Box sx={componentStyles.root}>
         <Box>
           <Stack
             direction="row"
             spacing={1}
             useFlexGap
             flexWrap="wrap"
-            sx={{ mb: 2 }}
+            sx={componentStyles.eyebrowGroup}
           >
             <Chip
               icon={<Sparkles size={14} />}
@@ -98,25 +88,13 @@ export const WorkspaceOnboardingEmptyState = ({
             component="h1"
             variant="h3"
             fontWeight={900}
-            sx={{
-              maxWidth: 620,
-              fontSize: { xs: "2rem", md: "2.75rem" },
-              lineHeight: 1.15,
-            }}
+            sx={componentStyles.title}
           >
             {t("onboarding.title", {
               name: userName ? ` ${userName.split(" ")[0]}` : "",
             })}
           </Typography>
-          <Typography
-            color="text.secondary"
-            sx={{
-              mt: 2,
-              maxWidth: 580,
-              fontSize: { xs: 15, md: 17 },
-              lineHeight: 1.8,
-            }}
-          >
+          <Typography color="text.secondary" sx={componentStyles.description}>
             {t("onboarding.description")}
           </Typography>
           <Button
@@ -140,7 +118,7 @@ export const WorkspaceOnboardingEmptyState = ({
             direction="row"
             spacing={1}
             alignItems="center"
-            sx={{ mt: 1.5 }}
+            sx={componentStyles.actionGroup}
           >
             <Check size={15} color={theme.palette.success.main} aria-hidden />
             <Typography variant="caption" color="text.secondary">
@@ -166,24 +144,11 @@ export const WorkspaceOnboardingEmptyState = ({
           >
             {t("onboarding.preview")}
           </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-              gap: 1.25,
-              mt: 1.5,
-            }}
-          >
+          <Box sx={componentStyles.previewContainer}>
             {steps.map((step, index) => (
               <Box
                 key={step.key}
-                sx={{
-                  p: 1.75,
-                  borderRadius: 2.5,
-                  border: 1,
-                  borderColor: "divider",
-                  bgcolor: "background.paper",
-                }}
+                sx={componentStyles.workspaceOnboardingEmptyStateSection}
               >
                 <Stack direction="row" spacing={1.25} alignItems="flex-start">
                   <Box
@@ -214,7 +179,7 @@ export const WorkspaceOnboardingEmptyState = ({
                     <Typography
                       variant="caption"
                       color="text.secondary"
-                      sx={{ display: "block", mt: 0.25, lineHeight: 1.55 }}
+                      sx={componentStyles.primaryTitle}
                     >
                       {t(`onboarding.steps.${step.key}.text`)}
                     </Typography>

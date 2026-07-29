@@ -1,8 +1,4 @@
-import type {
-  Project,
-  ProjectPortfolioMetrics,
-  ProjectSort,
-} from "../types";
+import type { Project, ProjectPortfolioMetrics, ProjectSort } from "../types";
 
 export const filterAndSortProjects = (
   projects: Project[],
@@ -18,9 +14,7 @@ export const filterAndSortProjects = (
         .toLocaleLowerCase()
         .includes(normalizedQuery),
     )
-    .filter(
-      (project) => category === "all" || project.category === category,
-    )
+    .filter((project) => category === "all" || project.category === category)
     .sort((left, right) => {
       if (sort === "name") return left.name.localeCompare(right.name);
       if (sort === "workload") {

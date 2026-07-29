@@ -21,10 +21,11 @@ import {
 } from "lucide-react";
 import type { Project } from "@features/projects/types";
 import { getProjectProgress } from "@features/projects/domain";
-import { ProjectRoleBadge } from "@features/members/components";
-import type { ProjectRole } from "@features/members/types";
+import { ProjectRoleBadge } from "@features/members";
+import type { ProjectRole } from "@features/members";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./ProjectCard.styles";
 
 type Props = {
   isRtl: boolean;
@@ -121,7 +122,7 @@ export const ProjectCard = ({
           )}
         </Stack>
       </Stack>
-      <Box onClick={() => onOpen(project)} sx={{ cursor: "pointer", mt: 2 }}>
+      <Box onClick={() => onOpen(project)} sx={componentStyles.root}>
         <Stack direction="row" spacing={1} alignItems="center">
           <Typography variant="h6" fontWeight={850} noWrap>
             {project.name}
@@ -133,20 +134,12 @@ export const ProjectCard = ({
         <Typography
           variant="body2"
           color="text.secondary"
-          sx={{
-            mt: 0.75,
-            minHeight: 42,
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
+          sx={componentStyles.defaultDescription}
         >
-          {project.description ||
-            t("list.defaultDescription")}
+          {project.description || t("list.defaultDescription")}
         </Typography>
       </Box>
-      <Box sx={{ mt: 2 }}>
+      <Box sx={componentStyles.defaultDescriptionContainer}>
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="caption" color="text.secondary">
             {t("list.deliveryProgress")}
@@ -167,7 +160,11 @@ export const ProjectCard = ({
           }}
         />
       </Box>
-      <Stack direction="row" spacing={2.5} sx={{ mt: 2 }}>
+      <Stack
+        direction="row"
+        spacing={2.5}
+        sx={componentStyles.defaultDescriptionContainer}
+      >
         <Stack direction="row" spacing={0.6} alignItems="center">
           <ListTodo size={15} color={color} />
           <Box>
@@ -200,16 +197,19 @@ export const ProjectCard = ({
         direction="row"
         justifyContent="space-between"
         alignItems="center"
-        sx={{ mt: "auto", pt: 2, borderTop: 1, borderColor: "divider" }}
+        sx={componentStyles.membersLeadGroup}
       >
         <Tooltip
-          title={t("list.membersLead", { count: project.members?.length ?? 0, lead: project.lead?.name ?? t("list.notSet") })}
+          title={t("list.membersLead", {
+            count: project.members?.length ?? 0,
+            lead: project.lead?.name ?? t("list.notSet"),
+          })}
         >
-            <Stack
-              direction="row"
-              alignItems="center"
-              onClick={canManageTeam ? () => onManageTeam(project) : undefined}
-              sx={{ cursor: canManageTeam ? "pointer" : "default" }}
+          <Stack
+            direction="row"
+            alignItems="center"
+            onClick={canManageTeam ? () => onManageTeam(project) : undefined}
+            sx={{ cursor: canManageTeam ? "pointer" : "default" }}
           >
             {(project.members ?? []).slice(0, 3).map((member, index) => (
               <Avatar
@@ -228,25 +228,20 @@ export const ProjectCard = ({
               </Avatar>
             ))}
             {!project.members?.length && (
-              <Avatar sx={{ width: 29, height: 29 }}>
+              <Avatar sx={componentStyles.memberAvatar}>
                 <Users size={14} />
               </Avatar>
             )}
             {(project.members?.length ?? 0) > 3 && (
-              <Avatar
-                sx={{
-                  width: 29,
-                  height: 29,
-                  ml: -0.8,
-                  border: 2,
-                  borderColor: "background.paper",
-                  fontSize: 9,
-                }}
-              >
+              <Avatar sx={componentStyles.noLeadAvatar}>
                 +{(project.members?.length ?? 0) - 3}
               </Avatar>
             )}
-            <Typography variant="caption" color="text.secondary" sx={{ ms: 1 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={componentStyles.noLead}
+            >
               {project.lead?.name ?? t("list.noLead")}
             </Typography>
           </Stack>

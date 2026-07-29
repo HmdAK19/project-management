@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { ProjectSort } from "@features/projects/types";
+import { componentStyles } from "./ProjectListToolbar.styles";
 
 type ProjectListToolbarProps = {
   projectCount: number;
@@ -36,32 +37,14 @@ export const ProjectListToolbar = ({
   const { t } = useTranslation(NAMESPACES.project);
 
   return (
-    <Card
-      elevation={0}
-      sx={{
-        mb: 3,
-        border: 1,
-        borderColor: "divider",
-        borderRadius: 3,
-        overflow: "visible",
-      }}
-    >
-      <CardContent
-        sx={{
-          py: 1.5,
-          "&:last-child": { pb: 1.5 },
-          display: "flex",
-          gap: 2,
-          alignItems: "center",
-          flexWrap: "wrap",
-        }}
-      >
+    <Card elevation={0} sx={componentStyles.root}>
+      <CardContent sx={componentStyles.cardContent}>
         <TextField
           size="small"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={t("list.searchPlaceholder")}
-          sx={{ minWidth: { xs: "100%", sm: 310 }, flex: 1, maxWidth: 500 }}
+          sx={componentStyles.searchPlaceholderField}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -75,7 +58,7 @@ export const ProjectListToolbar = ({
           size="small"
           value={category}
           onChange={(event) => onCategoryChange(event.target.value)}
-          sx={{ minWidth: 145 }}
+          sx={componentStyles.allCategoriesField}
         >
           <MenuItem value="all">{t("list.allCategories")}</MenuItem>
           {categories?.map((item) => (
@@ -88,10 +71,8 @@ export const ProjectListToolbar = ({
           select
           size="small"
           value={sort}
-          onChange={(event) =>
-            onSortChange(event.target.value as ProjectSort)
-          }
-          sx={{ minWidth: 145 }}
+          onChange={(event) => onSortChange(event.target.value as ProjectSort)}
+          sx={componentStyles.allCategoriesField}
           slotProps={{
             input: {
               startAdornment: (
@@ -111,7 +92,7 @@ export const ProjectListToolbar = ({
           icon={<FolderKanban size={15} />}
           label={t("list.projectCount", { count: projectCount })}
           variant="outlined"
-          sx={{ fontWeight: 700 }}
+          sx={componentStyles.teamBadge}
         />
       </CardContent>
     </Card>

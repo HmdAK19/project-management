@@ -1,7 +1,7 @@
-export * from "./ProjectActionsMenu";
-export * from "./ProjectCard";
-export * from "./ProjectListEmptyState";
-export * from "./ProjectListHeader";
-export * from "./ProjectListSkeleton";
-export * from "./ProjectListToolbar";
-export * from "./WorkspaceOnboardingEmptyState";
+export { ProjectActionsMenu } from "./ProjectActionsMenu";
+export { ProjectCard } from "./ProjectCard";
+export { ProjectListEmptyState } from "./ProjectListEmptyState";
+export { ProjectListHeader } from "./ProjectListHeader";
+export { ProjectListSkeleton } from "./ProjectListSkeleton";
+export { ProjectListToolbar } from "./ProjectListToolbar";
+export { WorkspaceOnboardingEmptyState } from "./WorkspaceOnboardingEmptyState";

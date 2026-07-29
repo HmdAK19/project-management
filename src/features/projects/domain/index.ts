@@ -1,1 +1,6 @@
-export * from "./projectPortfolio";
+export {
+  filterAndSortProjects,
+  getProjectCategories,
+  getProjectPortfolioMetrics,
+  getProjectProgress,
+} from "./projectPortfolio";

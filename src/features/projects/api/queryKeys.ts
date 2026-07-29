@@ -3,6 +3,5 @@ export const projectKeys = {
   lists: () => [...projectKeys.all, "list"] as const,
   list: () => [...projectKeys.lists()] as const,
   details: () => [...projectKeys.all, "detail"] as const,
-  detail: (projectId: string) =>
-    [...projectKeys.details(), projectId] as const,
+  detail: (projectId: string) => [...projectKeys.details(), projectId] as const,
 };

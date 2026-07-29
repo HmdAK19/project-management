@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import { CircleAlert, FolderKanban, ListTodo, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -29,13 +30,23 @@ import {
 } from "@shared/components";
 import { useAuth } from "@features/auth";
 import { ROUTES } from "@shared/constants/routes";
-import { useLeaveProject } from "@features/members/hooks";
+import { useLeaveProject } from "@features/members";
+import { componentStyles } from "./ProjectListPage.styles";
 
 export default function ProjectListPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { t, i18n } = useTranslation(NAMESPACES.project);
-  const { data, isLoading, isError, error, refetch, hasNextPage, fetchNextPage, isFetchingNextPage } = useProjects();
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useProjects();
   const deleteProject = useDeleteProject();
   const leaveProject = useLeaveProject();
   const [query, setQuery] = useState("");
@@ -90,19 +101,26 @@ export default function ProjectListPage() {
     setDeletingProject(selectedProject);
     closeMenu();
   };
-  const manageSelectedTeam = () => { if (selectedProject) navigate(`/projects/${selectedProject.id}/members`); closeMenu(); };
+  const manageSelectedTeam = () => {
+    if (selectedProject) navigate(`/projects/${selectedProject.id}/members`);
+    closeMenu();
+  };
 
   if (isError) {
     return (
-      <Box sx={{ width: "100%", py: 4 }}>
-        <ErrorView error={error} title={t("list.loadError")} action={<Button onClick={() => refetch()}>{t("list.retry")}</Button>} />
+      <Box sx={componentStyles.root}>
+        <ErrorView
+          error={error}
+          title={t("list.loadError")}
+          action={<Button onClick={() => refetch()}>{t("list.retry")}</Button>}
+        />
       </Box>
     );
   }
 
   if (isLoading) {
     return (
-      <Box sx={{ width: "100%", py: { xs: 1, md: 2 } }}>
+      <Box sx={componentStyles.retryContainer}>
         <ProjectListSkeleton />
       </Box>
     );
@@ -110,7 +128,10 @@ export default function ProjectListPage() {
 
   if (!projects.length) {
     return (
-      <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", py: { xs: 1, md: 3 } }}>
+      <Box
+        dir={isRtl ? "rtl" : "ltr"}
+        sx={componentStyles.responsiveContentWidth}
+      >
         <WorkspaceOnboardingEmptyState
           userName={user?.name}
           onCreate={openCreateForm}
@@ -128,40 +149,88 @@ export default function ProjectListPage() {
   }
 
   return (
-    <Box dir={isRtl ? "rtl" : "ltr"} sx={{ width: "100%", py: { xs: 1, md: 2 } }}>
+    <Box dir={isRtl ? "rtl" : "ltr"} sx={componentStyles.retryContainer}>
       <ProjectListHeader onCreate={openCreateForm} />
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 1.5, mb: 2 }}>{[{ key: "projects", value: projects.length, icon: <FolderKanban /> }, { key: "people", value: portfolio.members, icon: <Users /> }, { key: "open", value: portfolio.open, icon: <ListTodo /> }, { key: "unassigned", value: portfolio.unassigned, icon: <CircleAlert />, warn: portfolio.unassigned > 0 }].map((metric) => <Card key={metric.key} variant="outlined" sx={{ p: 1.5, borderRadius: 2.5 }}><Stack direction="row" spacing={1.25} alignItems="center" color={metric.warn ? "warning.main" : "primary.main"}>{metric.icon}<Box><Typography variant="h6" lineHeight={1} fontWeight={850}>{metric.value}</Typography><Typography variant="caption" color="text.secondary">{t(`list.metrics.${metric.key}`)}</Typography></Box></Stack></Card>)}</Box>
-      <ProjectListToolbar projectCount={filteredProjects.length} query={query} onQueryChange={setQuery} category={category} categories={categories} sort={sort} onCategoryChange={setCategory} onSortChange={setSort} />
+      <Box sx={componentStyles.responsiveDataGrid}>
+        {[
+          { key: "projects", value: projects.length, icon: <FolderKanban /> },
+          { key: "people", value: portfolio.members, icon: <Users /> },
+          { key: "open", value: portfolio.open, icon: <ListTodo /> },
+          {
+            key: "unassigned",
+            value: portfolio.unassigned,
+            icon: <CircleAlert />,
+            warn: portfolio.unassigned > 0,
+          },
+        ].map((metric) => (
+          <Card
+            key={metric.key}
+            variant="outlined"
+            sx={componentStyles.keyPanel}
+          >
+            <Stack
+              direction="row"
+              spacing={1.25}
+              alignItems="center"
+              color={metric.warn ? "warning.main" : "primary.main"}
+            >
+              {metric.icon}
+              <Box>
+                <Typography variant="h6" lineHeight={1} fontWeight={850}>
+                  {metric.value}
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {t(`list.metrics.${metric.key}`)}
+                </Typography>
+              </Box>
+            </Stack>
+          </Card>
+        ))}
+      </Box>
+      <ProjectListToolbar
+        projectCount={filteredProjects.length}
+        query={query}
+        onQueryChange={setQuery}
+        category={category}
+        categories={categories}
+        sort={sort}
+        onCategoryChange={setCategory}
+        onSortChange={setSort}
+      />
 
       {filteredProjects.length === 0 ? (
-        <ProjectListEmptyState hasQuery={Boolean(query)} onCreate={openCreateForm} />
+        <ProjectListEmptyState
+          hasQuery={Boolean(query)}
+          onCreate={openCreateForm}
+        />
       ) : (
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(auto-fill, minmax(300px, 1fr))",
-            },
-            gap: 2,
-          }}
-        >
+        <Box sx={componentStyles.primaryResponsiveDataGrid}>
           {filteredProjects.map((project) => (
             <ProjectCard
               key={project.id}
               isRtl={isRtl}
               project={project}
-              hasActions={project.members?.some(
-                (member) => member.userId === user?.id && member.role !== "VIEWER",
-              ) ?? false}
-              canManageTeam={project.members?.some(
-                (member) => member.userId === user?.id && (member.role === "OWNER" || member.role === "ADMIN"),
-              ) ?? false}
-              currentUserRole={project.members?.find(
-                (member) => member.userId === user?.id,
-              )?.role}
+              hasActions={
+                project.members?.some(
+                  (member) =>
+                    member.userId === user?.id && member.role !== "VIEWER",
+                ) ?? false
+              }
+              canManageTeam={
+                project.members?.some(
+                  (member) =>
+                    member.userId === user?.id &&
+                    (member.role === "OWNER" || member.role === "ADMIN"),
+                ) ?? false
+              }
+              currentUserRole={
+                project.members?.find((member) => member.userId === user?.id)
+                  ?.role
+              }
               onOpen={(selected) => navigate(`/projects/${selected.id}/boards`)}
-              onManageTeam={(selected) => navigate(`/projects/${selected.id}/members`)}
+              onManageTeam={(selected) =>
+                navigate(`/projects/${selected.id}/members`)
+              }
               onManage={openProjectMenu}
             />
           ))}
@@ -194,11 +263,31 @@ export default function ProjectListPage() {
           onClose={() => setIsFormOpen(false)}
         />
       )}
-      <ConfirmDialog open={Boolean(deletingProject)} title={t("list.deleteTitle")} message={t("list.deleteConfirmation", { name: deletingProject?.name ?? "" })} confirmText={t("list.deleteConfirm")} cancelText={t("list.cancel")} confirmColor="error" loading={deleteProject.isPending} onClose={() => setDeletingProject(null)} onConfirm={() => deletingProject && deleteProject.mutate({ id: deletingProject.id, options: { onSuccess: () => setDeletingProject(null) } })} />
+      <ConfirmDialog
+        open={Boolean(deletingProject)}
+        title={t("list.deleteTitle")}
+        message={t("list.deleteConfirmation", {
+          name: deletingProject?.name ?? "",
+        })}
+        confirmText={t("list.deleteConfirm")}
+        cancelText={t("list.cancel")}
+        confirmColor="error"
+        loading={deleteProject.isPending}
+        onClose={() => setDeletingProject(null)}
+        onConfirm={() =>
+          deletingProject &&
+          deleteProject.mutate({
+            id: deletingProject.id,
+            options: { onSuccess: () => setDeletingProject(null) },
+          })
+        }
+      />
       <ConfirmDialog
         open={Boolean(leavingProject)}
         title={t("list.leaveTitle")}
-        message={t("list.leaveMessage", { name: leavingProject?.name ?? t("list.thisProject") })}
+        message={t("list.leaveMessage", {
+          name: leavingProject?.name ?? t("list.thisProject"),
+        })}
         confirmText={t("list.leaveConfirm")}
         cancelText={t("list.cancel")}
         confirmColor="error"

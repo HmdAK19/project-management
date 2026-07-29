@@ -5,7 +5,10 @@ import type { PaginatedResponse } from "@shared/api/types";
 export type GetProjectsResponse = PaginatedResponse<Project>;
 
 export type CreateProjectRequest = {
-  data: Pick<Project, "name" | "key" | "category" | "description" | "rgb" | "leadId">;
+  data: Pick<
+    Project,
+    "name" | "key" | "category" | "description" | "rgb" | "leadId"
+  >;
   options?: MutationOptions<CreateProjectResponse>;
 };
 export type CreateProjectResponse = Project;
