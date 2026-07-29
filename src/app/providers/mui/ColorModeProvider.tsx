@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ColorModeContext } from "@app/providers/mui/colorModeContext";
-import type { ColorMode } from "@/app/theme/types";
+import type { ColorMode } from "@/app/theme";
 
 const THEME_STORAGE_KEY = "color-mode";
 
@@ -52,7 +52,9 @@ export const ColorModeProvider = ({
           document.documentElement.style.setProperty("--theme-y", `${y}px`);
           document.documentElement.classList.add("theme-transition-active");
           transition.finished.then(() => {
-            document.documentElement.classList.remove("theme-transition-active");
+            document.documentElement.classList.remove(
+              "theme-transition-active",
+            );
           });
         });
       } else {
@@ -60,12 +62,12 @@ export const ColorModeProvider = ({
         updateMode(next);
       }
     },
-    [mode, updateMode]
+    [mode, updateMode],
   );
 
   const value = useMemo(
     () => ({ mode, toggleColorMode, toggleColorModeWithAnimation }),
-    [mode, toggleColorMode, toggleColorModeWithAnimation]
+    [mode, toggleColorMode, toggleColorModeWithAnimation],
   );
 
   return (

@@ -9,7 +9,8 @@ export const Controls = (theme: Theme) => ({
         paddingInline: theme.spacing(2),
         fontWeight: 750,
         textTransform: "none" as const,
-        transition: "transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease",
+        transition:
+          "transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease",
         "&:active": { transform: "translateY(1px)" },
         "&.Mui-focusVisible": {
           boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.22)}`,
@@ -17,7 +18,9 @@ export const Controls = (theme: Theme) => ({
       },
       containedPrimary: {
         boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.22)}`,
-        "&:hover": { boxShadow: `0 10px 26px ${alpha(theme.palette.primary.main, 0.3)}` },
+        "&:hover": {
+          boxShadow: `0 10px 26px ${alpha(theme.palette.primary.main, 0.3)}`,
+        },
       },
     },
   },
@@ -31,14 +34,19 @@ export const Controls = (theme: Theme) => ({
     },
   },
   MuiChip: {
-    styleOverrides: { root: { borderRadius: 9, fontWeight: 700, minHeight: 26 } },
+    styleOverrides: {
+      root: { borderRadius: 9, fontWeight: 700, minHeight: 26 },
+    },
   },
   MuiDialog: {
     styleOverrides: {
       root: {
         "& .MuiBackdrop-root": {
           backdropFilter: "blur(4px)",
-          backgroundColor: theme.palette.mode === "dark" ? "rgba(0,0,0,0.50)" : "rgba(0,0,0,0.30)",
+          backgroundColor:
+            theme.palette.mode === "dark"
+              ? "rgba(0,0,0,0.50)"
+              : "rgba(0,0,0,0.30)",
         },
       },
       paper: {
@@ -56,7 +64,9 @@ export const Controls = (theme: Theme) => ({
         borderRadius: 12,
         backgroundColor: theme.palette.background.input,
         transition: "all 200ms ease",
-        "&.Mui-focused": { backgroundColor: theme.palette.background.inputFocused },
+        "&.Mui-focused": {
+          backgroundColor: theme.palette.background.inputFocused,
+        },
         "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
           borderColor: theme.palette.primary.main,
           boxShadow: `0 0 0 2px ${alpha(theme.palette.primary.main, 0.2)}`,
@@ -137,7 +147,10 @@ export const Controls = (theme: Theme) => ({
         fontSize: "0.6875rem",
         fontWeight: 600,
         backdropFilter: "blur(8px)",
-        backgroundColor: theme.palette.mode === "dark" ? "rgba(20,26,35,0.92)" : "rgba(23,43,77,0.92)",
+        backgroundColor:
+          theme.palette.mode === "dark"
+            ? "rgba(20,26,35,0.92)"
+            : "rgba(23,43,77,0.92)",
       },
     },
   },

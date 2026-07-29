@@ -3,8 +3,11 @@ import type { ColorMode } from "./types";
 
 const createGradient = (color1: string, color2: string) =>
   `linear-gradient(to bottom, ${color1}, ${color2})`;
-const createHorizontalGradient = (color1: string, color2: string, color3: string) =>
-  `linear-gradient(to left, ${color1}, ${color2}, ${color3})`;
+const createHorizontalGradient = (
+  color1: string,
+  color2: string,
+  color3: string,
+) => `linear-gradient(to left, ${color1}, ${color2}, ${color3})`;
 
 const GREY = {
   0: "#FFFFFF",
@@ -101,7 +104,11 @@ const buildPalette = (mode: ColorMode) => {
       success: createGradient(brand.success.light, brand.success.main),
       warning: createGradient(brand.warning.light, brand.warning.main),
       error: createGradient(brand.error.light, brand.error.main),
-      primaryButton: createHorizontalGradient(brand.primary.light, brand.primary.main, brand.primary.dark),
+      primaryButton: createHorizontalGradient(
+        brand.primary.light,
+        brand.primary.main,
+        brand.primary.dark,
+      ),
     },
     chart: CHART_COLORS,
     purple: { dark: "#5243AA", darker: "#403294", lighter: "#EAE6FF" },

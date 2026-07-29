@@ -1,11 +1,14 @@
 import { useState, useRef, type ReactNode } from "react";
+
 import { Alert, Box, Paper, useTheme } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
+
 import {
-  ToastContext,
-  type Toast,
-  type ToastType,
-} from "@app/providers/toast/ToastContext";
+  componentStyles,
+  getToastPaperSx,
+  nativeStyles,
+} from "./ToastProvider.styles";
+import { ToastContext, type Toast, type ToastType } from "./ToastContext";
 
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -45,19 +48,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
     <ToastContext.Provider value={{ showToast }}>
       {children}
 
-      <Box
-        sx={{
-          position: "fixed",
-          bottom: 24,
-          left: 10,
-          display: "flex",
-          flexDirection: "column-reverse",
-          alignItems: "center",
-          gap: 1.5,
-          zIndex: 2000,
-          pointerEvents: "none",
-        }}
-      >
+      <Box sx={componentStyles.root}>
         <AnimatePresence>
           {toasts.map((toast) => (
             <motion.div
@@ -66,32 +57,16 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 40, scale: 0.9 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              style={{ pointerEvents: "auto" }}
+              style={nativeStyles.toastItem}
               onMouseEnter={() => handleMouseEnter(toast.id)}
               onMouseLeave={() => handleMouseLeave(toast.id)}
             >
-              <Paper
-                elevation={6}
-                sx={{
-                  minWidth: 280,
-                  maxWidth: 400,
-                  bgcolor: theme.palette[toast.type].main,
-                  color: theme.palette.getContrastText(
-                    theme.palette.text.primary
-                  ),
-                  borderRadius: 2,
-                  overflow: "hidden",
-                }}
-              >
+              <Paper elevation={6} sx={getToastPaperSx(theme, toast.type)}>
                 <Alert
                   severity={toast.type}
                   onClose={() => handleClose(toast.id)}
                   variant="filled"
-                  sx={{
-                    bgcolor: "transparent",
-                    color: "inherit",
-                    py: 1,
-                  }}
+                  sx={componentStyles.alert}
                 >
                   {toast.message}
                 </Alert>

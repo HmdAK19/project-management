@@ -1,5 +1,6 @@
 export * from "./overrides";
-export * from "./palette";
-export * from "./shadows";
-export * from "./typography";
-export * from "./breakpoints";
+export * from "./types";
+export { palette } from "./palette";
+export { shadows, customShadows } from "./shadows";
+export { typography, FONT_RTL } from "./typography";
+export { breakpoints } from "./breakpoints";

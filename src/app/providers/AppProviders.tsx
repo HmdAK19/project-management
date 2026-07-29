@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { ReactQueryProvider } from "@app/providers/ReactQueryProvider";
-import { MuiProviders } from "@app/providers/mui";
-import { LanguageProvider } from "@app/providers/language/LanguageProvider";
-import { ToastProvider } from "@app/providers/toast/ToastProvider";
-import { AuthProvider } from "@/features/auth/context/AuthProvider";
-import { ReduxProvider } from "@app/providers/ReduxProvider";
-import { PersianDateProvider } from "@app/providers/PersianDateProvider";
+
+import { MuiProviders } from "./mui";
+import { LanguageProvider } from "./language";
+import { ToastProvider } from "./toast";
+import { AuthProvider } from "@/features/auth";
+import { ReactQueryProvider } from "./ReactQueryProvider";
+import { ReduxProvider } from "./ReduxProvider";
+import { PersianDateProvider } from "./PersianDateProvider";
 
 interface Props {
   children: ReactNode;
@@ -13,7 +14,6 @@ interface Props {
 
 export const AppProviders = ({ children }: Props) => {
   return (
-    // <I18nProvider>
     <LanguageProvider>
       <MuiProviders>
         <PersianDateProvider>
@@ -27,6 +27,5 @@ export const AppProviders = ({ children }: Props) => {
         </PersianDateProvider>
       </MuiProviders>
     </LanguageProvider>
-    // </I18nProvider>
   );
 };

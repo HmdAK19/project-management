@@ -1,14 +1,16 @@
-import type { ApiError } from "@/shared/api/types";
-import { toastBridge } from "@/shared/hooks/toastBridge";
-import { useToast } from "@/shared/hooks/useToast";
+import type { ReactNode } from "react";
+
 import {
   MutationCache,
   QueryCache,
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import type { ReactNode } from "react";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+
+import type { ApiError } from "@shared/api/types";
+import { toastBridge } from "@shared/hooks/toastBridge";
+import { useToast } from "@shared/hooks/useToast";
 import { i18n, NAMESPACES } from "@app/i18n";
 import { translateApiError } from "@shared/api/errors";
 

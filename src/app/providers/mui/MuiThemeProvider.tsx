@@ -1,7 +1,9 @@
+import { useMemo, type ReactNode } from "react";
+
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
+
 import { useColorMode } from "@shared/hooks/useColorMode";
-import { useMemo, type ReactNode } from "react";
 import type { Direction } from "@shared/types";
 import {
   breakpoints,
@@ -11,7 +13,7 @@ import {
   palette,
   shadows,
   typography,
-} from "@/app/theme";
+} from "@app/theme";
 
 interface Props {
   children: ReactNode;
@@ -32,7 +34,7 @@ export const MuiThemeProvider = ({ children, direction }: Props) => {
       customShadows:
         mode === "light" ? customShadows.light : customShadows.dark,
     }),
-    [direction, mode]
+    [direction, mode],
   );
 
   const theme = createTheme(themeOptions);

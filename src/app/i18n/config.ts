@@ -10,10 +10,19 @@ import { en as projectEn, fa as projectFa } from "@features/projects/locales";
 import { en as boardEn, fa as boardFa } from "@features/boards/locales";
 import { en as columnEn, fa as columnFa } from "@features/columns/locales";
 import { en as activityEn, fa as activityFa } from "@features/activity/locales";
-import { en as analyticsEn, fa as analyticsFa } from "@features/analytics/locales";
+import {
+  en as analyticsEn,
+  fa as analyticsFa,
+} from "@features/analytics/locales";
 import { en as backlogEn, fa as backlogFa } from "@features/backlog/locales";
-import { en as dashboardEn, fa as dashboardFa } from "@features/dashboard/locales";
-import { en as documentsEn, fa as documentsFa } from "@features/documents/locales";
+import {
+  en as dashboardEn,
+  fa as dashboardFa,
+} from "@features/dashboard/locales";
+import {
+  en as documentsEn,
+  fa as documentsFa,
+} from "@features/documents/locales";
 import { en as issuesEn, fa as issuesFa } from "@features/issues/locales";
 import { en as membersEn, fa as membersFa } from "@features/members/locales";
 import { en as settingsEn, fa as settingsFa } from "@features/settings/locales";

@@ -22,8 +22,14 @@ const createShadow = (dark: boolean): Shadows => {
         "0 16px 48px rgba(0,0,0,0.10), 0 8px 16px rgba(0,0,0,0.06)",
         "0 24px 64px rgba(0,0,0,0.12), 0 12px 24px rgba(0,0,0,0.06)",
       ];
-  const high = dark ? "0 32px 80px rgba(0,0,0,0.40)" : "0 32px 80px rgba(0,0,0,0.14)";
-  return ["none", ...levels, ...Array.from({ length: 19 }, () => high)] as Shadows;
+  const high = dark
+    ? "0 32px 80px rgba(0,0,0,0.40)"
+    : "0 32px 80px rgba(0,0,0,0.14)";
+  return [
+    "none",
+    ...levels,
+    ...Array.from({ length: 19 }, () => high),
+  ] as Shadows;
 };
 
 const createCustomShadow = (color: string) => {
@@ -45,12 +51,12 @@ const createCustomShadow = (color: string) => {
 
     card: `0 0 2px 0 ${alpha(color, 0.2)}, 0 12px 24px -4px ${alpha(
       color,
-      0.12
+      0.12,
     )}`,
     dialog: `-40px 40px 80px -8px ${alpha(palette.light.common.black, 0.24)}`,
     dropdown: `0 0 2px 0 ${alpha(color, 0.24)}, -20px 20px 40px -4px ${alpha(
       color,
-      0.24
+      0.24,
     )}`,
   };
 };

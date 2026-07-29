@@ -1,4 +1,5 @@
 import { BrowserRouter } from "react-router-dom";
+
 import { AppMetadata } from "@app/metadata";
 import { AppRoutes } from "@app/routes";
 

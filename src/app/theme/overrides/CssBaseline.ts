@@ -116,4 +116,4 @@ export const CssBaseline = (theme: Theme) => {
       },
     },
   };
-}
+};

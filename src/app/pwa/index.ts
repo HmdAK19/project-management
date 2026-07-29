@@ -1,1 +1,1 @@
-export * from "./PwaUpdatePrompt";
+export { PwaUpdatePrompt } from "./PwaUpdatePrompt";

@@ -1,5 +1,5 @@
-import type { ColorMode } from "@/app/theme/types";
 import { createContext } from "react";
+import type { ColorMode } from "@app/theme";
 
 export interface ColorModeContextType {
   mode: ColorMode;
@@ -8,5 +8,5 @@ export interface ColorModeContextType {
 }
 
 export const ColorModeContext = createContext<ColorModeContextType | undefined>(
-  undefined
+  undefined,
 );

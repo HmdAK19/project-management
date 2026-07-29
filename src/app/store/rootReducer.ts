@@ -1,6 +1,7 @@
 import { combineReducers } from "@reduxjs/toolkit";
-import { activeProjectReducer } from "@features/projects/store";
-import { activeBoardReducer } from "@features/boards/store";
+
+import { activeProjectReducer } from "@features/projects";
+import { activeBoardReducer } from "@features/boards";
 
 export const rootReducer = combineReducers({
   activeProject: activeProjectReducer,

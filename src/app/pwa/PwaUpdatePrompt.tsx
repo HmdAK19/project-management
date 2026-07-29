@@ -1,7 +1,10 @@
-import { Alert, Button, Snackbar } from "@mui/material";
 import { useEffect, useRef } from "react";
+
+import { Alert, Button, Snackbar } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { useRegisterSW } from "virtual:pwa-register/react";
+
+import { componentStyles } from "./PwaUpdatePrompt.styles";
 
 const SERVICE_WORKER_UPDATE_INTERVAL_MS = 60 * 60 * 1000;
 
@@ -23,10 +26,7 @@ export const PwaUpdatePrompt = () => {
     },
   });
 
-  useEffect(
-    () => () => window.clearInterval(updateIntervalRef.current),
-    [],
-  );
+  useEffect(() => () => window.clearInterval(updateIntervalRef.current), []);
 
   const close = () => {
     setOfflineReady(false);
@@ -54,7 +54,7 @@ export const PwaUpdatePrompt = () => {
             </Button>
           ) : undefined
         }
-        sx={{ alignItems: "center", width: "100%" }}
+        sx={componentStyles.root}
       >
         {t(needRefresh ? "pwa.updateReady" : "pwa.offlineReady")}
       </Alert>
