@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import {
   Button,
   ListItemIcon,
@@ -15,11 +16,12 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { ROUTES } from "@shared/constants/routes";
-import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
-import { useProjectAuthorization } from "@features/members/hooks";
+import { useProjectAuthorization } from "@features/members";
+import { componentStyles } from "./QuickCreateMenu.styles";
 
 interface Props {
   projectId?: string;
@@ -31,14 +33,18 @@ export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
   const navigate = useNavigate();
   const { t } = useTranslation(NAMESPACES.layout);
   const authorization = useProjectAuthorization(projectId ?? "");
+
   const close = () => setAnchor(null);
+
   const run = (action: () => void) => {
     close();
     action();
   };
+
   const openProjectPage = (buildPath: (id: string) => string) => {
     if (projectId) run(() => navigate(buildPath(projectId)));
   };
+
   const handleCreate = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!projectId) {
       navigate(ROUTES.PROJECT_LIST);
@@ -56,40 +62,60 @@ export const QuickCreateMenu = ({ projectId, onCreateTask }: Props) => {
         endIcon={projectId ? <ChevronDown size={14} /> : undefined}
         aria-haspopup={projectId ? "menu" : undefined}
         aria-expanded={projectId ? Boolean(anchor) : undefined}
-        sx={{
-          height: 36,
-          px: { xs: 1.25, md: 2 },
-          borderRadius: 2.5,
-          fontSize: 12,
-          fontWeight: 900,
-          whiteSpace: "nowrap",
-          boxShadow: "0 8px 18px -10px rgba(37,99,235,.8)",
-        }}
+        sx={componentStyles.root}
       >
-        {projectId ? t("header.quickCreate.create") : t("header.quickCreate.getStarted")}
+        {projectId
+          ? t("header.quickCreate.create")
+          : t("header.quickCreate.getStarted")}
       </Button>
       <Menu
         anchorEl={anchor}
         open={Boolean(anchor)}
         onClose={close}
-        slotProps={{ paper: { sx: { mt: 1, minWidth: 220, borderRadius: 3, p: 0.75 } } }}
+        slotProps={{
+          paper: { sx: { mt: 1, minWidth: 220, borderRadius: 3, p: 0.75 } },
+        }}
       >
-        <MenuItem onClick={() => run(onCreateTask)} sx={{ borderRadius: 2 }}>
-          <ListItemIcon><ListPlus size={18} /></ListItemIcon>
+        <MenuItem
+          onClick={() => run(onCreateTask)}
+          sx={componentStyles.taskMenuItem}
+        >
+          <ListItemIcon>
+            <ListPlus size={18} />
+          </ListItemIcon>
           <ListItemText>{t("header.quickCreate.task")}</ListItemText>
         </MenuItem>
-        <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_ISSUES)} sx={{ borderRadius: 2 }}>
-          <ListItemIcon><Bug size={18} /></ListItemIcon>
+        <MenuItem
+          onClick={() => openProjectPage(ROUTES.PROJECT_ISSUES)}
+          sx={componentStyles.taskMenuItem}
+        >
+          <ListItemIcon>
+            <Bug size={18} />
+          </ListItemIcon>
           <ListItemText>{t("header.quickCreate.bug")}</ListItemText>
         </MenuItem>
-        {authorization.can("sprint.manage") && <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_SPRINTS)} sx={{ borderRadius: 2 }}>
-          <ListItemIcon><CalendarPlus size={18} /></ListItemIcon>
-          <ListItemText>{t("header.quickCreate.sprint")}</ListItemText>
-        </MenuItem>}
-        {authorization.can("member.manage") && <MenuItem onClick={() => openProjectPage(ROUTES.PROJECT_MEMBERS)} sx={{ borderRadius: 2 }}>
-          <ListItemIcon><UserPlus size={18} /></ListItemIcon>
-          <ListItemText>{t("header.quickCreate.member")}</ListItemText>
-        </MenuItem>}
+        {authorization.can("sprint.manage") && (
+          <MenuItem
+            onClick={() => openProjectPage(ROUTES.PROJECT_SPRINTS)}
+            sx={componentStyles.taskMenuItem}
+          >
+            <ListItemIcon>
+              <CalendarPlus size={18} />
+            </ListItemIcon>
+            <ListItemText>{t("header.quickCreate.sprint")}</ListItemText>
+          </MenuItem>
+        )}
+        {authorization.can("member.manage") && (
+          <MenuItem
+            onClick={() => openProjectPage(ROUTES.PROJECT_MEMBERS)}
+            sx={componentStyles.taskMenuItem}
+          >
+            <ListItemIcon>
+              <UserPlus size={18} />
+            </ListItemIcon>
+            <ListItemText>{t("header.quickCreate.member")}</ListItemText>
+          </MenuItem>
+        )}
       </Menu>
     </>
   );

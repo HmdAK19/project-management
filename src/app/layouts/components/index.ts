@@ -1,1 +1,1 @@
-export * from "./PanelLayout";
+export { PanelLayout } from "./PanelLayout";

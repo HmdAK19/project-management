@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import {
   Avatar,
   Box,
@@ -11,10 +12,11 @@ import {
   Typography,
 } from "@mui/material";
 import { LogOut, Settings, UserRound } from "lucide-react";
-
-import { useAuth } from "@features/auth/hooks";
 import { useTranslation } from "react-i18next";
+
+import { useAuth } from "@features/auth";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./ProfileMenu.styles";
 
 export const ProfileMenu = () => {
   const { user, logout } = useAuth();
@@ -27,17 +29,9 @@ export const ProfileMenu = () => {
       <IconButton
         onClick={(event) => setAnchor(event.currentTarget)}
         aria-label={t("header.profile.accountMenu")}
-        sx={{ p: 0.25 }}
+        sx={componentStyles.root}
       >
-        <Avatar
-          sx={{
-            width: 34,
-            height: 34,
-            fontSize: 13,
-            fontWeight: 900,
-            background: "linear-gradient(135deg,#2563EB,#7C3AED)",
-          }}
-        >
+        <Avatar sx={componentStyles.accountMenuAvatar}>
           {user?.name?.slice(0, 1)?.toUpperCase() ?? <UserRound size={16} />}
         </Avatar>
       </IconButton>
@@ -45,24 +39,32 @@ export const ProfileMenu = () => {
         anchorEl={anchor}
         open={Boolean(anchor)}
         onClose={close}
-        slotProps={{ paper: { sx: { mt: 1, minWidth: 220, borderRadius: 3, p: 0.75 } } }}
+        slotProps={{
+          paper: { sx: { mt: 1, minWidth: 220, borderRadius: 3, p: 0.75 } },
+        }}
       >
-        <Box sx={{ px: 1.5, py: 1 }}>
+        <Box sx={componentStyles.userContainer}>
           <Typography variant="body2" fontWeight={900}>
             {user?.name ?? t("header.profile.user")}
           </Typography>
-          <Typography variant="caption" color="text.secondary">{user?.email}</Typography>
+          <Typography variant="caption" color="text.secondary">
+            {user?.email}
+          </Typography>
         </Box>
-        <Divider sx={{ my: 0.75 }} />
-        <MenuItem sx={{ borderRadius: 2 }}>
-          <ListItemIcon><Settings size={17} /></ListItemIcon>
+        <Divider sx={componentStyles.sectionDivider} />
+        <MenuItem sx={componentStyles.settingsMenuItem}>
+          <ListItemIcon>
+            <Settings size={17} />
+          </ListItemIcon>
           <ListItemText>{t("header.profile.settings")}</ListItemText>
         </MenuItem>
         <MenuItem
           onClick={() => void logout()}
-          sx={{ borderRadius: 2, color: "error.main" }}
+          sx={componentStyles.destructiveMenuItem}
         >
-          <ListItemIcon sx={{ color: "error.main" }}><LogOut size={17} /></ListItemIcon>
+          <ListItemIcon sx={componentStyles.listItemIcon}>
+            <LogOut size={17} />
+          </ListItemIcon>
           <ListItemText>{t("header.profile.signOut")}</ListItemText>
         </MenuItem>
       </Menu>

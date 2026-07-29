@@ -1,2 +1,1 @@
-export * from "./ProjectSwitcher";
-export * from "./Sidebar";
+export { Sidebar } from "./Sidebar";

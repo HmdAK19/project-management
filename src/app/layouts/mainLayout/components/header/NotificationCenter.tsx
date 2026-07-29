@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import {
   Badge,
   Box,
@@ -15,6 +16,7 @@ import { Bell, CheckCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./NotificationCenter.styles";
 
 export const NotificationCenter = () => {
   const { t } = useTranslation(NAMESPACES.layout);
@@ -29,7 +31,7 @@ export const NotificationCenter = () => {
       <IconButton
         aria-label={t("header.notifications.aria")}
         onClick={(event) => setAnchor(event.currentTarget)}
-        sx={{ width: 36, height: 36, borderRadius: 2.5, color: "text.secondary" }}
+        sx={componentStyles.root}
       >
         <Badge color="error" variant="dot" invisible={read}>
           <Bell size={18} />
@@ -52,14 +54,7 @@ export const NotificationCenter = () => {
           },
         }}
       >
-        <Box
-          sx={{
-            p: 2,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
+        <Box sx={componentStyles.titleContainer}>
           <Box>
             <Typography fontWeight={900}>
               {t("header.notifications.title")}
@@ -76,7 +71,7 @@ export const NotificationCenter = () => {
             size="small"
             onClick={() => setRead(true)}
             startIcon={<CheckCheck size={15} />}
-            sx={{ fontSize: 10 }}
+            sx={componentStyles.markReadButton}
           >
             {t("header.notifications.markRead")}
           </Button>

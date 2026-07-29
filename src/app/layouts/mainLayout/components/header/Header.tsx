@@ -1,9 +1,11 @@
 import React from "react";
+
 import { Box } from "@mui/material";
-import { HEADER_HEIGHT } from "@app/layouts/mainLayout/constants";
+
+import { HEADER_HEIGHT } from "@app/layouts";
+import type { Project } from "@features/projects";
 import { Breadcrumb } from "./Breadcrumb";
 import { HeaderActions } from "./HeaderActions";
-import type { Project } from "@/features/projects/types";
 
 interface HeaderProps {
   isRtl: boolean;
@@ -53,5 +55,3 @@ export const Header: React.FC<HeaderProps> = ({
     />
   </Box>
 );
-
-export default Header;

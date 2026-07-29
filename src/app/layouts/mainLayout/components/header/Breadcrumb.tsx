@@ -1,11 +1,14 @@
 import React from "react";
+
 import { useTranslation } from "react-i18next";
 import { Box, Chip, IconButton, Typography } from "@mui/material";
 import { ChevronRight, Menu } from "lucide-react";
+
 import { NAMESPACES } from "@app/i18n";
-import type { Project } from "@/features/projects/types";
-import { ProjectRoleBadge } from "@features/members/components";
-import { useProjectAuthorization } from "@features/members/hooks";
+import type { Project } from "@features/projects";
+import { ProjectRoleBadge } from "@features/members";
+import { useProjectAuthorization } from "@features/members";
+import { componentStyles } from "./Breadcrumb.styles";
 
 interface BreadcrumbProps {
   isRtl: boolean;
@@ -22,16 +25,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
   const authorization = useProjectAuthorization(activeProject?.id ?? "");
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 1,
-        minWidth: 0,
-        flex: 1,
-        justifyContent: "flex-start",
-      }}
-    >
+    <Box sx={componentStyles.root}>
       <IconButton
         id="mobile-sidebar-trigger-btn"
         onClick={onOpenMobileMenu}
@@ -48,17 +42,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
       <Chip
         label={t("breadcrumb.uncategorized")}
         size="small"
-        sx={{
-          display: { xs: "none", sm: "inline-flex" },
-          fontWeight: "bold",
-          fontSize: "0.7rem",
-          height: 22,
-          bgcolor: "action.hover",
-          color: "text.secondary",
-          border: 1,
-          borderColor: "divider",
-          flexShrink: 0,
-        }}
+        sx={componentStyles.categoryBadge}
       />
 
       <ChevronRight
@@ -70,36 +54,34 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
         }}
       />
 
-      <Typography
-        variant="body2"
-        sx={{
-          fontWeight: 800,
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          whiteSpace: "nowrap",
-          maxWidth: { xs: 120, sm: "none" },
-          color: "text.primary",
-        }}
-      >
+      <Typography variant="body2" sx={componentStyles.projectName}>
         {activeProject?.name || t("breadcrumb.projectNotSpecified")}
       </Typography>
-      <Box sx={{ display: { xs: "none", sm: "block" }, flexShrink: 0 }}>
+      <Box sx={componentStyles.projectNameContainer}>
         <ProjectRoleBadge role={authorization.role} />
       </Box>
-      <Box sx={{ display: { xs: "block", sm: "none" }, flexShrink: 0 }}>
+      <Box sx={componentStyles.mobileBreadcrumbs}>
         <ProjectRoleBadge role={authorization.role} compact />
       </Box>
       {activeProject && (
         <Chip
-          label={(activeProject.stats?.openTasks ?? 0) > 12 ? (isRtl ? "نیازمند توجه" : "At risk") : (isRtl ? "در مسیر" : "On track")}
+          label={
+            (activeProject.stats?.openTasks ?? 0) > 12
+              ? isRtl
+                ? "نیازمند توجه"
+                : "At risk"
+              : isRtl
+                ? "در مسیر"
+                : "On track"
+          }
           size="small"
-          color={(activeProject.stats?.openTasks ?? 0) > 12 ? "warning" : "success"}
+          color={
+            (activeProject.stats?.openTasks ?? 0) > 12 ? "warning" : "success"
+          }
           variant="outlined"
-          sx={{ display: { xs: "none", lg: "inline-flex" }, height: 23, fontSize: 10, fontWeight: 800, ms: .75 }}
+          sx={componentStyles.statusBadge}
         />
       )}
     </Box>
   );
 };
-
-export default Breadcrumb;

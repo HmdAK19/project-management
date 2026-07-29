@@ -1,19 +1,18 @@
 import React, { useMemo } from "react";
+
 import { useTranslation } from "react-i18next";
 import { Box, Tooltip, Typography } from "@mui/material";
-import {
-  SIDEBAR_WIDTH_COLLAPSED,
-  SIDEBAR_WIDTH_EXPANDED,
-} from "@app/layouts/mainLayout/constants";
+import { Link, useLocation } from "react-router-dom";
+
+import { SIDEBAR_WIDTH_COLLAPSED, SIDEBAR_WIDTH_EXPANDED } from "@app/layouts";
 import { NAMESPACES } from "@app/i18n";
+import type { Project } from "@/features/projects/types";
+import { ROUTES } from "@shared/constants/routes";
+import { useProjectAuthorization } from "@features/members";
 import { NAV_ITEMS, NAV_SECTION_LABEL_KEY } from "./navigationConfig";
 import { SidebarBrand } from "./SidebarBrand";
 import { ProjectSwitcher } from "./ProjectSwitcher";
 import { CollapseToggle } from "./CollapseToggle";
-import { Link, useLocation } from "react-router-dom";
-import type { Project } from "@/features/projects/types";
-import { ROUTES } from "@shared/constants/routes";
-import { useProjectAuthorization } from "@features/members/hooks";
 
 interface SidebarProps {
   sidebarCollapsed: boolean;
@@ -27,7 +26,6 @@ interface SidebarProps {
   activeProj: Project | null;
 }
 
-// ── Shared nav-button styles ──────────────────────────────────────────
 const navButtonBase = {
   borderRadius: 2,
   gap: 2,
@@ -119,8 +117,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         borderLeft: isRtl ? 1 : 0,
         borderRight: !isRtl ? 1 : 0,
         borderColor: "divider",
-      bgcolor: "background.sidebar",
-      backdropFilter: "blur(20px)",
+        bgcolor: "background.sidebar",
+        backdropFilter: "blur(20px)",
         color: "text.primary",
         boxShadow: mobileMenuOpen ? 3 : "none",
         height: "100%",
@@ -184,94 +182,122 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   display: "block",
                 }}
               >
-                {t(`sidebar.${NAV_SECTION_LABEL_KEY[sectionKey as keyof typeof NAV_SECTION_LABEL_KEY]}`)}
+                {t(
+                  `sidebar.${NAV_SECTION_LABEL_KEY[sectionKey as keyof typeof NAV_SECTION_LABEL_KEY]}`,
+                )}
               </Typography>
             )}
 
-            {items.filter((item) => {
-              if (item.id === "sidebar-nav-teams") return authorization.can("member.manage");
-              if (item.id === "sidebar-nav-settings") return authorization.can("project.update");
-              return true;
-            }).map((item) => {
-              const projectPathByNavId: Record<string, string> = currentProjectId
-                  ? {
-                    "sidebar-nav-dashboard": ROUTES.PROJECT_DASHBOARD(currentProjectId),
-                    "sidebar-nav-analytics": ROUTES.PROJECT_ANALYTICS(currentProjectId),
-                    "sidebar-nav-settings": ROUTES.PROJECT_SETTINGS(currentProjectId),
-                    "sidebar-nav-board": ROUTES.PROJECT_BOARDS(currentProjectId),
-                    "sidebar-nav-sprints": ROUTES.PROJECT_SPRINTS(currentProjectId),
-                    "sidebar-nav-backlog": ROUTES.PROJECT_BACKLOG(currentProjectId),
-                    "sidebar-nav-timeline": ROUTES.PROJECT_TIMELINE(currentProjectId),
-                    "sidebar-nav-list": ROUTES.PROJECT_ISSUES(currentProjectId),
-                    "sidebar-nav-teams": ROUTES.PROJECT_MEMBERS(currentProjectId),
-                    "sidebar-nav-activity": ROUTES.PROJECT_ACTIVITY(currentProjectId),
-                    "sidebar-nav-wiki": ROUTES.PROJECT_DOCUMENTS(currentProjectId),
-                  }
-                : {};
-              const itemPath = projectPathByNavId[item.id] ?? item.path;
-              const isActive = itemPath
-                ? item.id === "sidebar-nav-board" || item.id === "sidebar-nav-sprints" || item.id === "sidebar-nav-backlog" || item.id === "sidebar-nav-timeline" || item.id === "sidebar-nav-list" || item.id === "sidebar-nav-teams" || item.id === "sidebar-nav-activity" || item.id === "sidebar-nav-wiki"
-                  ? location.pathname.startsWith(itemPath)
-                  : location.pathname === itemPath
-                : false;
+            {items
+              .filter((item) => {
+                if (item.id === "sidebar-nav-teams")
+                  return authorization.can("member.manage");
+                if (item.id === "sidebar-nav-settings")
+                  return authorization.can("project.update");
+                return true;
+              })
+              .map((item) => {
+                const projectPathByNavId: Record<string, string> =
+                  currentProjectId
+                    ? {
+                        "sidebar-nav-dashboard":
+                          ROUTES.PROJECT_DASHBOARD(currentProjectId),
+                        "sidebar-nav-analytics":
+                          ROUTES.PROJECT_ANALYTICS(currentProjectId),
+                        "sidebar-nav-settings":
+                          ROUTES.PROJECT_SETTINGS(currentProjectId),
+                        "sidebar-nav-board":
+                          ROUTES.PROJECT_BOARDS(currentProjectId),
+                        "sidebar-nav-sprints":
+                          ROUTES.PROJECT_SPRINTS(currentProjectId),
+                        "sidebar-nav-backlog":
+                          ROUTES.PROJECT_BACKLOG(currentProjectId),
+                        "sidebar-nav-timeline":
+                          ROUTES.PROJECT_TIMELINE(currentProjectId),
+                        "sidebar-nav-list":
+                          ROUTES.PROJECT_ISSUES(currentProjectId),
+                        "sidebar-nav-teams":
+                          ROUTES.PROJECT_MEMBERS(currentProjectId),
+                        "sidebar-nav-activity":
+                          ROUTES.PROJECT_ACTIVITY(currentProjectId),
+                        "sidebar-nav-wiki":
+                          ROUTES.PROJECT_DOCUMENTS(currentProjectId),
+                      }
+                    : {};
+                const itemPath = projectPathByNavId[item.id] ?? item.path;
+                const isActive = itemPath
+                  ? item.id === "sidebar-nav-board" ||
+                    item.id === "sidebar-nav-sprints" ||
+                    item.id === "sidebar-nav-backlog" ||
+                    item.id === "sidebar-nav-timeline" ||
+                    item.id === "sidebar-nav-list" ||
+                    item.id === "sidebar-nav-teams" ||
+                    item.id === "sidebar-nav-activity" ||
+                    item.id === "sidebar-nav-wiki"
+                    ? location.pathname.startsWith(itemPath)
+                    : location.pathname === itemPath
+                  : false;
 
-              const button = (
-                <Box
-                  key={item.id}
-                  component={Link}
-                  to={itemPath}
-                  onClick={() => handleNavigate()}
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    textDecoration: "none",
-                    color: "inherit",
-                    ...(isNavCollapsed ? navButtonCollapsed : navButtonBase),
-                    ...(isActive ? navButtonActive : {}),
-                    ...(isNavCollapsed && isActive
-                      ? { bgcolor: "action.selected", color: "primary.main", width: 40, height: 40 }
-                      : {}),
-                  }}
-                >
-                  <item.Icon size={20} />
-                  {!isNavCollapsed && (
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontWeight: isActive ? 700 : 500,
-                        fontSize: "0.82rem",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
-                    >
-                      {t(`sidebar.nav.${item.translationKey}`)}
-                    </Typography>
-                  )}
-                </Box>
-              );
-
-              // Wrap collapsed items in a Tooltip so the label is still accessible
-              if (isNavCollapsed) {
-                return (
-                  <Tooltip
+                const button = (
+                  <Box
                     key={item.id}
-                    title={t(`sidebar.nav.${item.translationKey}`)}
-                    placement={isRtl ? "left" : "right"}
-                    arrow
+                    component={Link}
+                    to={itemPath}
+                    onClick={() => handleNavigate()}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      textDecoration: "none",
+                      color: "inherit",
+                      ...(isNavCollapsed ? navButtonCollapsed : navButtonBase),
+                      ...(isActive ? navButtonActive : {}),
+                      ...(isNavCollapsed && isActive
+                        ? {
+                            bgcolor: "action.selected",
+                            color: "primary.main",
+                            width: 40,
+                            height: 40,
+                          }
+                        : {}),
+                    }}
                   >
-                    {button}
-                  </Tooltip>
+                    <item.Icon size={20} />
+                    {!isNavCollapsed && (
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          fontWeight: isActive ? 700 : 500,
+                          fontSize: "0.82rem",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {t(`sidebar.nav.${item.translationKey}`)}
+                      </Typography>
+                    )}
+                  </Box>
                 );
-              }
 
-              return button;
-            })}
+                // Wrap collapsed items in a Tooltip so the label is still accessible
+                if (isNavCollapsed) {
+                  return (
+                    <Tooltip
+                      key={item.id}
+                      title={t(`sidebar.nav.${item.translationKey}`)}
+                      placement={isRtl ? "left" : "right"}
+                      arrow
+                    >
+                      {button}
+                    </Tooltip>
+                  );
+                }
+
+                return button;
+              })}
           </Box>
         ))}
       </Box>
     </Box>
   );
 };
-
-export default Sidebar;

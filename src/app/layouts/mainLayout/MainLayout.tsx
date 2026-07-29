@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import { PanelLayout } from "@app/layouts/components";
-import { Sidebar, Header } from "@app/layouts/mainLayout/components";
-import type { Project } from "@/features/projects/types";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useLanguage } from "@/shared/hooks/useLanguage";
-import { useProjects } from "@/features/projects/hooks";
-import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "@app/store";
-import { setActiveProjectId } from "@features/projects/store";
-import { ROUTES } from "@shared/constants/routes";
-import { RouteTransition } from "@app/routes/RouteTransition";
 
-const MainLayout = () => {
+import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+
+import { PanelLayout } from "@app/layouts/components";
+import { Sidebar, Header } from "@app/layouts";
+import type { Project } from "@features/projects";
+import { useLanguage } from "@shared/hooks/useLanguage";
+import { useProjects } from "@features/projects";
+import type { AppDispatch, RootState } from "@app/store";
+import { setActiveProjectId } from "@features/projects";
+import { ROUTES } from "@shared/constants/routes";
+import { RouteTransition } from "@app/routes";
+
+export const MainLayout = () => {
   const { lang } = useLanguage();
   const isRtl = lang === "fa";
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -27,7 +29,8 @@ const MainLayout = () => {
     () => data?.pages.flatMap((page) => page.data) ?? [],
     [data],
   );
-  const projectIdFromPath = location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
+  const projectIdFromPath =
+    location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
   const routeProjectExists = projects.some(
     (project) => project.id === projectIdFromPath,
   );
@@ -38,10 +41,9 @@ const MainLayout = () => {
     ? projectIdFromPath
     : persistedProjectExists
       ? persistedProjectId
-      : projects[0]?.id ?? null;
-  const activeProject = projects.find(
-    (project) => project.id === activeProjectId,
-  ) ?? null;
+      : (projects[0]?.id ?? null);
+  const activeProject =
+    projects.find((project) => project.id === activeProjectId) ?? null;
 
   useEffect(() => {
     if (activeProjectId && activeProjectId !== persistedProjectId) {
@@ -88,7 +90,8 @@ const MainLayout = () => {
           activeProj={activeProject as Project | null}
           setMobileMenuOpen={setMobileMenuOpen}
           onCreateTicketClick={() => {
-            if (activeProjectId) navigate(ROUTES.PROJECT_BACKLOG(activeProjectId));
+            if (activeProjectId)
+              navigate(ROUTES.PROJECT_BACKLOG(activeProjectId));
           }}
         />
       }
@@ -97,5 +100,3 @@ const MainLayout = () => {
     </PanelLayout>
   );
 };
-
-export default MainLayout;

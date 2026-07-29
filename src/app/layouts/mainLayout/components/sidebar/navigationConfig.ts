@@ -13,22 +13,19 @@ import {
   Settings as SettingsIcon,
   History,
 } from "lucide-react";
-import type { ActiveView } from "@app/layouts/mainLayout/types";
+import type { ActiveView } from "@app/layouts";
 
 export type NavSection = "planning" | "reports";
 
 export interface NavItemConfig {
   id: string;
   view: ActiveView;
-  /** Key into the `t` translation object */
   translationKey: string;
   Icon: ComponentType<{ size?: number }>;
   section: NavSection;
   path: string;
 }
 
-// Adding/removing/reordering a nav link is now a one-line data change
-// instead of copy-pasting a whole <SidebarLink> block.
 export const NAV_ITEMS: NavItemConfig[] = [
   {
     id: "sidebar-nav-dashboard",

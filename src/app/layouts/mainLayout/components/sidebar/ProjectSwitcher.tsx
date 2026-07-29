@@ -1,6 +1,16 @@
-import React from 'react';
-import { Box, MenuItem, Select, type SelectChangeEvent, Tooltip, Typography } from '@mui/material';
-import type { Project } from '@/features/projects/types';
+import React from "react";
+
+import {
+  Box,
+  MenuItem,
+  Select,
+  type SelectChangeEvent,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+
+import type { Project } from "@/features/projects/types";
+import { componentStyles } from "./ProjectSwitcher.styles";
 
 interface ProjectSwitcherProps {
   isCollapsed: boolean;
@@ -42,42 +52,29 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
         px: isCollapsed ? 1 : 2,
         py: 1.5,
         borderBottom: 1,
-        borderColor: 'divider',
-        display: 'flex',
-        flexDirection: 'column',
+        borderColor: "divider",
+        display: "flex",
+        flexDirection: "column",
         gap: 0.5,
-        alignItems: isCollapsed ? 'center' : 'stretch',
+        alignItems: isCollapsed ? "center" : "stretch",
       }}
     >
       {isCollapsed ? (
-        <Tooltip title={`${activeProjectLabel}: ${activeProject?.name || ''}`} placement={isRtl ? 'left' : 'right'}>
+        <Tooltip
+          title={`${activeProjectLabel}: ${activeProject?.name || ""}`}
+          placement={isRtl ? "left" : "right"}
+        >
           <Box
             id="sidebar-project-avatar"
             onClick={cycleToNextProject}
-            sx={{
-              width: 36,
-              height: 36,
-              borderRadius: 2,
-              border: 1,
-              borderColor: 'divider',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 'bold',
-              fontSize: '11px',
-              cursor: 'pointer',
-              bgcolor: 'background.paper',
-              color: 'primary.main',
-              transition: 'all 200ms',
-              '&:hover': { bgcolor: 'action.hover', borderColor: 'primary.main' },
-            }}
+            sx={componentStyles.root}
           >
-            {activeProject?.key || 'PR'}
+            {activeProject?.key || "PR"}
           </Box>
         </Tooltip>
       ) : (
         <>
-          <Typography variant="caption" sx={{ fontSize: '10px', fontWeight: 'bold', color: 'text.secondary' }}>
+          <Typography variant="caption" sx={componentStyles.helperText}>
             {activeProjectLabel}
           </Typography>
           <Select
@@ -85,17 +82,19 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
             value={currentProjectId}
             onChange={handleSelectChange}
             size="small"
-            sx={{
-              width: '100%',
-              fontSize: '12px',
-              fontWeight: 'bold',
-              bgcolor: 'background.paper',
-              '& .MuiSelect-select': { py: '6px' },
-            }}
+            sx={componentStyles.filterSelect}
           >
-            {projects.length === 0 && <MenuItem disabled value="">برای شروع یک پروژه بسازید</MenuItem>}
+            {projects.length === 0 && (
+              <MenuItem disabled value="">
+                برای شروع یک پروژه بسازید
+              </MenuItem>
+            )}
             {projects.map((p) => (
-              <MenuItem key={p.id} value={p.id} sx={{ fontSize: '12px' }}>
+              <MenuItem
+                key={p.id}
+                value={p.id}
+                sx={componentStyles.actionMenuItem}
+              >
                 {p.key} · {p.name}
               </MenuItem>
             ))}
@@ -105,5 +104,3 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
     </Box>
   );
 };
-
-export default ProjectSwitcher;

@@ -1,3 +1,1 @@
-export * from "./Breadcrumb";
-export * from "./Header";
-export * from "./HeaderActions";
+export { Header } from "./Header";

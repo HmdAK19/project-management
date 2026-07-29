@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+
 import {
   Box,
   Button,
@@ -22,14 +23,17 @@ import {
   Users,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@shared/constants/routes";
 import { useTranslation } from "react-i18next";
+
+import { ROUTES } from "@shared/constants/routes";
 import { NAMESPACES } from "@app/i18n";
-import { useProjectAuthorization } from "@features/members/hooks";
+import { useProjectAuthorization } from "@features/members";
+import { componentStyles } from "./CommandPalette.styles";
 
 interface Props {
   projectId?: string;
 }
+
 export const CommandPalette = ({ projectId }: Props) => {
   const navigate = useNavigate();
   const { t } = useTranslation(NAMESPACES.layout);
@@ -37,6 +41,7 @@ export const CommandPalette = ({ projectId }: Props) => {
   const canManageMembers = authorization.can("member.manage");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -47,6 +52,7 @@ export const CommandPalette = ({ projectId }: Props) => {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
   const items = useMemo(
     () =>
       projectId
@@ -75,7 +81,7 @@ export const CommandPalette = ({ projectId }: Props) => {
               icon: <BarChart3 size={18} />,
               path: ROUTES.PROJECT_ANALYTICS(projectId),
             },
-        ...(canManageMembers
+            ...(canManageMembers
               ? [
                   {
                     label: t("header.command.members"),
@@ -95,65 +101,29 @@ export const CommandPalette = ({ projectId }: Props) => {
         : [],
     [canManageMembers, projectId, t],
   );
+
   const filtered = items.filter((item) =>
     `${item.label} ${item.hint}`.toLowerCase().includes(query.toLowerCase()),
   );
+
   const go = (path: string) => {
     navigate(path);
     setOpen(false);
     setQuery("");
   };
+
   return (
     <>
       <Button
         variant="outlined"
         onClick={() => setOpen(true)}
         startIcon={<Search size={16} />}
-        sx={{
-          width: { sm: 210, lg: 270 },
-          display: { xs: "none", sm: "inline-flex" },
-          justifyContent: "flex-start",
-          gap: 1,
-          height: 36,
-          px: 1.25,
-          borderRadius: 2.5,
-          borderColor: "divider",
-          bgcolor: "background.subtle",
-          color: "text.secondary",
-          fontSize: 12,
-          fontWeight: 600,
-          "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
-        }}
+        sx={componentStyles.root}
       >
-        <Box
-          component="span"
-          sx={{
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-          }}
-        >
+        <Box component="span" sx={componentStyles.triggerContainer}>
           {t("header.command.trigger")}
         </Box>
-        <Box
-          component="kbd"
-          sx={{
-            ms: "auto",
-            px: 0.8,
-            py: 0.25,
-            border: 1,
-            borderColor: "divider",
-            borderRadius: 1.25,
-            bgcolor: "background.paper",
-            color: "text.secondary",
-            fontFamily: "inherit",
-            fontSize: 9,
-            fontWeight: 800,
-            lineHeight: 1.4,
-            boxShadow: "0 1px 2px rgba(0,0,0,.06)",
-            flexShrink: 0,
-          }}
-        >
+        <Box component="kbd" sx={componentStyles.primaryTriggerContainer}>
           Ctrl K
         </Box>
       </Button>
@@ -172,7 +142,7 @@ export const CommandPalette = ({ projectId }: Props) => {
           },
         }}
       >
-        <DialogContent sx={{ p: 0 }}>
+        <DialogContent sx={componentStyles.dialogContent}>
           <TextField
             autoFocus
             fullWidth
@@ -188,19 +158,16 @@ export const CommandPalette = ({ projectId }: Props) => {
                 ),
               },
             }}
-            sx={{
-              "& .MuiOutlinedInput-root": { borderRadius: 0, minHeight: 62 },
-              "& fieldset": { borderInline: 0, borderTop: 0 },
-            }}
+            sx={componentStyles.searchField}
           />
-          <List sx={{ p: 1.25, maxHeight: 360, overflowY: "auto" }}>
+          <List sx={componentStyles.list}>
             {filtered.map((item) => (
               <ListItemButton
                 key={item.path}
                 onClick={() => go(item.path)}
-                sx={{ borderRadius: 2.5, mb: 0.5, py: 1.1 }}
+                sx={componentStyles.listItemButton}
               >
-                <ListItemIcon sx={{ minWidth: 38, color: "primary.main" }}>
+                <ListItemIcon sx={componentStyles.listItemIcon}>
                   {item.icon}
                 </ListItemIcon>
                 <ListItemText
@@ -215,7 +182,7 @@ export const CommandPalette = ({ projectId }: Props) => {
               <Typography
                 color="text.secondary"
                 textAlign="center"
-                sx={{ py: 5, fontSize: 13 }}
+                sx={componentStyles.empty}
               >
                 {t("header.command.empty")}
               </Typography>
