@@ -19,25 +19,25 @@ import {
   Plus,
 } from "lucide-react";
 import { EmptyView, ErrorView } from "@shared/components";
-import { useSprints } from "@features/sprints/hooks";
-import { TimelineBoard } from "@features/timeline/components/TimelineBoard";
-import { TimelineToolbar } from "@features/timeline/components/TimelineToolbar";
+import { useSprints } from "@features/sprints";
+import { TimelineBoard } from "@features/timeline/components";
+import { TimelineToolbar } from "@features/timeline/components";
 import {
   buildTimelineItems,
   filterTimelineItems,
   getTimelineRange,
   startOfDay,
-} from "@features/timeline/domain/timeline";
+} from "@features/timeline/domain";
 import type { TimelineFilter, TimelineScale } from "@features/timeline/types";
-import { useProjectMembers } from "@features/members/hooks";
+import { useProjectMembers } from "@features/members";
 import { ROUTES } from "@shared/constants/routes";
+import { componentStyles } from "./TimelinePage.styles";
 
 export const TimelinePage = () => {
   const { t } = useTranslation(NAMESPACES.timeline);
   const navigate = useNavigate();
   const { projectId = "" } = useParams<{ projectId: string }>();
-  const openSprintPlanning = () =>
-    navigate(ROUTES.PROJECT_SPRINTS(projectId));
+  const openSprintPlanning = () => navigate(ROUTES.PROJECT_SPRINTS(projectId));
   const sprintsQuery = useSprints(projectId);
   const membersQuery = useProjectMembers(projectId, { loadAll: true });
   const [scale, setScale] = useState<TimelineScale>("day");
@@ -86,17 +86,8 @@ export const TimelinePage = () => {
     );
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 1600, mx: "auto", pb: 3 }}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: { xs: "flex-start", sm: "center" },
-          justifyContent: "space-between",
-          gap: 2,
-          flexDirection: { xs: "column", sm: "row" },
-          mb: 2.5,
-        }}
-      >
+    <Box sx={componentStyles.root}>
+      <Box sx={componentStyles.titleContainer}>
         <Box>
           <Stack direction="row" alignItems="center" spacing={1.25}>
             <Typography variant="h4" fontWeight={850}>
@@ -109,7 +100,7 @@ export const TimelinePage = () => {
               label={t("badge")}
             />
           </Stack>
-          <Typography color="text.secondary" sx={{ mt: 0.4 }}>
+          <Typography color="text.secondary" sx={componentStyles.badge}>
             {t("intro")}
           </Typography>
         </Box>
@@ -122,14 +113,7 @@ export const TimelinePage = () => {
         </Button>
       </Box>
 
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" },
-          gap: 1.5,
-          mb: 2,
-        }}
-      >
+      <Box sx={componentStyles.planContainer}>
         {[
           {
             label: t("metrics.scheduled"),
@@ -159,7 +143,7 @@ export const TimelinePage = () => {
           <Card
             variant="outlined"
             key={metric.label}
-            sx={{ p: 1.5, borderRadius: 2.5 }}
+            sx={componentStyles.timelinePageSection}
           >
             <Stack direction="row" alignItems="center" spacing={1.25}>
               <Box sx={{ color: metric.color, display: "flex" }}>
@@ -178,14 +162,7 @@ export const TimelinePage = () => {
         ))}
       </Box>
 
-      <Card
-        variant="outlined"
-        sx={{
-          borderRadius: 3,
-          overflow: "hidden",
-          boxShadow: "0 10px 35px rgba(15, 23, 42, .04)",
-        }}
-      >
+      <Card variant="outlined" sx={componentStyles.resultsPanel}>
         <TimelineToolbar
           scale={scale}
           filter={filter}
@@ -199,7 +176,7 @@ export const TimelinePage = () => {
           onToday={() => setScrollToken((value) => value + 1)}
         />
         {sprintsQuery.isLoading ? (
-          <Stack spacing={1} sx={{ p: 2 }}>
+          <Stack spacing={1} sx={componentStyles.primaryTimelinePageSection}>
             {Array.from({ length: 6 }, (_, index) => (
               <Skeleton key={index} variant="rounded" height={58} />
             ))}

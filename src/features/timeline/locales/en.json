@@ -5,11 +5,25 @@
   "plan": "Plan work",
   "loadError": "Could not load the project timeline",
   "retry": "Try again",
-  "metrics": { "scheduled": "Scheduled", "active": "In progress", "overdue": "Overdue", "completed": "Completed" },
+  "metrics": {
+    "scheduled": "Scheduled",
+    "active": "In progress",
+    "overdue": "Overdue",
+    "completed": "Completed"
+  },
   "emptyFiltered": "No tasks match this view",
   "empty": "Your timeline is ready for a plan",
   "emptyFilteredDescription": "Try clearing the search or choosing another filter.",
   "emptyDescription": "Add dated tasks to a sprint and they will appear here automatically.",
   "firstSprint": "Plan your first sprint",
-  "toolbar": { "search": "Search tasks...", "allAssignees": "All assignees", "unassigned": "Unassigned", "today": "Today", "todayTooltip": "Jump to today", "day": "Day", "week": "Week", "month": "Month" }
+  "toolbar": {
+    "search": "Search tasks...",
+    "allAssignees": "All assignees",
+    "unassigned": "Unassigned",
+    "today": "Today",
+    "todayTooltip": "Jump to today",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month"
+  }
 }

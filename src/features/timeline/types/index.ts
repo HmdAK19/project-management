@@ -1,4 +1,4 @@
-import type { TaskPriority, TaskStatus } from "@features/tasks/types";
+import type { TaskPriority, TaskStatus } from "@features/tasks";
 
 export type TimelineScale = "day" | "week" | "month";
 export type TimelineFilter = "all" | "active" | "overdue" | "completed";
@@ -22,4 +22,10 @@ export interface TimelineRange {
   start: Date;
   end: Date;
   days: Date[];
+}
+
+export interface TimelineGroup {
+  id: string;
+  name: string;
+  tasks: TimelineItem[];
 }

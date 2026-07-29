@@ -5,11 +5,25 @@
   "plan": "برنامه‌ریزی کار",
   "loadError": "خط زمانی پروژه بارگذاری نشد",
   "retry": "تلاش دوباره",
-  "metrics": { "scheduled": "زمان‌بندی‌شده", "active": "در حال انجام", "overdue": "عقب‌افتاده", "completed": "انجام‌شده" },
+  "metrics": {
+    "scheduled": "زمان‌بندی‌شده",
+    "active": "در حال انجام",
+    "overdue": "عقب‌افتاده",
+    "completed": "انجام‌شده"
+  },
   "emptyFiltered": "وظیفه‌ای با این فیلترها پیدا نشد",
   "empty": "خط زمانی آماده برنامه‌ریزی است",
   "emptyFilteredDescription": "جستجو را پاک کنید یا فیلتر دیگری انتخاب کنید.",
   "emptyDescription": "وظایف تاریخ‌دار را به اسپرینت اضافه کنید تا اینجا نمایش داده شوند.",
   "firstSprint": "برنامه‌ریزی اولین اسپرینت",
-  "toolbar": { "search": "جستجوی وظایف...", "allAssignees": "همه مسئولان", "unassigned": "بدون مسئول", "today": "امروز", "todayTooltip": "رفتن به امروز", "day": "روز", "week": "هفته", "month": "ماه" }
+  "toolbar": {
+    "search": "جستجوی وظایف...",
+    "allAssignees": "همه مسئولان",
+    "unassigned": "بدون مسئول",
+    "today": "امروز",
+    "todayTooltip": "رفتن به امروز",
+    "day": "روز",
+    "week": "هفته",
+    "month": "ماه"
+  }
 }

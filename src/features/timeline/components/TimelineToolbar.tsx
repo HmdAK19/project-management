@@ -13,7 +13,8 @@ import {
 } from "@mui/material";
 import { CalendarDays, Filter, Search } from "lucide-react";
 import type { TimelineFilter, TimelineScale } from "@features/timeline/types";
-import type { ProjectMember } from "@features/members/types";
+import type { ProjectMember } from "@features/members";
+import { componentStyles } from "./TimelineToolbar.styles";
 
 interface Props {
   scale: TimelineScale;
@@ -42,28 +43,8 @@ export const TimelineToolbar = ({
 }: Props) => {
   const { t } = useTranslation(NAMESPACES.timeline);
   return (
-    <Box
-      sx={{
-        display: "flex",
-        gap: 1.25,
-        flexWrap: "wrap",
-        alignItems: "center",
-        justifyContent: "space-between",
-        p: 1.5,
-        borderBottom: 1,
-        borderColor: "divider",
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          gap: 1,
-          flexWrap: "wrap",
-          minWidth: 0,
-          flex: 1,
-          "& .MuiButtonGroup-root": { maxWidth: "100%" },
-        }}
-      >
+    <Box sx={componentStyles.root}>
+      <Box sx={componentStyles.searchContainer}>
         <TextField
           size="small"
           value={query}
@@ -78,24 +59,12 @@ export const TimelineToolbar = ({
               ),
             },
           }}
-          sx={{ width: { xs: "100%", sm: 230 } }}
+          sx={componentStyles.searchField}
         />
         <ButtonGroup
           size="small"
           variant="outlined"
-          sx={{
-            borderRadius: 2,
-            overflow: "hidden",
-            "& .MuiButton-root": { borderRadius: 0 },
-            "& .MuiButtonGroup-firstButton": {
-              borderStartStartRadius: "inherit",
-              borderEndStartRadius: "inherit",
-            },
-            "& .MuiButtonGroup-lastButton": {
-              borderStartEndRadius: "inherit",
-              borderEndEndRadius: "inherit",
-            },
-          }}
+          sx={componentStyles.buttonGroup}
         >
           {(["all", "active", "overdue", "completed"] as TimelineFilter[]).map(
             (value) => (
@@ -115,7 +84,7 @@ export const TimelineToolbar = ({
           size="small"
           value={assigneeId}
           onChange={(event) => onAssigneeChange(event.target.value)}
-          sx={{ minWidth: 145 }}
+          sx={componentStyles.allAssigneesField}
         >
           <MenuItem value="all">{t("toolbar.allAssignees")}</MenuItem>
           <MenuItem value="unassigned">{t("toolbar.unassigned")}</MenuItem>
@@ -126,15 +95,7 @@ export const TimelineToolbar = ({
           ))}
         </TextField>
       </Box>
-      <Box
-        sx={{
-          display: "flex",
-          gap: 1,
-          flexWrap: "wrap",
-          width: { xs: "100%", sm: "auto" },
-          justifyContent: { xs: "space-between", sm: "flex-end" },
-        }}
-      >
+      <Box sx={componentStyles.todayTooltipContainer}>
         <Tooltip title={t("toolbar.todayTooltip")}>
           <Button
             size="small"

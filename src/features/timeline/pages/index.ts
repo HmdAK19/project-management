@@ -1,1 +1,1 @@
-export * from "./TimelinePage";
+export { TimelinePage } from "./TimelinePage";
