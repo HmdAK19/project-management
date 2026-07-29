@@ -1,4 +1,4 @@
-import { ColorModeContext } from "@/app/providers/mui/colorModeContext";
+import { ColorModeContext } from "@app/providers";
 import { useContext } from "react";
 
 export const useColorMode = () => {

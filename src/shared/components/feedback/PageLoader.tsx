@@ -1,5 +1,6 @@
 import { Box, Skeleton, Stack, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
+import { componentStyles } from "./PageLoader.styles";
 
 const placeholderSx = {
   bgcolor: (theme: { palette: { primary: { main: string } } }) =>
@@ -15,31 +16,9 @@ export const PageLoader = () => (
     role="status"
     aria-live="polite"
     aria-busy="true"
-    sx={{
-      width: "100%",
-      maxWidth: 1500,
-      mx: "auto",
-      flex: 1,
-      p: { xs: 1, sm: 1.5 },
-      "@media (prefers-reduced-motion: reduce)": {
-        "& .MuiSkeleton-root::after": { animation: "none" },
-      },
-    }}
+    sx={componentStyles.root}
   >
-    <Typography
-      component="span"
-      sx={{
-        position: "absolute",
-        width: 1,
-        height: 1,
-        p: 0,
-        m: -1,
-        overflow: "hidden",
-        clip: "rect(0, 0, 0, 0)",
-        whiteSpace: "nowrap",
-        border: 0,
-      }}
-    >
+    <Typography component="span" sx={componentStyles.descriptionText}>
       Loading page
     </Typography>
 
@@ -50,26 +29,27 @@ export const PageLoader = () => (
         alignItems={{ xs: "stretch", sm: "center" }}
         gap={2}
       >
-        <Box sx={{ width: { xs: "76%", sm: 330 } }}>
+        <Box sx={componentStyles.secondaryResponsiveContentWidth}>
           <Skeleton height={34} width="68%" sx={placeholderSx} />
           <Skeleton height={16} width="100%" sx={placeholderSx} />
         </Box>
         <Stack direction="row" spacing={1}>
-          <Skeleton variant="rounded" width={92} height={38} sx={placeholderSx} />
-          <Skeleton variant="rounded" width={118} height={38} sx={placeholderSx} />
+          <Skeleton
+            variant="rounded"
+            width={92}
+            height={38}
+            sx={placeholderSx}
+          />
+          <Skeleton
+            variant="rounded"
+            width={118}
+            height={38}
+            sx={placeholderSx}
+          />
         </Stack>
       </Stack>
 
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: {
-            xs: "repeat(2, minmax(0, 1fr))",
-            lg: "repeat(4, minmax(0, 1fr))",
-          },
-          gap: { xs: 1.25, md: 2 },
-        }}
-      >
+      <Box sx={componentStyles.responsiveDataGrid}>
         {[0, 1, 2, 3].map((item) => (
           <Box
             key={item}
@@ -84,14 +64,27 @@ export const PageLoader = () => (
                 `0 8px 28px ${alpha(theme.palette.common.black, 0.03)}`,
             }}
           >
-            <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
-              <Box sx={{ width: "60%" }}>
+            <Stack
+              direction="row"
+              justifyContent="space-between"
+              alignItems="flex-start"
+            >
+              <Box sx={componentStyles.responsiveContentWidth}>
                 <Skeleton height={15} width="82%" sx={placeholderSx} />
                 <Skeleton height={30} width="48%" sx={placeholderSx} />
               </Box>
-              <Skeleton variant="rounded" width={36} height={36} sx={placeholderSx} />
+              <Skeleton
+                variant="rounded"
+                width={36}
+                height={36}
+                sx={placeholderSx}
+              />
             </Stack>
-            <Skeleton height={12} width="55%" sx={{ ...placeholderSx, mt: 1 }} />
+            <Skeleton
+              height={12}
+              width="55%"
+              sx={{ ...placeholderSx, mt: 1 }}
+            />
           </Box>
         ))}
       </Box>
@@ -111,23 +104,28 @@ export const PageLoader = () => (
           direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
           gap={1.5}
-          sx={{ p: { xs: 1.75, sm: 2.25 }, borderBottom: 1, borderColor: "divider" }}
+          sx={componentStyles.sectionHeader}
         >
-          <Box sx={{ width: { xs: "54%", sm: 180 } }}>
+          <Box sx={componentStyles.primaryResponsiveContentWidth}>
             <Skeleton height={20} width="76%" sx={placeholderSx} />
             <Skeleton height={13} width="100%" sx={placeholderSx} />
           </Box>
-          <Stack direction="row" spacing={1} sx={{ width: { xs: "100%", sm: "auto" } }}>
+          <Stack direction="row" spacing={1} sx={componentStyles.actionGroup}>
             <Skeleton
               variant="rounded"
               height={36}
               sx={{ ...placeholderSx, width: { xs: "100%", sm: 180 } }}
             />
-            <Skeleton variant="rounded" width={38} height={36} sx={placeholderSx} />
+            <Skeleton
+              variant="rounded"
+              width={38}
+              height={36}
+              sx={placeholderSx}
+            />
           </Stack>
         </Stack>
 
-        <Box sx={{ px: { xs: 1.75, sm: 2.25 } }}>
+        <Box sx={componentStyles.pageLoaderSection}>
           {[72, 58, 66, 52, 61].map((width, index) => (
             <Stack
               key={width}
@@ -140,10 +138,19 @@ export const PageLoader = () => (
                 borderColor: "divider",
               }}
             >
-              <Skeleton variant="rounded" width={34} height={34} sx={placeholderSx} />
-              <Box sx={{ flex: 1 }}>
+              <Skeleton
+                variant="rounded"
+                width={34}
+                height={34}
+                sx={placeholderSx}
+              />
+              <Box sx={componentStyles.primaryPageLoaderSection}>
                 <Skeleton height={17} width={`${width}%`} sx={placeholderSx} />
-                <Skeleton height={12} width={`${Math.max(28, width - 24)}%`} sx={placeholderSx} />
+                <Skeleton
+                  height={12}
+                  width={`${Math.max(28, width - 24)}%`}
+                  sx={placeholderSx}
+                />
               </Box>
               <Skeleton
                 variant="rounded"
@@ -151,7 +158,12 @@ export const PageLoader = () => (
                 height={26}
                 sx={{ ...placeholderSx, display: { xs: "none", sm: "block" } }}
               />
-              <Skeleton variant="circular" width={28} height={28} sx={placeholderSx} />
+              <Skeleton
+                variant="circular"
+                width={28}
+                height={28}
+                sx={placeholderSx}
+              />
             </Stack>
           ))}
         </Box>

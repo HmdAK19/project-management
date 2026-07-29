@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Box, Button, CircularProgress } from "@mui/material";
+import { componentStyles } from "./InfiniteScrollTrigger.styles";
 
 type InfiniteScrollTriggerProps = {
   hasNextPage: boolean;
@@ -24,11 +25,7 @@ export const InfiniteScrollTrigger = ({
   }, [isFetchingNextPage]);
 
   const requestNextPage = useCallback(() => {
-    if (
-      !hasNextPage ||
-      isFetchingNextPage ||
-      requestInFlightRef.current
-    ) {
+    if (!hasNextPage || isFetchingNextPage || requestInFlightRef.current) {
       return;
     }
     requestInFlightRef.current = true;
@@ -59,16 +56,16 @@ export const InfiniteScrollTrigger = ({
       ref={triggerRef}
       role="status"
       aria-live="polite"
-      sx={{ py: 2, textAlign: "center" }}
+      sx={componentStyles.root}
     >
       <Button
         variant="outlined"
         disabled={isFetchingNextPage}
         onClick={requestNextPage}
         startIcon={
-          isFetchingNextPage
-            ? <CircularProgress size={16} color="inherit" />
-            : undefined
+          isFetchingNextPage ? (
+            <CircularProgress size={16} color="inherit" />
+          ) : undefined
         }
       >
         {isFetchingNextPage ? "Loading…" : label}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Box, Typography } from "@mui/material";
+import { componentStyles } from "./EmptyView.styles";
 
 export interface EmptyViewProps {
   icon?: ReactNode;
@@ -55,7 +56,7 @@ export const EmptyView = ({
         <Typography
           variant="body2"
           color="text.secondary"
-          sx={{ maxWidth: 360 }}
+          sx={componentStyles.root}
         >
           {description}
         </Typography>

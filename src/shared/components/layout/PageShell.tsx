@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Box, Stack, Typography } from "@mui/material";
+import { componentStyles } from "./PageShell.styles";
 
 interface PageShellProps {
   children: ReactNode;
@@ -47,52 +48,45 @@ export const PageHeader = ({
     alignItems={{ xs: "stretch", sm: "center" }}
     gap={2}
   >
-    <Stack direction="row" spacing={1.5} alignItems="flex-start" sx={{ minWidth: 0 }}>
+    <Stack
+      direction="row"
+      spacing={1.5}
+      alignItems="flex-start"
+      sx={componentStyles.root}
+    >
       {icon && (
-        <Box
-          aria-hidden
-          sx={{
-            display: "grid",
-            placeItems: "center",
-            width: 42,
-            height: 42,
-            flexShrink: 0,
-            borderRadius: 3,
-            color: "primary.main",
-            bgcolor: "primary.lighter",
-          }}
-        >
+        <Box aria-hidden sx={componentStyles.contentGrid}>
           {icon}
         </Box>
       )}
-      <Box sx={{ minWidth: 0 }}>
+      <Box sx={componentStyles.root}>
         {eyebrow && (
-          <Typography variant="overline" color="primary.main">{eyebrow}</Typography>
+          <Typography variant="overline" color="primary.main">
+            {eyebrow}
+          </Typography>
         )}
-        <Typography component="h1" variant="h4">{title}</Typography>
+        <Typography component="h1" variant="h4">
+          {title}
+        </Typography>
         {description && (
-          <Typography color="text.secondary" variant="body2" sx={{ mt: 0.5, maxWidth: 720 }}>
+          <Typography
+            color="text.secondary"
+            variant="body2"
+            sx={componentStyles.descriptionText}
+          >
             {description}
           </Typography>
         )}
       </Box>
     </Stack>
-    {actions && <Stack direction="row" gap={1} flexWrap="wrap">{actions}</Stack>}
+    {actions && (
+      <Stack direction="row" gap={1} flexWrap="wrap">
+        {actions}
+      </Stack>
+    )}
   </Stack>
 );
 
 export const MetricGrid = ({ children }: { children: ReactNode }) => (
-  <Box
-    sx={{
-      display: "grid",
-      gridTemplateColumns: {
-        xs: "1fr",
-        sm: "repeat(2, minmax(0, 1fr))",
-        lg: "repeat(4, minmax(0, 1fr))",
-      },
-      gap: { xs: 1.25, md: 2 },
-    }}
-  >
-    {children}
-  </Box>
+  <Box sx={componentStyles.responsiveDataGrid}>{children}</Box>
 );

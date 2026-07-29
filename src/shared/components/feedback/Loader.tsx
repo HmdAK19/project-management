@@ -1,5 +1,6 @@
 import { Box, Skeleton, Stack, Typography } from "@mui/material";
 import { alpha, keyframes } from "@mui/material/styles";
+import { componentStyles } from "./Loader.styles";
 
 const breathe = keyframes`
   0%, 100% { transform: scale(.94); opacity: .65; }
@@ -16,23 +17,11 @@ const skeletonSx = {
 };
 
 const NavigationSkeleton = () => (
-  <Box
-    component="aside"
-    aria-hidden="true"
-    sx={{
-      width: { xs: 0, md: 248 },
-      overflow: "hidden",
-      flexShrink: 0,
-      borderInlineEnd: { md: 1 },
-      borderColor: "divider",
-      bgcolor: "background.paper",
-      display: { xs: "none", md: "block" },
-    }}
-  >
-    <Stack sx={{ height: "100%", p: 2.5 }} spacing={3}>
+  <Box component="aside" aria-hidden="true" sx={componentStyles.root}>
+    <Stack sx={componentStyles.loaderSection} spacing={3}>
       <Stack direction="row" spacing={1.5} alignItems="center">
         <Skeleton variant="rounded" width={38} height={38} sx={skeletonSx} />
-        <Box sx={{ flex: 1 }}>
+        <Box sx={componentStyles.primaryLoaderSection}>
           <Skeleton width="70%" height={18} sx={skeletonSx} />
           <Skeleton width="42%" height={12} sx={skeletonSx} />
         </Box>
@@ -57,13 +46,18 @@ const NavigationSkeleton = () => (
                   : "transparent",
             }}
           >
-            <Skeleton variant="circular" width={22} height={22} sx={skeletonSx} />
+            <Skeleton
+              variant="circular"
+              width={22}
+              height={22}
+              sx={skeletonSx}
+            />
             <Skeleton width={`${width}%`} height={16} sx={skeletonSx} />
           </Stack>
         ))}
       </Stack>
 
-      <Box sx={{ flex: 1 }} />
+      <Box sx={componentStyles.primaryLoaderSection} />
       <Skeleton variant="rounded" height={58} sx={skeletonSx} />
     </Stack>
   </Box>
@@ -74,39 +68,15 @@ export const Loader = () => (
     role="status"
     aria-live="polite"
     aria-busy="true"
-    sx={{
-      position: "relative",
-      display: "flex",
-      width: "100%",
-      minHeight: "100dvh",
-      overflow: "hidden",
-      bgcolor: "background.default",
-      "@media (prefers-reduced-motion: reduce)": {
-        "& .MuiSkeleton-root::after": { animation: "none" },
-        "& .loader-mark": { animation: "none" },
-      },
-    }}
+    sx={componentStyles.responsiveContentWidth}
   >
-    <Typography
-      component="span"
-      sx={{
-        position: "absolute",
-        width: 1,
-        height: 1,
-        p: 0,
-        m: -1,
-        overflow: "hidden",
-        clip: "rect(0, 0, 0, 0)",
-        whiteSpace: "nowrap",
-        border: 0,
-      }}
-    >
+    <Typography component="span" sx={componentStyles.descriptionText}>
       Loading workspace
     </Typography>
 
     <NavigationSkeleton />
 
-    <Box sx={{ minWidth: 0, flex: 1 }}>
+    <Box sx={componentStyles.flexibleContent}>
       <Box
         component="header"
         aria-hidden="true"
@@ -144,12 +114,7 @@ export const Loader = () => (
       <Box
         component="main"
         aria-hidden="true"
-        sx={{
-          position: "relative",
-          maxWidth: 1440,
-          mx: "auto",
-          p: { xs: 2, sm: 3, lg: 4 },
-        }}
+        sx={componentStyles.mainContainer}
       >
         <Box
           sx={{
@@ -166,8 +131,12 @@ export const Loader = () => (
         />
 
         <Stack spacing={3}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Box sx={{ width: { xs: "58%", sm: 280 } }}>
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
+          >
+            <Box sx={componentStyles.primaryResponsiveContentWidth}>
               <Skeleton height={32} width="74%" sx={skeletonSx} />
               <Skeleton height={16} width="100%" sx={skeletonSx} />
             </Box>
@@ -193,16 +162,7 @@ export const Loader = () => (
             </Box>
           </Stack>
 
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "repeat(2, minmax(0, 1fr))",
-                lg: "repeat(4, minmax(0, 1fr))",
-              },
-              gap: { xs: 1.5, sm: 2 },
-            }}
-          >
+          <Box sx={componentStyles.responsiveDataGrid}>
             {[0, 1, 2, 3].map((item) => (
               <Box
                 key={item}
@@ -213,28 +173,32 @@ export const Loader = () => (
                   borderColor: "divider",
                   borderRadius: 3,
                   bgcolor: "background.paper",
-                  boxShadow: (theme) => `0 8px 30px ${alpha(theme.palette.common.black, 0.035)}`,
+                  boxShadow: (theme) =>
+                    `0 8px 30px ${alpha(theme.palette.common.black, 0.035)}`,
                 }}
               >
                 <Stack direction="row" justifyContent="space-between">
-                  <Box sx={{ width: "60%" }}>
+                  <Box sx={componentStyles.secondaryResponsiveContentWidth}>
                     <Skeleton height={14} width="78%" sx={skeletonSx} />
                     <Skeleton height={34} width="55%" sx={skeletonSx} />
                   </Box>
-                  <Skeleton variant="rounded" width={38} height={38} sx={skeletonSx} />
+                  <Skeleton
+                    variant="rounded"
+                    width={38}
+                    height={38}
+                    sx={skeletonSx}
+                  />
                 </Stack>
-                <Skeleton height={12} width="48%" sx={{ ...skeletonSx, mt: 1.5 }} />
+                <Skeleton
+                  height={12}
+                  width="48%"
+                  sx={{ ...skeletonSx, mt: 1.5 }}
+                />
               </Box>
             ))}
           </Box>
 
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1.65fr) minmax(280px, .75fr)" },
-              gap: 2,
-            }}
-          >
+          <Box sx={componentStyles.compactContentContainer}>
             {["main", "side"].map((section) => (
               <Box
                 key={section}
@@ -245,15 +209,25 @@ export const Loader = () => (
                   borderColor: "divider",
                   borderRadius: 3,
                   bgcolor: "background.paper",
-                  boxShadow: (theme) => `0 10px 36px ${alpha(theme.palette.common.black, 0.04)}`,
+                  boxShadow: (theme) =>
+                    `0 10px 36px ${alpha(theme.palette.common.black, 0.04)}`,
                 }}
               >
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
-                  <Box sx={{ width: 150 }}>
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                >
+                  <Box sx={componentStyles.expandedContentContainer}>
                     <Skeleton height={20} width="80%" sx={skeletonSx} />
                     <Skeleton height={12} width="55%" sx={skeletonSx} />
                   </Box>
-                  <Skeleton variant="rounded" width={72} height={30} sx={skeletonSx} />
+                  <Skeleton
+                    variant="rounded"
+                    width={72}
+                    height={30}
+                    sx={skeletonSx}
+                  />
                 </Stack>
                 <Box
                   sx={{

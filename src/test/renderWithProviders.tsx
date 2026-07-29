@@ -5,9 +5,12 @@ import {
   QueryClientProvider,
   type QueryClientConfig,
 } from "@tanstack/react-query";
-import { configureStore, type PreloadedStateShapeFromReducersMapObject } from "@reduxjs/toolkit";
+import {
+  configureStore,
+  type PreloadedStateShapeFromReducersMapObject,
+} from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
-import { rootReducer, type RootState } from "@app/store/rootReducer";
+import { rootReducer, type RootState } from "@app/store";
 
 type PreloadedState = PreloadedStateShapeFromReducersMapObject<RootState>;
 
