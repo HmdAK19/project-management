@@ -6,7 +6,7 @@ import type {
   AddMemberVariables,
   ProjectMember,
 } from "@features/members/types";
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 import {
   handleSuccess,
   optimisticUpdateInfinite,
@@ -37,7 +37,9 @@ export const useAddProjectMember = (projectId: string) => {
         variables,
         buildOptimisticItem: ({ userId, role }) => {
           const users =
-            queryClient.getQueryData<UserInfo[]>(memberKeys.available(projectId)) ?? [];
+            queryClient.getQueryData<UserInfo[]>(
+              memberKeys.available(projectId),
+            ) ?? [];
           const user = users.find((item) => item.id === userId) ?? {
             id: userId,
             name: "New member",
@@ -73,19 +75,12 @@ export const useAddProjectMember = (projectId: string) => {
         },
       }),
     onError: (error, variables, context) => {
-      rollbackMemberMutation(queryClient, queryKey)(
-        error,
-        variables,
-        context,
-      );
+      rollbackMemberMutation(queryClient, queryKey)(error, variables, context);
       showToast(getMemberErrorMessage(error, "Could not add member"), "error");
     },
-    onSuccess: handleSuccess<ProjectMember, AddMemberVariables>(
-      queryClient,
-      {
-        invalidate: [queryKey],
-        after: () => showToast("Member added to project", "success"),
-      },
-    ),
+    onSuccess: handleSuccess<ProjectMember, AddMemberVariables>(queryClient, {
+      invalidate: [queryKey],
+      after: () => showToast("Member added to project", "success"),
+    }),
   });
 };

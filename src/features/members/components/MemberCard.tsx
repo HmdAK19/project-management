@@ -18,6 +18,7 @@ import { NAMESPACES } from "@app/i18n";
 
 import { getMemberCapacity, getMemberOpenWork } from "@features/members/domain";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
+import { componentStyles } from "./MemberCard.styles";
 
 interface Props {
   member: ProjectMember;
@@ -44,7 +45,7 @@ export const MemberCard = ({
   const isOwner = member.role === "OWNER";
 
   return (
-    <Card variant="outlined" sx={{ p: 2.25, borderRadius: 3 }}>
+    <Card variant="outlined" sx={componentStyles.root}>
       <Stack direction="row" spacing={1.5} alignItems="flex-start">
         <Avatar
           sx={{
@@ -56,7 +57,7 @@ export const MemberCard = ({
         >
           {member.user.avatar}
         </Avatar>
-        <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={componentStyles.ownerAriaContainer}>
           <Stack direction="row" spacing={0.75} alignItems="center">
             <Typography fontWeight={800} noWrap>
               {member.user.name}
@@ -88,7 +89,7 @@ export const MemberCard = ({
         direction="row"
         justifyContent="space-between"
         alignItems="center"
-        sx={{ mt: 2 }}
+        sx={componentStyles.ownerGroup}
       >
         {isOwner ? (
           <Chip
@@ -109,7 +110,7 @@ export const MemberCard = ({
             startAdornment={
               member.role === "ADMIN" ? <ShieldCheck size={14} /> : undefined
             }
-            sx={{ height: 32, fontSize: 12, fontWeight: 700, gap: 0.5 }}
+            sx={componentStyles.adminSelect}
           >
             {(canAssignAdmin || member.role === "ADMIN") && (
               <MenuItem value="ADMIN">{t("roles.ADMIN")}</MenuItem>
@@ -132,13 +133,13 @@ export const MemberCard = ({
           startIcon={<Crown size={15} />}
           disabled={disabled}
           onClick={onTransferOwnership}
-          sx={{ mt: 1.5 }}
+          sx={componentStyles.makeOwnerButton}
         >
           {t("card.makeOwner")}
         </Button>
       )}
 
-      <Box sx={{ mt: 2 }}>
+      <Box sx={componentStyles.ownerGroup}>
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="caption" color="text.secondary">
             {t("card.workload")}
@@ -151,7 +152,7 @@ export const MemberCard = ({
           variant="determinate"
           value={capacity}
           color={capacity >= 80 ? "warning" : "primary"}
-          sx={{ mt: 0.75, height: 6, borderRadius: 4 }}
+          sx={componentStyles.linearProgress}
         />
       </Box>
     </Card>

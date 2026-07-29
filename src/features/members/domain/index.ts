@@ -1,2 +1,11 @@
-export * from "./memberMetrics";
-export * from "./authorization";
+export {
+  filterMembers,
+  getMemberCapacity,
+  getMemberMetrics,
+  getMemberOpenWork,
+  getUsersAvailableForProject,
+} from "./memberMetrics";
+export {
+  getAssignableProjectRoles,
+  hasProjectPermission,
+} from "./authorization";

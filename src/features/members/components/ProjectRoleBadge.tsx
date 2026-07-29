@@ -5,10 +5,7 @@ import type { ChipProps } from "@mui/material";
 
 import type { ProjectRole } from "@features/members/types";
 
-const rolePresentation: Record<
-  ProjectRole,
-  { color: ChipProps["color"] }
-> = {
+const rolePresentation: Record<ProjectRole, { color: ChipProps["color"] }> = {
   OWNER: {
     color: "warning",
   },

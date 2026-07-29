@@ -14,8 +14,7 @@ export const useProjectMembers = (
     queryKey: memberKeys.list(projectId),
     queryFn: ({ pageParam }) => getProjectMembers(projectId, pageParam),
     initialPageParam: 1,
-    getNextPageParam: (page) =>
-      page.hasNextPage ? page.page + 1 : undefined,
+    getNextPageParam: (page) => (page.hasNextPage ? page.page + 1 : undefined),
     enabled: Boolean(projectId),
     retry: (failureCount, error) =>
       !(isApiError(error) && (error.status === 403 || error.status === 404)) &&

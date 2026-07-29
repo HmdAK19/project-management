@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
 import { Avatar, Box, MenuItem, TextField, Typography } from "@mui/material";
 import { useProjectMembers } from "@features/members/hooks";
+import { componentStyles } from "./MemberSelect.styles";
 interface Props {
   projectId: string;
   value?: string;
@@ -33,7 +34,7 @@ export const MemberSelect = ({
       </MenuItem>
       {members.map((member) => (
         <MenuItem key={member.id} value={member.userId}>
-          <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+          <Box sx={componentStyles.root}>
             <Avatar
               sx={{
                 width: 25,

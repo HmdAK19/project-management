@@ -20,8 +20,7 @@ export const useRemoveProjectMember = (projectId: string) => {
   const queryKey = memberKeys.list(projectId);
 
   return useMutation({
-    mutationFn: (memberId: string) =>
-      removeProjectMember(projectId, memberId),
+    mutationFn: (memberId: string) => removeProjectMember(projectId, memberId),
     onMutate: (memberId) =>
       optimisticUpdateInfinite<
         PaginatedResponse<ProjectMember>,
@@ -47,11 +46,7 @@ export const useRemoveProjectMember = (projectId: string) => {
             : cache,
       }),
     onError: (error, variables, context) => {
-      rollbackMemberMutation(queryClient, queryKey)(
-        error,
-        variables,
-        context,
-      );
+      rollbackMemberMutation(queryClient, queryKey)(error, variables, context);
       showToast(
         getMemberErrorMessage(error, "Could not remove member"),
         "error",

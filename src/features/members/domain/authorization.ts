@@ -1,7 +1,4 @@
-import type {
-  ProjectPermission,
-  ProjectRole,
-} from "@features/members/types";
+import type { ProjectPermission, ProjectRole } from "@features/members/types";
 
 const ROLE_PERMISSIONS: Record<ProjectRole, readonly ProjectPermission[]> = {
   OWNER: [
@@ -25,12 +22,7 @@ const ROLE_PERMISSIONS: Record<ProjectRole, readonly ProjectPermission[]> = {
     "document.manage",
     "activity.read",
   ],
-  MEMBER: [
-    "project.read",
-    "task.manage",
-    "document.manage",
-    "activity.read",
-  ],
+  MEMBER: ["project.read", "task.manage", "document.manage", "activity.read"],
   VIEWER: ["project.read", "activity.read"],
 };
 

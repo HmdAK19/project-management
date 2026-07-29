@@ -49,15 +49,8 @@ export const useUpdateMemberRole = (projectId: string) => {
             : cache,
       }),
     onError: (error, variables, context) => {
-      rollbackMemberMutation(queryClient, queryKey)(
-        error,
-        variables,
-        context,
-      );
-      showToast(
-        getMemberErrorMessage(error, "Could not update role"),
-        "error",
-      );
+      rollbackMemberMutation(queryClient, queryKey)(error, variables, context);
+      showToast(getMemberErrorMessage(error, "Could not update role"), "error");
     },
     onSuccess: handleSuccess<ProjectMember, UpdateMemberRoleVariables>(
       queryClient,

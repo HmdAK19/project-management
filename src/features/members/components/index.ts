@@ -1,4 +1,7 @@
-export * from "./AddMemberDialog";
-export * from "./MemberCard";
-export * from "./MemberSelect";
-export * from "./ProjectRoleBadge";
+export { AddMemberDialog } from "./AddMemberDialog";
+export { MemberCard } from "./MemberCard";
+export { MemberSelect } from "./MemberSelect";
+export { ProjectRoleBadge } from "./ProjectRoleBadge";
+export { TeamMemberCollection } from "./TeamMemberCollection";
+export { TeamMemberMetrics } from "./TeamMemberMetrics";
+export { TeamMembersHeader } from "./TeamMembersHeader";

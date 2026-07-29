@@ -10,5 +10,4 @@ export const getMemberErrorMessage = (error: unknown, fallback: string) =>
 export const rollbackMemberMutation = (
   queryClient: QueryClient,
   queryKey: readonly unknown[],
-) =>
-  rollbackInfinite<PaginatedResponse<ProjectMember>>(queryClient, queryKey);
+) => rollbackInfinite<PaginatedResponse<ProjectMember>>(queryClient, queryKey);

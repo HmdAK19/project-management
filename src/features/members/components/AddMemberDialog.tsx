@@ -19,7 +19,8 @@ import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
 
 import type { ProjectRole } from "@features/members/types";
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
+import { componentStyles } from "./AddMemberDialog.styles";
 
 interface Props {
   open: boolean;
@@ -63,7 +64,7 @@ export const AddMemberDialog = ({
   return (
     <Dialog open={open} onClose={close} fullWidth maxWidth="sm">
       <DialogTitle>
-        <Box sx={{ display: "flex", gap: 1.25, alignItems: "center" }}>
+        <Box sx={componentStyles.root}>
           <UserPlus size={21} />
           <Box>
             <Typography fontWeight={800}>{t("addDialog.title")}</Typography>
@@ -90,11 +91,9 @@ export const AddMemberDialog = ({
               ),
             },
           }}
-          sx={{ mb: 1.5 }}
+          sx={componentStyles.searchField}
         />
-        <Box
-          sx={{ display: "grid", gap: 0.75, maxHeight: 280, overflow: "auto" }}
-        >
+        <Box sx={componentStyles.contentGrid}>
           {visible.map((user) => (
             <Box
               key={user.id}
@@ -115,7 +114,7 @@ export const AddMemberDialog = ({
               <Avatar sx={{ width: 36, height: 36, bgcolor: user.color }}>
                 {user.avatar}
               </Avatar>
-              <Box sx={{ flex: 1, minWidth: 0 }}>
+              <Box sx={componentStyles.flexibleContent}>
                 <Typography variant="body2" fontWeight={750}>
                   {user.name}
                 </Typography>
@@ -127,17 +126,29 @@ export const AddMemberDialog = ({
           ))}
         </Box>
         {!users.length && (
-          <Typography color="text.secondary" textAlign="center" sx={{ py: 4 }}>
+          <Typography
+            color="text.secondary"
+            textAlign="center"
+            sx={componentStyles.allAdded}
+          >
             {t("addDialog.allAdded")}
           </Typography>
         )}
-        <FormControl fullWidth size="small" sx={{ mt: 2 }}>
+        <FormControl
+          fullWidth
+          size="small"
+          sx={componentStyles.allAddedControl}
+        >
           <Select
             value={role}
             onChange={(event) => setRole(event.target.value as ProjectRole)}
           >
-              <MenuItem value="MEMBER">{t("addDialog.memberDescription")}</MenuItem>
-              <MenuItem value="VIEWER">{t("addDialog.viewerDescription")}</MenuItem>
+            <MenuItem value="MEMBER">
+              {t("addDialog.memberDescription")}
+            </MenuItem>
+            <MenuItem value="VIEWER">
+              {t("addDialog.viewerDescription")}
+            </MenuItem>
             {canAssignAdmin && (
               <MenuItem value="ADMIN">
                 Admin — manage project and members

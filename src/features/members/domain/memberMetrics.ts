@@ -1,4 +1,4 @@
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 
 import type { MemberMetrics, ProjectMember } from "../types";
 
@@ -26,9 +26,7 @@ export const getUsersAvailableForProject = (
   return users.filter((user) => !memberUserIds.has(user.id));
 };
 
-export const getMemberMetrics = (
-  members: ProjectMember[],
-): MemberMetrics => ({
+export const getMemberMetrics = (members: ProjectMember[]): MemberMetrics => ({
   administrators: members.filter((member) => member.role === "ADMIN").length,
   members: members.length,
   openAssignments: members.reduce(

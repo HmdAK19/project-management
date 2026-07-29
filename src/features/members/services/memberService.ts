@@ -1,6 +1,6 @@
 import axiosClient from "@shared/api/axios/axiosClient";
 import { memberEndpoints } from "@features/members/api";
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 import type { ProjectMember, ProjectRole } from "@features/members/types";
 import type { PaginatedResponse } from "@shared/api/types";
 import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
@@ -17,7 +17,8 @@ export const getProjectMembers = async (
   ).data;
 
 export const getAvailableUsers = async (projectId: string) =>
-  (await axiosClient.get<UserInfo[]>(memberEndpoints.available(projectId))).data;
+  (await axiosClient.get<UserInfo[]>(memberEndpoints.available(projectId)))
+    .data;
 
 export const addProjectMember = async (
   projectId: string,

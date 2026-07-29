@@ -1,4 +1,4 @@
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 import type { ProjectRole } from "./authorization";
 
 export interface ProjectMember {
