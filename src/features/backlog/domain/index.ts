@@ -1,1 +1,1 @@
-export * from "./filterBacklogTasks";
+export { filterBacklogTasks } from "./filterBacklogTasks";

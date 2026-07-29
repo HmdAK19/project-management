@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { Plus, Search, SlidersHorizontal } from "lucide-react";
+
 import { NAMESPACES } from "@app/i18n";
 import {
   Box,
@@ -7,26 +9,20 @@ import {
   MenuItem,
   TextField,
 } from "@mui/material";
-import { Plus, Search, SlidersHorizontal } from "lucide-react";
-import type { BacklogFilters } from "@features/backlog/types";
+import type { BacklogFilters } from "@features/backlog";
+import { componentStyles } from "./BacklogToolbar.styles";
 
 interface Props {
   filters: BacklogFilters;
   onChange: (filters: BacklogFilters) => void;
   onCreate?: () => void;
 }
+
 export const BacklogToolbar = ({ filters, onChange, onCreate }: Props) => {
   const { t } = useTranslation(NAMESPACES.backlog);
+
   return (
-    <Box
-      sx={{
-        display: "flex",
-        gap: 1.25,
-        flexWrap: "wrap",
-        alignItems: "center",
-        "& > *": { minHeight: 40 },
-      }}
-    >
+    <Box sx={componentStyles.root}>
       <TextField
         size="small"
         placeholder={t("toolbar.search")}
@@ -34,7 +30,7 @@ export const BacklogToolbar = ({ filters, onChange, onCreate }: Props) => {
         onChange={(event) =>
           onChange({ ...filters, search: event.target.value })
         }
-        sx={{ flex: { xs: "1 0 100%", sm: "1 1 280px" } }}
+        sx={componentStyles.searchField}
         slotProps={{
           input: {
             startAdornment: (
@@ -56,10 +52,7 @@ export const BacklogToolbar = ({ filters, onChange, onCreate }: Props) => {
             priority: event.target.value as BacklogFilters["priority"],
           })
         }
-        sx={{
-          flex: { xs: "1 1 calc(50% - 8px)", sm: "0 0 auto" },
-          minWidth: { sm: 135 },
-        }}
+        sx={componentStyles.priorityField}
       >
         <MenuItem value="all">{t("toolbar.allPriorities")}</MenuItem>
         <MenuItem value="urgent">{t("priority.urgent")}</MenuItem>
@@ -78,10 +71,7 @@ export const BacklogToolbar = ({ filters, onChange, onCreate }: Props) => {
             status: event.target.value as BacklogFilters["status"],
           })
         }
-        sx={{
-          flex: { xs: "1 1 calc(50% - 8px)", sm: "0 0 auto" },
-          minWidth: { sm: 140 },
-        }}
+        sx={componentStyles.lowField}
       >
         <MenuItem value="all">{t("toolbar.allStatuses")}</MenuItem>
         <MenuItem value="backlog">{t("status.backlog")}</MenuItem>
@@ -108,7 +98,7 @@ export const BacklogToolbar = ({ filters, onChange, onCreate }: Props) => {
           variant="contained"
           startIcon={<Plus size={17} />}
           onClick={onCreate}
-          sx={{ width: { xs: "100%", sm: "auto" } }}
+          sx={componentStyles.createButton}
         >
           {t("toolbar.create")}
         </Button>

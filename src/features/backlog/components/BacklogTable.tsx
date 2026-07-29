@@ -14,9 +14,11 @@ import {
 } from "@mui/material";
 import { Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type { SprintTask } from "@features/tasks/types";
+import type { SprintTask } from "@features/tasks";
 import { formatPersianDate } from "@shared/utils/date";
+import { componentStyles } from "./BacklogTable.styles";
 
 interface Props {
   tasks: SprintTask[];
@@ -27,12 +29,14 @@ interface Props {
   onEdit: (task: SprintTask) => void;
   onDelete: (task: SprintTask) => void;
 }
+
 const priorityColor = {
   low: "default",
   medium: "info",
   high: "warning",
   urgent: "error",
 } as const;
+
 export const BacklogTable = ({
   tasks,
   selected,
@@ -43,17 +47,20 @@ export const BacklogTable = ({
   onDelete,
 }: Props) => {
   const { t } = useTranslation(NAMESPACES.backlog);
+
   const allSelected =
     tasks.length > 0 && tasks.every((task) => selected.includes(task.id));
+
   const toggleAll = () =>
     onSelectionChange(
       allSelected
         ? selected.filter((id) => !tasks.some((task) => task.id === id))
         : [...new Set([...selected, ...tasks.map((task) => task.id)])],
     );
+
   return (
     <TableContainer>
-      <Table size="small" sx={{ minWidth: 760 }}>
+      <Table size="small" sx={componentStyles.root}>
         <TableHead>
           <TableRow>
             {!readOnly && (
@@ -97,7 +104,7 @@ export const BacklogTable = ({
                 </TableCell>
               )}
               <TableCell>
-                <Box sx={{ maxWidth: 430 }}>
+                <Box sx={componentStyles.constrainedContent}>
                   <Typography
                     variant="caption"
                     color="primary.main"
@@ -125,7 +132,7 @@ export const BacklogTable = ({
                   size="small"
                   color={priorityColor[task.priority]}
                   label={t(`priority.${task.priority}`)}
-                  sx={{ textTransform: "capitalize" }}
+                  sx={componentStyles.priorityBadge}
                 />
               </TableCell>
               <TableCell>

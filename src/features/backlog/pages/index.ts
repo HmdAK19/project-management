@@ -1,1 +1,1 @@
-export { BacklogManagementPage } from "./BacklogManagementPage";
+export { default as BacklogManagementPage } from "./BacklogManagementPage";

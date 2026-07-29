@@ -35,14 +35,26 @@
     "unassigned": "Unassigned",
     "notSet": "Not set"
   },
-  "status": { "backlog": "Backlog", "todo": "To do", "in_progress": "In progress", "review": "Review", "done": "Done" },
-  "priority": { "all": "All priorities", "urgent": "Urgent", "high": "High", "medium": "Medium", "low": "Low" },
+  "status": {
+    "backlog": "Backlog",
+    "todo": "To do",
+    "in_progress": "In progress",
+    "review": "Review",
+    "done": "Done"
+  },
+  "priority": {
+    "all": "All priorities",
+    "urgent": "Urgent",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
   "empty": {
     "filteredTitle": "No tasks match these filters",
     "title": "Your backlog is clear",
     "filteredDescription": "Reset filters or try a broader search.",
-    "description": "Capture unscheduled work here, then plan it into a sprint when it is ready."
-    ,"create": "Create backlog task"
+    "description": "Capture unscheduled work here, then plan it into a sprint when it is ready.",
+    "create": "Create backlog task"
   },
   "loadMore": "Load more backlog tasks",
   "deleteDialog": {
