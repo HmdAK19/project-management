@@ -1,1 +1,5 @@
-export * from "./issueView";
+export {
+  createIssueView,
+  filterAndSortIssues,
+  issueMetrics,
+} from "./issueView";

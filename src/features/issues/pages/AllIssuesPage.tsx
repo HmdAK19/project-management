@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
+
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import { useParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -19,19 +19,22 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+
+import { NAMESPACES } from "@app/i18n";
 import { EmptyView, ErrorView } from "@shared/components";
-import { useBacklogTasks } from "@features/tasks/hooks";
-import { useSprints } from "@features/sprints/hooks";
+import { useBacklogTasks } from "@features/tasks";
+import { useSprints } from "@features/sprints";
 import {
   createIssueView,
   filterAndSortIssues,
   issueMetrics,
-} from "@features/issues/domain/issueView";
-import { IssueFiltersBar } from "@features/issues/components/IssueFiltersBar";
-import { IssuesTable } from "@features/issues/components/IssuesTable";
+} from "@features/issues/domain";
+import { IssueFiltersBar } from "@features/issues/components";
+import { IssuesTable } from "@features/issues/components";
 import type { IssueFilters } from "@features/issues/types";
-import { useProjectMembers } from "@features/members/hooks";
-import { useProjectAuthorization } from "@features/members/hooks";
+import { useProjectMembers } from "@features/members";
+import { useProjectAuthorization } from "@features/members";
+import { componentStyles } from "./AllIssuesPage.styles";
 
 const initialFilters: IssueFilters = {
   query: "",
@@ -51,22 +54,27 @@ export const AllIssuesPage = () => {
   const sprintsQuery = useSprints(projectId);
   const membersQuery = useProjectMembers(projectId, { loadAll: true });
   const [filters, setFilters] = useState(initialFilters);
+
   const backlog = useMemo(
     () => backlogQuery.data?.pages.flatMap((page) => page.data) ?? [],
     [backlogQuery.data],
   );
+
   const members = useMemo(
     () => membersQuery.data?.pages.flatMap((page) => page.data) ?? [],
     [membersQuery.data],
   );
+
   const issues = useMemo(
     () => createIssueView(backlog, sprintsQuery.data ?? []),
     [backlog, sprintsQuery.data],
   );
+
   const visibleIssues = useMemo(
     () => filterAndSortIssues(issues, filters),
     [issues, filters],
   );
+
   const metrics = useMemo(() => issueMetrics(issues), [issues]);
   const loading = backlogQuery.isLoading || sprintsQuery.isLoading;
   const error = backlogQuery.error ?? sprintsQuery.error;
@@ -94,18 +102,10 @@ export const AllIssuesPage = () => {
         }
       />
     );
+
   return (
-    <Box sx={{ width: "100%", maxWidth: 1500, mx: "auto", pb: 3 }}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          flexDirection: { xs: "column", sm: "row" },
-          gap: 2,
-          mb: 2.5,
-        }}
-      >
+    <Box sx={componentStyles.root}>
+      <Box sx={componentStyles.titleContainer}>
         <Box>
           <Stack direction="row" spacing={1.25} alignItems="center">
             <Typography variant="h4" fontWeight={850}>
@@ -117,7 +117,7 @@ export const AllIssuesPage = () => {
               variant="outlined"
             />
           </Stack>
-          <Typography color="text.secondary" sx={{ mt: 0.4 }}>
+          <Typography color="text.secondary" sx={componentStyles.description}>
             {t("description")}
           </Typography>
         </Box>
@@ -131,14 +131,7 @@ export const AllIssuesPage = () => {
           </Button>
         )}
       </Box>
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" },
-          gap: 1.5,
-          mb: 2,
-        }}
-      >
+      <Box sx={componentStyles.createContainer}>
         {[
           {
             label: t("metrics.all"),
@@ -168,7 +161,7 @@ export const AllIssuesPage = () => {
           <Card
             key={metric.label}
             variant="outlined"
-            sx={{ p: 1.5, borderRadius: 2.5 }}
+            sx={componentStyles.allIssuesPageSection}
           >
             <Stack direction="row" spacing={1.25} alignItems="center">
               <Box sx={{ color: metric.color, display: "flex" }}>
@@ -186,21 +179,14 @@ export const AllIssuesPage = () => {
           </Card>
         ))}
       </Box>
-      <Card
-        variant="outlined"
-        sx={{
-          borderRadius: 3,
-          overflow: "hidden",
-          boxShadow: "0 10px 35px rgba(15, 23, 42, .04)",
-        }}
-      >
+      <Card variant="outlined" sx={componentStyles.resultsPanel}>
         <IssueFiltersBar
           filters={filters}
           members={members}
           onChange={setFilters}
         />
         {loading ? (
-          <Stack spacing={1} sx={{ p: 2 }}>
+          <Stack spacing={1} sx={componentStyles.filteredTitleGroup}>
             {Array.from({ length: 7 }, (_, index) => (
               <Skeleton key={index} variant="rounded" height={53} />
             ))}
@@ -234,7 +220,7 @@ export const AllIssuesPage = () => {
           />
         )}
         {!loading && issues.length > 0 && (
-          <Box sx={{ px: 2, py: 1.25, borderTop: 1, borderColor: "divider" }}>
+          <Box sx={componentStyles.sectionFooter}>
             <Typography variant="caption" color="text.secondary">
               Showing {visibleIssues.length} of {issues.length} issues
             </Typography>

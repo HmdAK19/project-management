@@ -1,4 +1,4 @@
-import type { TaskPriority, TaskStatus } from "@features/tasks/types";
+import type { TaskPriority, TaskStatus } from "@features/tasks";
 
 export type IssueLocation = "backlog" | "sprint";
 export type IssueSort = "updated" | "dueDate" | "priority" | "title";

@@ -14,8 +14,9 @@ import type {
   IssueLocation,
   IssueSort,
 } from "@features/issues/types";
-import type { TaskPriority, TaskStatus } from "@features/tasks/types";
-import type { ProjectMember } from "@features/members/types";
+import type { TaskPriority, TaskStatus } from "@features/tasks";
+import type { ProjectMember } from "@features/members";
+import { componentStyles } from "./IssueFiltersBar.styles";
 
 interface Props {
   filters: IssueFilters;
@@ -29,26 +30,13 @@ export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
     value: IssueFilters[Key],
   ) => onChange({ ...filters, [key]: value });
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 1,
-        flexWrap: "wrap",
-        p: 1.5,
-        borderBottom: 1,
-        borderColor: "divider",
-        "& .MuiFormControl-root": {
-          flex: { xs: "1 1 calc(50% - 8px)", sm: "0 1 auto" },
-        },
-      }}
-    >
+    <Box sx={componentStyles.root}>
       <TextField
         size="small"
         value={filters.query}
         onChange={(event) => update("query", event.target.value)}
         placeholder={t("filters.search")}
-        sx={{ minWidth: { xs: "100%", md: 320 }, flex: { md: 1 } }}
+        sx={componentStyles.searchField}
         slotProps={{
           input: {
             startAdornment: (
@@ -65,7 +53,7 @@ export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
           onChange={(event) =>
             update("status", event.target.value as TaskStatus | "all")
           }
-          sx={{ minWidth: 125 }}
+          sx={componentStyles.statusOptionSelect}
         >
           {(
             ["all", "backlog", "todo", "in_progress", "review", "done"] as const
@@ -82,7 +70,7 @@ export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
           onChange={(event) =>
             update("priority", event.target.value as TaskPriority | "all")
           }
-          sx={{ minWidth: 120 }}
+          sx={componentStyles.priorityOptionSelect}
         >
           {(["all", "urgent", "high", "medium", "low"] as const).map(
             (value) => (
@@ -99,7 +87,7 @@ export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
           onChange={(event) =>
             update("location", event.target.value as IssueLocation | "all")
           }
-          sx={{ minWidth: 120 }}
+          sx={componentStyles.priorityOptionSelect}
         >
           <MenuItem value="all">{t("filters.everywhere")}</MenuItem>
           <MenuItem value="backlog">{t("filters.backlog")}</MenuItem>
@@ -110,7 +98,7 @@ export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
         <Select
           value={filters.assigneeId}
           onChange={(event) => update("assigneeId", event.target.value)}
-          sx={{ minWidth: 135 }}
+          sx={componentStyles.allAssigneesSelect}
         >
           <MenuItem value="all">{t("filters.allAssignees")}</MenuItem>
           <MenuItem value="unassigned">{t("filters.unassigned")}</MenuItem>
@@ -126,7 +114,7 @@ export const IssueFiltersBar = ({ filters, members, onChange }: Props) => {
           value={filters.sort}
           onChange={(event) => update("sort", event.target.value as IssueSort)}
           startAdornment={<ArrowUpDown size={15} />}
-          sx={{ minWidth: 135, gap: 1 }}
+          sx={componentStyles.updatedSelect}
         >
           <MenuItem value="updated">{t("filters.updated")}</MenuItem>
           <MenuItem value="dueDate">{t("filters.dueDate")}</MenuItem>

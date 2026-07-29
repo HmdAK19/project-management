@@ -5,7 +5,12 @@
   "create": "Create issue",
   "loadError": "Could not load project issues",
   "retry": "Try again",
-  "metrics": { "all": "All work", "active": "In progress", "overdue": "Overdue", "completed": "Completed" },
+  "metrics": {
+    "all": "All work",
+    "active": "In progress",
+    "overdue": "Overdue",
+    "completed": "Completed"
+  },
   "filters": {
     "search": "Search title, key, assignee or label",
     "all": "All",
@@ -21,8 +26,39 @@
     "priority": "Priority",
     "title": "Title"
   },
-  "status": { "all": "All", "backlog": "Backlog", "todo": "To do", "in_progress": "In progress", "review": "Review", "done": "Done" },
-  "priority": { "all": "All", "urgent": "Urgent", "high": "High", "medium": "Medium", "low": "Low" },
-  "table": { "aria": "All project issues", "key": "Key", "issue": "Issue", "status": "Status", "priority": "Priority", "assignee": "Assignee", "location": "Location", "dueDate": "Due date", "unassigned": "Unassigned", "backlog": "Backlog", "noDate": "No date" },
-  "empty": { "filteredTitle": "No issues match these filters", "title": "No issues yet", "filteredDescription": "Adjust or clear the filters to see more work.", "description": "Create your first issue in the backlog to start planning.", "clear": "Clear filters" }
+  "status": {
+    "all": "All",
+    "backlog": "Backlog",
+    "todo": "To do",
+    "in_progress": "In progress",
+    "review": "Review",
+    "done": "Done"
+  },
+  "priority": {
+    "all": "All",
+    "urgent": "Urgent",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "table": {
+    "aria": "All project issues",
+    "key": "Key",
+    "issue": "Issue",
+    "status": "Status",
+    "priority": "Priority",
+    "assignee": "Assignee",
+    "location": "Location",
+    "dueDate": "Due date",
+    "unassigned": "Unassigned",
+    "backlog": "Backlog",
+    "noDate": "No date"
+  },
+  "empty": {
+    "filteredTitle": "No issues match these filters",
+    "title": "No issues yet",
+    "filteredDescription": "Adjust or clear the filters to see more work.",
+    "description": "Create your first issue in the backlog to start planning.",
+    "clear": "Clear filters"
+  }
 }

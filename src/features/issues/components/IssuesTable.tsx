@@ -12,12 +12,14 @@ import {
   Typography,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import { Calendar, Layers3, ListTodo } from "lucide-react";
-import { PriorityBadge } from "@features/tasks/components/ui";
+
+import { NAMESPACES } from "@app/i18n";
+import { PriorityBadge } from "@features/tasks";
 import type { IssueItem } from "@features/issues/types";
-import { normalizeTaskLabels } from "@features/tasks/domain/normalizeTaskLabels";
+import { normalizeTaskLabels } from "@features/tasks";
 import { formatPersianDate } from "@shared/utils/date";
+import { componentStyles } from "./IssuesTable.styles";
 
 const statusColor = {
   backlog: "default",
@@ -29,12 +31,15 @@ const statusColor = {
 
 export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => {
   const { t } = useTranslation(NAMESPACES.issues);
+
   return (
-    <TableContainer sx={{ maxHeight: "calc(100vh - 350px)", minHeight: 360 }}>
+    <TableContainer sx={componentStyles.root}>
       <Table stickyHeader size="small" aria-label={t("table.aria")}>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ width: 120 }}>{t("table.key")}</TableCell>
+            <TableCell sx={componentStyles.dataColumn}>
+              {t("table.key")}
+            </TableCell>
             <TableCell>{t("table.issue")}</TableCell>
             <TableCell>{t("table.status")}</TableCell>
             <TableCell>{t("table.priority")}</TableCell>
@@ -51,11 +56,7 @@ export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => {
               Boolean(issue.dueDate) &&
               new Date(issue.dueDate!) < new Date();
             return (
-              <TableRow
-                hover
-                key={issue.id}
-                sx={{ cursor: "pointer", "& td": { py: 1.35 } }}
-              >
+              <TableRow hover key={issue.id} sx={componentStyles.tableRow}>
                 <TableCell>
                   <Typography
                     variant="caption"
@@ -65,19 +66,23 @@ export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => {
                     {issue.key}
                   </Typography>
                 </TableCell>
-                <TableCell sx={{ minWidth: 260 }}>
+                <TableCell sx={componentStyles.summaryColumn}>
                   <Typography variant="body2" fontWeight={750} noWrap>
                     {issue.title}
                   </Typography>
                   {labels.length > 0 && (
-                    <Stack direction="row" spacing={0.5} sx={{ mt: 0.5 }}>
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      sx={componentStyles.issuesTableSection}
+                    >
                       {labels.slice(0, 2).map((item) => (
                         <Chip
                           key={item}
                           size="small"
                           label={item}
                           variant="outlined"
-                          sx={{ height: 19, fontSize: 10 }}
+                          sx={componentStyles.statusBadge}
                         />
                       ))}
                     </Stack>
@@ -88,7 +93,7 @@ export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => {
                     size="small"
                     color={statusColor[issue.status]}
                     label={t(`status.${issue.status}`)}
-                    sx={{ fontWeight: 700, height: 24 }}
+                    sx={componentStyles.primaryStatusBadge}
                   />
                 </TableCell>
                 <TableCell>
@@ -96,7 +101,7 @@ export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => {
                 </TableCell>
                 <TableCell>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <Avatar sx={{ width: 27, height: 27, fontSize: 10 }}>
+                    <Avatar sx={componentStyles.unassignedAvatar}>
                       {issue.assignee
                         ?.split(" ")
                         .map((part) => part[0])
@@ -147,7 +152,7 @@ export const IssuesTable = ({ issues }: { issues: IssueItem[] }) => {
       <LinearProgress
         variant="determinate"
         value={100}
-        sx={{ opacity: 0, height: 1 }}
+        sx={componentStyles.linearProgress}
       />
     </TableContainer>
   );
