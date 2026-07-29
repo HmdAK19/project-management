@@ -1,8 +1,5 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import {
-  boardEndpoints,
-  mapBoardResponse,
-} from "@features/boards/api";
+import { boardEndpoints, mapBoardResponse } from "@features/boards/api";
 import type {
   Board,
   BoardApiResponse,

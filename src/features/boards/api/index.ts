@@ -1,3 +1,3 @@
-export * from "./endpoints";
-export * from "./mapBoardResponse";
-export * from "./queryKeys";
+export { boardEndpoints } from "./endpoints";
+export { mapBoardResponse } from "./mapBoardResponse";
+export { boardKeys } from "./queryKeys";

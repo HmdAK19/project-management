@@ -1,51 +1,51 @@
 import { useMemo, useState } from "react";
+
 import { useParams } from "react-router-dom";
+import { Box, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
+
 import {
-  Box,
-  Typography,
-  Button,
-} from "@mui/material";
-import { Kanban, Plus } from "lucide-react";
-import {
-  BoardCanvas,
   BoardDialog,
-  BoardToolbar,
-  BoardSprintFilterBar,
+  BoardWorkspaceEmptyState,
   BoardWorkspaceSkeleton,
+  BoardWorkspaceView,
 } from "@features/boards/components";
-import { TaskDialog } from "@features/tasks/components";
-import { ColumnDialog } from "@features/columns/components";
+import { TaskDialog } from "@features/tasks";
+import { ColumnDialog } from "@features/columns";
 import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
 import {
   useBoard,
   useCreateBoard,
   useDeleteBoard,
-  useToggleFavorite,
+  useToggleBoardFavorite,
   useUpdateBoard,
-} from "@features/boards/hooks/useBoard";
-import { useBoardSelection } from "@features/boards/hooks/useBoardSelection";
+} from "@features/boards/hooks";
+import { useBoardSelection } from "@features/boards/hooks";
 import {
   useCreateTask,
   useUpdateTask,
   useDeleteTask,
   useMoveTask,
-} from "@features/tasks/hooks";
+} from "@features/tasks";
 import {
   useCreateColumn,
   useUpdateColumn,
   useDeleteColumn,
   useMoveColumn,
-} from "@features/columns/hooks";
+} from "@features/columns";
 import type { CreateBoardRequest } from "@features/boards/types";
-import type { Task, CreateTaskRequest } from "@features/tasks/types";
-import type { Column as ColumnType, CreateColumnRequest } from "@features/columns/types";
-import { useAuth } from "@features/auth/hooks";
-import { useSprints } from "@features/sprints/hooks";
-import { filterBoardBySprint } from "@features/boards/domain/filterBoardBySprint";
+import type { Task, CreateTaskRequest } from "@features/tasks";
+import type {
+  Column as ColumnType,
+  CreateColumnRequest,
+} from "@features/columns";
+import { useAuth } from "@features/auth";
+import { useSprints } from "@features/sprints";
+import { filterBoardBySprint } from "@features/boards/domain";
 import type { BoardSprintFilter } from "@features/boards/types";
-import { useProjectAuthorization } from "@features/members/hooks";
-import { useTranslation } from "react-i18next";
+import { useProjectAuthorization } from "@features/members";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./BoardWorkspacePage.styles";
 
 export const BoardWorkspacePage = () => {
   const { t } = useTranslation(NAMESPACES.board);
@@ -57,13 +57,8 @@ export const BoardWorkspacePage = () => {
   const authorization = useProjectAuthorization(projectId || "");
   const canManageTasks = authorization.can("task.manage");
   const canManageBoard = authorization.can("board.manage");
-  const {
-    boards,
-    boardsQuery,
-    selectedBoardId,
-    selectBoard,
-    clearSelection,
-  } = useBoardSelection(projectId || "", boardId);
+  const { boards, boardsQuery, selectedBoardId, selectBoard, clearSelection } =
+    useBoardSelection(projectId || "", boardId);
 
   const { data: board, isLoading, error } = useBoard(selectedBoardId || "");
   const createBoard = useCreateBoard(projectId || "");
@@ -77,7 +72,7 @@ export const BoardWorkspacePage = () => {
   const updateColumn = useUpdateColumn(projectId || "", selectedBoardId || "");
   const deleteColumn = useDeleteColumn(projectId || "", selectedBoardId || "");
   const moveColumn = useMoveColumn(projectId || "", selectedBoardId || "");
-  const toggleFavorite = useToggleFavorite(projectId || "");
+  const toggleFavorite = useToggleBoardFavorite(projectId || "");
   const sprintsQuery = useSprints(projectId || "");
   const [sprintFilter, setSprintFilter] = useState<BoardSprintFilter>("all");
 
@@ -92,13 +87,24 @@ export const BoardWorkspacePage = () => {
   >(null);
   const [boardDeleteOpen, setBoardDeleteOpen] = useState(false);
 
-  const activeSprint = sprintsQuery.data?.find((sprint) => sprint.status === "active");
+  const activeSprint = sprintsQuery.data?.find(
+    (sprint) => sprint.status === "active",
+  );
   const filteredBoard = useMemo(
-    () => board ? filterBoardBySprint(board, sprintFilter, activeSprint?.id) : undefined,
+    () =>
+      board
+        ? filterBoardBySprint(board, sprintFilter, activeSprint?.id)
+        : undefined,
     [activeSprint?.id, board, sprintFilter],
   );
-  const totalTaskCount = board?.columns.reduce((total, column) => total + column.tasks.length, 0) ?? 0;
-  const visibleTaskCount = filteredBoard?.columns.reduce((total, column) => total + column.tasks.length, 0) ?? 0;
+  const totalTaskCount =
+    board?.columns.reduce((total, column) => total + column.tasks.length, 0) ??
+    0;
+  const visibleTaskCount =
+    filteredBoard?.columns.reduce(
+      (total, column) => total + column.tasks.length,
+      0,
+    ) ?? 0;
 
   // Delete confirmation
   const [deleteConfirm, setDeleteConfirm] = useState<{
@@ -244,103 +250,65 @@ export const BoardWorkspacePage = () => {
 
   if (!selectedBoardId) {
     return (
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "70vh",
-          gap: 2,
-        }}
-      >
-        <Kanban size={56} />
-        <Typography variant="h5" fontWeight={700}>{t("workspace.empty")}</Typography>
-        <Typography color="text.secondary">
-          {canManageBoard
-            ? t("workspace.emptyManage")
-            : t("workspace.emptyReadOnly")}
-        </Typography>
-        {canManageBoard && <Button
-          variant="contained"
-          startIcon={<Plus size={18} />}
-          onClick={() => setBoardDialogMode("create")}
-        >
-          {t("workspace.create")}
-        </Button>}
-        {canManageBoard && <BoardDialog
-          open={boardDialogMode === "create"}
-          projectId={projectId || ""}
-          loading={createBoard.isPending}
-          onClose={() => setBoardDialogMode(null)}
-          onSubmit={handleBoardSubmit}
-        />}
-      </Box>
+      <>
+        <BoardWorkspaceEmptyState
+          canManage={canManageBoard}
+          onCreate={() => setBoardDialogMode("create")}
+        />
+        {canManageBoard && (
+          <BoardDialog
+            open={boardDialogMode === "create"}
+            projectId={projectId || ""}
+            loading={createBoard.isPending}
+            onClose={() => setBoardDialogMode(null)}
+            onSubmit={handleBoardSubmit}
+          />
+        )}
+      </>
     );
   }
 
   if (error || !board) {
     return (
-      <Box sx={{ display: "grid", placeItems: "center", minHeight: "70vh" }}>
+      <Box sx={componentStyles.loadErrorContainer}>
         <Typography color="error">{t("workspace.loadError")}</Typography>
       </Box>
     );
   }
 
   return (
-    <Box
-      sx={{
-        flex: 1,
-        minHeight: 0,
-        mx: { xs: -1, sm: -2, md: -3 },
-        mt: { xs: -1, sm: -2, md: -3 },
-        mb: { xs: -1, sm: -2, md: -3 },
-        display: "flex",
-        flexDirection: "column",
-        bgcolor: "background.default",
-        overflow: "hidden",
-      }}
-    >
-      <BoardToolbar
-        boards={boards}
+    <>
+      <BoardWorkspaceView
         board={board}
+        boards={boards}
         busy={
           createBoard.isPending ||
           updateBoard.isPending ||
           deleteBoard.isPending ||
           toggleFavorite.isPending
         }
-        onSelect={handleSelectBoard}
-        onCreate={canManageBoard ? () => setBoardDialogMode("create") : undefined}
-        onEdit={canManageBoard ? () => setBoardDialogMode("edit") : undefined}
-        onDelete={canManageBoard ? () => setBoardDeleteOpen(true) : undefined}
-        onToggleFavorite={canManageBoard ? () => toggleFavorite.mutate(board.id) : undefined}
-      />
-
-      <BoardSprintFilterBar
-        value={sprintFilter}
+        canManageBoard={canManageBoard}
+        canManageTasks={canManageTasks}
+        filteredBoard={filteredBoard ?? board}
+        filter={sprintFilter}
         sprints={sprintsQuery.data ?? []}
-        visibleCount={visibleTaskCount}
-        totalCount={totalTaskCount}
-        onChange={setSprintFilter}
+        totalTaskCount={totalTaskCount}
+        visibleTaskCount={visibleTaskCount}
+        onAddColumn={handleAddColumn}
+        onAddTask={handleAddTask}
+        onCreateBoard={() => setBoardDialogMode("create")}
+        onDeleteBoard={() => setBoardDeleteOpen(true)}
+        onDeleteColumn={handleDeleteColumn}
+        onDeleteTask={handleDeleteTask}
+        onEditBoard={() => setBoardDialogMode("edit")}
+        onEditColumn={handleEditColumn}
+        onEditTask={handleEditTask}
+        onFilterChange={setSprintFilter}
+        onMoveColumn={handleMoveColumn}
+        onMoveTask={handleMoveTask}
+        onSelectBoard={handleSelectBoard}
+        onToggleFavorite={() => toggleFavorite.mutate(board.id)}
       />
-
-      {/* Board Canvas */}
-      <Box sx={{ flex: 1, overflow: "hidden" }}>
-        <BoardCanvas
-          board={filteredBoard ?? board}
-          taskDragDisabled={!canManageTasks || sprintFilter !== "all"}
-          columnDragDisabled={!canManageBoard}
-          onMoveTask={handleMoveTask}
-          onMoveColumn={handleMoveColumn}
-          onAddColumn={canManageBoard ? handleAddColumn : undefined}
-          onEditColumn={canManageBoard ? handleEditColumn : undefined}
-          onDeleteColumn={canManageBoard ? handleDeleteColumn : undefined}
-          onAddTask={canManageTasks ? handleAddTask : undefined}
-          onEditTask={canManageTasks ? handleEditTask : undefined}
-          onDeleteTask={canManageTasks ? handleDeleteTask : undefined}
-        />
-      </Box>
 
       {/* Task Dialog */}
       <TaskDialog
@@ -378,11 +346,19 @@ export const BoardWorkspacePage = () => {
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         open={deleteConfirm.open}
-        title={deleteConfirm.type === "task" ? t("workspace.deleteTaskTitle") : t("workspace.deleteColumnTitle")}
+        title={
+          deleteConfirm.type === "task"
+            ? t("workspace.deleteTaskTitle")
+            : t("workspace.deleteColumnTitle")
+        }
         message={
           deleteConfirm.type === "task"
-            ? t("workspace.deleteTaskMessage", { title: (deleteConfirm.item as Task)?.title })
-            : t("workspace.deleteColumnMessage", { title: (deleteConfirm.item as ColumnType)?.title })
+            ? t("workspace.deleteTaskMessage", {
+                title: (deleteConfirm.item as Task)?.title,
+              })
+            : t("workspace.deleteColumnMessage", {
+                title: (deleteConfirm.item as ColumnType)?.title,
+              })
         }
         confirmText={t("workspace.delete")}
         cancelText={t("workspace.cancel")}
@@ -414,6 +390,6 @@ export const BoardWorkspacePage = () => {
         onClose={() => setBoardDeleteOpen(false)}
         onConfirm={handleDeleteBoard}
       />
-    </Box>
+    </>
   );
 };

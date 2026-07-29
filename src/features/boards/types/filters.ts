@@ -1,5 +1,2 @@
 export type BoardSprintFilter =
-  | "all"
-  | "active"
-  | "backlog"
-  | `sprint:${string}`;
+  "all" | "active" | "backlog" | `sprint:${string}`;

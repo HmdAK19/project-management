@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
+
 import { Box, Button, useTheme, alpha } from "@mui/material";
 import { DragDropContext, Droppable, type DropResult } from "@hello-pangea/dnd";
 import { Plus } from "lucide-react";
-import type { Board } from "@features/boards/types";
-import type { Column as ColumnType } from "@features/columns/types";
-import type { Task } from "@features/tasks/types";
-import { BoardColumn } from "@features/columns/components";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+import type { Board } from "@features/boards/types";
+import type { Column as ColumnType } from "@features/columns";
+import type { Task } from "@features/tasks";
+import { BoardColumn } from "@features/columns";
+import { componentStyles } from "./BoardCanvas.styles";
 
 interface BoardCanvasProps {
   board: Board;
@@ -59,10 +62,8 @@ export const BoardCanvas = ({
   const handleDragEnd = (result: DropResult) => {
     const { source, destination, type } = result;
 
-    // Dropped outside the list
     if (!destination) return;
 
-    // Dropped in the same position
     if (
       source.droppableId === destination.droppableId &&
       source.index === destination.index
@@ -70,7 +71,6 @@ export const BoardCanvas = ({
       return;
     }
 
-    // Moving columns
     if (type === "COLUMN") {
       if (columnDragDisabled) return;
       const reorderedRenderedColumns = Array.from(renderedColumns);
@@ -92,7 +92,6 @@ export const BoardCanvas = ({
       return;
     }
 
-    // Moving tasks
     if (type === "TASK") {
       const sourceColumn = columns.find((col) => col.id === source.droppableId);
       const destColumn = columns.find(
@@ -114,7 +113,6 @@ export const BoardCanvas = ({
         );
         setColumns(updatedColumns);
       } else {
-        // Different columns
         const sourceTasks = Array.from(sourceColumn.tasks);
         const destTasks = Array.from(destColumn.tasks);
         const [removedTask] = sourceTasks.splice(source.index, 1);
@@ -182,17 +180,8 @@ export const BoardCanvas = ({
             ))}
             {provided.placeholder}
 
-            {/* Add Column Button */}
             {onAddColumn && (
-              <Box
-                sx={{
-                  minWidth: "var(--board-column-width)",
-                  height: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
+              <Box sx={componentStyles.root}>
                 <Button
                   variant="outlined"
                   startIcon={<Plus size={18} />}

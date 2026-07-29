@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   Box,
   Button,
@@ -9,10 +11,11 @@ import {
   Typography,
 } from "@mui/material";
 import { EllipsisVertical, Pencil, Plus, Star, Trash2 } from "lucide-react";
-import { useState } from "react";
+
 import type { Board } from "@features/boards/types";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./BoardToolbar.styles";
 
 interface BoardToolbarProps {
   boards: Board[];
@@ -37,43 +40,31 @@ export const BoardToolbar = ({
 }: BoardToolbarProps) => {
   const { t } = useTranslation(NAMESPACES.board);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
   const defaultDescriptionMatch = board.description?.match(
     /^Default board for (.+)$/,
   );
+
   const description = defaultDescriptionMatch
     ? t("toolbar.defaultBoardFor", { project: defaultDescriptionMatch[1] })
     : board.description || t("toolbar.noDescription");
+
   const closeMenu = () => setAnchorEl(null);
+
   const runAction = (action: () => void) => {
     closeMenu();
     action();
   };
 
   return (
-    <Box
-      sx={{
-        px: { xs: 1.25, sm: 2, md: 3 },
-        py: 1.25,
-        display: "flex",
-        alignItems: { xs: "stretch", sm: "center" },
-        flexDirection: { xs: "column", sm: "row" },
-        justifyContent: "space-between",
-        gap: 1.5,
-        bgcolor: "background.paper",
-      }}
-    >
-      <Box sx={{ minWidth: 0, display: "flex", alignItems: "center", gap: 1.5 }}>
+    <Box sx={componentStyles.root}>
+      <Box sx={componentStyles.activeContainer}>
         <Select
           size="small"
           value={board.id}
           onChange={(event) => onSelect(event.target.value)}
           aria-label={t("toolbar.active")}
-          sx={{
-            minWidth: { xs: 0, sm: 240 },
-            maxWidth: 360,
-            flex: { xs: 1, sm: "none" },
-            "& .MuiSelect-select": { fontWeight: 700 },
-          }}
+          sx={componentStyles.activeSelect}
         >
           {boards.map((option) => (
             <MenuItem key={option.id} value={option.id}>
@@ -81,7 +72,7 @@ export const BoardToolbar = ({
             </MenuItem>
           ))}
         </Select>
-        <Box sx={{ minWidth: 0, display: { xs: "none", md: "block" } }}>
+        <Box sx={componentStyles.primaryActiveContainer}>
           <Typography variant="caption" color="text.secondary" fontWeight={600}>
             {t("toolbar.active")}
           </Typography>
@@ -91,29 +82,61 @@ export const BoardToolbar = ({
         </Box>
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "space-between", sm: "flex-end" }, gap: 0.5 }}>
-        {onCreate && <Button variant="contained" startIcon={<Plus size={18} />} onClick={onCreate} disabled={busy} sx={{ minHeight: 40, boxShadow: "none" }}>
-          {t("toolbar.new")}
-        </Button>}
-        {onToggleFavorite && <Tooltip title={board.isFavorite ? t("toolbar.unfavorite") : t("toolbar.favorite")}>
-          <IconButton
-            onClick={onToggleFavorite}
+      <Box sx={componentStyles.newContainer}>
+        {onCreate && (
+          <Button
+            variant="contained"
+            startIcon={<Plus size={18} />}
+            onClick={onCreate}
             disabled={busy}
-            color={board.isFavorite ? "warning" : "default"}
+            sx={componentStyles.newButton}
           >
-            <Star size={20} fill={board.isFavorite ? "currentColor" : "none"} />
+            {t("toolbar.new")}
+          </Button>
+        )}
+        {onToggleFavorite && (
+          <Tooltip
+            title={
+              board.isFavorite ? t("toolbar.unfavorite") : t("toolbar.favorite")
+            }
+          >
+            <IconButton
+              onClick={onToggleFavorite}
+              disabled={busy}
+              color={board.isFavorite ? "warning" : "default"}
+            >
+              <Star
+                size={20}
+                fill={board.isFavorite ? "currentColor" : "none"}
+              />
+            </IconButton>
+          </Tooltip>
+        )}
+        {onEdit && onDelete && (
+          <IconButton
+            onClick={(event) => setAnchorEl(event.currentTarget)}
+            disabled={busy}
+          >
+            <EllipsisVertical size={20} />
           </IconButton>
-        </Tooltip>}
-        {onEdit && onDelete && <IconButton onClick={(event) => setAnchorEl(event.currentTarget)} disabled={busy}>
-          <EllipsisVertical size={20} />
-        </IconButton>}
+        )}
         <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenu}>
-          {onEdit && <MenuItem onClick={() => runAction(onEdit)} sx={{ gap: 1 }}>
-            <Pencil size={16} /> {t("toolbar.edit")}
-          </MenuItem>}
-          {onDelete && <MenuItem onClick={() => runAction(onDelete)} sx={{ gap: 1, color: "error.main" }}>
-            <Trash2 size={16} /> {t("toolbar.delete")}
-          </MenuItem>}
+          {onEdit && (
+            <MenuItem
+              onClick={() => runAction(onEdit)}
+              sx={componentStyles.editMenuItem}
+            >
+              <Pencil size={16} /> {t("toolbar.edit")}
+            </MenuItem>
+          )}
+          {onDelete && (
+            <MenuItem
+              onClick={() => runAction(onDelete)}
+              sx={componentStyles.destructiveMenuItem}
+            >
+              <Trash2 size={16} /> {t("toolbar.delete")}
+            </MenuItem>
+          )}
         </Menu>
       </Box>
     </Box>

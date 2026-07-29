@@ -4,12 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@app/store";
 import { ROUTES } from "@shared/constants/routes";
 import { clearActiveBoard, setActiveBoard } from "@features/boards/store";
-import { useBoards } from "./useBoard";
+import { useBoards } from "./useBoards";
 
-export const useBoardSelection = (
-  projectId: string,
-  routeBoardId?: string,
-) => {
+export const useBoardSelection = (projectId: string, routeBoardId?: string) => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const persistedBoardId = useSelector(
@@ -21,7 +18,7 @@ export const useBoardSelection = (
     ? routeBoardId
     : boards.some((board) => board.id === persistedBoardId)
       ? persistedBoardId
-      : boards.find((board) => board.isFavorite)?.id ?? boards[0]?.id;
+      : (boards.find((board) => board.isFavorite)?.id ?? boards[0]?.id);
 
   const selectBoard = (boardId: string, replace = false) => {
     dispatch(setActiveBoard({ projectId, boardId }));

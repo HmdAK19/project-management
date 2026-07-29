@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
+
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import { Box, Button, DialogActions, TextField } from "@mui/material";
+
+import { NAMESPACES } from "@app/i18n";
 import { BaseDialog } from "@shared/components";
 import type { Board, CreateBoardRequest } from "@features/boards/types";
+import { componentStyles } from "./BoardDialog.styles";
 
 interface BoardDialogProps {
   open: boolean;
@@ -56,7 +59,7 @@ export const BoardDialog = ({
           label={t("dialog.name")}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          sx={{ mb: 2 }}
+          sx={componentStyles.root}
         />
         <TextField
           fullWidth
@@ -67,7 +70,7 @@ export const BoardDialog = ({
           onChange={(event) => setDescription(event.target.value)}
         />
       </Box>
-      <DialogActions sx={{ px: 0, pb: 0 }}>
+      <DialogActions sx={componentStyles.dialogActions}>
         <Button variant="outlined" onClick={onClose} disabled={loading}>
           Cancel
         </Button>

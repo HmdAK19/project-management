@@ -1,4 +1,4 @@
-import type { Column } from "@features/columns/types";
+import type { Column } from "@features/columns";
 
 export type BoardType = "kanban" | "scrum" | "backlog";
 

@@ -1,1 +1,1 @@
-export * from "./filterBoardBySprint";
+export { filterBoardBySprint } from "./filterBoardBySprint";
