@@ -1,31 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-  Switch,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { ExternalLink, Save, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Box } from "@mui/material";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
+import { useProjects, useUpdateProject } from "@features/projects";
+import { ROUTES } from "@shared/constants/routes";
 import { useColorMode } from "@shared/hooks/useColorMode";
 import { useLanguage } from "@shared/hooks/useLanguage";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
-import { useProjects, useUpdateProject } from "@features/projects/hooks";
-import { ROUTES } from "@shared/constants/routes";
+import { AccessSettingsSection } from "../components/AccessSettingsSection";
+import { AppearanceSettingsSection } from "../components/AppearanceSettingsSection";
+import { NotificationSettingsSection } from "../components/NotificationSettingsSection";
+import { ProjectSettingsSection } from "../components/ProjectSettingsSection";
+import { SettingsPageHeader } from "../components/SettingsPageHeader";
 import { SettingsShell } from "../components/SettingsShell";
-import { SettingRow } from "../components/SettingRow";
-import { SettingsSectionCard } from "../components/SettingsSectionCard";
 import { useNotificationPreferences } from "../hooks/useNotificationPreferences";
-import type { SettingsSection } from "../types";
+import type { ProjectSettingsForm, SettingsSection } from "../types";
+import { componentStyles } from "./SettingsPage.styles";
 
 const sections: SettingsSection[] = [
   "appearance",
@@ -33,6 +24,12 @@ const sections: SettingsSection[] = [
   "project",
   "access",
 ];
+const emptyForm: ProjectSettingsForm = {
+  name: "",
+  category: "",
+  description: "",
+  rgb: "#2563EB",
+};
 
 export const SettingsPage = () => {
   const { projectId = "" } = useParams();
@@ -47,10 +44,11 @@ export const SettingsPage = () => {
   )
     ? (sectionParam as SettingsSection)
     : "appearance";
-  const setActive = (section: SettingsSection) =>
-    setParams({ section }, { replace: true });
   const { preferences, update } = useNotificationPreferences();
   const projectsQuery = useProjects();
+  const updateProject = useUpdateProject();
+  const [form, setForm] = useState<ProjectSettingsForm>(emptyForm);
+  const [saved, setSaved] = useState(false);
   const project = useMemo(
     () =>
       projectsQuery.data?.pages
@@ -58,14 +56,7 @@ export const SettingsPage = () => {
         .find((item) => item.id === projectId),
     [projectId, projectsQuery.data],
   );
-  const [form, setForm] = useState({
-    name: "",
-    category: "",
-    description: "",
-    rgb: "#2563EB",
-  });
-  const [saved, setSaved] = useState(false);
-  const updateProject = useUpdateProject();
+
   useEffect(() => {
     if (project)
       setForm({
@@ -75,7 +66,8 @@ export const SettingsPage = () => {
         rgb: project.rgb,
       });
   }, [project]);
-  const save = () => {
+
+  const saveProject = () => {
     if (!project || !form.name.trim()) return;
     updateProject.mutate(
       {
@@ -94,266 +86,57 @@ export const SettingsPage = () => {
       { onSuccess: () => setSaved(true) },
     );
   };
-  const notificationRows = [
-    [t("mentions"), t("mentionsDesc"), "mentions"],
-    [t("assignments"), t("assignmentsDesc"), "assignments"],
-    [t("dueDates"), t("dueDatesDesc"), "dueDates"],
-    [t("sprint"), t("sprintDesc"), "sprintActivity"],
-    [t("quiet"), t("quietDesc"), "quietHours"],
-  ] as const;
+
+  const labels = {
+    appearance: t("labels.appearance"),
+    notifications: t("labels.notifications"),
+    project: t("labels.project"),
+    access: t("labels.access"),
+  };
+  const memberCount = project?.members?.length ?? 0;
+  const adminCount =
+    project?.members?.filter((member) => member.role === "ADMIN").length ?? 0;
+
   return (
-    <Box component="main" sx={{ maxWidth: 1200, mx: "auto", width: "100%" }}>
-      <Box sx={{ mb: 3 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Sparkles size={20} color="#7C3AED" />
-          <Typography component="h1" variant="h5">
-            {t("title")}
-          </Typography>
-        </Box>
-        <Typography
-          color="text.secondary"
-          variant="body2"
-          sx={{ mt: 0.5, fontSize: 13 }}
-        >
-          {t("intro")}
-        </Typography>
-      </Box>
+    <Box component="main" sx={componentStyles.root}>
+      <SettingsPageHeader />
       <SettingsShell
         active={active}
-        onChange={setActive}
-        labels={{
-          appearance: t("labels.appearance"),
-          notifications: t("labels.notifications"),
-          project: t("labels.project"),
-          access: t("labels.access"),
-        }}
+        onChange={(section) => setParams({ section }, { replace: true })}
+        labels={labels}
         ariaLabel={t("sectionsAriaLabel")}
       >
         {active === "appearance" && (
-          <SettingsSectionCard
-            title={t("appearanceTitle")}
-            description={t("appearanceDesc")}
-          >
-            <SettingRow
-              title={t("theme")}
-              description={t("themeDesc")}
-              control={
-                <Stack direction="row" spacing={1}>
-                  <Chip
-                    clickable
-                    onClick={() => mode === "dark" && toggleColorMode()}
-                    color={mode === "light" ? "primary" : "default"}
-                    label={t("light")}
-                  />
-                  <Chip
-                    clickable
-                    onClick={() => mode === "light" && toggleColorMode()}
-                    color={mode === "dark" ? "primary" : "default"}
-                    label={t("dark")}
-                  />
-                </Stack>
-              }
-            />
-            <SettingRow
-              title={t("language")}
-              description={t("languageDesc")}
-              divider={false}
-              control={
-                <Stack direction="row" spacing={1}>
-                  <Chip
-                    clickable
-                    onClick={() => changeLanguage("fa")}
-                    color={lang === "fa" ? "primary" : "default"}
-                    label={t("fa")}
-                  />
-                  <Chip
-                    clickable
-                    onClick={() => changeLanguage("en")}
-                    color={lang === "en" ? "primary" : "default"}
-                    label={t("en")}
-                  />
-                </Stack>
-              }
-            />
-          </SettingsSectionCard>
+          <AppearanceSettingsSection
+            language={lang}
+            mode={mode}
+            onLanguageChange={changeLanguage}
+            onModeChange={toggleColorMode}
+          />
         )}
         {active === "notifications" && (
-          <SettingsSectionCard
-            title={t("notificationsTitle")}
-            description={t("notificationsDesc")}
-          >
-            {notificationRows.map(([title, description, key]) => (
-              <SettingRow
-                key={key}
-                title={title}
-                description={description}
-                control={
-                  <Switch
-                    checked={preferences[key]}
-                    onChange={(event) => update(key, event.target.checked)}
-                    inputProps={{ "aria-label": title }}
-                  />
-                }
-              />
-            ))}
-            <SettingRow
-              title={t("digest")}
-              description={t("digestDesc")}
-              divider={false}
-              control={
-                <FormControl size="small" sx={{ minWidth: 130 }}>
-                  <InputLabel>{t("digest")}</InputLabel>
-                  <Select
-                    value={preferences.emailDigest}
-                    label={t("digest")}
-                    onChange={(event) =>
-                      update(
-                        "emailDigest",
-                        event.target.value as "off" | "daily" | "weekly",
-                      )
-                    }
-                  >
-                    <MenuItem value="off">{t("off")}</MenuItem>
-                    <MenuItem value="daily">{t("daily")}</MenuItem>
-                    <MenuItem value="weekly">{t("weekly")}</MenuItem>
-                  </Select>
-                </FormControl>
-              }
-            />
-          </SettingsSectionCard>
+          <NotificationSettingsSection
+            preferences={preferences}
+            onChange={update}
+          />
         )}
         {active === "project" && (
-          <SettingsSectionCard
-            title={t("projectTitle")}
-            description={t("projectDesc")}
-          >
-            {saved && (
-              <Alert
-                severity="success"
-                onClose={() => setSaved(false)}
-                sx={{ mt: 2 }}
-              >
-                {t("saved")}
-              </Alert>
-            )}
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                gap: 2,
-                mt: 2.5,
-              }}
-            >
-              <TextField
-                label={t("name")}
-                value={form.name}
-                onChange={(event) =>
-                  setForm({ ...form, name: event.target.value })
-                }
-              />
-              <TextField
-                label={t("category")}
-                value={form.category}
-                onChange={(event) =>
-                  setForm({ ...form, category: event.target.value })
-                }
-              />
-              <TextField
-                label={t("description")}
-                value={form.description}
-                onChange={(event) =>
-                  setForm({ ...form, description: event.target.value })
-                }
-                multiline
-                minRows={3}
-                sx={{ gridColumn: { sm: "1 / -1" } }}
-              />
-              <TextField
-                label={t("color")}
-                type="color"
-                value={form.rgb}
-                onChange={(event) =>
-                  setForm({ ...form, rgb: event.target.value })
-                }
-                sx={{ width: 150 }}
-              />
-            </Box>
-            <Button
-              variant="contained"
-              startIcon={<Save size={17} />}
-              onClick={save}
-              disabled={
-                updateProject.isPending || !project || !form.name.trim()
-              }
-              sx={{ mt: 3 }}
-            >
-              {t("save")}
-            </Button>
-          </SettingsSectionCard>
+          <ProjectSettingsSection
+            form={form}
+            saved={saved}
+            isProjectAvailable={Boolean(project)}
+            isSaving={updateProject.isPending}
+            onChange={setForm}
+            onDismissSaved={() => setSaved(false)}
+            onSave={saveProject}
+          />
         )}
         {active === "access" && (
-          <SettingsSectionCard
-            title={t("accessTitle")}
-            description={t("accessDesc")}
-          >
-            <Alert
-              icon={<ShieldCheck size={19} />}
-              severity="info"
-              sx={{ mt: 2 }}
-            >
-              {t("roleHint")}
-            </Alert>
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-                gap: 2,
-                mt: 2.5,
-              }}
-            >
-              <Box
-                sx={{
-                  p: 2,
-                  border: 1,
-                  borderColor: "divider",
-                  borderRadius: 3,
-                }}
-              >
-                <Users />
-                <Typography variant="h5" sx={{ mt: 1 }}>
-                  {project?.members?.length ?? 0}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {t("members")}
-                </Typography>
-              </Box>
-              <Box
-                sx={{
-                  p: 2,
-                  border: 1,
-                  borderColor: "divider",
-                  borderRadius: 3,
-                }}
-              >
-                <ShieldCheck />
-                <Typography variant="h5" sx={{ mt: 1 }}>
-                  {project?.members?.filter((member) => member.role === "ADMIN")
-                    .length ?? 0}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {t("admins")}
-                </Typography>
-              </Box>
-            </Box>
-            <Button
-              variant="outlined"
-              endIcon={<ExternalLink size={16} />}
-              onClick={() => navigate(ROUTES.PROJECT_MEMBERS(projectId))}
-              sx={{ mt: 3 }}
-            >
-              {t("openAccess")}
-            </Button>
-          </SettingsSectionCard>
+          <AccessSettingsSection
+            memberCount={memberCount}
+            adminCount={adminCount}
+            onOpenAccess={() => navigate(ROUTES.PROJECT_MEMBERS(projectId))}
+          />
         )}
       </SettingsShell>
     </Box>
