@@ -1,4 +1,5 @@
 import type { AxiosInstance, AxiosError, AxiosRequestConfig } from "axios";
+
 import { parseAxiosError, authTokenStore } from "@shared/api/utils";
 import { setAuthHeader } from "@shared/api/axios/interceptors/authHeader";
 import { isAuthRequest } from "@shared/api/axios/interceptors/utils";
@@ -11,13 +12,10 @@ const RETRY_COUNT = 2;
 export const setupInterceptors = (axiosClient: AxiosInstance) => {
   axiosClient.interceptors.request.use(
     (config) => {
-      config.headers = setAuthHeader(
-        config.headers,
-        authTokenStore.getToken()
-      );
+      config.headers = setAuthHeader(config.headers, authTokenStore.getToken());
       return config;
     },
-    (error: AxiosError) => Promise.reject(parseAxiosError(error))
+    (error: AxiosError) => Promise.reject(parseAxiosError(error)),
   );
 
   axiosClient.interceptors.response.use(
@@ -48,6 +46,6 @@ export const setupInterceptors = (axiosClient: AxiosInstance) => {
       }
 
       return Promise.reject(parsedError);
-    }
+    },
   );
 };

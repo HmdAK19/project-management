@@ -3,10 +3,10 @@ import type { AuthToken } from "@shared/api/types";
 
 export const setAuthHeader = (
   headers: unknown,
-  token: AuthToken
+  token: AuthToken,
 ): AxiosHeaders => {
   const nextHeaders = AxiosHeaders.from(
-    headers as Parameters<typeof AxiosHeaders.from>[0]
+    headers as Parameters<typeof AxiosHeaders.from>[0],
   );
 
   if (token) {

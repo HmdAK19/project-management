@@ -9,7 +9,7 @@ export type SuccessParams<TVariables> = {
 export const handleSuccess =
   <TData, TVariables>(
     queryClient: QueryClient,
-    config: SuccessParams<TVariables> = {}
+    config: SuccessParams<TVariables> = {},
   ) =>
   async (_: TData, variables: TVariables) => {
     if (config.invalidate) {

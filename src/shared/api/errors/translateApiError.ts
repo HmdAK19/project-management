@@ -28,8 +28,5 @@ const translate = (
 export const translateApiError = (t: TFunction, error: ApiError) =>
   translate(t, error.code, error.params);
 
-export const translateApiFieldError = (
-  t: TFunction,
-  error: ApiFieldError,
-) => translate(t, error.code, error.params);
-
+export const translateApiFieldError = (t: TFunction, error: ApiFieldError) =>
+  translate(t, error.code, error.params);

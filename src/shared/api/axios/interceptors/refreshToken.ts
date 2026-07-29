@@ -1,4 +1,5 @@
 import type { AxiosInstance, AxiosRequestConfig } from "axios";
+
 import {
   authTokenStore,
   addRequestToQueue,
@@ -6,14 +7,13 @@ import {
   parseAxiosError,
 } from "@shared/api/utils";
 import { setAuthHeader } from "@shared/api/axios/interceptors/authHeader";
-import { notifySessionExpired } from "@/features/auth/context/authEvents";
-import { refreshAccessToken } from "@/features/auth/services";
+import { notifySessionExpired, refreshAccessToken } from "@features/auth";
 
 let isRefreshing = false;
 
 export const handleRefreshToken = async (
   axiosClient: AxiosInstance,
-  originalRequest: AxiosRequestConfig & { __isRetryRequest?: boolean }
+  originalRequest: AxiosRequestConfig & { __isRetryRequest?: boolean },
 ) => {
   if (isRefreshing) {
     return addRequestToQueue().then((token) => {

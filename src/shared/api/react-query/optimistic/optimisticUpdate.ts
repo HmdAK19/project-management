@@ -18,7 +18,7 @@ export type OptimisticUpdateContext<TCacheData> = {
 export const optimisticUpdate = async <
   TCacheData,
   TOptimisticValue,
-  TVariables
+  TVariables,
 >({
   queryKey,
   queryClient,

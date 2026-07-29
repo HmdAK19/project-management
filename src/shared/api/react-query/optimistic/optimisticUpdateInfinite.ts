@@ -11,7 +11,7 @@ type OptimisticParams<TPageData, TOptimisticItem, TVariables> = {
   buildOptimisticItem: (variables: TVariables) => TOptimisticItem;
   updateCache: (
     old: InfiniteData<TPageData> | undefined,
-    optimisticItem: TOptimisticItem
+    optimisticItem: TOptimisticItem,
   ) => InfiniteData<TPageData> | undefined;
 };
 
@@ -22,7 +22,7 @@ type OptimisticUpdateContext<TPageData> = {
 export const optimisticUpdateInfinite = async <
   TPageData,
   TOptimisticItem,
-  TVariables
+  TVariables,
 >({
   queryKey,
   queryClient,
@@ -37,7 +37,7 @@ export const optimisticUpdateInfinite = async <
   const previous = queryClient.getQueryData<InfiniteData<TPageData>>(queryKey);
   const optimisticItem = buildOptimisticItem(variables);
   queryClient.setQueryData<InfiniteData<TPageData>>(queryKey, (old) =>
-    updateCache(old, optimisticItem)
+    updateCache(old, optimisticItem),
   );
 
   return { previous };

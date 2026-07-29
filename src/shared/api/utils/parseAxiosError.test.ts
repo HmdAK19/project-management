@@ -15,16 +15,13 @@ describe("parseAxiosError", () => {
     expect(result.timestamp).toEqual(expect.any(String));
   });
 
-  it.each(["ECONNABORTED", "ETIMEDOUT"])(
-    "normalizes a %s timeout",
-    (code) => {
-      expect(parseAxiosError({ code })).toMatchObject({
-        type: API_ERROR_TYPE.TIMEOUT,
-        code: CLIENT_ERROR_CODES.REQUEST_TIMEOUT,
-        message: "Request timed out.",
-      });
-    },
-  );
+  it.each(["ECONNABORTED", "ETIMEDOUT"])("normalizes a %s timeout", (code) => {
+    expect(parseAxiosError({ code })).toMatchObject({
+      type: API_ERROR_TYPE.TIMEOUT,
+      code: CLIENT_ERROR_CODES.REQUEST_TIMEOUT,
+      message: "Request timed out.",
+    });
+  });
 
   it("preserves structured backend validation details", () => {
     const error = {

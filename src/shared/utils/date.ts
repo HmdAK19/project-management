@@ -33,9 +33,7 @@ export const formatPersianDate = (
     : "—";
 };
 
-export const formatPersianTime = (
-  value?: string | Date | null,
-): string => {
+export const formatPersianTime = (value?: string | Date | null): string => {
   const date = value instanceof Date ? value : parseApiDate(value);
   return date && isValid(date)
     ? new Intl.DateTimeFormat(PERSIAN_DATE_LOCALE, {
@@ -45,9 +43,7 @@ export const formatPersianTime = (
     : "—";
 };
 
-export const formatPersianDateTime = (
-  value?: string | Date | null,
-): string => {
+export const formatPersianDateTime = (value?: string | Date | null): string => {
   const date = value instanceof Date ? value : parseApiDate(value);
   return date && isValid(date)
     ? new Intl.DateTimeFormat(PERSIAN_DATE_LOCALE, {
