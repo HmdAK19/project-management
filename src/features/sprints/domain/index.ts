@@ -1,2 +1,2 @@
-export * from "./sprintMetrics";
-export * from "./completeSprintOptimistically";
+export { getSprintMetrics, sortSprints } from "./sprintMetrics";
+export { completeSprintOptimistically } from "./completeSprintOptimistically";

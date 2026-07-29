@@ -1,3 +1,3 @@
-export * from "./endpoints";
-export * from "./mapSprintResponse";
-export * from "./queryKeys";
+export { sprintEndpoints } from "./endpoints";
+export { mapSprintResponse } from "./mapSprintResponse";
+export { sprintKeys } from "./queryKeys";

@@ -13,22 +13,14 @@ export const useCompleteSprint = (projectId: string) => {
   return useMutation({
     mutationFn: completeSprint,
     onMutate: (variables) =>
-      optimisticUpdate<
-        Sprint[],
-        CompleteSprintPayload,
-        CompleteSprintPayload
-      >({
+      optimisticUpdate<Sprint[], CompleteSprintPayload, CompleteSprintPayload>({
         queryClient,
         queryKey,
         variables,
         buildOptimisticItem: (input) => input,
         updateCache: (sprints, { sprintId, moveToSprintId }) =>
           sprints
-            ? completeSprintOptimistically(
-                sprints,
-                sprintId,
-                moveToSprintId,
-              )
+            ? completeSprintOptimistically(sprints, sprintId, moveToSprintId)
             : sprints,
       }),
     onError: onError("Failed to complete sprint"),

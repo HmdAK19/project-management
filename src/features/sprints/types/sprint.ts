@@ -1,4 +1,4 @@
-import type { SprintTask } from "@features/tasks/types";
+import type { SprintTask } from "@features/tasks";
 
 export type SprintStatus = "active" | "future" | "completed";
 export type SprintTaskSummary = SprintTask;

@@ -1,8 +1,5 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import {
-  mapSprintResponse,
-  sprintEndpoints,
-} from "@features/sprints/api";
+import { mapSprintResponse, sprintEndpoints } from "@features/sprints/api";
 import type {
   CompleteSprintPayload,
   Sprint,
@@ -22,9 +19,7 @@ export const getSprints = async (projectId: string): Promise<Sprint[]> => {
   return response.data.map(mapSprintResponse);
 };
 
-export const createSprint = async (
-  payload: SprintPayload,
-): Promise<Sprint> => {
+export const createSprint = async (payload: SprintPayload): Promise<Sprint> => {
   const response = await axiosClient.post<SprintApiResponse>(
     sprintEndpoints.root,
     { ...payload, status: "FUTURE" },

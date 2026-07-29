@@ -1,6 +1,6 @@
-export * from "./useSprints";
-export * from "./useCreateSprint";
-export * from "./useUpdateSprint";
-export * from "./useStartSprint";
-export * from "./useCompleteSprint";
-export * from "./useDeleteSprint";
+export { useSprints } from "./useSprints";
+export { useCreateSprint } from "./useCreateSprint";
+export { useUpdateSprint } from "./useUpdateSprint";
+export { useStartSprint } from "./useStartSprint";
+export { useCompleteSprint } from "./useCompleteSprint";
+export { useDeleteSprint } from "./useDeleteSprint";

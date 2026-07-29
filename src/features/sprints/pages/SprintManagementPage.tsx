@@ -1,30 +1,17 @@
 import { useMemo, useState } from "react";
+
 import { useParams } from "react-router-dom";
-import {
-  Box,
-  Button,
-  Card,
-  Chip,
-  Skeleton,
-  Stack,
-  Tab,
-  Tabs,
-  Typography,
-} from "@mui/material";
-import {
-  CalendarRange,
-  CheckCircle2,
-  CircleDot,
-  Plus,
-  Rocket,
-} from "lucide-react";
-import { EmptyView, ErrorView } from "@shared/components";
+import { useTranslation } from "react-i18next";
+import { Box, Button, Chip, Tab, Tabs } from "@mui/material";
+import { Rocket } from "lucide-react";
+
+import { ErrorView } from "@shared/components";
 import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
 import {
   CompleteSprintDialog,
-  SprintCard,
+  SprintCollection,
   SprintDialog,
-  SprintTaskManager,
+  SprintManagementOverview,
 } from "@features/sprints/components";
 import {
   useCompleteSprint,
@@ -34,16 +21,16 @@ import {
   useStartSprint,
   useUpdateSprint,
 } from "@features/sprints/hooks";
-import { sortSprints } from "@features/sprints/domain/sprintMetrics";
+import { sortSprints } from "@features/sprints/domain";
 import type {
   Sprint,
   SprintFilter,
   SprintPayload,
   SprintStatus,
 } from "@features/sprints/types";
-import { useProjectAuthorization } from "@features/members/hooks";
-import { useTranslation } from "react-i18next";
+import { useProjectAuthorization } from "@features/members";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./SprintManagementPage.styles";
 
 const statusOrder: Record<SprintStatus, number> = {
   active: 0,
@@ -115,112 +102,49 @@ export const SprintManagementPage = () => {
         error={sprintsQuery.error}
         title={t("page.loadError")}
         action={
-          <Button onClick={() => sprintsQuery.refetch()}>{t("page.retry")}</Button>
+          <Button onClick={() => sprintsQuery.refetch()}>
+            {t("page.retry")}
+          </Button>
         }
       />
     );
   }
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 1320, mx: "auto", pb: 4 }}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          gap: 2,
-          flexDirection: { xs: "column", sm: "row" },
-          mb: 3,
-        }}
-      >
-        <Box>
-          <Typography variant="h4" fontWeight={800}>
-            {t("page.title")}
-          </Typography>
-          <Typography color="text.secondary">
-            {t("page.description")}
-          </Typography>
-        </Box>
-        {canManageSprints && (
-          <Button
-            variant="contained"
-            startIcon={<Plus size={18} />}
-            onClick={openCreate}
-          >
-            {t("page.plan")}
-          </Button>
-        )}
-      </Box>
+    <Box sx={componentStyles.root}>
+      <SprintManagementOverview
+        activeSprint={activeSprint}
+        canManage={canManageSprints}
+        futureCount={futureSprints.length}
+        taskCount={taskCount}
+        onCreate={openCreate}
+      />
 
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
-          gap: 2,
-          mb: 3,
-        }}
-      >
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <CircleDot color="var(--mui-palette-success-main)" />
-            <Box>
-              <Typography variant="caption" color="text.secondary">
-                {t("page.activeSprint")}
-              </Typography>
-              <Typography fontWeight={700}>
-                {activeSprint?.name ?? t("page.none")}
-              </Typography>
-            </Box>
-          </Stack>
-        </Card>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <CalendarRange color="var(--mui-palette-primary-main)" />
-            <Box>
-              <Typography variant="caption" color="text.secondary">
-                {t("page.plannedNext")}
-              </Typography>
-              <Typography fontWeight={700}>
-                {t("page.plannedCount", { count: futureSprints.length })}
-              </Typography>
-            </Box>
-          </Stack>
-        </Card>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <CheckCircle2 color="var(--mui-palette-info-main)" />
-            <Box>
-              <Typography variant="caption" color="text.secondary">
-                {t("page.committedWork")}
-              </Typography>
-              <Typography fontWeight={700}>{t("page.taskCount", { count: taskCount })}</Typography>
-            </Box>
-          </Stack>
-        </Card>
-      </Box>
-
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          borderBottom: 1,
-          borderColor: "divider",
-          mb: 2,
-        }}
-      >
+      <Box sx={componentStyles.allContainer}>
         <Tabs
           value={filter}
           onChange={(_event, value: SprintFilter) => setFilter(value)}
           variant="scrollable"
           allowScrollButtonsMobile
         >
-          <Tab value="all" label={t("page.tabs.all", { count: sprints.length })} />
-          <Tab value="active" label={t("page.tabs.active", { count: activeSprint ? 1 : 0 })} />
-          <Tab value="future" label={t("page.tabs.future", { count: futureSprints.length })} />
+          <Tab
+            value="all"
+            label={t("page.tabs.all", { count: sprints.length })}
+          />
+          <Tab
+            value="active"
+            label={t("page.tabs.active", { count: activeSprint ? 1 : 0 })}
+          />
+          <Tab
+            value="future"
+            label={t("page.tabs.future", { count: futureSprints.length })}
+          />
           <Tab
             value="completed"
-            label={t("page.tabs.completed", { count: sprints.filter((sprint) => sprint.status === "completed").length })}
+            label={t("page.tabs.completed", {
+              count: sprints.filter((sprint) => sprint.status === "completed")
+                .length,
+            })}
           />
         </Tabs>
         {activeSprint && (
@@ -228,82 +152,29 @@ export const SprintManagementPage = () => {
             icon={<Rocket size={15} />}
             label={t("page.inProgress")}
             color="success"
-            sx={{ display: { xs: "none", md: "flex" } }}
+            sx={componentStyles.inProgressBadge}
           />
         )}
       </Box>
 
-      {sprintsQuery.isLoading ? (
-        <Stack spacing={2}>
-          {[1, 2, 3].map((item) => (
-            <Skeleton key={item} variant="rounded" height={250} />
-          ))}
-        </Stack>
-      ) : visibleSprints.length === 0 ? (
-        <EmptyView
-          size="lg"
-          icon={<CalendarRange />}
-          title={
-            sprints.length
-              ? t("page.noFiltered")
-              : t("page.empty")
-          }
-          description={
-            sprints.length
-              ? t("page.chooseFilter")
-              : t("page.emptyDescription")
-          }
-          action={
-            !sprints.length && canManageSprints ? (
-              <Button
-                variant="contained"
-                startIcon={<Plus size={18} />}
-                onClick={openCreate}
-              >
-                {t("page.plan")}
-              </Button>
-            ) : undefined
-          }
-        />
-      ) : (
-        <Stack spacing={2}>
-          {visibleSprints.map((sprint) => (
-            <SprintCard
-              key={sprint.id}
-              sprint={sprint}
-              canStart={!activeSprint}
-              busy={busy}
-              onEdit={
-                canManageSprints
-                  ? () => {
-                      setEditingSprint(sprint);
-                      setDialogOpen(true);
-                    }
-                  : undefined
-              }
-              onDelete={
-                canManageSprints ? () => setDeletingSprint(sprint) : undefined
-              }
-              onStart={
-                canManageSprints
-                  ? () => startSprint.mutate(sprint.id)
-                  : undefined
-              }
-              onComplete={
-                canManageSprints ? () => setCompletingSprint(sprint) : undefined
-              }
-              taskContent={
-                <SprintTaskManager
-                  projectId={projectId}
-                  sprint={sprint}
-                  sprints={sprints}
-                  readOnly={!canManageTasks}
-                />
-              }
-            />
-          ))}
-        </Stack>
-      )}
+      <SprintCollection
+        activeSprint={activeSprint}
+        busy={busy}
+        canManageSprints={canManageSprints}
+        canManageTasks={canManageTasks}
+        isLoading={sprintsQuery.isLoading}
+        projectId={projectId}
+        sprints={sprints}
+        visibleSprints={visibleSprints}
+        onCreate={openCreate}
+        onEdit={(sprint) => {
+          setEditingSprint(sprint);
+          setDialogOpen(true);
+        }}
+        onDelete={setDeletingSprint}
+        onStart={(sprint) => startSprint.mutate(sprint.id)}
+        onComplete={setCompletingSprint}
+      />
 
       <SprintDialog
         open={dialogOpen}

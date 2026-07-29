@@ -1,7 +1,9 @@
 import type { Sprint, SprintMetrics } from "@features/sprints/types";
 
 export const getSprintMetrics = (sprint: Sprint): SprintMetrics => {
-  const completed = sprint.tasks.filter((task) => task.status === "done").length;
+  const completed = sprint.tasks.filter(
+    (task) => task.status === "done",
+  ).length;
   const total = sprint.tasks.length;
   return {
     total,

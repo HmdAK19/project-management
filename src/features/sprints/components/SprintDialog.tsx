@@ -4,6 +4,7 @@ import { NAMESPACES } from "@app/i18n";
 import { Box, Button, DialogActions, Stack, TextField } from "@mui/material";
 import { BaseDialog, PersianDatePicker } from "@shared/components";
 import type { Sprint, SprintPayload } from "@features/sprints/types";
+import { componentStyles } from "./SprintDialog.styles";
 
 interface SprintDialogProps {
   open: boolean;
@@ -71,13 +72,7 @@ export const SprintDialog = ({
           value={goal}
           onChange={(event) => setGoal(event.target.value)}
         />
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
-            gap: 2,
-          }}
-        >
+        <Box sx={componentStyles.root}>
           <PersianDatePicker
             label={t("dialog.startDate")}
             value={startDate}
@@ -93,7 +88,7 @@ export const SprintDialog = ({
             onChange={setEndDate}
           />
         </Box>
-        <DialogActions sx={{ px: 0, pb: 0 }}>
+        <DialogActions sx={componentStyles.dialogActions}>
           <Button variant="outlined" onClick={onClose} disabled={loading}>
             Cancel
           </Button>

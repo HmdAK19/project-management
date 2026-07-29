@@ -27,11 +27,12 @@ import {
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Menu, MenuItem } from "@mui/material";
-import { getSprintMetrics } from "@features/sprints/domain/sprintMetrics";
+import { getSprintMetrics } from "@features/sprints/domain";
 import type { Sprint } from "@features/sprints/types";
 import { formatPersianDate } from "@shared/utils/date";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./SprintCard.styles";
 
 interface SprintCardProps {
   sprint: Sprint;
@@ -51,7 +52,8 @@ const statusColor = {
 } as const;
 
 const formatRange = (sprint: Sprint, translate: (key: string) => string) => {
-  if (!sprint.startDate && !sprint.endDate) return translate("card.datesNotScheduled");
+  if (!sprint.startDate && !sprint.endDate)
+    return translate("card.datesNotScheduled");
   const format = (value?: string) =>
     value
       ? formatPersianDate(value, { month: "short", day: "numeric" })
@@ -89,24 +91,9 @@ export const SprintCard = ({
       }}
     >
       <Stack spacing={2}>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "space-between",
-            gap: 2,
-          }}
-        >
-          <Box sx={{ minWidth: 0 }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                mb: 0.75,
-                flexWrap: "wrap",
-              }}
-            >
+        <Box sx={componentStyles.root}>
+          <Box sx={componentStyles.statusContainer}>
+            <Box sx={componentStyles.primaryStatusContainer}>
               <Typography variant="h6" fontWeight={700}>
                 {sprint.name}
               </Typography>
@@ -114,13 +101,13 @@ export const SprintCard = ({
                 size="small"
                 color={statusColor[sprint.status]}
                 label={t(`status.${sprint.status}`)}
-                sx={{ textTransform: "capitalize" }}
+                sx={componentStyles.statusBadge}
               />
             </Box>
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ display: "flex", alignItems: "center", gap: 0.75 }}
+              sx={componentStyles.descriptionText}
             >
               <CalendarDays size={15} /> {formatRange(sprint, (key) => t(key))}
             </Typography>
@@ -145,7 +132,7 @@ export const SprintCard = ({
                   setAnchorEl(null);
                   onEdit();
                 }}
-                sx={{ gap: 1 }}
+                sx={componentStyles.editMenuItem}
               >
                 <Pencil size={16} /> {t("card.edit")}
               </MenuItem>
@@ -154,7 +141,7 @@ export const SprintCard = ({
                   setAnchorEl(null);
                   onDelete();
                 }}
-                sx={{ gap: 1, color: "error.main" }}
+                sx={componentStyles.destructiveMenuItem}
               >
                 <Trash2 size={16} /> {t("card.delete")}
               </MenuItem>
@@ -163,24 +150,14 @@ export const SprintCard = ({
         </Box>
 
         {sprint.goal && (
-          <Box
-            sx={{
-              display: "flex",
-              gap: 1,
-              p: 1.5,
-              borderRadius: 2,
-              bgcolor: "action.hover",
-            }}
-          >
+          <Box sx={componentStyles.sprintCardSection}>
             <Flag size={18} />
             <Typography variant="body2">{sprint.goal}</Typography>
           </Box>
         )}
 
         <Box>
-          <Box
-            sx={{ display: "flex", justifyContent: "space-between", mb: 0.75 }}
-          >
+          <Box sx={componentStyles.splitContentRow}>
             <Typography variant="caption" color="text.secondary">
               Progress
             </Typography>
@@ -192,39 +169,20 @@ export const SprintCard = ({
             variant="determinate"
             value={metrics.progress}
             color={sprint.status === "completed" ? "success" : "primary"}
-            sx={{ height: 7, borderRadius: 4 }}
+            sx={componentStyles.linearProgress}
           />
         </Box>
 
         <Divider />
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 2,
-            flexWrap: "wrap",
-          }}
-        >
-          <Box sx={{ display: "flex", gap: 2 }}>
+        <Box sx={componentStyles.totalTasksContainer}>
+          <Box sx={componentStyles.primaryTotalTasksContainer}>
             <Tooltip title={t("card.totalTasks")}>
-              <Typography
-                variant="body2"
-                sx={{ display: "flex", gap: 0.5, alignItems: "center" }}
-              >
+              <Typography variant="body2" sx={componentStyles.totalTasks}>
                 <Users size={16} /> {metrics.total}
               </Typography>
             </Tooltip>
             <Tooltip title={t("card.completedTasks")}>
-              <Typography
-                variant="body2"
-                sx={{
-                  display: "flex",
-                  gap: 0.5,
-                  alignItems: "center",
-                  color: "success.main",
-                }}
-              >
+              <Typography variant="body2" sx={componentStyles.completedTasks}>
                 <CheckCircle2 size={16} /> {metrics.completed}
               </Typography>
             </Tooltip>
@@ -243,7 +201,11 @@ export const SprintCard = ({
             }
             onClick={() => setTasksOpen((value) => !value)}
           >
-            {tasksOpen ? t("card.hideTasks") : onEdit ? t("card.manageTasks") : t("card.viewTasks")}
+            {tasksOpen
+              ? t("card.hideTasks")
+              : onEdit
+                ? t("card.manageTasks")
+                : t("card.viewTasks")}
           </Button>
           {sprint.status === "future" && onStart && (
             <Button
@@ -271,7 +233,7 @@ export const SprintCard = ({
         </Box>
         {taskContent && (
           <Collapse in={tasksOpen} unmountOnExit>
-            <Divider sx={{ mb: 2 }} />
+            <Divider sx={componentStyles.sectionDivider} />
             {taskContent}
           </Collapse>
         )}

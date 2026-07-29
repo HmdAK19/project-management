@@ -25,6 +25,8 @@ export const useUpdateSprint = (projectId: string) => {
           ),
       }),
     onError: onError("Failed to update sprint"),
-    onSuccess: onSuccess<Sprint, UpdateSprintPayload>("Sprint updated successfully"),
+    onSuccess: onSuccess<Sprint, UpdateSprintPayload>(
+      "Sprint updated successfully",
+    ),
   });
 };
