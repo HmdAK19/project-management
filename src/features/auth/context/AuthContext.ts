@@ -1,4 +1,6 @@
 import { createContext } from "react";
-import type { AuthContextType } from "@features/auth/types";
+import type { AuthContextType } from "@features/auth";
 
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(
+  undefined,
+);

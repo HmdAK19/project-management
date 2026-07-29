@@ -1,2 +1,2 @@
-export * from "./endpoints";
-export * from "./queryKeys";
+export { authEndpoints } from "./endpoints";
+export { authKeys } from "./queryKeys";

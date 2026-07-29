@@ -1,6 +1,9 @@
 import React from "react";
+
 import { Box, Typography } from "@mui/material";
 import { Check, ShieldAlert } from "lucide-react";
+
+import { componentStyles } from "./FormAlert.styles";
 
 interface FormAlertProps {
   message: string;
@@ -29,8 +32,13 @@ export const FormAlert: React.FC<FormAlertProps> = ({ message, variant }) => {
         gap: 1.5,
       }}
     >
-      <Icon size={14} style={{ flexShrink: 0 }} className={!isError ? "animate-bounce" : undefined} />
-      <Typography variant="caption" sx={{ fontWeight: 700 }}>
+      <Box
+        component={Icon}
+        size={14}
+        sx={componentStyles.icon}
+        className={!isError ? "animate-bounce" : undefined}
+      />
+      <Typography variant="caption" sx={componentStyles.root}>
         {message}
       </Typography>
     </Box>

@@ -1,24 +1,23 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { AuthContext } from "@features/auth/context/AuthContext";
-import { AUTH_SESSION_EXPIRED_EVENT } from "@features/auth/context/authEvents";
-import { authTokenStore } from "@shared/api/utils";
-import { refreshAccessToken } from "@features/auth/services";
-import { useLogin } from "@features/auth/hooks/useLogin";
-import { useLogout } from "@features/auth/hooks/useLogout";
-import { useRegister } from "@features/auth/hooks/useRegister";
-import type { UserInfo } from "@features/users/types";
-import type { LoginRequest, RegisterRequest } from "@features/auth/types";
-import type { ApiError } from "@/shared/api/types";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
 import { useQueryClient } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
+
 import type { AppDispatch } from "@app/store";
-import { clearActiveProject } from "@features/projects/store";
+import {
+  AuthContext,
+  AUTH_SESSION_EXPIRED_EVENT,
+  refreshAccessToken,
+  useLogin,
+  useLogout,
+  useRegister,
+  type LoginRequest,
+  type RegisterRequest,
+} from "@features/auth";
+import { authTokenStore } from "@shared/api/utils";
+import type { UserInfo } from "@features/users";
+import type { ApiError } from "@shared/api/types";
+import { clearActiveProject } from "@features/projects";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const queryClient = useQueryClient();
@@ -59,7 +58,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setIsAuthenticated(true);
       setSessionError(undefined);
     },
-    []
+    [],
   );
 
   const refreshSession = useCallback(async () => {
@@ -89,7 +88,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         throw loginError;
       }
     },
-    [clearSession, establishSession, loginUser]
+    [clearSession, establishSession, loginUser],
   );
 
   const register = useCallback(
@@ -112,7 +111,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       await logoutUser();
     } finally {
-      // Local credentials must always be removed, even if the server is offline.
       clearSession();
     }
   }, [clearSession, logoutUser]);
@@ -133,7 +131,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () =>
       window.removeEventListener(
         AUTH_SESSION_EXPIRED_EVENT,
-        handleSessionExpired
+        handleSessionExpired,
       );
   }, [clearSession]);
 
@@ -147,11 +145,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       register,
       logout,
       error:
-        sessionError ??
-        loginError ??
-        registerError ??
-        logoutError ??
-        undefined,
+        sessionError ?? loginError ?? registerError ?? logoutError ?? undefined,
     }),
     [
       user,
@@ -167,7 +161,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       loginError,
       registerError,
       logoutError,
-    ]
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

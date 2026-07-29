@@ -1,12 +1,10 @@
 export * from "./api";
 export * from "./components";
-export * from "./context/AuthContext";
-export * from "./context/authEvents";
-export * from "./context/AuthProvider";
+export * from "./context";
 export * from "./hooks";
 export * from "./locales";
-export { default as AuthPage } from "./pages/AuthPage";
-export * from "./schema/authSchema";
+export * from "./pages";
+export * from "./schema";
 export * from "./services";
 export * from "./styles";
 export * from "./types";

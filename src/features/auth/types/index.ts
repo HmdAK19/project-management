@@ -1,3 +1,3 @@
 export * from "./auth-api";
-export * from "./context";
-export * from "./mutations";
+export type { AuthContextType } from "./context";
+export type { AuthMutationOptions } from "./mutations";

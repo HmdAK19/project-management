@@ -1,4 +1,4 @@
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 
 export interface LoginRequest {
   email: string;

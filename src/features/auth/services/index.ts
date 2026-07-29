@@ -4,8 +4,8 @@ import type {
   LogoutResponse,
   RegisterRequest,
   RegisterResponse,
-} from "@features/auth/types";
-import { authEndpoints } from "@features/auth/api";
+} from "@features/auth";
+import { authEndpoints } from "@features/auth";
 import axiosClient from "@shared/api/axios/axiosClient";
 import { refreshClient } from "@shared/api/axios/refreshClient";
 import { parseAxiosError } from "@shared/api/utils";
@@ -20,7 +20,9 @@ export const logout = (): Promise<LogoutResponse> =>
   axiosClient.post(authEndpoints.logout);
 
 export function refreshAccessToken(): Promise<LoginResponse>;
-export function refreshAccessToken(optional: true): Promise<LoginResponse | null>;
+export function refreshAccessToken(
+  optional: true,
+): Promise<LoginResponse | null>;
 export async function refreshAccessToken(
   optional = false,
 ): Promise<LoginResponse | null> {

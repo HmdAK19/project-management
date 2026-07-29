@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+
 import type {
   FieldPath,
   FieldValues,
@@ -9,10 +10,7 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { ApiError } from "@shared/api/types";
-import {
-  translateApiError,
-  translateApiFieldError,
-} from "@shared/api/errors";
+import { translateApiError, translateApiFieldError } from "@shared/api/errors";
 
 interface UseAuthFormErrorOptions<TFields extends FieldValues> {
   error?: ApiError | null;

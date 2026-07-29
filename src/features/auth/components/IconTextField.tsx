@@ -29,7 +29,10 @@ export const IconTextField: React.FC<IconTextFieldProps> = ({
             gap: 1.25,
             transition: "background-color 180ms ease, box-shadow 180ms ease",
             "&:hover": { bgcolor: "background.inputFocused" },
-            "&.Mui-focused": { bgcolor: "background.inputFocused", boxShadow: (theme) => `0 0 0 4px ${theme.palette.primary.main}18` },
+            "&.Mui-focused": {
+              bgcolor: "background.inputFocused",
+              boxShadow: (theme) => `0 0 0 4px ${theme.palette.primary.main}18`,
+            },
           },
           "& .MuiInputBase-input": {
             px: "0 !important",
@@ -38,7 +41,7 @@ export const IconTextField: React.FC<IconTextFieldProps> = ({
             fontWeight: 600,
             "&::placeholder": {
               color: "text.disabled",
-              opacity: .82,
+              opacity: 0.82,
               fontWeight: 500,
             },
           },

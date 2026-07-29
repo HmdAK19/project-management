@@ -1,4 +1,4 @@
-import type { UserInfo } from "@features/users/types";
+import type { UserInfo } from "@features/users";
 import type { ApiError } from "@shared/api/types";
 
 import type { LoginRequest, RegisterRequest } from "./auth-api";

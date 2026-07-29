@@ -1,15 +1,19 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import type { RegisterRequest } from "@features/auth/types";
-import { registerSchema } from "@/features/auth/schema/authSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Box, Stack, Typography } from "@mui/material";
-import { IconTextField } from "./IconTextField";
 import { Lock, Mail, UserIcon } from "lucide-react";
+
 import { NAMESPACES } from "@app/i18n";
+import {
+  registerSchema,
+  useAuthFormError,
+  type RegisterRequest,
+} from "@features/auth";
 import type { ApiError } from "@shared/api/types";
-import { useAuthFormError } from "@features/auth/hooks/useAuthFormError";
 import { FormAlert } from "./FormAlert";
+import { componentStyles } from "./RegisterForm.styles";
+import { IconTextField } from "./IconTextField";
 
 const REGISTER_FIELDS = [
   "name",
@@ -48,12 +52,28 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
 
   return (
     <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="overline" color="primary.main" sx={{ fontWeight: 900, letterSpacing: ".14em" }}>{t("content.createWorkspace")}</Typography>
-        <Typography variant="h5" fontWeight={900} sx={{ mt: .5 }}>
+      <Box sx={componentStyles.root}>
+        <Typography
+          variant="overline"
+          color="primary.main"
+          sx={componentStyles.createWorkspace}
+        >
+          {t("content.createWorkspace")}
+        </Typography>
+        <Typography
+          variant="h5"
+          fontWeight={900}
+          sx={componentStyles.primaryCreateWorkspace}
+        >
           {t("form.signUpTitle")}
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: .75, fontSize: 13 }}>{t("content.registerDescription")}</Typography>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={componentStyles.signUpTitle}
+        >
+          {t("content.registerDescription")}
+        </Typography>
       </Box>
       <Stack spacing={2.1}>
         {formError && <FormAlert message={formError} variant="error" />}
@@ -96,17 +116,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
         type="submit"
         variant="contained"
         fullWidth
-        sx={{
-          mt: 3,
-          minHeight: 50,
-          fontSize: "1rem",
-          borderRadius: 2.75,
-          fontWeight: 900,
-          background: "linear-gradient(100deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%)",
-          boxShadow: "0 14px 28px -12px rgba(79,70,229,.65)",
-          "&:hover": { boxShadow: "0 18px 34px -12px rgba(79,70,229,.75)", transform: "translateY(-1px)" },
-          textTransform: "none",
-        }}
+        sx={componentStyles.submitButton}
         disabled={loading}
         loading={loading}
       >
