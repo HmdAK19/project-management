@@ -1,4 +1,4 @@
-import type { Task, TaskStatus } from "@features/tasks/types";
+import type { Task, TaskStatus } from "@features/tasks";
 
 export interface Column {
   id: string;

@@ -1,14 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { createColumn } from "@features/columns/services";
 import type { Column, CreateColumnRequest } from "@features/columns/types";
 import { optimisticUpdate } from "@shared/api/react-query";
 import { useColumnMutation } from "./columnMutationUtils";
 
 export const useCreateColumn = (projectId: string, boardId: string) => {
-  const { onError, onSuccess, queryClient, queryKey } =
-    useColumnMutation(projectId, boardId);
+  const { onError, onSuccess, queryClient, queryKey } = useColumnMutation(
+    projectId,
+    boardId,
+  );
 
   return useMutation({
     mutationFn: createColumn,
@@ -31,9 +33,7 @@ export const useCreateColumn = (projectId: string, boardId: string) => {
           };
         },
         updateCache: (board, column) =>
-          board
-            ? { ...board, columns: [...board.columns, column] }
-            : board,
+          board ? { ...board, columns: [...board.columns, column] } : board,
       }),
     onError: onError("Failed to create column"),
     onSuccess: onSuccess<Column, CreateColumnRequest>(

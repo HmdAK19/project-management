@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { columnKeys } from "@features/columns/api";
 import { updateColumn } from "@features/columns/services";
 import type { Column, UpdateColumnRequest } from "@features/columns/types";
@@ -8,13 +8,8 @@ import { handleSuccess, optimisticUpdate } from "@shared/api/react-query";
 import { useColumnMutation } from "./columnMutationUtils";
 
 export const useUpdateColumn = (projectId: string, boardId: string) => {
-  const {
-    invalidate,
-    onError,
-    queryClient,
-    queryKey,
-    showToast,
-  } = useColumnMutation(projectId, boardId);
+  const { invalidate, onError, queryClient, queryKey, showToast } =
+    useColumnMutation(projectId, boardId);
 
   return useMutation({
     mutationFn: updateColumn,

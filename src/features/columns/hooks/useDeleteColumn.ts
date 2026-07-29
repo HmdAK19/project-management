@@ -1,13 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
 
-import type { Board } from "@features/boards/types";
+import type { Board } from "@features/boards";
 import { deleteColumn } from "@features/columns/services";
 import { optimisticUpdate } from "@shared/api/react-query";
 import { useColumnMutation } from "./columnMutationUtils";
 
 export const useDeleteColumn = (projectId: string, boardId: string) => {
-  const { onError, onSuccess, queryClient, queryKey } =
-    useColumnMutation(projectId, boardId);
+  const { onError, onSuccess, queryClient, queryKey } = useColumnMutation(
+    projectId,
+    boardId,
+  );
 
   return useMutation({
     mutationFn: (columnId: string) =>

@@ -1,1 +1,1 @@
-export * from "./reorderColumns";
+export { reorderColumns } from "./reorderColumns";

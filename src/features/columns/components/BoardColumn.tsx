@@ -3,11 +3,12 @@ import { Droppable, Draggable } from "@hello-pangea/dnd";
 import { Plus } from "lucide-react";
 
 import type { Column as ColumnType } from "@features/columns/types";
-import type { Task } from "@features/tasks/types";
-import { TaskCard } from "@features/tasks/components";
+import type { Task } from "@features/tasks";
+import { TaskCard } from "@features/tasks";
 import { ColumnHeader } from "./ColumnHeader";
 import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
+import { componentStyles } from "./BoardColumn.styles";
 
 interface BoardColumnProps {
   column: ColumnType;
@@ -38,7 +39,11 @@ export const BoardColumn = ({
   const theme = useTheme();
 
   return (
-    <Draggable draggableId={column.id} index={index} isDragDisabled={columnDragDisabled}>
+    <Draggable
+      draggableId={column.id}
+      index={index}
+      isDragDisabled={columnDragDisabled}
+    >
       {(provided, snapshot) => (
         <Box
           dir={contentDirection}
@@ -94,7 +99,9 @@ export const BoardColumn = ({
               taskCount={column.tasks?.length}
               color={column.color}
               onEdit={onEditColumn ? () => onEditColumn(column) : undefined}
-              onDelete={onDeleteColumn ? () => onDeleteColumn(column) : undefined}
+              onDelete={
+                onDeleteColumn ? () => onDeleteColumn(column) : undefined
+              }
               onAddTask={onAddTask ? () => onAddTask(column) : undefined}
             />
           </Box>
@@ -133,18 +140,8 @@ export const BoardColumn = ({
 
                 {/* Empty State */}
                 {column.tasks?.length === 0 && !dropSnapshot.isDraggingOver && (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      minHeight: 180,
-                      py: 4,
-                      color: "text.disabled",
-                    }}
-                  >
-                    <Typography variant="caption" sx={{ mb: 1 }}>
+                  <Box sx={componentStyles.root}>
+                    <Typography variant="caption" sx={componentStyles.empty}>
                       {t("board.empty")}
                     </Typography>
                   </Box>
@@ -153,25 +150,27 @@ export const BoardColumn = ({
             )}
           </Droppable>
 
-          {onAddTask && <Box sx={{ p: 1.25, pt: 0.5, bgcolor: "background.paper", borderTop: 1, borderColor: "divider" }}>
-            <Button
-              fullWidth
-              size="small"
-              startIcon={<Plus size={16} />}
-              onClick={() => onAddTask?.(column)}
-              sx={{
-                justifyContent: "flex-start",
-                color: "text.secondary",
-                borderRadius: 1.5,
-                "&:hover": {
-                  color: "primary.main",
-                  bgcolor: alpha(theme.palette.primary.main, 0.07),
-                },
-              }}
-            >
-              {t("board.addTask")}
-            </Button>
-          </Box>}
+          {onAddTask && (
+            <Box sx={componentStyles.sectionFooter}>
+              <Button
+                fullWidth
+                size="small"
+                startIcon={<Plus size={16} />}
+                onClick={() => onAddTask?.(column)}
+                sx={{
+                  justifyContent: "flex-start",
+                  color: "text.secondary",
+                  borderRadius: 1.5,
+                  "&:hover": {
+                    color: "primary.main",
+                    bgcolor: alpha(theme.palette.primary.main, 0.07),
+                  },
+                }}
+              >
+                {t("board.addTask")}
+              </Button>
+            </Box>
+          )}
         </Box>
       )}
     </Draggable>

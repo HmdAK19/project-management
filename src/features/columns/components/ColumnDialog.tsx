@@ -16,6 +16,7 @@ import {
   alpha,
 } from "@mui/material";
 import { X } from "lucide-react";
+import { componentStyles } from "./ColumnDialog.styles";
 
 import type {
   Column as ColumnType,
@@ -105,17 +106,8 @@ export const ColumnDialog = ({
         },
       }}
     >
-      <DialogTitle
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          borderBottom: 1,
-          borderColor: "divider",
-          pb: 2,
-        }}
-      >
-        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+      <DialogTitle sx={componentStyles.root}>
+        <Typography variant="h6" sx={componentStyles.edit}>
           {isEditMode ? t("dialog.edit") : t("dialog.create")}
         </Typography>
         <IconButton onClick={onClose} size="small">
@@ -123,8 +115,8 @@ export const ColumnDialog = ({
         </IconButton>
       </DialogTitle>
 
-      <DialogContent sx={{ py: 3 }}>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+      <DialogContent sx={componentStyles.dialogContent}>
+        <Box sx={componentStyles.titleContainer}>
           {/* Title */}
           <TextField
             label={t("dialog.title")}
@@ -138,19 +130,10 @@ export const ColumnDialog = ({
 
           {/* Color Picker */}
           <Box>
-            <Typography
-              variant="caption"
-              sx={{ color: "text.secondary", mb: 1.5, display: "block" }}
-            >
+            <Typography variant="caption" sx={componentStyles.placeholder}>
               Column Color
             </Typography>
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(8, 1fr)",
-                gap: 1,
-              }}
-            >
+            <Box sx={componentStyles.colorPickerContainer}>
               {COLUMN_COLORS.map((c) => (
                 <Box
                   key={c.value}
@@ -197,14 +180,14 @@ export const ColumnDialog = ({
                 bgcolor: color,
               }}
             />
-            <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            <Typography variant="body2" sx={componentStyles.preview}>
               {title || t("dialog.preview")}
             </Typography>
           </Box>
         </Box>
       </DialogContent>
 
-      <DialogActions sx={{ px: 3, pb: 3, gap: 1 }}>
+      <DialogActions sx={componentStyles.dialogActions}>
         <Button onClick={onClose} variant="outlined" disabled={loading}>
           Cancel
         </Button>

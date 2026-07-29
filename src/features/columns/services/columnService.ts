@@ -46,9 +46,7 @@ export const deleteColumn = async (
   boardId: string,
   columnId: string,
 ): Promise<void> => {
-  await axiosClient.delete(
-    columnEndpoints.byId(projectId, boardId, columnId),
-  );
+  await axiosClient.delete(columnEndpoints.byId(projectId, boardId, columnId));
 };
 
 export const moveColumn = async (
