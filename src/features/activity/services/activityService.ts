@@ -1,6 +1,5 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { activityEndpoints } from "@features/activity/api";
-import type { ActivityLog } from "@features/activity/types";
+import { activityEndpoints, type ActivityLog } from "@features/activity";
 
 export const getActivityLogs = async (
   projectId: string,
@@ -10,7 +9,7 @@ export const getActivityLogs = async (
   const response = await axiosClient.get<ActivityLog[]>(
     activityEndpoints.root,
     {
-    params: { projectId, before, limit },
+      params: { projectId, before, limit },
     },
   );
 

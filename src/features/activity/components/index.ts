@@ -1,2 +1,2 @@
-export * from "./ActivityTimeline";
-export * from "./ActivityToolbar";
+export { ActivityTimeline } from "./ActivityTimeline";
+export { ActivityToolbar } from "./ActivityToolbar";

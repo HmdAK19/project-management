@@ -3,7 +3,7 @@ import type {
   ActivityFilters,
   ActivityGroup,
   ActivityLog,
-} from "@features/activity/types";
+} from "@features/activity";
 import { formatPersianDate } from "@shared/utils/date";
 
 export const categoryOf = (log: ActivityLog): ActivityCategory => {

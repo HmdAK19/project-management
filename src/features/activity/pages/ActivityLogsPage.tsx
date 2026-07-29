@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Box,
   Button,
@@ -12,28 +12,31 @@ import {
   Typography,
 } from "@mui/material";
 import { Activity, CalendarClock, ListFilter, Users } from "lucide-react";
+
+import { NAMESPACES } from "@app/i18n";
 import {
   EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
-import { useActivityLogs } from "@features/activity/hooks";
 import {
+  useActivityLogs,
   filterActivity,
   groupActivity,
-} from "@features/activity/domain/activityView";
-import {
   ActivityTimeline,
   ActivityToolbar,
-} from "@features/activity/components";
-import { useProjectMembers } from "@features/members/hooks";
-import type { ActivityFilters } from "@features/activity/types";
+  type ActivityFilters,
+} from "@features/activity";
+import { useProjectMembers } from "@features/members";
+import { componentStyles } from "./ActivityLogsPage.styles";
+
 const initialFilters: ActivityFilters = {
   query: "",
   category: "all",
   userId: "all",
 };
-export const ActivityLogsPage = () => {
+
+const ActivityLogsPage = () => {
   const { t } = useTranslation(NAMESPACES.activity);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const logsQuery = useActivityLogs(projectId);
@@ -54,8 +57,10 @@ export const ActivityLogsPage = () => {
     (log) =>
       new Date(log.timestamp).toDateString() === new Date().toDateString(),
   ).length;
+
   const hasFilters =
     filters.query || filters.category !== "all" || filters.userId !== "all";
+
   if (logsQuery.isError)
     return (
       <ErrorView
@@ -66,18 +71,10 @@ export const ActivityLogsPage = () => {
         }
       />
     );
+
   return (
-    <Box sx={{ width: "100%", maxWidth: 1180, mx: "auto", pb: 4 }}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          gap: 2,
-          mb: 2.5,
-          flexDirection: { xs: "column", sm: "row" },
-        }}
-      >
+    <Box sx={componentStyles.root}>
+      <Box sx={componentStyles.retryHeader}>
         <Box>
           <Stack direction="row" spacing={1.25} alignItems="center">
             <Typography variant="h4" fontWeight={850}>
@@ -85,19 +82,12 @@ export const ActivityLogsPage = () => {
             </Typography>
             <Chip size="small" variant="outlined" label={t("badge")} />
           </Stack>
-          <Typography color="text.secondary" sx={{ mt: 0.4 }}>
+          <Typography color="text.secondary" sx={componentStyles.badge}>
             {t("description")}
           </Typography>
         </Box>
       </Box>
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(3, 1fr)" },
-          gap: 1.5,
-          mb: 2,
-        }}
-      >
+      <Box sx={componentStyles.descriptionGrid}>
         {[
           {
             label: t("metrics.events"),
@@ -110,7 +100,7 @@ export const ActivityLogsPage = () => {
           <Card
             key={metric.label}
             variant="outlined"
-            sx={{ p: 1.5, borderRadius: 2.5 }}
+            sx={componentStyles.todayPanel}
           >
             <Stack
               direction="row"
@@ -131,13 +121,13 @@ export const ActivityLogsPage = () => {
           </Card>
         ))}
       </Box>
-      <Card variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
+      <Card variant="outlined" sx={componentStyles.activityLogsSection}>
         <ActivityToolbar
           filters={filters}
           members={members}
           onChange={setFilters}
         />
-        <Box sx={{ p: { xs: 1.5, md: 2.5 } }}>
+        <Box sx={componentStyles.activityLogsContent}>
           {logsQuery.isLoading ? (
             <Stack spacing={1}>
               {[1, 2, 3, 4, 5].map((item) => (
@@ -176,3 +166,5 @@ export const ActivityLogsPage = () => {
     </Box>
   );
 };
+
+export default ActivityLogsPage;

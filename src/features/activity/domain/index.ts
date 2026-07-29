@@ -1,1 +1,1 @@
-export * from "./activityView";
+export { categoryOf, filterActivity, groupActivity } from "./activityView";

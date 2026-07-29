@@ -1,6 +1,6 @@
 import { useState } from "react";
+
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import { Avatar, Box, Chip, Collapse, Stack, Typography } from "@mui/material";
 import {
   CalendarRange,
@@ -10,12 +10,15 @@ import {
   ListTodo,
   Users,
 } from "lucide-react";
-import { categoryOf } from "@features/activity/domain/activityView";
-import type {
-  ActivityCategory,
-  ActivityGroup,
-  ActivityLog,
-} from "@features/activity/types";
+
+import { NAMESPACES } from "@app/i18n";
+import {
+  categoryOf,
+  type ActivityCategory,
+  type ActivityGroup,
+  type ActivityLog,
+} from "@features/activity";
+import { componentStyles } from "./ActivityTimeline.styles";
 
 const config: Record<
   ActivityCategory,
@@ -106,7 +109,7 @@ const ActivityRow = ({
           >
             {log.user?.avatar ?? log.user?.name?.slice(0, 2) ?? "?"}
           </Avatar>
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Box sx={componentStyles.root}>
             <Stack
               direction="row"
               spacing={0.75}
@@ -123,7 +126,7 @@ const ActivityRow = ({
                   label={log.taskKey}
                   color="primary"
                   variant="outlined"
-                  sx={{ height: 21, fontWeight: 750 }}
+                  sx={componentStyles.statusBadge}
                 />
               )}
             </Stack>
@@ -131,7 +134,7 @@ const ActivityRow = ({
               direction="row"
               spacing={0.65}
               alignItems="center"
-              sx={{ mt: 0.25, color: "text.secondary" }}
+              sx={componentStyles.timeline}
             >
               <Box sx={{ display: "flex", color: meta.color }}>{meta.icon}</Box>
               <Typography variant="caption">
@@ -165,13 +168,11 @@ const ActivityRow = ({
           </Box>
         </Stack>
         <Collapse in={open}>
-          <Box
-            sx={{ mt: 1.25, pt: 1.25, borderTop: 1, borderColor: "divider" }}
-          >
+          <Box sx={componentStyles.emptyDetailsContainer}>
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+              sx={componentStyles.emptyDetailsText}
             >
               {log.details || t("noDetails")}
             </Typography>
@@ -185,18 +186,22 @@ const ActivityRow = ({
 export const ActivityTimeline = ({ groups }: { groups: ActivityGroup[] }) => (
   <Stack spacing={2.5}>
     {groups.map((group) => (
-      <Box key={group.date} sx={{ overflow: "hidden" }}>
+      <Box key={group.date} sx={componentStyles.primaryTimeline}>
         <Stack
           direction="row"
           alignItems="center"
           spacing={1}
-          sx={{ mb: 1.25 }}
+          sx={componentStyles.contentGroup}
         >
           <Typography variant="subtitle2" fontWeight={850}>
             {group.label}
           </Typography>
-          <Chip size="small" label={group.items.length} sx={{ height: 20 }} />
-          <Box sx={{ height: 1, bgcolor: "divider", flex: 1 }} />
+          <Chip
+            size="small"
+            label={group.items.length}
+            sx={componentStyles.primaryStatusBadge}
+          />
+          <Box sx={componentStyles.separator} />
         </Stack>
         {group.items.map((log, index) => (
           <ActivityRow

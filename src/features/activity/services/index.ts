@@ -1,1 +1,1 @@
-export * from "./activityService";
+export { getActivityLogs } from "./activityService";
