@@ -1,5 +1,5 @@
-import { ProtectedRoute } from "@app/routes/ProtectedRoute";
-import type { AppRoute } from "@app/routes/config";
+import { ProtectedRoute } from "./ProtectedRoute";
+import type { AppRoute } from "./config";
 
 export const withAuthProtection = (routes: AppRoute[]): AppRoute[] =>
   routes.map((route) => {

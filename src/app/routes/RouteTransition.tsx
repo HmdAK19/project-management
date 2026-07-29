@@ -15,19 +15,9 @@ const pageVariants = {
 
 const BOARD_ROUTE_PATTERN = /^(\/projects\/[^/]+\/boards)(?:\/[^/]+)?\/?$/;
 
-/**
- * Routes that render the same workspace share a transition identity. Internal
- * redirects and entity selection can then update content without replaying the
- * page-level enter/exit animation.
- */
 const getTransitionKey = (pathname: string) =>
   pathname.match(BOARD_ROUTE_PATTERN)?.[1] ?? pathname;
 
-/**
- * Owns page-level navigation motion so route components stay presentation-only.
- * Search/hash changes intentionally keep the current page mounted; only a new
- * pathname represents a page transition.
- */
 export const RouteTransition = () => {
   const location = useLocation();
   const transitionKey = getTransitionKey(location.pathname);

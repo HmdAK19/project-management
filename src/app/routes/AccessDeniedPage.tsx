@@ -1,9 +1,18 @@
-import { alpha, Box, Button, Card, Chip, Stack, Typography } from "@mui/material";
+import {
+  alpha,
+  Box,
+  Button,
+  Card,
+  Chip,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@shared/constants/routes";
 import { useLanguage } from "@shared/hooks/useLanguage";
+import { componentStyles } from "./AccessDeniedPage.styles";
 
 export const AccessDeniedPage = () => {
   const navigate = useNavigate();
@@ -11,15 +20,7 @@ export const AccessDeniedPage = () => {
   const fa = lang === "fa";
 
   return (
-    <Box
-      component="main"
-      sx={{
-        minHeight: "min(720px, calc(100dvh - 120px))",
-        display: "grid",
-        placeItems: "center",
-        p: 2,
-      }}
-    >
+    <Box component="main" sx={componentStyles.root}>
       <Card
         variant="outlined"
         sx={{
@@ -54,12 +55,17 @@ export const AccessDeniedPage = () => {
           color="warning"
           variant="outlined"
         />
-        <Typography component="h1" variant="h4" fontWeight={900} sx={{ mt: 2 }}>
+        <Typography
+          component="h1"
+          variant="h4"
+          fontWeight={900}
+          sx={componentStyles.sectionTitle}
+        >
           {fa
             ? "نقش شما اجازه ورود به این بخش را نمی‌دهد"
             : "This area needs a different project role"}
         </Typography>
-        <Typography color="text.secondary" sx={{ mt: 1.5, lineHeight: 1.8 }}>
+        <Typography color="text.secondary" sx={componentStyles.description}>
           {fa
             ? "حساب شما وارد شده است، اما نقش فعلی‌تان مجوز لازم را ندارد. برای دریافت دسترسی با مالک یا مدیر پروژه هماهنگ کنید."
             : "Your account is signed in, but your role in this project does not include the required permission. Ask the project owner or an administrator if you need access."}
@@ -68,7 +74,7 @@ export const AccessDeniedPage = () => {
           direction={{ xs: "column", sm: "row" }}
           justifyContent="center"
           spacing={1}
-          sx={{ mt: 3 }}
+          sx={componentStyles.accessDeniedSection}
         >
           <Button
             variant="contained"

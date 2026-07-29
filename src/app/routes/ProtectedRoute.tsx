@@ -1,10 +1,11 @@
 import { Navigate, useParams } from "react-router-dom";
-import { ROUTES } from "@/shared/constants/routes";
-import { useAuth } from "@/features/auth/hooks";
-import { Loader, PageLoader } from "@/shared/components";
-import { AccessDeniedPage } from "@app/routes/AccessDeniedPage";
-import { useProjectAuthorization } from "@features/members/hooks";
-import type { ProjectPermission } from "@features/members/types";
+
+import { ROUTES } from "@shared/constants/routes";
+import { useAuth } from "@features/auth";
+import { Loader, PageLoader } from "@shared/components";
+import { useProjectAuthorization } from "@features/members";
+import type { ProjectPermission } from "@features/members";
+import { AccessDeniedPage } from "./AccessDeniedPage";
 
 type Props = {
   children: React.ReactNode;

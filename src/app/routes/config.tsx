@@ -1,9 +1,10 @@
-import { lazyLoad, lazyLoadPage } from "@app/routes/lazyLoad";
 import { Navigate } from "react-router-dom";
-import MainLayout from "@app/layouts/mainLayout/MainLayout";
-import { ROUTES } from "@/shared/constants/routes";
-import { BoardWorkspaceSkeleton } from "@features/boards/components/BoardWorkspaceSkeleton";
-import type { ProjectPermission } from "@features/members/types";
+
+import { MainLayout } from "@app/layouts";
+import { ROUTES } from "@shared/constants/routes";
+import { BoardWorkspaceSkeleton } from "@features/boards";
+import type { ProjectPermission } from "@features/members";
+import { lazyLoad, lazyLoadPage } from "./lazyLoad";
 
 export type AppRoute = {
   path: string;
@@ -18,46 +19,61 @@ export type AppRoute = {
 const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
 const BoardWorkspacePage = lazyLoadPage<object>(
   () =>
-    import("@features/boards/pages/BoardWorkspacePage").then((module) => ({
+    import("@features/boards").then((module) => ({
       default: module.BoardWorkspacePage,
     })),
   <BoardWorkspaceSkeleton />,
 );
 const SprintManagementPage = lazyLoadPage<object>(() =>
-  import("@features/sprints/pages/SprintManagementPage").then((module) => ({
+  import("@features/sprints").then((module) => ({
     default: module.SprintManagementPage,
-  }))
+  })),
 );
-const BacklogManagementPage = lazyLoadPage<object>(() =>
-  import("@features/backlog/pages/BacklogManagementPage").then((module) => ({ default: module.BacklogManagementPage }))
+const BacklogManagementPage = lazyLoad(
+  () => import("@features/backlog/pages/BacklogManagementPage"),
 );
-const ProjectListPage = lazyLoadPage<object>(
-  () => import("@features/projects/pages/ProjectListPage")
+const ProjectListPage = lazyLoadPage<object>(() =>
+  import("@features/projects").then((module) => ({
+    default: module.ProjectListPage,
+  })),
 );
 const TimelinePage = lazyLoadPage<object>(() =>
-  import("@features/timeline/pages/TimelinePage").then((module) => ({ default: module.TimelinePage }))
+  import("@features/timeline").then((module) => ({
+    default: module.TimelinePage,
+  })),
 );
 const AllIssuesPage = lazyLoadPage<object>(() =>
-  import("@features/issues/pages/AllIssuesPage").then((module) => ({ default: module.AllIssuesPage }))
+  import("@features/issues").then((module) => ({
+    default: module.AllIssuesPage,
+  })),
 );
 const TeamMembersPage = lazyLoadPage<object>(() =>
-  import("@features/members/pages/TeamMembersPage").then((module) => ({ default: module.TeamMembersPage }))
+  import("@features/members").then((module) => ({
+    default: module.TeamMembersPage,
+  })),
 );
-const ActivityLogsPage = lazyLoadPage<object>(() =>
-  import("@features/activity/pages/ActivityLogsPage").then((module) => ({ default: module.ActivityLogsPage }))
+const ActivityLogsPage = lazyLoad(
+  () => import("@features/activity/pages/ActivityLogsPage"),
 );
 const DocumentsPage = lazyLoadPage<object>(() =>
-  import("@features/documents/pages/DocumentsPage").then((module) => ({ default: module.DocumentsPage }))
+  import("@features/documents").then((module) => ({
+    default: module.DocumentsPage,
+  })),
 );
 const DashboardPage = lazyLoadPage<object>(() =>
-  import("@features/dashboard/pages/DashboardPage").then((module) => ({ default: module.DashboardPage }))
+  import("@features/dashboard").then((module) => ({
+    default: module.DashboardPage,
+  })),
 );
-const AnalyticsPage = lazyLoadPage<object>(() =>
-  import("@features/analytics/pages/AnalyticsPage").then((module) => ({ default: module.AnalyticsPage }))
+const AnalyticsPage = lazyLoad(
+  () => import("@features/analytics/pages/AnalyticsPage"),
 );
 const SettingsPage = lazyLoadPage<object>(() =>
-  import("@features/settings/pages/SettingsPage").then((module) => ({ default: module.SettingsPage }))
+  import("@features/settings").then((module) => ({
+    default: module.SettingsPage,
+  })),
 );
+
 export const routes: AppRoute[] = [
   {
     path: ROUTES.HOME,
