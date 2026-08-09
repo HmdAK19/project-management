@@ -6,7 +6,7 @@ import { handleSuccess, optimisticUpdate } from "@shared/api/react-query";
 import { columnKeys } from "../api";
 import { updateColumn } from "../services";
 import type { Column, UpdateColumnRequest } from "../types";
-import { useColumnMutation } from "./columnMutationUtils";
+import { columnMessage, useColumnMutation } from "./columnMutationUtils";
 
 export const useUpdateColumn = (projectId: string, boardId: string) => {
   const { invalidate, onError, queryClient, queryKey, showToast } =
@@ -36,12 +36,12 @@ export const useUpdateColumn = (projectId: string, boardId: string) => {
               }
             : board,
       }),
-    onError: onError("Failed to update column"),
+    onError: onError(columnMessage("updateFailed")),
     onSuccess: async (column, variables) => {
       queryClient.setQueryData<Column>(columnKeys.detail(column.id), column);
       await handleSuccess<Column, UpdateColumnRequest>(queryClient, {
         invalidate,
-        after: () => showToast("Column updated successfully", "success"),
+        after: () => showToast(columnMessage("updated"), "success"),
       })(column, variables);
     },
   });

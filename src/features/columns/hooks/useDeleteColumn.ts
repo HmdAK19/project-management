@@ -4,7 +4,7 @@ import type { Board } from "@features/boards";
 import { optimisticUpdate } from "@shared/api/react-query";
 
 import { deleteColumn } from "../services";
-import { useColumnMutation } from "./columnMutationUtils";
+import { columnMessage, useColumnMutation } from "./columnMutationUtils";
 
 export const useDeleteColumn = (projectId: string, boardId: string) => {
   const { onError, onSuccess, queryClient, queryKey } = useColumnMutation(
@@ -31,7 +31,7 @@ export const useDeleteColumn = (projectId: string, boardId: string) => {
               }
             : board,
       }),
-    onError: onError("Failed to delete column"),
-    onSuccess: onSuccess<void, string>("Column deleted successfully"),
+    onError: onError(columnMessage("deleteFailed")),
+    onSuccess: onSuccess<void, string>(columnMessage("deleted")),
   });
 };

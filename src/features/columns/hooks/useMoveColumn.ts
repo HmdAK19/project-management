@@ -6,7 +6,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 import { reorderColumns } from "../domain";
 import { moveColumn } from "../services";
 import type { Column, MoveColumnRequest } from "../types";
-import { useColumnMutation } from "./columnMutationUtils";
+import { columnMessage, useColumnMutation } from "./columnMutationUtils";
 
 export const useMoveColumn = (projectId: string, boardId: string) => {
   const { onError, onSuccess, queryClient, queryKey } = useColumnMutation(
@@ -30,7 +30,7 @@ export const useMoveColumn = (projectId: string, boardId: string) => {
               }
             : board,
       }),
-    onError: onError("Failed to move column"),
+    onError: onError(columnMessage("moveFailed")),
     onSuccess: onSuccess<Column[], MoveColumnRequest>(),
   });
 };

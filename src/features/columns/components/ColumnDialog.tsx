@@ -129,7 +129,7 @@ export const ColumnDialog = ({
           {/* Color Picker */}
           <Box>
             <Typography variant="caption" sx={componentStyles.placeholder}>
-              Column Color
+              {t("dialog.color")}
             </Typography>
             <Box sx={componentStyles.colorPickerContainer}>
               {COLUMN_COLORS.map((c) => (
@@ -187,7 +187,7 @@ export const ColumnDialog = ({
 
       <DialogActions sx={componentStyles.dialogActions}>
         <Button onClick={onClose} variant="outlined" disabled={loading}>
-          Cancel
+          {t("dialog.cancel")}
         </Button>
         <Button
           onClick={handleSubmit}

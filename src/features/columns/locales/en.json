@@ -5,6 +5,7 @@
     "title": "Column title",
     "placeholder": "e.g. To Do, In Progress, Done",
     "preview": "Column preview",
+    "color": "Column color",
     "cancel": "Cancel",
     "save": "Save changes",
     "submit": "Create column"
@@ -16,5 +17,14 @@
     "edit": "Edit",
     "copyLink": "Copy link",
     "delete": "Delete"
+  },
+  "notifications": {
+    "created": "Column created successfully",
+    "createFailed": "Failed to create column",
+    "updated": "Column updated successfully",
+    "updateFailed": "Failed to update column",
+    "deleted": "Column deleted successfully",
+    "deleteFailed": "Failed to delete column",
+    "moveFailed": "Failed to move column"
   }
 }

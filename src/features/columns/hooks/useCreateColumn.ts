@@ -5,7 +5,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 
 import { createColumn } from "../services";
 import type { Column, CreateColumnRequest } from "../types";
-import { useColumnMutation } from "./columnMutationUtils";
+import { columnMessage, useColumnMutation } from "./columnMutationUtils";
 
 export const useCreateColumn = (projectId: string, boardId: string) => {
   const { onError, onSuccess, queryClient, queryKey } = useColumnMutation(
@@ -36,9 +36,7 @@ export const useCreateColumn = (projectId: string, boardId: string) => {
         updateCache: (board, column) =>
           board ? { ...board, columns: [...board.columns, column] } : board,
       }),
-    onError: onError("Failed to create column"),
-    onSuccess: onSuccess<Column, CreateColumnRequest>(
-      "Column created successfully",
-    ),
+    onError: onError(columnMessage("createFailed")),
+    onSuccess: onSuccess<Column, CreateColumnRequest>(columnMessage("created")),
   });
 };
