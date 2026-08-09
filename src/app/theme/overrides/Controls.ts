@@ -15,6 +15,19 @@ export const Controls = (theme: Theme) => ({
         "&.Mui-focusVisible": {
           boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.22)}`,
         },
+        "&.MuiButton-loading.MuiButton-contained": {
+          backgroundColor: "var(--variant-containedBg)",
+        },
+        "&.MuiButton-contained .MuiButton-loadingIndicator": {
+          color: "var(--variant-containedColor)",
+          filter: "drop-shadow(0 1px 2px rgba(0, 0, 0, 0.24))",
+        },
+        "&.MuiButton-outlined .MuiButton-loadingIndicator": {
+          color: "var(--variant-outlinedColor)",
+        },
+        "&.MuiButton-text .MuiButton-loadingIndicator": {
+          color: "var(--variant-textColor)",
+        },
       },
       containedPrimary: {
         boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.22)}`,
