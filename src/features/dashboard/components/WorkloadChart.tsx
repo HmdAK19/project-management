@@ -1,5 +1,6 @@
 import { Box, Card, Typography } from "@mui/material";
-import type { DashboardMetrics } from "@features/dashboard/types";
+
+import type { DashboardMetrics } from "../types";
 import { componentStyles } from "./WorkloadChart.styles";
 
 interface WorkloadChartProps {

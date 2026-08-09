@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+
 import {
   Box,
   Button,
@@ -15,19 +16,21 @@ import {
   ListChecks,
   Sparkles,
 } from "lucide-react";
-import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate, useParams } from "react-router-dom";
+
 import { NAMESPACES } from "@app/i18n";
 import { useSprints } from "@features/sprints";
 import { ROUTES } from "@shared/constants/routes";
+
+import { MetricCard } from "../components/MetricCard";
+import { ProgressRing } from "../components/ProgressRing";
+import { RecentWork } from "../components/RecentWork";
+import { WorkloadChart } from "../components/WorkloadChart";
 import {
   buildDashboardMetrics,
   getRecentTasks,
 } from "../domain/dashboardMetrics";
-import { MetricCard } from "../components/MetricCard";
-import { WorkloadChart } from "../components/WorkloadChart";
-import { ProgressRing } from "../components/ProgressRing";
-import { RecentWork } from "../components/RecentWork";
 import { componentStyles } from "./DashboardPage.styles";
 
 export const DashboardPage = () => {

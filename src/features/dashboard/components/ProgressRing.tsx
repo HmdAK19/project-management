@@ -1,5 +1,6 @@
 import { Box, Card, Chip, Typography } from "@mui/material";
-import type { DashboardMetrics } from "@features/dashboard/types";
+
+import type { DashboardMetrics } from "../types";
 import { componentStyles } from "./ProgressRing.styles";
 
 interface ProgressRingProps {

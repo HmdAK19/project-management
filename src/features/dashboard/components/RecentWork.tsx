@@ -1,6 +1,7 @@
 import { Avatar, Box, Card, Chip, Divider, Typography } from "@mui/material";
 import { Clock3 } from "lucide-react";
-import type { RecentWorkItem } from "@features/dashboard/types";
+
+import type { RecentWorkItem } from "../types";
 import { componentStyles } from "./RecentWork.styles";
 
 interface RecentWorkProps {

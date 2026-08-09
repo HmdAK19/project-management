@@ -1,6 +1,7 @@
 import type { Sprint } from "@features/sprints";
 import type { SprintTask, TaskStatus } from "@features/tasks";
-import type { DashboardMetrics } from "@features/dashboard/types";
+
+import type { DashboardMetrics } from "../types";
 
 const STATUS_ORDER: TaskStatus[] = [
   "backlog",

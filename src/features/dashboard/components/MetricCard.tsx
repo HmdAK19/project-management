@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+
 import { Box, Card, Typography } from "@mui/material";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+
 import { componentStyles } from "./MetricCard.styles";
 
 interface MetricCardProps {
