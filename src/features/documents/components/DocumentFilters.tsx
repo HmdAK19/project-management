@@ -7,10 +7,12 @@ import {
 } from "@mui/material";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import { DOCUMENT_TYPES, type DocumentFilter } from "@features/documents/types";
-import { documentTypeLabels } from "./documentPresentation";
+
+import { DOCUMENT_TYPES, type DocumentFilter } from "../types";
 import { componentStyles } from "./DocumentFilters.styles";
+import { documentTypeLabels } from "./documentPresentation";
 
 interface DocumentFiltersProps {
   filter: DocumentFilter;

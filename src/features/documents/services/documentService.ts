@@ -1,9 +1,10 @@
 import axiosClient from "@shared/api/axios/axiosClient";
+import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 import type { ApiResponse } from "@shared/api/types";
 import type { PaginatedResponse } from "@shared/api/types";
-import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
-import { documentEndpoints } from "@features/documents/api";
-import type { DocumentInput, ProjectDocument } from "@features/documents/types";
+
+import { documentEndpoints } from "../api";
+import type { DocumentInput, ProjectDocument } from "../types";
 
 const unwrap = <T>(response: ApiResponse<T>): T => response.data;
 

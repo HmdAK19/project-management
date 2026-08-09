@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { documentKeys } from "@features/documents/api";
-import { getDocuments } from "@features/documents/services";
+import { documentKeys } from "../api";
+import { getDocuments } from "../services";
 
 export const useDocuments = (projectId: string) =>
   useInfiniteQuery({

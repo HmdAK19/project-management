@@ -3,9 +3,9 @@ import { FileText, Search, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { ProjectDocument } from "@features/documents/types";
 import { EmptyView } from "@shared/components";
 
+import type { ProjectDocument } from "../types";
 import { DocumentCard } from "./DocumentCard";
 import { componentStyles } from "./DocumentCollection.styles";
 

@@ -1,4 +1,4 @@
-import type { DocumentType } from "@features/documents/types";
+import type { DocumentType } from "../types";
 
 export const documentTypeLabels: Record<DocumentType, string> = {
   WIKI: "Wiki",

@@ -1,17 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { documentKeys } from "@features/documents/api";
-import { updateDocument } from "@features/documents/services";
-import type {
-  ProjectDocument,
-  UpdateDocumentVariables,
-} from "@features/documents/types";
 import {
   handleSuccess,
   optimisticUpdateInfinite,
 } from "@shared/api/react-query";
 import type { PaginatedResponse } from "@shared/api/types";
 import { useToast } from "@shared/hooks/useToast";
+
+import { documentKeys } from "../api";
+import { updateDocument } from "../services";
+import type { ProjectDocument, UpdateDocumentVariables } from "../types";
 import {
   getDocumentErrorMessage,
   rollbackDocumentMutation,

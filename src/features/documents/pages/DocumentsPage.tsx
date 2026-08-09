@@ -1,27 +1,24 @@
 import { useMemo, useState } from "react";
 
 import { Box, Button, Card, Divider } from "@mui/material";
-import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
-import { DocumentCollection } from "@features/documents/components";
-import { DocumentEditorDialog } from "@features/documents/components";
-import { DocumentFilters } from "@features/documents/components";
-import { DocumentLibraryHeader } from "@features/documents/components";
-import { filterDocuments } from "@features/documents/domain";
-import { useDocumentMutations, useDocuments } from "@features/documents/hooks";
-import type {
-  DocumentFilter,
-  DocumentInput,
-  ProjectDocument,
-} from "@features/documents/types";
 import { useProjectAuthorization } from "@features/members";
 import {
   ConfirmDialog,
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
+
+import { DocumentCollection } from "../components";
+import { DocumentEditorDialog } from "../components";
+import { DocumentFilters } from "../components";
+import { DocumentLibraryHeader } from "../components";
+import { filterDocuments } from "../domain";
+import { useDocumentMutations, useDocuments } from "../hooks";
+import type { DocumentFilter, DocumentInput, ProjectDocument } from "../types";
 import { componentStyles } from "./DocumentsPage.styles";
 
 export const DocumentsPage = () => {

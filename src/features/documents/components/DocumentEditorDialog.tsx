@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
 import {
   Box,
   Button,
@@ -20,15 +19,19 @@ import {
   Typography,
 } from "@mui/material";
 import { FilePenLine, Save } from "lucide-react";
-import { DocumentContent } from "./DocumentContent";
-import { componentStyles } from "./DocumentEditorDialog.styles";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
+
 import {
   DOCUMENT_TYPES,
   type DocumentInput,
   type DocumentStatus,
   type DocumentType,
   type ProjectDocument,
-} from "@features/documents/types";
+} from "../types";
+import { DocumentContent } from "./DocumentContent";
+import { componentStyles } from "./DocumentEditorDialog.styles";
 
 const templates: Partial<Record<DocumentType, string>> = {
   SPEC: "## Problem\n\nDescribe the problem and its impact.\n\n## Scope\n\n- In scope\n- Out of scope\n\n## Acceptance criteria\n\n- [ ] Expected outcome",

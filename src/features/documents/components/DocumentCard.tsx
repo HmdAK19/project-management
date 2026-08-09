@@ -10,12 +10,14 @@ import {
 } from "@mui/material";
 import { FileText, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type { DocumentType, ProjectDocument } from "@features/documents/types";
 import { formatPersianDate } from "@shared/utils/date";
+
+import type { DocumentType, ProjectDocument } from "../types";
+import { componentStyles } from "./DocumentCard.styles";
 import { DocumentContent } from "./DocumentContent";
 import { documentTypeLabels } from "./documentPresentation";
-import { componentStyles } from "./DocumentCard.styles";
 
 const typeColor: Record<
   DocumentType,
