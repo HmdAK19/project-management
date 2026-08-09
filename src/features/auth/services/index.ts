@@ -1,14 +1,15 @@
+import axiosClient from "@shared/api/axios/axiosClient";
+import { refreshClient } from "@shared/api/axios/refreshClient";
+import { parseAxiosError } from "@shared/api/utils";
+
+import { authEndpoints } from "../api";
 import type {
   LoginRequest,
   LoginResponse,
   LogoutResponse,
   RegisterRequest,
   RegisterResponse,
-} from "@features/auth";
-import { authEndpoints } from "@features/auth";
-import axiosClient from "@shared/api/axios/axiosClient";
-import { refreshClient } from "@shared/api/axios/refreshClient";
-import { parseAxiosError } from "@shared/api/utils";
+} from "../types";
 
 export const login = (data: LoginRequest): Promise<LoginResponse> =>
   axiosClient.post(authEndpoints.login, data);

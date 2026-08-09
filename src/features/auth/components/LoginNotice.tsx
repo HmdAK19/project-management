@@ -4,6 +4,7 @@ import { Box, Button } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./LoginNotice.styles";
 
 interface LoginNoticeProps {

@@ -1,11 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 
+import { authKeys } from "../api";
+import { login } from "../services";
 import type {
   LoginRequest,
   LoginResponse,
   AuthMutationOptions,
-} from "@features/auth";
-import { authKeys, login } from "@features/auth";
+} from "../types";
 
 export const useLogin = (
   options?: AuthMutationOptions<LoginResponse, LoginRequest>,

@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 
 import { Box, Card } from "@mui/material";
-import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
-import type { LoginRequest, RegisterRequest } from "@features/auth/types";
+import type { ApiError } from "@shared/api/types";
+import { isApiError } from "@shared/api/utils";
+import { ROUTES } from "@shared/constants/routes";
+import { useToast } from "@shared/hooks/useToast";
+
 import {
   LoginForm,
   RegisterForm,
@@ -14,12 +18,9 @@ import {
   ShowcasePanel,
   AuthHeader,
   LoginNotice,
-  useAuth,
-} from "@features/auth";
-import { useToast } from "@shared/hooks/useToast";
-import { isApiError } from "@shared/api/utils";
-import type { ApiError } from "@shared/api/types";
-import { ROUTES } from "@shared/constants/routes";
+} from "../components";
+import { useAuth } from "../hooks";
+import type { LoginRequest, RegisterRequest } from "../types";
 import { componentStyles } from "./AuthPage.styles";
 
 const MotionBox = motion(Box);

@@ -1,19 +1,18 @@
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Box, Stack, Typography } from "@mui/material";
 import { Mail, Lock, UserCheck } from "lucide-react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
-import {
-  type LoginRequest,
-  loginSchema,
-  useAuthFormError,
-} from "@features/auth";
 import { NAMESPACES } from "@app/i18n";
 import type { ApiError } from "@shared/api/types";
+
+import { useAuthFormError } from "../hooks";
+import { loginSchema } from "../schema";
+import type { LoginRequest } from "../types";
 import { FormAlert } from "./FormAlert";
-import { componentStyles } from "./LoginForm.styles";
 import { IconTextField } from "./IconTextField";
+import { componentStyles } from "./LoginForm.styles";
 
 const LOGIN_FIELDS = ["email", "password"] as const;
 

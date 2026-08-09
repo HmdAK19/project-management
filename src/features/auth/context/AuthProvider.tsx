@@ -4,20 +4,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
 
 import type { AppDispatch } from "@app/store";
-import {
-  AuthContext,
-  AUTH_SESSION_EXPIRED_EVENT,
-  refreshAccessToken,
-  useLogin,
-  useLogout,
-  useRegister,
-  type LoginRequest,
-  type RegisterRequest,
-} from "@features/auth";
-import { authTokenStore } from "@shared/api/utils";
+import { clearActiveProject } from "@features/projects";
 import type { UserInfo } from "@features/users";
 import type { ApiError } from "@shared/api/types";
-import { clearActiveProject } from "@features/projects";
+import { authTokenStore } from "@shared/api/utils";
+
+import { useLogin, useLogout, useRegister } from "../hooks";
+import { refreshAccessToken } from "../services";
+import type { LoginRequest, RegisterRequest } from "../types";
+import { AuthContext, AUTH_SESSION_EXPIRED_EVENT } from "./";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const queryClient = useQueryClient();

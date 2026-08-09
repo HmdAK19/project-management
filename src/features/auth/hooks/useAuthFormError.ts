@@ -9,8 +9,8 @@ import type {
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { ApiError } from "@shared/api/types";
 import { translateApiError, translateApiFieldError } from "@shared/api/errors";
+import type { ApiError } from "@shared/api/types";
 
 interface UseAuthFormErrorOptions<TFields extends FieldValues> {
   error?: ApiError | null;

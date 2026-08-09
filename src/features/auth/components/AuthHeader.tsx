@@ -1,5 +1,7 @@
 import React from "react";
+
 import { Box, Stack, Typography } from "@mui/material";
+
 import { componentStyles } from "./AuthHeader.styles";
 
 export const AuthHeader: React.FC = () => (

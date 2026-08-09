@@ -1,5 +1,7 @@
 import React from "react";
+
 import { Box, Typography } from "@mui/material";
+
 import { componentStyles } from "./BurndownPreview.styles";
 
 export const BurndownPreview: React.FC = () => (

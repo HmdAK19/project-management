@@ -1,11 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 
-import {
-  authKeys,
-  logout,
-  type LogoutResponse,
-  type AuthMutationOptions,
-} from "@features/auth";
+import { authKeys } from "../api";
+import { logout } from "../services";
+import type { LogoutResponse, AuthMutationOptions } from "../types";
 
 export const useLogout = (
   options?: AuthMutationOptions<LogoutResponse, void>,

@@ -1,11 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { authKeys, register } from "@features/auth";
+import { authKeys } from "../api";
+import { register } from "../services";
 import type {
   RegisterRequest,
   RegisterResponse,
   AuthMutationOptions,
-} from "@features/auth";
+} from "../types";
 
 export const useRegister = (
   options?: AuthMutationOptions<RegisterResponse, RegisterRequest>,

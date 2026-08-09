@@ -1,19 +1,18 @@
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, Box, Stack, Typography } from "@mui/material";
 import { Lock, Mail, UserIcon } from "lucide-react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import {
-  registerSchema,
-  useAuthFormError,
-  type RegisterRequest,
-} from "@features/auth";
 import type { ApiError } from "@shared/api/types";
+
+import { useAuthFormError } from "../hooks";
+import { registerSchema } from "../schema";
+import type { RegisterRequest } from "../types";
 import { FormAlert } from "./FormAlert";
-import { componentStyles } from "./RegisterForm.styles";
 import { IconTextField } from "./IconTextField";
+import { componentStyles } from "./RegisterForm.styles";
 
 const REGISTER_FIELDS = [
   "name",

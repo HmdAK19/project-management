@@ -1,8 +1,9 @@
-import * as yup from "yup";
 import i18n from "i18next";
+import * as yup from "yup";
 
 import { NAMESPACES } from "@app/i18n/namespaces";
-import type { LoginRequest, RegisterRequest } from "@features/auth";
+
+import type { LoginRequest, RegisterRequest } from "../types";
 
 const t = (key: string) =>
   i18n.t(key, { lng: i18n.language, ns: NAMESPACES.auth });
