@@ -9,6 +9,7 @@ export const componentStyles = {
     display: "flex",
     flexDirection: "column",
     gap: { xs: 2, md: 3 },
+    pb: { xs: 3, md: 5 },
   },
   helloContainer: {
     display: "flex",
