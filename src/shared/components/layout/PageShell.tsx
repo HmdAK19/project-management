@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+
 import { Box, Stack, Typography } from "@mui/material";
+
 import { componentStyles } from "./PageShell.styles";
 
 interface PageShellProps {

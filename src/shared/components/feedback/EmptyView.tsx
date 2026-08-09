@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+
 import { Box, Typography } from "@mui/material";
+
 import { componentStyles } from "./EmptyView.styles";
 
 export interface EmptyViewProps {

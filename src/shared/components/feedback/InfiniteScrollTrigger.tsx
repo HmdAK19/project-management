@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
+
 import { Box, Button, CircularProgress } from "@mui/material";
+
 import { componentStyles } from "./InfiniteScrollTrigger.styles";
 
 type InfiniteScrollTriggerProps = {

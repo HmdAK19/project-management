@@ -1,5 +1,6 @@
 import { Box, Skeleton, Stack, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
+
 import { componentStyles } from "./PageLoader.styles";
 
 const placeholderSx = {

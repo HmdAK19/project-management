@@ -1,5 +1,6 @@
 import { Box, Skeleton, Stack, Typography } from "@mui/material";
 import { alpha, keyframes } from "@mui/material/styles";
+
 import { componentStyles } from "./Loader.styles";
 
 const breathe = keyframes`

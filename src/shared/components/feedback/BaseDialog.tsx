@@ -1,7 +1,9 @@
 "use client";
-import { Dialog, DialogTitle, DialogContent, IconButton } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 import type { ReactNode } from "react";
+
+import CloseIcon from "@mui/icons-material/Close";
+import { Dialog, DialogTitle, DialogContent, IconButton } from "@mui/material";
+
 import { componentStyles } from "./BaseDialog.styles";
 
 type Props = {

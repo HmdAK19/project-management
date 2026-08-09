@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Alert, AlertTitle, Box } from "@mui/material";
+
 import { isApiError } from "@/shared/api/utils";
+import { Alert, AlertTitle, Box } from "@mui/material";
 
 export interface ErrorViewProps {
   error?: unknown;
