@@ -1,2 +1,1 @@
-export * from "./locales";
-export * from "./types";
+export type { UserInfo } from "./types";

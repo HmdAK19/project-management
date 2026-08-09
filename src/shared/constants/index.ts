@@ -1,2 +1,2 @@
-export * from "./language";
-export * from "./routes";
+export { DEFAULT_LANGUAGE } from "./language";
+export { ROUTES } from "./routes";

@@ -2,12 +2,9 @@ import type { AxiosInstance, AxiosRequestConfig } from "axios";
 
 import { notifySessionExpired, refreshAccessToken } from "@features/auth";
 
-import {
-  authTokenStore,
-  addRequestToQueue,
-  processQueue,
-  parseAxiosError,
-} from "../../utils";
+import { authTokenStore } from "../../utils/authTokenStore";
+import { parseAxiosError } from "../../utils/parseAxiosError";
+import { addRequestToQueue, processQueue } from "../../utils/tokenQueue";
 import { setAuthHeader } from "./authHeader";
 
 let isRefreshing = false;

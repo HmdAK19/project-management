@@ -1,9 +1,5 @@
-export * from "./api";
-export * from "./components";
-export * from "./domain";
-export * from "./hooks";
-export * from "./locales";
-export * from "./pages";
-export * from "./services";
-export * from "./store";
-export * from "./types";
+export { projectKeys } from "./api";
+export { useProjects, useUpdateProject } from "./hooks";
+export { ProjectListPage } from "./pages";
+export { clearActiveProject, setActiveProjectId } from "./store";
+export type { Project } from "./types";

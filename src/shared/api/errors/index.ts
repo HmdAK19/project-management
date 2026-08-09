@@ -1,2 +1,1 @@
-export * from "./errorCodes";
-export * from "./translateApiError";
+export { translateApiError, translateApiFieldError } from "./translateApiError";

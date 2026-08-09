@@ -1,9 +1,4 @@
-export * from "./api";
-export * from "./components";
-export * from "./domain";
-export * from "./hooks";
-export * from "./locales";
-export * from "./pages";
-export * from "./services";
-export * from "./store";
-export * from "./types";
+export { boardKeys } from "./api";
+export { BoardWorkspaceSkeleton } from "./components";
+export { BoardWorkspacePage } from "./pages";
+export type { Board } from "./types";

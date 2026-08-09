@@ -1,2 +1,2 @@
-export * from "./date";
-export * from "./direction";
+export { formatPersianDate } from "./date";
+export { getDirection } from "./direction";

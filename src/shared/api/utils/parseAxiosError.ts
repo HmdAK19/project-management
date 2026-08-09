@@ -1,5 +1,5 @@
 import { API_ERROR_TYPE } from "../constants";
-import { CLIENT_ERROR_CODES } from "../errors";
+import { CLIENT_ERROR_CODES } from "../errors/errorCodes";
 import type { ApiAxiosError, ApiError, ApiErrorType } from "../types";
 import { isApiError } from "./typeGuards/isApiError";
 

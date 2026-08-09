@@ -10,5 +10,3 @@ export type BreakpointValues = {
   lg?: number;
   xl?: number;
 };
-
-export type FormMode = "create" | "edit";

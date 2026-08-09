@@ -1,11 +1,11 @@
 import type { ElementType, ReactNode } from "react";
 
-import { useCurrentBreakpoint } from "@/shared/hooks";
 import type { BreakpointValues } from "@/shared/types";
 import { Box } from "@mui/material";
 import { VirtuosoGrid } from "react-virtuoso";
 
-import { ResponsiveGridContainer } from "..";
+import { useCurrentBreakpoint } from "../../hooks/useCurrentBreakpoint";
+import { ResponsiveGridContainer } from "../layout/ResponsiveGridContainer";
 
 type VirtualGridProps<T> = {
   data: T[];

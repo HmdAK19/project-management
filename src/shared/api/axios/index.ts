@@ -1,2 +1,2 @@
-export { default, default as axiosClient } from "./axiosClient";
+export { default } from "./axiosClient";
 export { refreshClient } from "./refreshClient";

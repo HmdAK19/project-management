@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { API_ERROR_TYPE } from "../constants";
-import { CLIENT_ERROR_CODES } from "../errors";
+import { CLIENT_ERROR_CODES } from "../errors/errorCodes";
 import { parseAxiosError } from "./parseAxiosError";
 
 describe("parseAxiosError", () => {

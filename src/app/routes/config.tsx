@@ -5,7 +5,7 @@ import type { ProjectPermission } from "@features/members";
 import { ROUTES } from "@shared/constants";
 
 import { MainLayout } from "../layouts";
-import { lazyLoad, lazyLoadPage } from "./lazyLoad";
+import { lazyLoadPage } from "./lazyLoad";
 
 export type AppRoute = {
   path: string;
@@ -17,7 +17,11 @@ export type AppRoute = {
   children?: AppRoute[];
 };
 
-const AuthPage = lazyLoad(() => import("@features/auth/pages/AuthPage"));
+const AuthPage = lazyLoadPage<object>(() =>
+  import("@features/auth").then((module) => ({
+    default: module.AuthPage,
+  })),
+);
 const BoardWorkspacePage = lazyLoadPage<object>(
   () =>
     import("@features/boards").then((module) => ({
@@ -30,8 +34,10 @@ const SprintManagementPage = lazyLoadPage<object>(() =>
     default: module.SprintManagementPage,
   })),
 );
-const BacklogManagementPage = lazyLoad(
-  () => import("@features/backlog/pages/BacklogManagementPage"),
+const BacklogManagementPage = lazyLoadPage<object>(() =>
+  import("@features/backlog").then((module) => ({
+    default: module.BacklogManagementPage,
+  })),
 );
 const ProjectListPage = lazyLoadPage<object>(() =>
   import("@features/projects").then((module) => ({
@@ -53,8 +59,10 @@ const TeamMembersPage = lazyLoadPage<object>(() =>
     default: module.TeamMembersPage,
   })),
 );
-const ActivityLogsPage = lazyLoad(
-  () => import("@features/activity/pages/ActivityLogsPage"),
+const ActivityLogsPage = lazyLoadPage<object>(() =>
+  import("@features/activity").then((module) => ({
+    default: module.ActivityLogsPage,
+  })),
 );
 const DocumentsPage = lazyLoadPage<object>(() =>
   import("@features/documents").then((module) => ({
@@ -66,8 +74,10 @@ const DashboardPage = lazyLoadPage<object>(() =>
     default: module.DashboardPage,
   })),
 );
-const AnalyticsPage = lazyLoad(
-  () => import("@features/analytics/pages/AnalyticsPage"),
+const AnalyticsPage = lazyLoadPage<object>(() =>
+  import("@features/analytics").then((module) => ({
+    default: module.AnalyticsPage,
+  })),
 );
 const SettingsPage = lazyLoadPage<object>(() =>
   import("@features/settings").then((module) => ({

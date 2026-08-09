@@ -13,7 +13,8 @@ import type { ApiError } from "@shared/api/types";
 import { toastBridge } from "@shared/hooks";
 import { useToast } from "@shared/hooks";
 
-import { i18n, NAMESPACES } from "../i18n";
+import i18n from "../i18n/config";
+import { NAMESPACES } from "../i18n/namespaces";
 
 const getLocalizedErrorMessage = (error: unknown) =>
   translateApiError(

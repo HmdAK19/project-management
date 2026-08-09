@@ -4,7 +4,7 @@ import { DEFAULT_LANGUAGE } from "@shared/constants";
 import type { Language } from "@shared/types";
 import { getDirection } from "@shared/utils";
 
-import i18n from "../../i18n";
+import i18n from "../../i18n/config";
 import { LanguageContext, type LanguageContextType } from "./languageContext";
 
 const LANGUAGE_STORAGE_KEY = "app-language";
