@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+
 import type { SxProps, Theme } from "@mui/material/styles";
+
 import type { ToastType } from "./ToastContext";
 
 export const componentStyles = {

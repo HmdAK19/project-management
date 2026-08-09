@@ -3,12 +3,12 @@ import { useState, useRef, type ReactNode } from "react";
 import { Alert, Box, Paper, useTheme } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
 
+import { ToastContext, type Toast, type ToastType } from "./ToastContext";
 import {
   componentStyles,
   getToastPaperSx,
   nativeStyles,
 } from "./ToastProvider.styles";
-import { ToastContext, type Toast, type ToastType } from "./ToastContext";
 
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);

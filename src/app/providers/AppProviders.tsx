@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 
-import { MuiProviders } from "./mui";
+import { AuthProvider } from "@features/auth";
+
 import { LanguageProvider } from "./language";
-import { ToastProvider } from "./toast";
-import { AuthProvider } from "@/features/auth";
+import { MuiProviders } from "./mui";
+import { PersianDateProvider } from "./PersianDateProvider";
 import { ReactQueryProvider } from "./ReactQueryProvider";
 import { ReduxProvider } from "./ReduxProvider";
-import { PersianDateProvider } from "./PersianDateProvider";
+import { ToastProvider } from "./toast";
 
 interface Props {
   children: ReactNode;

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 
-import { getDirection } from "@shared/utils/direction";
 import { useLanguage } from "@shared/hooks/useLanguage";
-import { MuiThemeProvider } from "./MuiThemeProvider";
+import { getDirection } from "@shared/utils/direction";
+
 import { ColorModeProvider } from "./ColorModeProvider";
 import { MuiCacheProvider } from "./MuiCacheProvider";
+import { MuiThemeProvider } from "./MuiThemeProvider";
 
 interface Props {
   children: ReactNode;

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
+
 import { ColorModeContext } from "@app/providers/mui/colorModeContext";
-import type { ColorMode } from "@/app/theme";
+import type { ColorMode } from "@app/theme";
 
 const THEME_STORAGE_KEY = "color-mode";
 
@@ -9,7 +10,7 @@ const getInitialMode = (): ColorMode => {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === "dark" || stored === "light") return stored;
   } catch {
-    // localStorage may be unavailable
+    // ignore
   }
   return "light";
 };
@@ -40,7 +41,6 @@ export const ColorModeProvider = ({
       originRef.current = { x, y };
       const next = mode === "light" ? "dark" : "light";
 
-      // Use View Transitions API for circular clip-path reveal
       const transition = document.startViewTransition?.(() => {
         updateMode(next);
       });
@@ -58,7 +58,6 @@ export const ColorModeProvider = ({
           });
         });
       } else {
-        // Fallback: instant change without animation
         updateMode(next);
       }
     },

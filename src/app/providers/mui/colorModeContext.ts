@@ -1,4 +1,5 @@
 import { createContext } from "react";
+
 import type { ColorMode } from "@app/theme";
 
 export interface ColorModeContextType {

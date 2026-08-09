@@ -1,9 +1,10 @@
 import { useMemo, useState, useEffect, useCallback } from "react";
 
-import type { Language } from "@shared/types";
-import { DEFAULT_LANGUAGE } from "@shared/constants/language";
-import { getDirection } from "@shared/utils/direction";
 import i18n from "@app/i18n";
+import { DEFAULT_LANGUAGE } from "@shared/constants/language";
+import type { Language } from "@shared/types";
+import { getDirection } from "@shared/utils/direction";
+
 import { LanguageContext, type LanguageContextType } from "./languageContext";
 
 const LANGUAGE_STORAGE_KEY = "app-language";
@@ -13,7 +14,7 @@ const getInitialLanguage = (): Language => {
     const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (stored === "fa" || stored === "en") return stored;
   } catch {
-    // localStorage may be unavailable
+    // ignore
   }
   return DEFAULT_LANGUAGE;
 };
