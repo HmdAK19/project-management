@@ -1,4 +1,7 @@
 {
+  "calendar": {
+    "workItem": "Work item"
+  },
   "title": "Project timeline",
   "badge": "Live plan",
   "intro": "See how work connects, spot risks early, and keep delivery on track.",
