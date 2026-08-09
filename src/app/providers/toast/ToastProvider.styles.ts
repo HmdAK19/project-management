@@ -7,8 +7,9 @@ import type { ToastType } from "./ToastContext";
 export const componentStyles = {
   root: {
     position: "fixed",
-    bottom: 24,
-    left: 10,
+    bottom: { xs: 16, sm: 24 },
+    left: { xs: 16, sm: 24 },
+    right: { xs: 16, sm: "auto" },
     display: "flex",
     flexDirection: "column-reverse",
     alignItems: "center",
@@ -31,10 +32,10 @@ export const getToastPaperSx = (
   theme: Theme,
   type: ToastType,
 ): SxProps<Theme> => ({
-  minWidth: 280,
-  maxWidth: 400,
+  minWidth: { xs: 0, sm: 280 },
+  maxWidth: { xs: "100%", sm: 420 },
   bgcolor: theme.palette[type].main,
-  color: theme.palette.getContrastText(theme.palette.text.primary),
+  color: theme.palette.getContrastText(theme.palette[type].main),
   borderRadius: 2,
   overflow: "hidden",
 });
