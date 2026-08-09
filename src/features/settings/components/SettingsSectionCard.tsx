@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+
 import { Card, Typography } from "@mui/material";
+
 import { componentStyles } from "./SettingsSectionCard.styles";
 interface Props {
   title: string;

@@ -8,11 +8,11 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { NotificationPreferences } from "@features/settings/types";
 
+import type { NotificationPreferences } from "../types";
+import { componentStyles } from "./NotificationSettingsSection.styles";
 import { SettingRow } from "./SettingRow";
 import { SettingsSectionCard } from "./SettingsSectionCard";
-import { componentStyles } from "./NotificationSettingsSection.styles";
 
 interface NotificationSettingsSectionProps {
   preferences: NotificationPreferences;

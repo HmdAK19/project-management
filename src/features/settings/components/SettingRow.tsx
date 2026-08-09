@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+
 import { Box, Divider, Typography } from "@mui/material";
+
 import { componentStyles } from "./SettingRow.styles";
 interface Props {
   title: string;

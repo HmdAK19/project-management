@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+
 import type { NotificationPreferences } from "../types";
 
 const STORAGE_KEY = "project-manager:notification-preferences";

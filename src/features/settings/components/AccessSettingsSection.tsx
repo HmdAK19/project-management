@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
+
 import { Alert, Box, Button, Typography } from "@mui/material";
 import { ExternalLink, ShieldCheck, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 
-import { SettingsSectionCard } from "./SettingsSectionCard";
 import { componentStyles } from "./AccessSettingsSection.styles";
+import { SettingsSectionCard } from "./SettingsSectionCard";
 
 interface AccessSettingsSectionProps {
   adminCount: number;

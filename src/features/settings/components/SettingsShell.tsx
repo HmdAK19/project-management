@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+
 import {
   Box,
   Card,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react";
+
 import type { SettingsSection } from "../types";
 import { componentStyles } from "./SettingsShell.styles";
 

@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
+
 import { Box } from "@mui/material";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import { useProjects, useUpdateProject } from "@features/projects";
 import { ROUTES } from "@shared/constants/routes";
 import { useColorMode } from "@shared/hooks/useColorMode";
 import { useLanguage } from "@shared/hooks/useLanguage";
+
 import { AccessSettingsSection } from "../components/AccessSettingsSection";
 import { AppearanceSettingsSection } from "../components/AppearanceSettingsSection";
 import { NotificationSettingsSection } from "../components/NotificationSettingsSection";

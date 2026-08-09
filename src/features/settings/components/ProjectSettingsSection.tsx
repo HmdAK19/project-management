@@ -3,10 +3,10 @@ import { Save } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { ProjectSettingsForm } from "@features/settings/types";
 
-import { SettingsSectionCard } from "./SettingsSectionCard";
+import type { ProjectSettingsForm } from "../types";
 import { componentStyles } from "./ProjectSettingsSection.styles";
+import { SettingsSectionCard } from "./SettingsSectionCard";
 
 interface ProjectSettingsSectionProps {
   form: ProjectSettingsForm;
