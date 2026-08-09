@@ -21,6 +21,8 @@
     "emptyTitle": "Nothing found"
   },
   "pwa": {
+    "offline": "You are offline. Some actions may be unavailable.",
+    "backOnline": "Your internet connection has been restored.",
     "offlineReady": "The app is ready to work offline.",
     "updateReady": "A new version is available.",
     "reload": "Update now",
