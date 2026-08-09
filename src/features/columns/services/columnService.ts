@@ -1,4 +1,4 @@
-import axiosClient from "@shared/api/axios/axiosClient";
+import axiosClient from "@shared/api/axios";
 
 import { columnEndpoints } from "../api";
 import type {

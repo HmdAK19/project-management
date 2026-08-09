@@ -4,7 +4,7 @@ import { Calendar, CalendarRange, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import { formatPersianDate } from "@shared/utils/date";
+import { formatPersianDate } from "@shared/utils";
 
 import type { Task } from "../../types";
 import { PriorityDot, AssigneeAvatar } from "./PriorityBadge";

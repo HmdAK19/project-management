@@ -1,4 +1,4 @@
-import type { FailedQueueItem } from "@shared/api/types";
+import type { FailedQueueItem } from "../types";
 
 let failedQueue: FailedQueueItem[] = [];
 

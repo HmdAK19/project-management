@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { sprintKeys } from "@features/sprints";
 import { handleSuccess } from "@shared/api/react-query";
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { taskKeys } from "../api";
 import { bulkMoveTasksToSprint } from "../services";

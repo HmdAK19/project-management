@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { projectKeys } from "@features/projects";
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { leaveProject } from "../services";
 

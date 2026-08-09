@@ -4,7 +4,7 @@ import type { AxiosError } from "axios";
 import { boardKeys } from "@features/boards";
 import type { Board } from "@features/boards";
 import { handleSuccess, rollback } from "@shared/api/react-query";
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { columnKeys } from "../api";
 

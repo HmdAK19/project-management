@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { boardKeys } from "../api";
 import { toggleBoardFavorite } from "../services";

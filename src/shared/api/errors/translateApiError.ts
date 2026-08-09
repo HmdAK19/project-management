@@ -1,10 +1,6 @@
 import type { TFunction } from "i18next";
 
-import type {
-  ApiError,
-  ApiErrorParams,
-  ApiFieldError,
-} from "@shared/api/types";
+import type { ApiError, ApiErrorParams, ApiFieldError } from "../types";
 
 const SAFE_ERROR_CODE = /^[A-Z][A-Z0-9_]*$/;
 

@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 
 import { handleSuccess, rollback } from "@shared/api/react-query";
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { sprintKeys } from "../api";
 import type { Sprint } from "../types";

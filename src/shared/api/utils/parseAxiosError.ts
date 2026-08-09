@@ -1,7 +1,7 @@
-import { API_ERROR_TYPE } from "@shared/api/constants";
-import { CLIENT_ERROR_CODES } from "@shared/api/errors";
-import type { ApiAxiosError, ApiError, ApiErrorType } from "@shared/api/types";
-import { isApiError } from "@shared/api/utils/typeGuards/isApiError";
+import { API_ERROR_TYPE } from "../constants";
+import { CLIENT_ERROR_CODES } from "../errors";
+import type { ApiAxiosError, ApiError, ApiErrorType } from "../types";
+import { isApiError } from "./typeGuards/isApiError";
 
 export const parseAxiosError = (error: unknown): ApiError => {
   if (isApiError(error)) return error;

@@ -8,8 +8,8 @@ import { useNavigate } from "react-router-dom";
 import { NAMESPACES } from "@app/i18n";
 import type { ApiError } from "@shared/api/types";
 import { isApiError } from "@shared/api/utils";
-import { ROUTES } from "@shared/constants/routes";
-import { useToast } from "@shared/hooks/useToast";
+import { ROUTES } from "@shared/constants";
+import { useToast } from "@shared/hooks";
 
 import {
   LoginForm,

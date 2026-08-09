@@ -6,9 +6,9 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import { useProjects, useUpdateProject } from "@features/projects";
-import { ROUTES } from "@shared/constants/routes";
-import { useColorMode } from "@shared/hooks/useColorMode";
-import { useLanguage } from "@shared/hooks/useLanguage";
+import { ROUTES } from "@shared/constants";
+import { useColorMode } from "@shared/hooks";
+import { useLanguage } from "@shared/hooks";
 
 import { AccessSettingsSection } from "../components/AccessSettingsSection";
 import { AppearanceSettingsSection } from "../components/AppearanceSettingsSection";

@@ -1,4 +1,4 @@
-import type { SUPPORTED_LANGUAGES } from "@shared/constants/language";
+import type { SUPPORTED_LANGUAGES } from "../constants/language";
 
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 export type Direction = "rtl" | "ltr";

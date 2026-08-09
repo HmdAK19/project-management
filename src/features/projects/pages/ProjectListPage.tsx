@@ -13,7 +13,7 @@ import {
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
 import {
   ProjectActionsMenu,

@@ -21,7 +21,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import { useSprints } from "@features/sprints";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
 import { MetricCard } from "../components/MetricCard";
 import { ProgressRing } from "../components/ProgressRing";

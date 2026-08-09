@@ -1,4 +1,4 @@
-import { formatPersianDate } from "@shared/utils/date";
+import { formatPersianDate } from "@shared/utils";
 
 import type {
   ActivityCategory,

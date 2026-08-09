@@ -1,4 +1,4 @@
-import type { AuthToken } from "@shared/api/types";
+import type { AuthToken } from "../types";
 
 let accessToken: AuthToken = null;
 

@@ -1,6 +1,6 @@
 import { AxiosHeaders } from "axios";
 
-import type { AuthToken } from "@shared/api/types";
+import type { AuthToken } from "../../types";
 
 export const setAuthHeader = (
   headers: unknown,

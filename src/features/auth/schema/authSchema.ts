@@ -1,7 +1,7 @@
 import i18n from "i18next";
 import * as yup from "yup";
 
-import { NAMESPACES } from "@app/i18n/namespaces";
+import { NAMESPACES } from "@app/i18n";
 
 import type { LoginRequest, RegisterRequest } from "../types";
 

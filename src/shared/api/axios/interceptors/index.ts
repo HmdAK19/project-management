@@ -1,11 +1,11 @@
 import type { AxiosInstance, AxiosError, AxiosRequestConfig } from "axios";
 
-import { setAuthHeader } from "@shared/api/axios/interceptors/authHeader";
-import { handleRefreshToken } from "@shared/api/axios/interceptors/refreshToken";
-import { retryRequest } from "@shared/api/axios/interceptors/retryRequest";
-import { isAuthRequest } from "@shared/api/axios/interceptors/utils";
-import { type ApiError } from "@shared/api/types";
-import { parseAxiosError, authTokenStore } from "@shared/api/utils";
+import { type ApiError } from "../../types";
+import { parseAxiosError, authTokenStore } from "../../utils";
+import { setAuthHeader } from "./authHeader";
+import { handleRefreshToken } from "./refreshToken";
+import { retryRequest } from "./retryRequest";
+import { isAuthRequest } from "./utils";
 
 const RETRY_COUNT = 2;
 

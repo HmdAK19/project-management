@@ -1,6 +1,6 @@
 import type { AxiosError } from "axios";
 
-import type { API_ERROR_TYPE } from "@shared/api/constants";
+import type { API_ERROR_TYPE } from "../constants";
 
 export interface FailedQueueItem {
   resolve: (token: string) => void;

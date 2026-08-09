@@ -27,7 +27,7 @@ import {
   useMoveTask,
 } from "@features/tasks";
 import type { Task, CreateTaskRequest } from "@features/tasks";
-import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+import { ConfirmDialog } from "@shared/components";
 
 import {
   BoardDialog,

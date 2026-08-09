@@ -7,7 +7,7 @@ import {
   optimisticUpdate,
   rollback,
 } from "@shared/api/react-query";
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { createTask } from "../services";
 import type { CreateTaskRequest, Task } from "../types";

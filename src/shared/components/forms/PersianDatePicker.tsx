@@ -1,6 +1,6 @@
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
-import { parseApiDate, toApiDate } from "@shared/utils/date";
+import { parseApiDate, toApiDate } from "../../utils/date";
 
 interface PersianDatePickerProps {
   label: string;

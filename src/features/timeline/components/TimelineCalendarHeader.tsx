@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
 
-import { formatPersianDate } from "@shared/utils/date";
+import { formatPersianDate } from "@shared/utils";
 
 import {
   componentStyles,

@@ -1,7 +1,7 @@
 import { API_BASE_URL } from "@/shared/config/env";
 import axios from "axios";
 
-import { setupInterceptors } from "@shared/api/axios/interceptors";
+import { setupInterceptors } from "./interceptors";
 
 const axiosClient = axios.create({
   baseURL: API_BASE_URL,

@@ -1,4 +1,4 @@
-import type { Language } from "@shared/types";
+import type { Language } from "../types";
 
 export const SUPPORTED_LANGUAGES = ["en", "fa"] as const;
 export const RTL_LANGUAGES = ["fa", "ar", "he"];

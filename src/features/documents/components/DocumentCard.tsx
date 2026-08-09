@@ -12,7 +12,7 @@ import { FileText, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import { formatPersianDate } from "@shared/utils/date";
+import { formatPersianDate } from "@shared/utils";
 
 import type { DocumentType, ProjectDocument } from "../types";
 import { componentStyles } from "./DocumentCard.styles";

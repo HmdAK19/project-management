@@ -1,4 +1,4 @@
-import axiosClient from "@shared/api/axios/axiosClient";
+import axiosClient from "@shared/api/axios";
 import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 import type { PaginatedResponse } from "@shared/api/types";
 

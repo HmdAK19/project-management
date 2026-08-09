@@ -1,6 +1,6 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 
-import axiosClient from "@shared/api/axios/axiosClient";
+import axiosClient from "@shared/api/axios";
 import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
 import type { ApiResponse } from "@shared/api/types";
 

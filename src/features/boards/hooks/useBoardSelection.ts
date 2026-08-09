@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import type { AppDispatch, RootState } from "@app/store";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
 import { clearActiveBoard, setActiveBoard } from "../store";
 import { useBoards } from "./useBoards";

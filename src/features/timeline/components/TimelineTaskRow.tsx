@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { Flag } from "lucide-react";
 
-import { formatPersianDate } from "@shared/utils/date";
+import { formatPersianDate } from "@shared/utils";
 
 import { differenceInDays } from "../domain";
 import type { TimelineItem } from "../types";

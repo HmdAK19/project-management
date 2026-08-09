@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
 import { PriorityBadge } from "@features/tasks";
 import { normalizeTaskLabels } from "@features/tasks";
-import { formatPersianDate } from "@shared/utils/date";
+import { formatPersianDate } from "@shared/utils";
 
 import type { IssueItem } from "../types";
 import { componentStyles } from "./IssuesTable.styles";

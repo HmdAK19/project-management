@@ -1,5 +1,5 @@
-import axiosClient from "@shared/api/axios/axiosClient";
-import { refreshClient } from "@shared/api/axios/refreshClient";
+import axiosClient from "@shared/api/axios";
+import { refreshClient } from "@shared/api/axios";
 import { parseAxiosError } from "@shared/api/utils";
 
 import { authEndpoints } from "../api";

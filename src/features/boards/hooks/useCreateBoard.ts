@@ -6,7 +6,7 @@ import {
   optimisticUpdate,
   rollback,
 } from "@shared/api/react-query";
-import { useToast } from "@shared/hooks/useToast";
+import { useToast } from "@shared/hooks";
 
 import { boardKeys } from "../api";
 import { createBoard } from "../services";

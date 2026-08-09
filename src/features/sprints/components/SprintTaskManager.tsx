@@ -14,7 +14,7 @@ import {
   useUpdateSprintTask,
 } from "@features/tasks";
 import type { SprintTask, SprintTaskPayload } from "@features/tasks";
-import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+import { ConfirmDialog } from "@shared/components";
 
 import type { Sprint } from "../types";
 import { componentStyles } from "./SprintTaskManager.styles";

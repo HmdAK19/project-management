@@ -8,7 +8,7 @@ import { useParams } from "react-router-dom";
 import { NAMESPACES } from "@app/i18n";
 import { useProjectAuthorization } from "@features/members";
 import { ErrorView } from "@shared/components";
-import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+import { ConfirmDialog } from "@shared/components";
 
 import {
   CompleteSprintDialog,

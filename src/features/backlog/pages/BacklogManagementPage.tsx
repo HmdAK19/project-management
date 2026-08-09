@@ -23,7 +23,7 @@ import {
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
-import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+import { ConfirmDialog } from "@shared/components";
 
 import {
   BacklogMetrics,

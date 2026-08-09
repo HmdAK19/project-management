@@ -23,7 +23,7 @@ import { NAMESPACES } from "@app/i18n";
 import { useProjectMembers } from "@features/members";
 import { useSprints } from "@features/sprints";
 import { EmptyView, ErrorView } from "@shared/components";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
 import { TimelineBoard } from "../components";
 import { TimelineToolbar } from "../components";

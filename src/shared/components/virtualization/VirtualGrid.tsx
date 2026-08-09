@@ -5,7 +5,7 @@ import type { BreakpointValues } from "@/shared/types";
 import { Box } from "@mui/material";
 import { VirtuosoGrid } from "react-virtuoso";
 
-import { ResponsiveGridContainer } from "@shared/components";
+import { ResponsiveGridContainer } from "..";
 
 type VirtualGridProps<T> = {
   data: T[];
