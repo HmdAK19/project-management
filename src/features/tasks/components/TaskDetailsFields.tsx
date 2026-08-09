@@ -7,11 +7,13 @@ import {
   TextField,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
 import { MemberSelect } from "@features/members";
 import type { Sprint } from "@features/sprints";
-import type { CreateTaskRequest, TaskPriority } from "@features/tasks/types";
 import { PersianDatePicker } from "@shared/components";
+
+import type { CreateTaskRequest, TaskPriority } from "../types";
 import { componentStyles } from "./TaskDetailsFields.styles";
 
 interface Props {

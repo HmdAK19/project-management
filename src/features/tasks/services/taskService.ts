@@ -1,5 +1,9 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { taskEndpoints } from "@features/tasks/api";
+import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
+import type { PaginatedResponse } from "@shared/api/types";
+
+import { taskEndpoints } from "../api";
+import { normalizeTaskLabels } from "../domain";
 import type {
   Task,
   CreateTaskRequest,
@@ -9,10 +13,7 @@ import type {
   SprintTaskApiResponse,
   SprintTaskPayload,
   UpdateSprintTaskPayload,
-} from "@features/tasks/types";
-import { normalizeTaskLabels } from "@features/tasks/domain";
-import type { PaginatedResponse } from "@shared/api/types";
-import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
+} from "../types";
 
 const toApiPriority = (priority: CreateTaskRequest["priority"]) =>
   priority === "urgent" ? "CRITICAL" : priority?.toUpperCase();

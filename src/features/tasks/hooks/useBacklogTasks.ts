@@ -2,9 +2,9 @@ import { useEffect } from "react";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { taskKeys } from "@features/tasks/api";
-import { getBacklogTasks } from "@features/tasks/services";
-import type { BacklogTasksOptions } from "@features/tasks/types";
+import { taskKeys } from "../api";
+import { getBacklogTasks } from "../services";
+import type { BacklogTasksOptions } from "../types";
 
 export const useBacklogTasks = (
   projectId: string,

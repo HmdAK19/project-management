@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
+
 import {
   Box,
   Button,
@@ -8,16 +8,18 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+import { MemberSelect } from "@features/members";
 import { BaseDialog, PersianDatePicker } from "@shared/components";
+
 import type {
   SprintTask,
   SprintTaskPayload,
   TaskPriority,
   TaskStatus,
-} from "@features/tasks/types";
-import { MemberSelect } from "@features/members";
+} from "../types";
 import { componentStyles } from "./SprintTaskDialog.styles";
 
 interface Props {

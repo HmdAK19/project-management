@@ -1,3 +1,6 @@
+import { useState } from "react";
+
+import { Draggable } from "@hello-pangea/dnd";
 import {
   Box,
   Card,
@@ -10,16 +13,16 @@ import {
   ListItemButton,
   Popover,
 } from "@mui/material";
-import { Draggable } from "@hello-pangea/dnd";
 import { Pencil, Trash2 } from "lucide-react";
-import type { Task } from "@features/tasks/types";
-import { TaskCardMeta } from "./ui";
-import { useProjectMembers } from "@features/members";
-import { useAssignTask } from "@features/tasks/hooks";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+import { useProjectMembers } from "@features/members";
+
+import { useAssignTask } from "../hooks";
+import type { Task } from "../types";
 import { componentStyles } from "./TaskCard.styles";
+import { TaskCardMeta } from "./ui";
 
 interface TaskCardProps {
   task: Task;

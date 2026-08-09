@@ -1,14 +1,15 @@
-import type { AxiosError } from "axios";
 import { useMutation } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 
 import type { Board } from "@features/boards";
-import { deleteTask } from "@features/tasks/services";
 import {
   handleSuccess,
   optimisticUpdate,
   rollback,
 } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
+
+import { deleteTask } from "../services";
 import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
 
 type DeleteTaskVariables = { columnId: string; taskId: string };

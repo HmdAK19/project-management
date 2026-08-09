@@ -1,5 +1,6 @@
-import type { SxProps, Theme } from "@mui/material/styles";
 import { alpha } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material/styles";
+
 export const componentStyles = {
   label: { color: "text.secondary", mb: 1, display: "block" },
   inputRow: { display: "flex", gap: 1, mb: 1.5 },

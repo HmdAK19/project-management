@@ -1,15 +1,16 @@
-import type { AxiosError } from "axios";
 import { useMutation } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 
 import type { Board } from "@features/boards";
-import { updateTask } from "@features/tasks/services";
-import type { UpdateTaskRequest } from "@features/tasks/types";
 import {
   handleSuccess,
   optimisticUpdate,
   rollback,
 } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
+
+import { updateTask } from "../services";
+import type { UpdateTaskRequest } from "../types";
 import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
 
 export const useUpdateTask = (projectId: string, boardId: string) => {

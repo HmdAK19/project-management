@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+
 import {
   Dialog,
   DialogTitle,
@@ -9,13 +11,14 @@ import {
   Typography,
 } from "@mui/material";
 import { X } from "lucide-react";
-import { useState, useEffect } from "react";
-import type { Task, CreateTaskRequest } from "@features/tasks/types";
-import type { Sprint } from "@features/sprints";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import { componentStyles } from "./TaskDialog.styles";
+import type { Sprint } from "@features/sprints";
+
+import type { Task, CreateTaskRequest } from "../types";
 import { TaskDetailsFields } from "./TaskDetailsFields";
+import { componentStyles } from "./TaskDialog.styles";
 import { TaskLabelsField } from "./TaskLabelsField";
 
 interface TaskDialogProps {

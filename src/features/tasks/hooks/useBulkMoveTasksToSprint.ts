@@ -1,11 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { sprintKeys } from "@features/sprints";
-import { taskKeys } from "@features/tasks/api";
-import { bulkMoveTasksToSprint } from "@features/tasks/services";
-import type { BulkMoveTasksToSprintVariables } from "@features/tasks/types";
 import { handleSuccess } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
+
+import { taskKeys } from "../api";
+import { bulkMoveTasksToSprint } from "../services";
+import type { BulkMoveTasksToSprintVariables } from "../types";
 import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
 
 export const useBulkMoveTasksToSprint = (projectId: string) => {

@@ -1,8 +1,10 @@
 import { Box, useTheme, alpha } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
-import type { TaskPriority } from "@features/tasks/types";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+
+import type { TaskPriority } from "../../types";
 import { componentStyles } from "./PriorityBadge.styles";
 
 type PriorityColors = {

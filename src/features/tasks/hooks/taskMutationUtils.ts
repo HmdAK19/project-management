@@ -1,5 +1,5 @@
-import type { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 
 import { boardKeys } from "@features/boards";
 import { columnKeys } from "@features/columns";

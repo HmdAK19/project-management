@@ -3,9 +3,10 @@ import type { ChipProps } from "@mui/material";
 import { Calendar, CalendarRange, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { Task } from "@features/tasks/types";
-import { formatPersianDate } from "@shared/utils/date";
 import { NAMESPACES } from "@app/i18n";
+import { formatPersianDate } from "@shared/utils/date";
+
+import type { Task } from "../../types";
 import { PriorityDot, AssigneeAvatar } from "./PriorityBadge";
 import { componentStyles } from "./TaskCardMeta.styles";
 
