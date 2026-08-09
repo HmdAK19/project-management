@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { getAvailableUsers } from "@features/members/services";
-import { memberKeys } from "@features/members/api";
+import { memberKeys } from "../api";
+import { getAvailableUsers } from "../services";
 
 export const useAvailableUsers = (projectId: string) =>
   useQuery({

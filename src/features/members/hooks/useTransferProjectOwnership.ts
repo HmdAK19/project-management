@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { memberKeys } from "@features/members/api";
-import { transferProjectOwnership } from "@features/members/services";
 import { useToast } from "@shared/hooks/useToast";
+
+import { memberKeys } from "../api";
+import { transferProjectOwnership } from "../services";
 import { getMemberErrorMessage } from "./memberMutationUtils";
 
 export const useTransferProjectOwnership = (projectId: string) => {

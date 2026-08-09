@@ -1,8 +1,9 @@
 import type { QueryClient } from "@tanstack/react-query";
 
-import type { ProjectMember } from "@features/members/types";
-import type { PaginatedResponse } from "@shared/api/types";
 import { rollbackInfinite } from "@shared/api/react-query";
+import type { PaginatedResponse } from "@shared/api/types";
+
+import type { ProjectMember } from "../types";
 
 export const getMemberErrorMessage = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;

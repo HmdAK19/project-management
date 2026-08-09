@@ -1,7 +1,9 @@
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import { Crown, ShieldCheck, UserPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./TeamMembersHeader.styles";
 
 interface Props {

@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 
 import { useAuth } from "@features/auth";
-import { hasProjectPermission } from "@features/members/domain";
-import { useProjectMembers } from "@features/members/hooks";
-import type { ProjectPermission } from "@features/members/types";
+
+import { hasProjectPermission } from "../domain";
+import type { ProjectPermission } from "../types";
+import { useProjectMembers } from "./";
 
 export const useProjectAuthorization = (projectId: string) => {
   const { user } = useAuth();

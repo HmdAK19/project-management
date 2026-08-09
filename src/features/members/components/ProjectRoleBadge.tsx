@@ -1,9 +1,10 @@
 import { Chip, Tooltip } from "@mui/material";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import type { ChipProps } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import type { ProjectRole } from "@features/members/types";
+import { NAMESPACES } from "@app/i18n";
+
+import type { ProjectRole } from "../types";
 
 const rolePresentation: Record<ProjectRole, { color: ChipProps["color"] }> = {
   OWNER: {

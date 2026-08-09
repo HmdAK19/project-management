@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+
 import {
   Avatar,
   Box,
@@ -16,10 +17,11 @@ import {
 } from "@mui/material";
 import { Search, UserPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 
-import type { ProjectRole } from "@features/members/types";
+import { NAMESPACES } from "@app/i18n";
 import type { UserInfo } from "@features/users";
+
+import type { ProjectRole } from "../types";
 import { componentStyles } from "./AddMemberDialog.styles";
 
 interface Props {

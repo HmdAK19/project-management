@@ -1,7 +1,9 @@
 import { Box, Card, Stack, Typography } from "@mui/material";
 import { ShieldCheck, UserPlus, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./TeamMemberMetrics.styles";
 
 interface Props {

@@ -14,10 +14,11 @@ import {
 } from "@mui/material";
 import { Crown, Mail, ShieldCheck, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
 
-import { getMemberCapacity, getMemberOpenWork } from "@features/members/domain";
-import type { ProjectMember, ProjectRole } from "@features/members/types";
+import { getMemberCapacity, getMemberOpenWork } from "../domain";
+import type { ProjectMember, ProjectRole } from "../types";
 import { componentStyles } from "./MemberCard.styles";
 
 interface Props {

@@ -1,9 +1,10 @@
-import axiosClient from "@shared/api/axios/axiosClient";
-import { memberEndpoints } from "@features/members/api";
 import type { UserInfo } from "@features/users";
-import type { ProjectMember, ProjectRole } from "@features/members/types";
-import type { PaginatedResponse } from "@shared/api/types";
+import axiosClient from "@shared/api/axios/axiosClient";
 import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
+import type { PaginatedResponse } from "@shared/api/types";
+
+import { memberEndpoints } from "../api";
+import type { ProjectMember, ProjectRole } from "../types";
 
 export const getProjectMembers = async (
   projectId: string,

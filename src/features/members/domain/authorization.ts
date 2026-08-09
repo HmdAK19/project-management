@@ -1,4 +1,4 @@
-import type { ProjectPermission, ProjectRole } from "@features/members/types";
+import type { ProjectPermission, ProjectRole } from "../types";
 
 const ROLE_PERMISSIONS: Record<ProjectRole, readonly ProjectPermission[]> = {
   OWNER: [

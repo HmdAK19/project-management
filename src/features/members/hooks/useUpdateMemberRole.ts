@@ -1,17 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { memberKeys } from "@features/members/api";
-import { updateProjectMemberRole } from "@features/members/services";
-import type {
-  ProjectMember,
-  UpdateMemberRoleVariables,
-} from "@features/members/types";
 import {
   handleSuccess,
   optimisticUpdateInfinite,
 } from "@shared/api/react-query";
 import type { PaginatedResponse } from "@shared/api/types";
 import { useToast } from "@shared/hooks/useToast";
+
+import { memberKeys } from "../api";
+import { updateProjectMemberRole } from "../services";
+import type { ProjectMember, UpdateMemberRoleVariables } from "../types";
 import {
   getMemberErrorMessage,
   rollbackMemberMutation,

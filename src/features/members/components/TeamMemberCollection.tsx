@@ -1,9 +1,11 @@
 import { Box, Skeleton } from "@mui/material";
 import { Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type { ProjectMember, ProjectRole } from "@features/members/types";
 import { EmptyView } from "@shared/components";
+
+import type { ProjectMember, ProjectRole } from "../types";
 import { MemberCard } from "./MemberCard";
 import { componentStyles } from "./TeamMemberCollection.styles";
 

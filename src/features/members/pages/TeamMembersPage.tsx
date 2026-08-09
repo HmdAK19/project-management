@@ -8,16 +8,22 @@ import { useParams } from "react-router-dom";
 import { NAMESPACES } from "@app/i18n";
 import { useAuth } from "@features/auth";
 import {
+  ConfirmDialog,
+  ErrorView,
+  InfiniteScrollTrigger,
+} from "@shared/components";
+
+import {
   AddMemberDialog,
   TeamMemberCollection,
   TeamMemberMetrics,
   TeamMembersHeader,
-} from "@features/members/components";
+} from "../components";
 import {
   filterMembers,
   getMemberMetrics,
   getUsersAvailableForProject,
-} from "@features/members/domain";
+} from "../domain";
 import {
   useAddProjectMember,
   useAvailableUsers,
@@ -25,13 +31,8 @@ import {
   useRemoveProjectMember,
   useTransferProjectOwnership,
   useUpdateMemberRole,
-} from "@features/members/hooks";
-import type { ProjectMember } from "@features/members/types";
-import {
-  ConfirmDialog,
-  ErrorView,
-  InfiniteScrollTrigger,
-} from "@shared/components";
+} from "../hooks";
+import type { ProjectMember } from "../types";
 import { componentStyles } from "./TeamMembersPage.styles";
 
 export const TeamMembersPage = () => {

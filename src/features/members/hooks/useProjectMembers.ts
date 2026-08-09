@@ -1,10 +1,12 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-import { memberKeys } from "@features/members/api";
-import { getProjectMembers } from "@features/members/services";
-import type { ProjectMembersOptions } from "@features/members/types";
+import { useInfiniteQuery } from "@tanstack/react-query";
+
 import { isApiError } from "@shared/api/utils";
+
+import { memberKeys } from "../api";
+import { getProjectMembers } from "../services";
+import type { ProjectMembersOptions } from "../types";
 
 export const useProjectMembers = (
   projectId: string,

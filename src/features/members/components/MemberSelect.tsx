@@ -1,7 +1,9 @@
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import { Avatar, Box, MenuItem, TextField, Typography } from "@mui/material";
-import { useProjectMembers } from "@features/members/hooks";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
+
+import { useProjectMembers } from "../hooks";
 import { componentStyles } from "./MemberSelect.styles";
 interface Props {
   projectId: string;
