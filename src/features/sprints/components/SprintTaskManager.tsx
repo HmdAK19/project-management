@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import { useAuth } from "@features/auth";
-import type { Sprint } from "@features/sprints/types";
 import { SprintTaskDialog } from "@features/tasks";
 import {
   useBacklogTasks,
@@ -16,9 +15,11 @@ import {
 } from "@features/tasks";
 import type { SprintTask, SprintTaskPayload } from "@features/tasks";
 import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+
+import type { Sprint } from "../types";
+import { componentStyles } from "./SprintTaskManager.styles";
 import { SprintTaskRow } from "./SprintTaskRow";
 import { SprintTaskToolbar } from "./SprintTaskToolbar";
-import { componentStyles } from "./SprintTaskManager.styles";
 
 interface Props {
   projectId: string;

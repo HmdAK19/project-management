@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
+
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import { CalendarRange, CheckCircle2, CircleDot, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type { Sprint } from "@features/sprints/types";
+
+import type { Sprint } from "../types";
 import { componentStyles } from "./SprintManagementOverview.styles";
 
 interface Props {

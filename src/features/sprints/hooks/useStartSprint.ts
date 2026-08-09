@@ -1,8 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { startSprint } from "@features/sprints/services";
-import type { Sprint } from "@features/sprints/types";
 import { optimisticUpdate } from "@shared/api/react-query";
+
+import { startSprint } from "../services";
+import type { Sprint } from "../types";
 import { useSprintMutation } from "./sprintMutationUtils";
 
 export const useStartSprint = (projectId: string) => {

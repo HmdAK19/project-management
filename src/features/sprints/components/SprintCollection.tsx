@@ -1,9 +1,11 @@
 import { Button, Skeleton, Stack } from "@mui/material";
 import { CalendarRange, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type { Sprint } from "@features/sprints/types";
 import { EmptyView } from "@shared/components";
+
+import type { Sprint } from "../types";
 import { SprintCard } from "./SprintCard";
 import { SprintTaskManager } from "./SprintTaskManager";
 

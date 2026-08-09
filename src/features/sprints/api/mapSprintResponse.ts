@@ -1,7 +1,8 @@
-import type { SprintApiResponse } from "@features/sprints/types";
-import type { Sprint, SprintStatus } from "@features/sprints/types";
 import type { TaskPriority, TaskStatus } from "@features/tasks";
 import { normalizeTaskLabels } from "@features/tasks";
+
+import type { SprintApiResponse } from "../types";
+import type { Sprint, SprintStatus } from "../types";
 
 const statusMap: Record<SprintApiResponse["status"], SprintStatus> = {
   ACTIVE: "active",

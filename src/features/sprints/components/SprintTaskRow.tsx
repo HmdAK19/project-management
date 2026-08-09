@@ -9,9 +9,11 @@ import {
 } from "@mui/material";
 import { Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type { Sprint } from "@features/sprints/types";
 import type { SprintTask } from "@features/tasks";
+
+import type { Sprint } from "../types";
 import { componentStyles } from "./SprintTaskRow.styles";
 
 const priorityColor = {

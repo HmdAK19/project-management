@@ -1,3 +1,5 @@
+import { useState, type ReactNode } from "react";
+
 import {
   Box,
   Button,
@@ -13,6 +15,7 @@ import {
   alpha,
   useTheme,
 } from "@mui/material";
+import { Menu, MenuItem } from "@mui/material";
 import {
   CalendarDays,
   CheckCircle2,
@@ -24,14 +27,13 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
-import { useState } from "react";
-import type { ReactNode } from "react";
-import { Menu, MenuItem } from "@mui/material";
-import { getSprintMetrics } from "@features/sprints/domain";
-import type { Sprint } from "@features/sprints/types";
-import { formatPersianDate } from "@shared/utils/date";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+import { formatPersianDate } from "@shared/utils/date";
+
+import { getSprintMetrics } from "../domain";
+import type { Sprint } from "../types";
 import { componentStyles } from "./SprintCard.styles";
 
 interface SprintCardProps {

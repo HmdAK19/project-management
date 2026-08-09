@@ -1,4 +1,4 @@
-import type { Sprint, SprintMetrics } from "@features/sprints/types";
+import type { Sprint, SprintMetrics } from "../types";
 
 export const getSprintMetrics = (sprint: Sprint): SprintMetrics => {
   const completed = sprint.tasks.filter(

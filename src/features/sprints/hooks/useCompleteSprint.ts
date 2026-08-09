@@ -1,9 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 
-import { completeSprintOptimistically } from "@features/sprints/domain";
-import { completeSprint } from "@features/sprints/services";
-import type { CompleteSprintPayload, Sprint } from "@features/sprints/types";
 import { optimisticUpdate } from "@shared/api/react-query";
+
+import { completeSprintOptimistically } from "../domain";
+import { completeSprint } from "../services";
+import type { CompleteSprintPayload, Sprint } from "../types";
 import { useSprintMutation } from "./sprintMutationUtils";
 
 export const useCompleteSprint = (projectId: string) => {

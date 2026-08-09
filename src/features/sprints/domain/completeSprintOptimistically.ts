@@ -1,4 +1,4 @@
-import type { Sprint } from "@features/sprints/types";
+import type { Sprint } from "../types";
 
 export const completeSprintOptimistically = (
   sprints: Sprint[],

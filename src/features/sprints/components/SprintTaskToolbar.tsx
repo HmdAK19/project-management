@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { SprintTask } from "@features/tasks";
+
 import { componentStyles } from "./SprintTaskToolbar.styles";
 
 interface Props {

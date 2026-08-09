@@ -1,18 +1,22 @@
 import { useMemo, useState } from "react";
 
-import { useParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { Box, Button, Chip, Tab, Tabs } from "@mui/material";
 import { Rocket } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
+import { NAMESPACES } from "@app/i18n";
+import { useProjectAuthorization } from "@features/members";
 import { ErrorView } from "@shared/components";
 import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+
 import {
   CompleteSprintDialog,
   SprintCollection,
   SprintDialog,
   SprintManagementOverview,
-} from "@features/sprints/components";
+} from "../components";
+import { sortSprints } from "../domain";
 import {
   useCompleteSprint,
   useCreateSprint,
@@ -20,16 +24,13 @@ import {
   useSprints,
   useStartSprint,
   useUpdateSprint,
-} from "@features/sprints/hooks";
-import { sortSprints } from "@features/sprints/domain";
+} from "../hooks";
 import type {
   Sprint,
   SprintFilter,
   SprintPayload,
   SprintStatus,
-} from "@features/sprints/types";
-import { useProjectAuthorization } from "@features/members";
-import { NAMESPACES } from "@app/i18n";
+} from "../types";
 import { componentStyles } from "./SprintManagementPage.styles";
 
 const statusOrder: Record<SprintStatus, number> = {

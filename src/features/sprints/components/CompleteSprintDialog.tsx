@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import {
   Button,
   DialogActions,
@@ -11,9 +12,10 @@ import {
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
-import { BaseDialog } from "@shared/components";
-import type { Sprint } from "@features/sprints/types";
 import { NAMESPACES } from "@app/i18n";
+import { BaseDialog } from "@shared/components";
+
+import type { Sprint } from "../types";
 import { componentStyles } from "./CompleteSprintDialog.styles";
 
 interface CompleteSprintDialogProps {

@@ -1,5 +1,6 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { mapSprintResponse, sprintEndpoints } from "@features/sprints/api";
+
+import { mapSprintResponse, sprintEndpoints } from "../api";
 import type {
   CompleteSprintPayload,
   Sprint,
@@ -7,7 +8,7 @@ import type {
   SprintPayload,
   SprintStatus,
   UpdateSprintPayload,
-} from "@features/sprints/types";
+} from "../types";
 
 const toApiStatus = (status: SprintStatus) => status.toUpperCase();
 

@@ -1,9 +1,10 @@
 import { useQueryClient } from "@tanstack/react-query";
 
-import { sprintKeys } from "@features/sprints/api";
-import type { Sprint } from "@features/sprints/types";
 import { handleSuccess, rollback } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
+
+import { sprintKeys } from "../api";
+import type { Sprint } from "../types";
 
 export const getSprintErrorMessage = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;

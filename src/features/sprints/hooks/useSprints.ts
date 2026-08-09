@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { sprintKeys } from "@features/sprints/api";
-import { getSprints } from "@features/sprints/services";
+import { sprintKeys } from "../api";
+import { getSprints } from "../services";
 
 export const useSprints = (projectId: string) =>
   useQuery({

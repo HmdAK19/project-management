@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
 import { Box, Button, DialogActions, Stack, TextField } from "@mui/material";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
 import { BaseDialog, PersianDatePicker } from "@shared/components";
-import type { Sprint, SprintPayload } from "@features/sprints/types";
+
+import type { Sprint, SprintPayload } from "../types";
 import { componentStyles } from "./SprintDialog.styles";
 
 interface SprintDialogProps {
