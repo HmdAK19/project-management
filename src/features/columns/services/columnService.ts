@@ -1,11 +1,12 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { columnEndpoints } from "@features/columns/api";
+
+import { columnEndpoints } from "../api";
 import type {
   Column,
   CreateColumnRequest,
   UpdateColumnRequest,
   MoveColumnRequest,
-} from "@features/columns/types";
+} from "../types";
 
 export const getColumns = async (
   projectId: string,

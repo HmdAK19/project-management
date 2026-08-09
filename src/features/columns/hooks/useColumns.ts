@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { columnKeys } from "@features/columns/api";
-import { getColumns } from "@features/columns/services";
+import { columnKeys } from "../api";
+import { getColumns } from "../services";
 
 export const useColumns = (projectId: string, boardId: string) =>
   useQuery({

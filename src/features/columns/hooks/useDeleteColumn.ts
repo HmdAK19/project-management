@@ -1,8 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 
 import type { Board } from "@features/boards";
-import { deleteColumn } from "@features/columns/services";
 import { optimisticUpdate } from "@shared/api/react-query";
+
+import { deleteColumn } from "../services";
 import { useColumnMutation } from "./columnMutationUtils";
 
 export const useDeleteColumn = (projectId: string, boardId: string) => {

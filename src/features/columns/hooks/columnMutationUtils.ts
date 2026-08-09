@@ -1,11 +1,12 @@
-import type { AxiosError } from "axios";
 import { useQueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 
 import { boardKeys } from "@features/boards";
 import type { Board } from "@features/boards";
-import { columnKeys } from "@features/columns/api";
 import { handleSuccess, rollback } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
+
+import { columnKeys } from "../api";
 
 const getColumnErrorMessage = (error: AxiosError, fallback: string) =>
   typeof error.response?.data === "string" ? error.response.data : fallback;

@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 
 import {
   Dialog,
@@ -16,12 +14,12 @@ import {
   alpha,
 } from "@mui/material";
 import { X } from "lucide-react";
-import { componentStyles } from "./ColumnDialog.styles";
+import { useTranslation } from "react-i18next";
 
-import type {
-  Column as ColumnType,
-  CreateColumnRequest,
-} from "@features/columns/types";
+import { NAMESPACES } from "@app/i18n";
+
+import type { Column as ColumnType, CreateColumnRequest } from "../types";
+import { componentStyles } from "./ColumnDialog.styles";
 
 interface ColumnDialogProps {
   open: boolean;

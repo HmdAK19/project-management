@@ -1,10 +1,12 @@
 import React from "react";
 
 import type { BoxProps } from "@mui/material";
-import { EllipsisVertical, Pencil, Trash, Copy, Plus } from "lucide-react";
 import { Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
+import { EllipsisVertical, Pencil, Trash, Copy, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./ColumnHeader.styles";
 
 interface ColumnHeaderProps extends BoxProps {

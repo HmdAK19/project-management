@@ -1,14 +1,15 @@
-import { Box, useTheme, alpha, Button, Typography } from "@mui/material";
 import { Droppable, Draggable } from "@hello-pangea/dnd";
+import { Box, useTheme, alpha, Button, Typography } from "@mui/material";
 import { Plus } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-import type { Column as ColumnType } from "@features/columns/types";
+import { NAMESPACES } from "@app/i18n";
 import type { Task } from "@features/tasks";
 import { TaskCard } from "@features/tasks";
-import { ColumnHeader } from "./ColumnHeader";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
+import type { Column as ColumnType } from "../types";
 import { componentStyles } from "./BoardColumn.styles";
+import { ColumnHeader } from "./ColumnHeader";
 
 interface BoardColumnProps {
   column: ColumnType;

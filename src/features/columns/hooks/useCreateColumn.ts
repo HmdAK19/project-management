@@ -1,9 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 
 import type { Board } from "@features/boards";
-import { createColumn } from "@features/columns/services";
-import type { Column, CreateColumnRequest } from "@features/columns/types";
 import { optimisticUpdate } from "@shared/api/react-query";
+
+import { createColumn } from "../services";
+import type { Column, CreateColumnRequest } from "../types";
 import { useColumnMutation } from "./columnMutationUtils";
 
 export const useCreateColumn = (projectId: string, boardId: string) => {
