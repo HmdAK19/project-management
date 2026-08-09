@@ -1,5 +1,6 @@
-import { ColorModeContext } from "@app/providers";
 import { useContext } from "react";
+
+import { ColorModeContext } from "@app/providers";
 
 export const useColorMode = () => {
   const context = useContext(ColorModeContext);
