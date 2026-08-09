@@ -3,6 +3,8 @@ import type { ElementType, ReactNode } from "react";
 import { Stack } from "@mui/material";
 import { Virtuoso } from "react-virtuoso";
 
+import { useVirtualScrollParent } from "./virtualScrollContext";
+
 type VirtualListProps<T> = {
   data: T[];
   renderItem: (item: T, index: number) => ReactNode;
@@ -30,6 +32,8 @@ export const VirtualList = <T,>({
   getItemKey,
   ariaLabel,
 }: VirtualListProps<T>) => {
+  const scrollParent = useVirtualScrollParent();
+
   if (isLoading && data.length === 0) {
     return <Stack spacing={1}>{<Skeletons count={5} />}</Stack>;
   }
@@ -44,7 +48,8 @@ export const VirtualList = <T,>({
       itemContent={(index, item) => renderItem(item, index)}
       endReached={() => hasNextPage && !isFetchingNextPage && loadMore?.()}
       overscan={overscan}
-      useWindowScroll={!size}
+      customScrollParent={!size ? (scrollParent ?? undefined) : undefined}
+      useWindowScroll={!size && !scrollParent}
       style={size}
       components={{
         Footer: () =>

@@ -13,6 +13,8 @@ import {
 } from "@mui/material";
 import { TableVirtuoso, type TableComponents } from "react-virtuoso";
 
+import { useVirtualScrollParent } from "./virtualScrollContext";
+
 export type VirtualTableColumn<T> = {
   key: string;
   header: ReactNode;
@@ -60,6 +62,8 @@ export const VirtualTable = <T,>({
   ariaLabel,
   size,
 }: VirtualTableProps<T>) => {
+  const scrollParent = useVirtualScrollParent();
+
   if (isLoading && data.length === 0) {
     return (
       <Stack spacing={1} p={2} role="status" aria-live="polite">
@@ -98,7 +102,8 @@ export const VirtualTable = <T,>({
       }
       endReached={() => hasNextPage && !isFetchingNextPage && loadMore?.()}
       increaseViewportBy={overscan}
-      useWindowScroll={!size}
+      customScrollParent={!size ? (scrollParent ?? undefined) : undefined}
+      useWindowScroll={!size && !scrollParent}
       style={size}
       fixedFooterContent={() =>
         isFetchingNextPage ? (

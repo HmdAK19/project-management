@@ -6,6 +6,7 @@ import { VirtuosoGrid } from "react-virtuoso";
 
 import { useCurrentBreakpoint } from "../../hooks/useCurrentBreakpoint";
 import { ResponsiveGridContainer } from "../layout/ResponsiveGridContainer";
+import { useVirtualScrollParent } from "./virtualScrollContext";
 
 type VirtualGridProps<T> = {
   data: T[];
@@ -37,6 +38,7 @@ export const VirtualGrid = <T,>({
   ariaLabel,
   ...otherProps
 }: VirtualGridProps<T>) => {
+  const scrollParent = useVirtualScrollParent();
   const currentBreakpoint = useCurrentBreakpoint();
   const skeletonCount =
     columns[currentBreakpoint as keyof BreakpointValues] || 3;
@@ -53,7 +55,8 @@ export const VirtualGrid = <T,>({
     <VirtuosoGrid
       aria-label={ariaLabel}
       style={size}
-      useWindowScroll={!size}
+      customScrollParent={!size ? (scrollParent ?? undefined) : undefined}
+      useWindowScroll={!size && !scrollParent}
       data={data}
       computeItemKey={
         getItemKey ? (index, item) => getItemKey(item, index) : undefined

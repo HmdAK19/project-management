@@ -30,6 +30,7 @@ export const ActivityTimeline = ({
     hasNextPage={hasNextPage}
     isFetchingNextPage={isFetchingNextPage}
     loadMore={onLoadMore}
+    overscan={320}
     renderItem={(group) => (
       <Box key={group.date} sx={componentStyles.primaryTimeline}>
         <Stack

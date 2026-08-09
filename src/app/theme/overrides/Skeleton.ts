@@ -20,7 +20,10 @@ export const Skeleton = (theme: Theme) => ({
         },
       },
       rounded: {
-        borderRadius: theme.shape.borderRadius * 2,
+        borderRadius:
+          typeof theme.shape.borderRadius === "number"
+            ? theme.shape.borderRadius * 2
+            : theme.shape.borderRadius,
       },
       circular: {
         backgroundColor: alpha(theme.palette.primary.main, 0.12),
