@@ -10,7 +10,7 @@ import {
 import { useToast } from "@shared/hooks";
 
 import { deleteTask } from "../services";
-import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
+import { getTaskErrorMessage, taskMessage, useTaskCache } from "./taskMutationUtils";
 
 type DeleteTaskVariables = { columnId: string; taskId: string };
 
@@ -49,11 +49,11 @@ export const useDeleteTask = (projectId: string, boardId: string) => {
       }),
     onError: (error: AxiosError, variables, context) => {
       rollback<Board>(queryClient, queryKey)(error, variables, context);
-      showToast(getTaskErrorMessage(error, "Failed to delete task"), "error");
+      showToast(getTaskErrorMessage(error, taskMessage("notifications.deleteFailed")), "error");
     },
     onSuccess: handleSuccess<void, DeleteTaskVariables>(queryClient, {
       invalidate,
-      after: () => showToast("Task deleted successfully", "success"),
+      after: () => showToast(taskMessage("notifications.deleted"), "success"),
     }),
   });
 };

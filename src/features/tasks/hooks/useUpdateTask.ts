@@ -11,7 +11,7 @@ import { useToast } from "@shared/hooks";
 
 import { updateTask } from "../services";
 import type { UpdateTaskRequest } from "../types";
-import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
+import { getTaskErrorMessage, taskMessage, useTaskCache } from "./taskMutationUtils";
 
 export const useUpdateTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
@@ -49,11 +49,11 @@ export const useUpdateTask = (projectId: string, boardId: string) => {
       }),
     onError: (error: AxiosError, variables, context) => {
       rollback<Board>(queryClient, queryKey)(error, variables, context);
-      showToast(getTaskErrorMessage(error, "Failed to update task"), "error");
+      showToast(getTaskErrorMessage(error, taskMessage("notifications.updateFailed")), "error");
     },
     onSuccess: handleSuccess<void, UpdateTaskRequest>(queryClient, {
       invalidate,
-      after: () => showToast("Task updated successfully", "success"),
+      after: () => showToast(taskMessage("notifications.updated"), "success"),
     }),
   });
 };

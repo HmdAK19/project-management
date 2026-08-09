@@ -11,7 +11,7 @@ import { useToast } from "@shared/hooks";
 
 import { assignTask } from "../services";
 import type { Task } from "../types";
-import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
+import { getTaskErrorMessage, taskMessage, useTaskCache } from "./taskMutationUtils";
 
 type AssignTaskVariables = {
   columnId: string;
@@ -52,7 +52,7 @@ export const useAssignTask = (projectId: string, boardId: string) => {
       }),
     onError: (error: AxiosError, variables, context) => {
       rollback<Board>(queryClient, queryKey)(error, variables, context);
-      showToast(getTaskErrorMessage(error, "Failed to assign task"), "error");
+      showToast(getTaskErrorMessage(error, taskMessage("notifications.assignFailed")), "error");
     },
     onSuccess: async (task: Task, variables) => {
       queryClient.setQueryData<Board>(queryKey, (board) =>
@@ -70,7 +70,7 @@ export const useAssignTask = (projectId: string, boardId: string) => {
       );
       await handleSuccess<Task, AssignTaskVariables>(queryClient, {
         invalidate,
-        after: () => showToast("Task assigned successfully", "success"),
+        after: () => showToast(taskMessage("notifications.assigned"), "success"),
       })(task, variables);
     },
   });

@@ -6,7 +6,7 @@ import { useToast } from "@shared/hooks";
 
 import { taskKeys } from "../api";
 import { deleteSprintTask } from "../services";
-import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
+import { getSprintTaskErrorMessage, sprintTaskMessage } from "./sprintTaskMutationUtils";
 
 export const useDeleteSprintTask = (projectId: string) => {
   const { showToast } = useToast();
@@ -16,11 +16,11 @@ export const useDeleteSprintTask = (projectId: string) => {
     mutationFn: deleteSprintTask,
     onSuccess: handleSuccess<void, string>(queryClient, {
       invalidate: [sprintKeys.list(projectId), taskKeys.backlog(projectId)],
-      after: () => showToast("Task deleted", "success"),
+      after: () => showToast(sprintTaskMessage("notifications.deleted"), "success"),
     }),
     onError: (error) =>
       showToast(
-        getSprintTaskErrorMessage(error, "Failed to delete task"),
+        getSprintTaskErrorMessage(error, sprintTaskMessage("notifications.deleteFailed")),
         "error",
       ),
   });

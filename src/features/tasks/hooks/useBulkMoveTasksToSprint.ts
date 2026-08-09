@@ -7,7 +7,7 @@ import { useToast } from "@shared/hooks";
 import { taskKeys } from "../api";
 import { bulkMoveTasksToSprint } from "../services";
 import type { BulkMoveTasksToSprintVariables } from "../types";
-import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
+import { getSprintTaskErrorMessage, sprintTaskMessage } from "./sprintTaskMutationUtils";
 
 export const useBulkMoveTasksToSprint = (projectId: string) => {
   const { showToast } = useToast();
@@ -20,12 +20,12 @@ export const useBulkMoveTasksToSprint = (projectId: string) => {
       queryClient,
       {
         invalidate: [sprintKeys.list(projectId), taskKeys.backlog(projectId)],
-        after: () => showToast("Selected tasks were planned", "success"),
+        after: () => showToast(sprintTaskMessage("notifications.planned"), "success"),
       },
     ),
     onError: (error) =>
       showToast(
-        getSprintTaskErrorMessage(error, "Failed to plan selected tasks"),
+        getSprintTaskErrorMessage(error, sprintTaskMessage("notifications.planFailed")),
         "error",
       ),
   });

@@ -11,7 +11,7 @@ import { useToast } from "@shared/hooks";
 
 import { createTask } from "../services";
 import type { CreateTaskRequest, Task } from "../types";
-import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
+import { getTaskErrorMessage, taskMessage, useTaskCache } from "./taskMutationUtils";
 
 export const useCreateTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
@@ -55,11 +55,11 @@ export const useCreateTask = (projectId: string, boardId: string) => {
       }),
     onError: (error: AxiosError, variables, context) => {
       rollback<Board>(queryClient, queryKey)(error, variables, context);
-      showToast(getTaskErrorMessage(error, "Failed to create task"), "error");
+      showToast(getTaskErrorMessage(error, taskMessage("notifications.createFailed")), "error");
     },
     onSuccess: handleSuccess<void, CreateTaskRequest>(queryClient, {
       invalidate,
-      after: () => showToast("Task created successfully", "success"),
+      after: () => showToast(taskMessage("notifications.created"), "success"),
     }),
   });
 };

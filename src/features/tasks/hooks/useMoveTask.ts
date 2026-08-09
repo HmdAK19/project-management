@@ -12,7 +12,7 @@ import { useToast } from "@shared/hooks";
 import { reorderBoardTasks } from "../domain";
 import { moveTask } from "../services";
 import type { MoveTaskRequest } from "../types";
-import { getTaskErrorMessage, useTaskCache } from "./taskMutationUtils";
+import { getTaskErrorMessage, taskMessage, useTaskCache } from "./taskMutationUtils";
 
 export const useMoveTask = (projectId: string, boardId: string) => {
   const { showToast } = useToast();
@@ -31,7 +31,7 @@ export const useMoveTask = (projectId: string, boardId: string) => {
       }),
     onError: (error: AxiosError, variables, context) => {
       rollback<Board>(queryClient, queryKey)(error, variables, context);
-      showToast(getTaskErrorMessage(error, "Failed to move task"), "error");
+      showToast(getTaskErrorMessage(error, taskMessage("notifications.moveFailed")), "error");
     },
     onSuccess: handleSuccess<void, MoveTaskRequest>(queryClient, {
       invalidate: [queryKey],

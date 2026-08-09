@@ -1,4 +1,19 @@
 {
+  "notifications": {
+    "created": "Task created successfully",
+    "createFailed": "Failed to create task",
+    "updated": "Task updated successfully",
+    "updateFailed": "Failed to update task",
+    "deleted": "Task deleted successfully",
+    "deleteFailed": "Failed to delete task",
+    "moved": "Task moved",
+    "moveFailed": "Failed to move task",
+    "assigned": "Task assigned successfully",
+    "assignFailed": "Failed to assign task",
+    "addedToSprint": "Task added to sprint",
+    "planned": "Selected tasks were planned",
+    "planFailed": "Failed to plan selected tasks"
+  },
   "dialog": {
     "edit": "Edit task",
     "create": "Create task",

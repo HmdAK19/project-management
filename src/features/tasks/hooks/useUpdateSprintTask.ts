@@ -7,7 +7,7 @@ import { useToast } from "@shared/hooks";
 import { taskKeys } from "../api";
 import { updateSprintTask } from "../services";
 import type { UpdateSprintTaskPayload } from "../types";
-import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
+import { getSprintTaskErrorMessage, sprintTaskMessage } from "./sprintTaskMutationUtils";
 
 export const useUpdateSprintTask = (projectId: string) => {
   const { showToast } = useToast();
@@ -17,11 +17,11 @@ export const useUpdateSprintTask = (projectId: string) => {
     mutationFn: (payload: UpdateSprintTaskPayload) => updateSprintTask(payload),
     onSuccess: handleSuccess<void, UpdateSprintTaskPayload>(queryClient, {
       invalidate: [sprintKeys.list(projectId), taskKeys.backlog(projectId)],
-      after: () => showToast("Task updated", "success"),
+      after: () => showToast(sprintTaskMessage("notifications.updated"), "success"),
     }),
     onError: (error) =>
       showToast(
-        getSprintTaskErrorMessage(error, "Failed to update task"),
+        getSprintTaskErrorMessage(error, sprintTaskMessage("notifications.updateFailed")),
         "error",
       ),
   });

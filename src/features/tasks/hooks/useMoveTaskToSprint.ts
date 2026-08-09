@@ -7,7 +7,7 @@ import { useToast } from "@shared/hooks";
 import { taskKeys } from "../api";
 import { moveTaskToSprint } from "../services";
 import type { MoveTaskToSprintVariables } from "../types";
-import { getSprintTaskErrorMessage } from "./sprintTaskMutationUtils";
+import { getSprintTaskErrorMessage, sprintTaskMessage } from "./sprintTaskMutationUtils";
 
 export const useMoveTaskToSprint = (projectId: string) => {
   const { showToast } = useToast();
@@ -18,11 +18,11 @@ export const useMoveTaskToSprint = (projectId: string) => {
       moveTaskToSprint(taskId, sprintId),
     onSuccess: handleSuccess<void, MoveTaskToSprintVariables>(queryClient, {
       invalidate: [sprintKeys.list(projectId), taskKeys.backlog(projectId)],
-      after: () => showToast("Task moved", "success"),
+      after: () => showToast(sprintTaskMessage("notifications.moved"), "success"),
     }),
     onError: (error) =>
       showToast(
-        getSprintTaskErrorMessage(error, "Failed to move task"),
+        getSprintTaskErrorMessage(error, sprintTaskMessage("notifications.moveFailed")),
         "error",
       ),
   });
