@@ -12,6 +12,7 @@ export type AppRoute = {
   element?: React.ReactNode;
   titleKey?: string;
   auth?: boolean;
+  guestOnly?: boolean;
   permission?: ProjectPermission;
   pendingFallback?: React.ReactNode;
   children?: AppRoute[];
@@ -92,6 +93,7 @@ export const routes: AppRoute[] = [
   },
   {
     path: ROUTES.AUTH,
+    guestOnly: true,
     titleKey: "metadata.pages.auth",
     element: <AuthPage />,
   },

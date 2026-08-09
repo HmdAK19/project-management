@@ -6,6 +6,7 @@
     "save": "ذخیره",
     "create": "ایجاد",
     "edit": "ویرایش",
+    "retry": "تلاش مجدد",
     "loading": "در حال بارگذاری..."
   },
   "dialog": {
@@ -29,6 +30,7 @@
     "ARCHIVED": "آرشیو شده"
   },
   "feedback": {
+    "sessionCheckFailed": "بررسی نشست کاربری ممکن نیست",
     "confirmTitle": "تأیید عملیات",
     "errorTitle": "خطایی رخ داده است",
     "errorFetchInfo": "خطا در دریافت اطلاعات",

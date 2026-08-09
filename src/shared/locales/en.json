@@ -6,6 +6,7 @@
     "save": "Save",
     "create": "Create",
     "edit": "Edit",
+    "retry": "Try again",
     "loading": "Loading..."
   },
   "dialog": {
@@ -29,6 +30,7 @@
     "ARCHIVED": "Archived"
   },
   "feedback": {
+    "sessionCheckFailed": "Unable to verify your session",
     "confirmTitle": "Confirm action",
     "errorTitle": "An error occurred",
     "errorFetchInfo": "Failed to fetch information",
