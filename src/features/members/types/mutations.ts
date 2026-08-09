@@ -12,4 +12,5 @@ export interface UpdateMemberRoleVariables {
 
 export interface ProjectMembersOptions {
   loadAll?: boolean;
+  enabled?: boolean;
 }

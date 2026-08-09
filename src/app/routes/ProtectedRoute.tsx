@@ -25,11 +25,11 @@ export const ProtectedRoute = ({
 
   if (isRoutePending) return <Loader />;
 
-  if (permission && authorization.isLoading) return <>{pendingFallback}</>;
-
   if (!isAuthenticated) {
     return <Navigate to={ROUTES.AUTH} replace />;
   }
+
+  if (permission && authorization.isLoading) return <>{pendingFallback}</>;
 
   if (permission && !authorization.can(permission)) {
     return <AccessDeniedPage />;

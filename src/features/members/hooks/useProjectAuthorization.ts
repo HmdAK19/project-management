@@ -7,8 +7,11 @@ import type { ProjectPermission } from "../types";
 import { useProjectMembers } from "./";
 
 export const useProjectAuthorization = (projectId: string) => {
-  const { user } = useAuth();
-  const membersQuery = useProjectMembers(projectId, { loadAll: true });
+  const { user, isAuthenticated } = useAuth();
+  const membersQuery = useProjectMembers(projectId, {
+    loadAll: true,
+    enabled: isAuthenticated,
+  });
   const membership = useMemo(
     () =>
       membersQuery.data?.pages
