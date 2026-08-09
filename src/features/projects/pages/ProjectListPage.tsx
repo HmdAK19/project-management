@@ -58,7 +58,10 @@ export const ProjectListPage = () => {
   const [leavingProject, setLeavingProject] = useState<Project | null>(null);
   const [editingProject, setEditingProject] = useState<Project>();
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [menuAnchorPosition, setMenuAnchorPosition] = useState<{
+    top: number;
+    left: number;
+  } | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const isRtl = i18n.language === "fa";
   const projects = useMemo(
@@ -79,7 +82,7 @@ export const ProjectListPage = () => {
   )?.role;
 
   const closeMenu = () => {
-    setMenuAnchor(null);
+    setMenuAnchorPosition(null);
     setSelectedProject(null);
   };
   const openCreateForm = () => {
@@ -91,7 +94,11 @@ export const ProjectListPage = () => {
     project: Project,
   ) => {
     event.stopPropagation();
-    setMenuAnchor(event.currentTarget);
+    const anchorRect = event.currentTarget.getBoundingClientRect();
+    setMenuAnchorPosition({
+      top: anchorRect.bottom + 4,
+      left: anchorRect.right,
+    });
     setSelectedProject(project);
   };
   const editSelectedProject = () => {
@@ -255,7 +262,7 @@ export const ProjectListPage = () => {
       )}
 
       <ProjectActionsMenu
-        anchorEl={menuAnchor}
+        anchorPosition={menuAnchorPosition}
         canManage={selectedRole === "OWNER" || selectedRole === "ADMIN"}
         canDelete={selectedRole === "OWNER"}
         canLeave={selectedRole === "ADMIN" || selectedRole === "MEMBER"}

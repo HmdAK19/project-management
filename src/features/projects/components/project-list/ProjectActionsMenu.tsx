@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { NAMESPACES } from "@app/i18n";
 
 type ProjectActionsMenuProps = {
-  anchorEl: HTMLElement | null;
+  anchorPosition: { top: number; left: number } | null;
   canDelete: boolean;
   canLeave: boolean;
   canManage: boolean;
@@ -17,7 +17,7 @@ type ProjectActionsMenuProps = {
 };
 
 export const ProjectActionsMenu = ({
-  anchorEl,
+  anchorPosition,
   canDelete,
   canLeave,
   canManage,
@@ -35,7 +35,13 @@ export const ProjectActionsMenu = ({
   } as const;
 
   return (
-    <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onClose}>
+    <Menu
+      anchorReference="anchorPosition"
+      anchorPosition={anchorPosition ?? undefined}
+      open={Boolean(anchorPosition)}
+      onClose={onClose}
+      transformOrigin={{ vertical: "top", horizontal: "right" }}
+    >
       {canManage && (
         <MenuItem onClick={onEdit} sx={itemSx}>
           <Pencil size={16} />
