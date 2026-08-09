@@ -8,7 +8,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "prompt",
-      includeAssets: ["favicon.svg", "pwa-icon.svg", "pwa-maskable.svg"],
+      includeAssets: [
+        "brand/favicon-64.png",
+        "brand/project-icon-512.png",
+        "brand/project-maskable-512.png",
+      ],
       manifest: {
         name: "Project Manager",
         short_name: "Projects",
@@ -24,15 +28,15 @@ export default defineConfig({
         categories: ["business", "productivity"],
         icons: [
           {
-            src: "/pwa-icon.svg",
-            sizes: "any",
-            type: "image/svg+xml",
+            src: "/brand/project-icon-512.png",
+            sizes: "512x512",
+            type: "image/png",
             purpose: "any",
           },
           {
-            src: "/pwa-maskable.svg",
-            sizes: "any",
-            type: "image/svg+xml",
+            src: "/brand/project-maskable-512.png",
+            sizes: "512x512",
+            type: "image/png",
             purpose: "maskable",
           },
         ],
@@ -40,7 +44,7 @@ export default defineConfig({
       workbox: {
         cleanupOutdatedCaches: true,
         navigateFallback: "/index.html",
-        globPatterns: ["**/*.{js,css,html,svg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
       },
     }),
   ],

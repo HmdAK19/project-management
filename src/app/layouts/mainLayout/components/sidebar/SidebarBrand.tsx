@@ -4,6 +4,7 @@ import { Box, IconButton, Stack, Typography } from "@mui/material";
 import { X } from "lucide-react";
 
 import { HEADER_HEIGHT } from "../../..";
+import { BrandMark } from "@shared/components";
 import { componentStyles } from "./SidebarBrand.styles";
 
 interface SidebarBrandProps {
@@ -39,7 +40,7 @@ export const SidebarBrand: React.FC<SidebarBrandProps> = ({
       spacing={1.5}
       sx={{ alignItems: "center", minWidth: 0, mx: isCollapsed ? "auto" : 0 }}
     >
-      <Box sx={componentStyles.root}>J</Box>
+      <BrandMark size={34} sx={componentStyles.root} />
       {!isCollapsed && (
         <Stack spacing={0.2} sx={componentStyles.sidebarBrandSection}>
           <Typography variant="body2" sx={componentStyles.description}>

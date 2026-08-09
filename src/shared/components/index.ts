@@ -10,3 +10,4 @@ export {
 } from "./feedback";
 export { PersianDatePicker } from "./forms";
 export * from "./virtualization";
+export { BrandMark } from "./BrandMark";
