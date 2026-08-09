@@ -4,7 +4,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 
 import { deleteSprint } from "../services";
 import type { Sprint } from "../types";
-import { useSprintMutation } from "./sprintMutationUtils";
+import { sprintMessage, useSprintMutation } from "./sprintMutationUtils";
 
 export const useDeleteSprint = (projectId: string) => {
   const { onError, onSuccess, queryClient, queryKey } =
@@ -21,7 +21,7 @@ export const useDeleteSprint = (projectId: string) => {
         updateCache: (sprints, deletedSprintId) =>
           sprints?.filter(({ id }) => id !== deletedSprintId),
       }),
-    onError: onError("Failed to delete sprint"),
-    onSuccess: onSuccess<void, string>("Sprint deleted"),
+    onError: onError(sprintMessage("deleteFailed")),
+    onSuccess: onSuccess<void, string>(sprintMessage("deleted")),
   });
 };

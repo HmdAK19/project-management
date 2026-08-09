@@ -4,7 +4,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 
 import { createSprint } from "../services";
 import type { Sprint, SprintPayload } from "../types";
-import { useSprintMutation } from "./sprintMutationUtils";
+import { sprintMessage, useSprintMutation } from "./sprintMutationUtils";
 
 export const useCreateSprint = (projectId: string) => {
   const { onError, onSuccess, queryClient, queryKey } =
@@ -31,7 +31,7 @@ export const useCreateSprint = (projectId: string) => {
         updateCache: (sprints, sprint) =>
           sprints ? [...sprints, sprint] : sprints,
       }),
-    onError: onError("Failed to create sprint"),
-    onSuccess: onSuccess<Sprint, SprintPayload>("Sprint created successfully"),
+    onError: onError(sprintMessage("createFailed")),
+    onSuccess: onSuccess<Sprint, SprintPayload>(sprintMessage("created")),
   });
 };

@@ -5,7 +5,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 import { completeSprintOptimistically } from "../domain";
 import { completeSprint } from "../services";
 import type { CompleteSprintPayload, Sprint } from "../types";
-import { useSprintMutation } from "./sprintMutationUtils";
+import { sprintMessage, useSprintMutation } from "./sprintMutationUtils";
 
 export const useCompleteSprint = (projectId: string) => {
   const { onError, onSuccess, queryClient, queryKey } =
@@ -24,7 +24,9 @@ export const useCompleteSprint = (projectId: string) => {
             ? completeSprintOptimistically(sprints, sprintId, moveToSprintId)
             : sprints,
       }),
-    onError: onError("Failed to complete sprint"),
-    onSuccess: onSuccess<void, CompleteSprintPayload>("Sprint completed"),
+    onError: onError(sprintMessage("completeFailed")),
+    onSuccess: onSuccess<void, CompleteSprintPayload>(
+      sprintMessage("completed"),
+    ),
   });
 };

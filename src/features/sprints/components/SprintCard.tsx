@@ -161,7 +161,7 @@ export const SprintCard = ({
         <Box>
           <Box sx={componentStyles.splitContentRow}>
             <Typography variant="caption" color="text.secondary">
-              Progress
+              {t("card.progress")}
             </Typography>
             <Typography variant="caption" fontWeight={700}>
               {metrics.progress}%
@@ -217,7 +217,7 @@ export const SprintCard = ({
               onClick={onStart}
               disabled={!canStart || busy}
             >
-              Start sprint
+              {t("card.start")}
             </Button>
           )}
           {sprint.status === "active" && onComplete && (
@@ -229,7 +229,7 @@ export const SprintCard = ({
               onClick={onComplete}
               disabled={busy}
             >
-              Complete
+              {t("card.complete")}
             </Button>
           )}
         </Box>

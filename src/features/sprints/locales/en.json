@@ -85,5 +85,17 @@
     "deleteMessage": "Delete ?{{name}}?? Its tasks will return to the backlog.",
     "deleteConfirm": "Delete sprint",
     "cancel": "Cancel"
+  },
+  "notifications": {
+    "created": "Sprint created successfully",
+    "createFailed": "Failed to create sprint",
+    "updated": "Sprint updated successfully",
+    "updateFailed": "Failed to update sprint",
+    "deleted": "Sprint deleted",
+    "deleteFailed": "Failed to delete sprint",
+    "started": "Sprint started",
+    "startFailed": "Failed to start sprint",
+    "completed": "Sprint completed",
+    "completeFailed": "Failed to complete sprint"
   }
 }

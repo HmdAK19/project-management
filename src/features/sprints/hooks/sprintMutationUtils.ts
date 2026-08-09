@@ -1,13 +1,18 @@
 import { useQueryClient } from "@tanstack/react-query";
 
+import { NAMESPACES } from "@app/i18n";
 import { handleSuccess, rollback } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks";
+import { translate } from "@shared/utils";
 
 import { sprintKeys } from "../api";
 import type { Sprint } from "../types";
 
 export const getSprintErrorMessage = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
+
+export const sprintMessage = (key: string) =>
+  translate(NAMESPACES.sprints, `notifications.${key}`);
 
 export const useSprintMutation = (projectId: string) => {
   const queryClient = useQueryClient();

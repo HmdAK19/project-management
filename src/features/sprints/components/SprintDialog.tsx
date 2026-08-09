@@ -93,7 +93,7 @@ export const SprintDialog = ({
         </Box>
         <DialogActions sx={componentStyles.dialogActions}>
           <Button variant="outlined" onClick={onClose} disabled={loading}>
-            Cancel
+            {t("dialog.cancel")}
           </Button>
           <Button
             variant="contained"

@@ -4,7 +4,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 
 import { updateSprint } from "../services";
 import type { Sprint, UpdateSprintPayload } from "../types";
-import { useSprintMutation } from "./sprintMutationUtils";
+import { sprintMessage, useSprintMutation } from "./sprintMutationUtils";
 
 export const useUpdateSprint = (projectId: string) => {
   const { onError, onSuccess, queryClient, queryKey } =
@@ -25,9 +25,7 @@ export const useUpdateSprint = (projectId: string) => {
               : sprint,
           ),
       }),
-    onError: onError("Failed to update sprint"),
-    onSuccess: onSuccess<Sprint, UpdateSprintPayload>(
-      "Sprint updated successfully",
-    ),
+    onError: onError(sprintMessage("updateFailed")),
+    onSuccess: onSuccess<Sprint, UpdateSprintPayload>(sprintMessage("updated")),
   });
 };

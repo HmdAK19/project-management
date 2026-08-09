@@ -4,7 +4,7 @@ import { optimisticUpdate } from "@shared/api/react-query";
 
 import { startSprint } from "../services";
 import type { Sprint } from "../types";
-import { useSprintMutation } from "./sprintMutationUtils";
+import { sprintMessage, useSprintMutation } from "./sprintMutationUtils";
 
 export const useStartSprint = (projectId: string) => {
   const { onError, onSuccess, queryClient, queryKey } =
@@ -29,7 +29,7 @@ export const useStartSprint = (projectId: string) => {
                   : sprint.status,
           })),
       }),
-    onError: onError("Failed to start sprint"),
-    onSuccess: onSuccess<void, string>("Sprint started"),
+    onError: onError(sprintMessage("startFailed")),
+    onSuccess: onSuccess<void, string>(sprintMessage("started")),
   });
 };
