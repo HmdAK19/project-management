@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { Sprint } from "@features/sprints";
+
 import { componentStyles } from "./BacklogSelectionBar.styles";
 
 interface Props {

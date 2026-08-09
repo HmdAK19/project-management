@@ -1,5 +1,6 @@
 import type { SprintTask } from "@features/tasks";
-import type { BacklogFilters } from "@features/backlog";
+
+import type { BacklogFilters } from "../types";
 
 export const filterBacklogTasks = (
   tasks: SprintTask[],

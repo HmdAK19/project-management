@@ -1,25 +1,14 @@
 import { useMemo, useState } from "react";
 
-import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
 import { Box, Button, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import { Layers3 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
-import {
-  EmptyView,
-  ErrorView,
-  InfiniteScrollTrigger,
-} from "@shared/components";
-import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
-import {
-  BacklogMetrics,
-  BacklogSelectionBar,
-  BacklogTable,
-  BacklogToolbar,
-  filterBacklogTasks,
-  type BacklogFilters,
-} from "@features/backlog";
+import { useAuth } from "@features/auth";
+import { useProjectAuthorization } from "@features/members";
+import { useSprints } from "@features/sprints";
 import { SprintTaskDialog } from "@features/tasks";
 import {
   useBacklogTasks,
@@ -28,10 +17,22 @@ import {
   useDeleteSprintTask,
   useUpdateSprintTask,
 } from "@features/tasks";
-import { useSprints } from "@features/sprints";
-import { useAuth } from "@features/auth";
 import type { SprintTask, SprintTaskPayload } from "@features/tasks";
-import { useProjectAuthorization } from "@features/members";
+import {
+  EmptyView,
+  ErrorView,
+  InfiniteScrollTrigger,
+} from "@shared/components";
+import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+
+import {
+  BacklogMetrics,
+  BacklogSelectionBar,
+  BacklogTable,
+  BacklogToolbar,
+} from "../components";
+import { filterBacklogTasks } from "../domain";
+import type { BacklogFilters } from "../types";
 import { componentStyles } from "./BacklogManagementPage.styles";
 
 const initialFilters: BacklogFilters = {

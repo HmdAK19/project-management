@@ -1,7 +1,3 @@
-import { useTranslation } from "react-i18next";
-import { Plus, Search, SlidersHorizontal } from "lucide-react";
-
-import { NAMESPACES } from "@app/i18n";
 import {
   Box,
   Button,
@@ -9,7 +5,12 @@ import {
   MenuItem,
   TextField,
 } from "@mui/material";
-import type { BacklogFilters } from "@features/backlog";
+import { Plus, Search, SlidersHorizontal } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
+
+import type { BacklogFilters } from "../types";
 import { componentStyles } from "./BacklogToolbar.styles";
 
 interface Props {

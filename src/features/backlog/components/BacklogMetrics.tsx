@@ -5,6 +5,7 @@ import { AlertTriangle, Archive, CalendarClock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./BacklogMetrics.styles";
 
 interface Props {
