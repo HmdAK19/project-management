@@ -12,6 +12,7 @@ import {
   ConfirmDialog,
   ErrorView,
   InfiniteScrollTrigger,
+  VirtualGrid,
 } from "@shared/components";
 import { ROUTES } from "@shared/constants";
 
@@ -200,15 +201,30 @@ export const ProjectListPage = () => {
       />
 
       {filteredProjects.length === 0 ? (
-        <ProjectListEmptyState
-          hasQuery={Boolean(query)}
-          onCreate={openCreateForm}
-        />
+        <>
+          <ProjectListEmptyState
+            hasQuery={Boolean(query)}
+            onCreate={openCreateForm}
+          />
+          <InfiniteScrollTrigger
+            hasNextPage={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            onLoadMore={() => void fetchNextPage()}
+            label={t("list.loadMore")}
+          />
+        </>
       ) : (
-        <Box sx={componentStyles.primaryResponsiveDataGrid}>
-          {filteredProjects.map((project) => (
+        <VirtualGrid
+          data={filteredProjects}
+          columns={{ xs: 1, sm: 2, md: 2, lg: 3, xl: 4 }}
+          skeletons={ProjectListSkeleton}
+          getItemKey={(project) => project.id}
+          ariaLabel={t("list.title")}
+          hasNextPage={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          loadMore={() => void fetchNextPage()}
+          renderItem={(project) => (
             <ProjectCard
-              key={project.id}
               isRtl={isRtl}
               project={project}
               hasActions={
@@ -234,15 +250,9 @@ export const ProjectListPage = () => {
               }
               onManage={openProjectMenu}
             />
-          ))}
-        </Box>
+          )}
+        />
       )}
-      <InfiniteScrollTrigger
-        hasNextPage={hasNextPage}
-        isFetchingNextPage={isFetchingNextPage}
-        onLoadMore={() => void fetchNextPage()}
-        label={t("list.loadMore")}
-      />
 
       <ProjectActionsMenu
         anchorEl={menuAnchor}
