@@ -1,4 +1,5 @@
 import type { CSSObject } from "@mui/material";
+
 import { pxToRem, responsiveFontSizes } from "./utils";
 
 type TypographyValue = CSSObject | string | number;

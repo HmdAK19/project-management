@@ -1,4 +1,4 @@
-import type { BreakpointValues } from "@/shared/types";
+import type { BreakpointValues } from "@shared/types";
 
 export function remToPx(value: string) {
   return Math.round(parseFloat(value) * 16);

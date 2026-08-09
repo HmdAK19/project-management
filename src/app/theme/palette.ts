@@ -1,4 +1,5 @@
 import { alpha } from "@mui/material/styles";
+
 import type { ColorMode } from "./types";
 
 const createGradient = (color1: string, color2: string) =>
