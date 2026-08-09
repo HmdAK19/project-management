@@ -1,15 +1,5 @@
 import { useMemo, useState } from "react";
 
-import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  CircleDot,
-  ListChecks,
-  Plus,
-  SlidersHorizontal,
-} from "lucide-react";
 import {
   Box,
   Button,
@@ -19,21 +9,28 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  CircleDot,
+  ListChecks,
+  Plus,
+  SlidersHorizontal,
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
-import { EmptyView, ErrorView } from "@shared/components";
-import { useBacklogTasks } from "@features/tasks";
-import { useSprints } from "@features/sprints";
-import {
-  createIssueView,
-  filterAndSortIssues,
-  issueMetrics,
-} from "@features/issues/domain";
-import { IssueFiltersBar } from "@features/issues/components";
-import { IssuesTable } from "@features/issues/components";
-import type { IssueFilters } from "@features/issues/types";
 import { useProjectMembers } from "@features/members";
 import { useProjectAuthorization } from "@features/members";
+import { useSprints } from "@features/sprints";
+import { useBacklogTasks } from "@features/tasks";
+import { EmptyView, ErrorView } from "@shared/components";
+
+import { IssueFiltersBar } from "../components";
+import { IssuesTable } from "../components";
+import { createIssueView, filterAndSortIssues, issueMetrics } from "../domain";
+import type { IssueFilters } from "../types";
 import { componentStyles } from "./AllIssuesPage.styles";
 
 const initialFilters: IssueFilters = {

@@ -8,14 +8,12 @@ import {
 } from "@mui/material";
 import { ArrowUpDown, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
-import type {
-  IssueFilters,
-  IssueLocation,
-  IssueSort,
-} from "@features/issues/types";
-import type { TaskPriority, TaskStatus } from "@features/tasks";
 import type { ProjectMember } from "@features/members";
+import type { TaskPriority, TaskStatus } from "@features/tasks";
+
+import type { IssueFilters, IssueLocation, IssueSort } from "../types";
 import { componentStyles } from "./IssueFiltersBar.styles";
 
 interface Props {

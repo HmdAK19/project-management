@@ -11,14 +11,15 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
-import { useTranslation } from "react-i18next";
 import { Calendar, Layers3, ListTodo } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import { PriorityBadge } from "@features/tasks";
-import type { IssueItem } from "@features/issues/types";
 import { normalizeTaskLabels } from "@features/tasks";
 import { formatPersianDate } from "@shared/utils/date";
+
+import type { IssueItem } from "../types";
 import { componentStyles } from "./IssuesTable.styles";
 
 const statusColor = {

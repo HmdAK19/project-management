@@ -1,7 +1,8 @@
 import type { Sprint } from "@features/sprints";
 import type { SprintTask } from "@features/tasks";
-import type { IssueFilters, IssueItem } from "@features/issues/types";
 import { normalizeTaskLabels } from "@features/tasks";
+
+import type { IssueFilters, IssueItem } from "../types";
 
 const priorityWeight = { urgent: 4, high: 3, medium: 2, low: 1 } as const;
 
