@@ -1,4 +1,5 @@
 import { matchRoutes } from "react-router-dom";
+
 import { routes } from "@app/routes/config";
 
 const hasTitleKey = (route: object): route is { titleKey: string } =>
