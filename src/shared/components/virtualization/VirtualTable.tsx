@@ -1,26 +1,50 @@
-import type { ElementType, ReactNode } from "react";
+import { forwardRef, type ElementType, type ReactNode } from "react";
 
 import {
+  LinearProgress,
+  Paper,
+  Stack,
   Table,
+  TableBody,
+  TableCell,
   TableContainer,
   TableHead,
   TableRow,
-  TableCell,
-  TableBody,
-  Paper,
-  Stack,
 } from "@mui/material";
-import { Virtuoso } from "react-virtuoso";
+import { TableVirtuoso, type TableComponents } from "react-virtuoso";
+
+export type VirtualTableColumn<T> = {
+  key: string;
+  header: ReactNode;
+  render: (item: T) => ReactNode;
+  align?: "left" | "center" | "right";
+  width?: number | string;
+};
 
 type VirtualTableProps<T> = {
   data: T[];
-  columns: { header: string; render: (item: T) => ReactNode }[];
+  columns: VirtualTableColumn<T>[];
   loadMore?: () => void;
   hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
   isLoading?: boolean;
   overscan?: number;
   getRowKey?: (item: T, index: number) => string | number;
   skeletons: ElementType;
+  ariaLabel?: string;
+  size?: { height?: number | string; width?: number | string };
+};
+
+const tableComponents: TableComponents<unknown> = {
+  Scroller: forwardRef<HTMLDivElement>((props, ref) => (
+    <TableContainer component={Paper} {...props} ref={ref} />
+  )),
+  Table: (props) => <Table {...props} size="small" stickyHeader />,
+  TableHead,
+  TableRow,
+  TableBody: forwardRef<HTMLTableSectionElement>((props, ref) => (
+    <TableBody {...props} ref={ref} />
+  )),
 };
 
 export const VirtualTable = <T,>({
@@ -28,44 +52,63 @@ export const VirtualTable = <T,>({
   columns,
   loadMore,
   hasNextPage = false,
+  isFetchingNextPage = false,
   isLoading = false,
   overscan = 200,
   getRowKey,
   skeletons: Skeletons,
+  ariaLabel,
+  size,
 }: VirtualTableProps<T>) => {
+  if (isLoading && data.length === 0) {
+    return (
+      <Stack spacing={1} p={2} role="status" aria-live="polite">
+        <Skeletons count={5} />
+      </Stack>
+    );
+  }
+
   return (
-    <TableContainer component={Paper}>
-      <Table>
-        <TableHead>
+    <TableVirtuoso
+      aria-label={ariaLabel}
+      data={data}
+      components={tableComponents as TableComponents<T>}
+      computeItemKey={
+        getRowKey ? (index, item) => getRowKey(item, index) : undefined
+      }
+      fixedHeaderContent={() => (
+        <TableRow>
+          {columns.map((column) => (
+            <TableCell
+              key={column.key}
+              align={column.align}
+              sx={{ width: column.width, whiteSpace: "nowrap" }}
+            >
+              {column.header}
+            </TableCell>
+          ))}
+        </TableRow>
+      )}
+      itemContent={(_index, item) =>
+        columns.map((column) => (
+          <TableCell key={column.key} align={column.align}>
+            {column.render(item)}
+          </TableCell>
+        ))
+      }
+      endReached={() => hasNextPage && !isFetchingNextPage && loadMore?.()}
+      increaseViewportBy={overscan}
+      useWindowScroll={!size}
+      style={size}
+      fixedFooterContent={() =>
+        isFetchingNextPage ? (
           <TableRow>
-            {columns.map((col, idx) => (
-              <TableCell key={idx}>{col.header}</TableCell>
-            ))}
+            <TableCell colSpan={columns.length} sx={{ p: 0 }}>
+              <LinearProgress aria-label="Loading more rows" />
+            </TableCell>
           </TableRow>
-        </TableHead>
-        <TableBody>
-          {isLoading && data.length === 0 ? (
-            <TableRow>
-              <TableCell colSpan={columns.length}>
-                <Stack spacing={1}>{<Skeletons count={5} />}</Stack>
-              </TableCell>
-            </TableRow>
-          ) : (
-            <Virtuoso
-              data={data}
-              itemContent={(index, item) => (
-                <TableRow key={getRowKey ? getRowKey(item, index) : index}>
-                  {columns.map((col, idx) => (
-                    <TableCell key={idx}>{col.render(item)}</TableCell>
-                  ))}
-                </TableRow>
-              )}
-              endReached={() => hasNextPage && loadMore?.()}
-              overscan={overscan}
-            />
-          )}
-        </TableBody>
-      </Table>
-    </TableContainer>
+        ) : null
+      }
+    />
   );
 };

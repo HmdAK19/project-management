@@ -18,6 +18,8 @@ type VirtualGridProps<T> = {
   columns?: BreakpointValues;
   size?: { height?: number; width?: number };
   skeletons: ElementType;
+  getItemKey?: (item: T, index: number) => string | number;
+  ariaLabel?: string;
 };
 
 export const VirtualGrid = <T,>({
@@ -31,18 +33,32 @@ export const VirtualGrid = <T,>({
   columns = { xs: 1, sm: 2, md: 3, lg: 4, xl: 6 },
   size,
   skeletons: Skeletons,
+  getItemKey,
+  ariaLabel,
   ...otherProps
 }: VirtualGridProps<T>) => {
   const currentBreakpoint = useCurrentBreakpoint();
   const skeletonCount =
     columns[currentBreakpoint as keyof BreakpointValues] || 3;
 
+  if (isLoading && data.length === 0) {
+    return (
+      <ResponsiveGridContainer columns={columns}>
+        <Skeletons count={Math.max(skeletonCount * 2, 4)} />
+      </ResponsiveGridContainer>
+    );
+  }
+
   return (
     <VirtuosoGrid
+      aria-label={ariaLabel}
       style={size}
       useWindowScroll={!size}
       data={data}
-      endReached={() => hasNextPage && loadMore?.()}
+      computeItemKey={
+        getItemKey ? (index, item) => getItemKey(item, index) : undefined
+      }
+      endReached={() => hasNextPage && !isFetchingNextPage && loadMore?.()}
       overscan={overscan}
       components={{
         List: (props) => (
@@ -50,7 +66,7 @@ export const VirtualGrid = <T,>({
         ),
         Item: (props) => <Box {...props} />,
         Footer: () =>
-          (isLoading || isFetchingNextPage) && (
+          isFetchingNextPage && (
             <Box py={2}>
               <ResponsiveGridContainer columns={columns}>
                 {<Skeletons count={skeletonCount} />}
