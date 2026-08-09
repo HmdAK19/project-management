@@ -11,6 +11,7 @@ import { useToast } from "@shared/hooks";
 import { boardKeys } from "../api";
 import { updateBoard } from "../services";
 import type { BoardListResponse, UpdateBoardRequest } from "../types";
+import { boardMessage } from "./boardMutationMessages";
 
 export const useUpdateBoard = (projectId: string) => {
   const { showToast } = useToast();
@@ -48,7 +49,7 @@ export const useUpdateBoard = (projectId: string) => {
     onSuccess: async (data, variables) => {
       await handleSuccess<void, UpdateBoardRequest>(queryClient, {
         invalidate: [queryKey, boardKeys.detail(variables.id)],
-        after: () => showToast("Board updated successfully", "success"),
+        after: () => showToast(boardMessage("updated"), "success"),
       })(data, variables);
     },
     onError: (error: AxiosError, variables, context) => {
@@ -58,7 +59,7 @@ export const useUpdateBoard = (projectId: string) => {
         context,
       );
       showToast(
-        (error.response?.data as string) || "Failed to update board",
+        (error.response?.data as string) || boardMessage("updateFailed"),
         "error",
       );
     },

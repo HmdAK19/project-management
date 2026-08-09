@@ -1,5 +1,8 @@
 import { Box, Skeleton, Stack, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
 
 import { componentStyles } from "./BoardWorkspaceSkeleton.styles";
 
@@ -30,92 +33,101 @@ const TaskSkeleton = ({ index }: { index: number }) => (
   </Box>
 );
 
-export const BoardWorkspaceSkeleton = () => (
-  <Box
-    role="status"
-    aria-live="polite"
-    aria-busy="true"
-    sx={componentStyles.root}
-  >
-    <Typography component="span" sx={componentStyles.srOnly}>
-      Loading board
-    </Typography>
+export const BoardWorkspaceSkeleton = () => {
+  const { t } = useTranslation(NAMESPACES.board);
 
-    <Box aria-hidden="true" sx={componentStyles.header}>
-      <Stack direction="row" spacing={1.5} alignItems="center">
-        <Skeleton
-          variant="rounded"
-          height={40}
-          sx={{ ...skeletonSx, width: { xs: "100%", sm: 240 } }}
-        />
-        <Box sx={componentStyles.headerActions}>
-          <Skeleton height={13} width="48%" sx={skeletonSx} />
-          <Skeleton height={17} width="100%" sx={skeletonSx} />
-        </Box>
-      </Stack>
-      <Stack direction="row" spacing={1} justifyContent="flex-end">
-        <Skeleton variant="rounded" width={104} height={40} sx={skeletonSx} />
-        <Skeleton variant="circular" width={40} height={40} sx={skeletonSx} />
-        <Skeleton variant="circular" width={40} height={40} sx={skeletonSx} />
-      </Stack>
-    </Box>
+  return (
+    <Box
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      sx={componentStyles.root}
+    >
+      <Typography component="span" sx={componentStyles.srOnly}>
+        {t("workspace.loading")}
+      </Typography>
 
-    <Box aria-hidden="true" sx={componentStyles.toolbar}>
-      <Box sx={componentStyles.searchSkeleton}>
-        <Skeleton height={17} width="38%" sx={skeletonSx} />
-        <Skeleton height={13} width="100%" sx={skeletonSx} />
+      <Box aria-hidden="true" sx={componentStyles.header}>
+        <Stack direction="row" spacing={1.5} alignItems="center">
+          <Skeleton
+            variant="rounded"
+            height={40}
+            sx={{ ...skeletonSx, width: { xs: "100%", sm: 240 } }}
+          />
+          <Box sx={componentStyles.headerActions}>
+            <Skeleton height={13} width="48%" sx={skeletonSx} />
+            <Skeleton height={17} width="100%" sx={skeletonSx} />
+          </Box>
+        </Stack>
+        <Stack direction="row" spacing={1} justifyContent="flex-end">
+          <Skeleton variant="rounded" width={104} height={40} sx={skeletonSx} />
+          <Skeleton variant="circular" width={40} height={40} sx={skeletonSx} />
+          <Skeleton variant="circular" width={40} height={40} sx={skeletonSx} />
+        </Stack>
       </Box>
-      <Stack direction="row" spacing={1}>
-        <Skeleton
-          variant="rounded"
-          height={40}
-          sx={{ ...skeletonSx, width: { xs: "100%", sm: 210 } }}
-        />
-        <Skeleton variant="rounded" width={72} height={28} sx={skeletonSx} />
-      </Stack>
-    </Box>
 
-    <Box aria-hidden="true" sx={componentStyles.boardContent}>
-      {taskRows.map((taskCount, columnIndex) => (
-        <Box
-          key={taskCount}
-          sx={{
-            minWidth: { xs: "calc(100vw - 48px)", sm: 320 },
-            width: { xs: "calc(100vw - 48px)", sm: 320 },
-            p: 1.5,
-            borderRadius: 3,
-            bgcolor: (theme) => alpha(theme.palette.background.paper, 0.72),
-            border: 1,
-            borderColor: "divider",
-          }}
-        >
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={1}
-            sx={componentStyles.sectionSpacing}
-          >
-            <Skeleton variant="rounded" width={8} height={24} sx={skeletonSx} />
-            <Skeleton
-              height={20}
-              width={`${52 + columnIndex * 8}%`}
-              sx={skeletonSx}
-            />
-            <Box sx={componentStyles.flexibleSkeleton} />
-            <Skeleton
-              variant="circular"
-              width={28}
-              height={28}
-              sx={skeletonSx}
-            />
-          </Stack>
-          <Stack spacing={1.25}>
-            {Array.from({ length: taskCount }, (_, taskIndex) => (
-              <TaskSkeleton key={taskIndex} index={taskIndex + columnIndex} />
-            ))}
-          </Stack>
+      <Box aria-hidden="true" sx={componentStyles.toolbar}>
+        <Box sx={componentStyles.searchSkeleton}>
+          <Skeleton height={17} width="38%" sx={skeletonSx} />
+          <Skeleton height={13} width="100%" sx={skeletonSx} />
         </Box>
-      ))}
+        <Stack direction="row" spacing={1}>
+          <Skeleton
+            variant="rounded"
+            height={40}
+            sx={{ ...skeletonSx, width: { xs: "100%", sm: 210 } }}
+          />
+          <Skeleton variant="rounded" width={72} height={28} sx={skeletonSx} />
+        </Stack>
+      </Box>
+
+      <Box aria-hidden="true" sx={componentStyles.boardContent}>
+        {taskRows.map((taskCount, columnIndex) => (
+          <Box
+            key={taskCount}
+            sx={{
+              minWidth: { xs: "calc(100vw - 48px)", sm: 320 },
+              width: { xs: "calc(100vw - 48px)", sm: 320 },
+              p: 1.5,
+              borderRadius: 3,
+              bgcolor: (theme) => alpha(theme.palette.background.paper, 0.72),
+              border: 1,
+              borderColor: "divider",
+            }}
+          >
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1}
+              sx={componentStyles.sectionSpacing}
+            >
+              <Skeleton
+                variant="rounded"
+                width={8}
+                height={24}
+                sx={skeletonSx}
+              />
+              <Skeleton
+                height={20}
+                width={`${52 + columnIndex * 8}%`}
+                sx={skeletonSx}
+              />
+              <Box sx={componentStyles.flexibleSkeleton} />
+              <Skeleton
+                variant="circular"
+                width={28}
+                height={28}
+                sx={skeletonSx}
+              />
+            </Stack>
+            <Stack spacing={1.25}>
+              {Array.from({ length: taskCount }, (_, taskIndex) => (
+                <TaskSkeleton key={taskIndex} index={taskIndex + columnIndex} />
+              ))}
+            </Stack>
+          </Box>
+        ))}
+      </Box>
     </Box>
-  </Box>
-);
+  );
+};

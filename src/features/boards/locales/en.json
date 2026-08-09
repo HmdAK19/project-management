@@ -71,6 +71,7 @@
     "delete": "Delete board"
   },
   "workspace": {
+    "loading": "Loading board",
     "empty": "No boards yet",
     "emptyManage": "Create the first board for this project to start planning work.",
     "emptyReadOnly": "No board has been created for this project yet.",
@@ -85,5 +86,14 @@
     "deleteBoardTitle": "Delete board",
     "deleteBoardMessage": "Are you sure you want to delete ?{{title}}?? This action cannot be undone.",
     "deleteBoard": "Delete board"
+  },
+  "notifications": {
+    "created": "Board created successfully",
+    "createFailed": "Failed to create board",
+    "updated": "Board updated successfully",
+    "updateFailed": "Failed to update board",
+    "deleted": "Board deleted successfully",
+    "deleteFailed": "Failed to delete board",
+    "favoriteFailed": "Failed to update favorite"
   }
 }

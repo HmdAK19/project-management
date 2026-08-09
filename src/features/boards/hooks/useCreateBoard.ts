@@ -11,6 +11,7 @@ import { useToast } from "@shared/hooks";
 import { boardKeys } from "../api";
 import { createBoard } from "../services";
 import type { Board, BoardListResponse, CreateBoardRequest } from "../types";
+import { boardMessage } from "./boardMutationMessages";
 
 export const useCreateBoard = (projectId: string) => {
   const { showToast } = useToast();
@@ -48,7 +49,7 @@ export const useCreateBoard = (projectId: string) => {
       }),
     onSuccess: handleSuccess<{ id: string }, CreateBoardRequest>(queryClient, {
       invalidate: [queryKey],
-      after: () => showToast("Board created successfully", "success"),
+      after: () => showToast(boardMessage("created"), "success"),
     }),
     onError: (error: AxiosError, variables, context) => {
       rollback<BoardListResponse>(queryClient, queryKey)(
@@ -57,7 +58,7 @@ export const useCreateBoard = (projectId: string) => {
         context,
       );
       showToast(
-        (error.response?.data as string) || "Failed to create board",
+        (error.response?.data as string) || boardMessage("createFailed"),
         "error",
       );
     },

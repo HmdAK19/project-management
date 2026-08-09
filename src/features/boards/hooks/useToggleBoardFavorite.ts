@@ -6,6 +6,7 @@ import { useToast } from "@shared/hooks";
 import { boardKeys } from "../api";
 import { toggleBoardFavorite } from "../services";
 import type { Board } from "../types";
+import { boardMessage } from "./boardMutationMessages";
 
 export const useToggleBoardFavorite = (projectId: string) => {
   const { showToast } = useToast();
@@ -21,7 +22,7 @@ export const useToggleBoardFavorite = (projectId: string) => {
     },
     onError: (error: AxiosError) => {
       showToast(
-        (error.response?.data as string) || "Failed to update favorite",
+        (error.response?.data as string) || boardMessage("favoriteFailed"),
         "error",
       );
     },

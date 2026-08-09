@@ -11,6 +11,7 @@ import { useToast } from "@shared/hooks";
 import { boardKeys } from "../api";
 import { deleteBoard } from "../services";
 import type { BoardListResponse } from "../types";
+import { boardMessage } from "./boardMutationMessages";
 
 export const useDeleteBoard = (projectId: string) => {
   const { showToast } = useToast();
@@ -40,7 +41,7 @@ export const useDeleteBoard = (projectId: string) => {
       invalidate: [queryKey],
       after: (boardId) => {
         queryClient.removeQueries({ queryKey: boardKeys.detail(boardId) });
-        showToast("Board deleted successfully", "success");
+        showToast(boardMessage("deleted"), "success");
       },
     }),
     onError: (error: AxiosError, variables, context) => {
@@ -50,7 +51,7 @@ export const useDeleteBoard = (projectId: string) => {
         context,
       );
       showToast(
-        (error.response?.data as string) || "Failed to delete board",
+        (error.response?.data as string) || boardMessage("deleteFailed"),
         "error",
       );
     },
