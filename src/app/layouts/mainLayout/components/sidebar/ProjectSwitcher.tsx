@@ -9,7 +9,8 @@ import {
   Typography,
 } from "@mui/material";
 
-import type { Project } from "@/features/projects/types";
+import type { Project } from "@features/projects/types";
+
 import { componentStyles } from "./ProjectSwitcher.styles";
 
 interface ProjectSwitcherProps {

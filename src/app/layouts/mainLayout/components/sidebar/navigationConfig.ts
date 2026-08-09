@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+
 import {
   BriefcaseBusiness,
   LayoutDashboard,
@@ -13,6 +14,7 @@ import {
   Settings as SettingsIcon,
   History,
 } from "lucide-react";
+
 import type { ActiveView } from "@app/layouts";
 
 export type NavSection = "planning" | "reports";

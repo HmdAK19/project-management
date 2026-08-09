@@ -15,12 +15,13 @@ import {
   Plus,
   UserPlus,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
-import { ROUTES } from "@shared/constants/routes";
 import { NAMESPACES } from "@app/i18n";
 import { useProjectAuthorization } from "@features/members";
+import { ROUTES } from "@shared/constants/routes";
+
 import { componentStyles } from "./QuickCreateMenu.styles";
 
 interface Props {

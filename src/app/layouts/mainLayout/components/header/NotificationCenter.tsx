@@ -16,6 +16,7 @@ import { Bell, CheckCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./NotificationCenter.styles";
 
 export const NotificationCenter = () => {

@@ -1,5 +1,7 @@
 import React from "react";
+
 import { Box } from "@mui/material";
+
 import { componentStyles } from "./MobileOverlay.styles";
 
 interface MobileOverlayProps {

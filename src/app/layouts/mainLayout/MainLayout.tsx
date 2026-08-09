@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import { PanelLayout } from "@app/layouts/components";
 import { Sidebar, Header } from "@app/layouts";
-import type { Project } from "@features/projects";
-import { useLanguage } from "@shared/hooks/useLanguage";
-import { useProjects } from "@features/projects";
+import { PanelLayout } from "@app/layouts/components";
+import { RouteTransition } from "@app/routes";
 import type { AppDispatch, RootState } from "@app/store";
+import type { Project } from "@features/projects";
+import { useProjects } from "@features/projects";
 import { setActiveProjectId } from "@features/projects";
 import { ROUTES } from "@shared/constants/routes";
-import { RouteTransition } from "@app/routes";
+import { useLanguage } from "@shared/hooks/useLanguage";
 
 export const MainLayout = () => {
   const { lang } = useLanguage();

@@ -1,17 +1,18 @@
 import { useRef } from "react";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Box, Button, IconButton, Tooltip } from "@mui/material";
+import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Search, Sun } from "lucide-react";
 
+import { useProjectAuthorization } from "@features/members";
 import { useColorMode } from "@shared/hooks/useColorMode";
 import { useLanguage } from "@shared/hooks/useLanguage";
-import { useProjectAuthorization } from "@features/members";
+
 import { CommandPalette } from "./CommandPalette";
+import { componentStyles } from "./HeaderActions.styles";
 import { NotificationCenter } from "./NotificationCenter";
 import { ProfileMenu } from "./ProfileMenu";
 import { QuickCreateMenu } from "./QuickCreateMenu";
-import { componentStyles } from "./HeaderActions.styles";
 
 interface Props {
   isRtl: boolean;

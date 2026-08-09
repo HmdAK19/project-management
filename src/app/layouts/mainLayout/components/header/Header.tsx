@@ -4,6 +4,7 @@ import { Box } from "@mui/material";
 
 import { HEADER_HEIGHT } from "@app/layouts";
 import type { Project } from "@features/projects";
+
 import { Breadcrumb } from "./Breadcrumb";
 import { HeaderActions } from "./HeaderActions";
 
