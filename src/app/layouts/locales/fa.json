@@ -98,7 +98,7 @@
     }
   },
   "breadcrumb": {
-    "uncategorized": "دسته‌بندی نشده",
+    "ariaLabel": "مسیر راهنما",
     "projectNotSpecified": "بدون پروژه"
   }
 }

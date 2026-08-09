@@ -98,7 +98,7 @@
     }
   },
   "breadcrumb": {
-    "uncategorized": "Uncategorized",
+    "ariaLabel": "Breadcrumb",
     "projectNotSpecified": "No project"
   }
 }
