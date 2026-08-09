@@ -6,11 +6,7 @@ import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import { useProjectAuthorization } from "@features/members";
-import {
-  ConfirmDialog,
-  ErrorView,
-  InfiniteScrollTrigger,
-} from "@shared/components";
+import { ConfirmDialog, ErrorView } from "@shared/components";
 
 import { DocumentCollection } from "../components";
 import { DocumentEditorDialog } from "../components";
@@ -84,6 +80,9 @@ export const DocumentsPage = () => {
           documents={visible}
           totalCount={documents.length}
           isLoading={query.isLoading}
+          hasNextPage={query.hasNextPage}
+          isFetchingNextPage={query.isFetchingNextPage}
+          onLoadMore={() => void query.fetchNextPage()}
           canManage={canManage}
           onCreate={openCreate}
           onEdit={openEdit}
@@ -92,12 +91,6 @@ export const DocumentsPage = () => {
             setSearch("");
             setFilter("ALL");
           }}
-        />
-        <InfiniteScrollTrigger
-          hasNextPage={query.hasNextPage}
-          isFetchingNextPage={query.isFetchingNextPage}
-          onLoadMore={() => void query.fetchNextPage()}
-          label={t("loadMore")}
         />
       </Card>
       {canManage && (
