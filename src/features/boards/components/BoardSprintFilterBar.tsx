@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { Sprint } from "@features/sprints";
-import type { BoardSprintFilter } from "@features/boards/types";
+
+import type { BoardSprintFilter } from "../types";
 import { componentStyles } from "./BoardSprintFilterBar.styles";
 
 interface BoardSprintFilterBarProps {

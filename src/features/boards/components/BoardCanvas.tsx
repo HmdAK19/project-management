@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 
-import { Box, Button, useTheme, alpha } from "@mui/material";
 import { DragDropContext, Droppable, type DropResult } from "@hello-pangea/dnd";
+import { Box, Button, useTheme, alpha } from "@mui/material";
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { Board } from "@features/boards/types";
 import type { Column as ColumnType } from "@features/columns";
-import type { Task } from "@features/tasks";
 import { BoardColumn } from "@features/columns";
+import type { Task } from "@features/tasks";
+
+import type { Board } from "../types";
 import { componentStyles } from "./BoardCanvas.styles";
 
 interface BoardCanvasProps {

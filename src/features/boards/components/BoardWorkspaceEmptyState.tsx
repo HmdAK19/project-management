@@ -3,6 +3,7 @@ import { Kanban, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./BoardWorkspaceEmptyState.styles";
 
 interface BoardWorkspaceEmptyStateProps {

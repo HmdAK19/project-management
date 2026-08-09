@@ -1,9 +1,10 @@
 import { Box } from "@mui/material";
 
-import type { Board, BoardSprintFilter } from "@features/boards/types";
 import type { Column } from "@features/columns";
 import type { Sprint } from "@features/sprints";
 import type { Task } from "@features/tasks";
+
+import type { Board, BoardSprintFilter } from "../types";
 import { BoardCanvas } from "./BoardCanvas";
 import { BoardSprintFilterBar } from "./BoardSprintFilterBar";
 import { BoardToolbar } from "./BoardToolbar";

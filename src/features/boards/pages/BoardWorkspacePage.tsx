@@ -1,50 +1,51 @@
 import { useMemo, useState } from "react";
 
-import { useParams } from "react-router-dom";
 import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
-import {
-  BoardDialog,
-  BoardWorkspaceEmptyState,
-  BoardWorkspaceSkeleton,
-  BoardWorkspaceView,
-} from "@features/boards/components";
-import { TaskDialog } from "@features/tasks";
+import { NAMESPACES } from "@app/i18n";
+import { useAuth } from "@features/auth";
 import { ColumnDialog } from "@features/columns";
-import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
-import {
-  useBoard,
-  useCreateBoard,
-  useDeleteBoard,
-  useToggleBoardFavorite,
-  useUpdateBoard,
-} from "@features/boards/hooks";
-import { useBoardSelection } from "@features/boards/hooks";
-import {
-  useCreateTask,
-  useUpdateTask,
-  useDeleteTask,
-  useMoveTask,
-} from "@features/tasks";
 import {
   useCreateColumn,
   useUpdateColumn,
   useDeleteColumn,
   useMoveColumn,
 } from "@features/columns";
-import type { CreateBoardRequest } from "@features/boards/types";
-import type { Task, CreateTaskRequest } from "@features/tasks";
 import type {
   Column as ColumnType,
   CreateColumnRequest,
 } from "@features/columns";
-import { useAuth } from "@features/auth";
-import { useSprints } from "@features/sprints";
-import { filterBoardBySprint } from "@features/boards/domain";
-import type { BoardSprintFilter } from "@features/boards/types";
 import { useProjectAuthorization } from "@features/members";
-import { NAMESPACES } from "@app/i18n";
+import { useSprints } from "@features/sprints";
+import { TaskDialog } from "@features/tasks";
+import {
+  useCreateTask,
+  useUpdateTask,
+  useDeleteTask,
+  useMoveTask,
+} from "@features/tasks";
+import type { Task, CreateTaskRequest } from "@features/tasks";
+import { ConfirmDialog } from "@shared/components/feedback/ConfirmDialog";
+
+import {
+  BoardDialog,
+  BoardWorkspaceEmptyState,
+  BoardWorkspaceSkeleton,
+  BoardWorkspaceView,
+} from "../components";
+import { filterBoardBySprint } from "../domain";
+import {
+  useBoard,
+  useCreateBoard,
+  useDeleteBoard,
+  useToggleBoardFavorite,
+  useUpdateBoard,
+} from "../hooks";
+import { useBoardSelection } from "../hooks";
+import type { CreateBoardRequest } from "../types";
+import type { BoardSprintFilter } from "../types";
 import { componentStyles } from "./BoardWorkspacePage.styles";
 
 export const BoardWorkspacePage = () => {

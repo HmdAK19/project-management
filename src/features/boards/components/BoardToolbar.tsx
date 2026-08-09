@@ -11,10 +11,11 @@ import {
   Typography,
 } from "@mui/material";
 import { EllipsisVertical, Pencil, Plus, Star, Trash2 } from "lucide-react";
-
-import type { Board } from "@features/boards/types";
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+
+import type { Board } from "../types";
 import { componentStyles } from "./BoardToolbar.styles";
 
 interface BoardToolbarProps {

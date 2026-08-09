@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 
-import { useTranslation } from "react-i18next";
 import { Box, Button, DialogActions, TextField } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import { BaseDialog } from "@shared/components";
-import type { Board, CreateBoardRequest } from "@features/boards/types";
+
+import type { Board, CreateBoardRequest } from "../types";
 import { componentStyles } from "./BoardDialog.styles";
 
 interface BoardDialogProps {

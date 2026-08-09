@@ -1,9 +1,12 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
 import type { AppDispatch, RootState } from "@app/store";
 import { ROUTES } from "@shared/constants/routes";
-import { clearActiveBoard, setActiveBoard } from "@features/boards/store";
+
+import { clearActiveBoard, setActiveBoard } from "../store";
 import { useBoards } from "./useBoards";
 
 export const useBoardSelection = (projectId: string, routeBoardId?: string) => {

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { boardKeys } from "@features/boards/api";
-import { getBoard } from "@features/boards/services";
+import { boardKeys } from "../api";
+import { getBoard } from "../services";
 
 export const useBoard = (boardId: string) =>
   useQuery({

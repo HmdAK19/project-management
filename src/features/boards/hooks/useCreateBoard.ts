@@ -1,19 +1,16 @@
-import type { AxiosError } from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 
-import { boardKeys } from "@features/boards/api";
-import { createBoard } from "@features/boards/services";
-import type {
-  Board,
-  BoardListResponse,
-  CreateBoardRequest,
-} from "@features/boards/types";
 import {
   handleSuccess,
   optimisticUpdate,
   rollback,
 } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks/useToast";
+
+import { boardKeys } from "../api";
+import { createBoard } from "../services";
+import type { Board, BoardListResponse, CreateBoardRequest } from "../types";
 
 export const useCreateBoard = (projectId: string) => {
   const { showToast } = useToast();

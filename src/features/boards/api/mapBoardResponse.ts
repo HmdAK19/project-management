@@ -1,9 +1,6 @@
-import type {
-  Board,
-  BoardApiResponse,
-  BoardApiTask,
-} from "@features/boards/types";
 import type { Task, TaskPriority, TaskStatus } from "@features/tasks";
+
+import type { Board, BoardApiResponse, BoardApiTask } from "../types";
 
 const STATUS_MAP: Record<string, TaskStatus> = {
   BACKLOG: "backlog",

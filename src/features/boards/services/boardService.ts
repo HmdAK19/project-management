@@ -1,5 +1,6 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { boardEndpoints, mapBoardResponse } from "@features/boards/api";
+
+import { boardEndpoints, mapBoardResponse } from "../api";
 import type {
   Board,
   BoardApiResponse,
@@ -8,7 +9,7 @@ import type {
   FavoriteBoardResponse,
   UpdateBoardRequest,
   BoardListResponse,
-} from "@features/boards/types";
+} from "../types";
 
 export const getBoards = async (
   projectId: string,

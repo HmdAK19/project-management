@@ -1,4 +1,4 @@
-import type { Board, BoardSprintFilter } from "@features/boards/types";
+import type { Board, BoardSprintFilter } from "../types";
 
 export const filterBoardBySprint = (
   board: Board,

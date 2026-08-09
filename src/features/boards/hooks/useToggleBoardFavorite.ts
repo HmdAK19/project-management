@@ -1,10 +1,11 @@
-import type { AxiosError } from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 
-import { boardKeys } from "@features/boards/api";
-import { toggleBoardFavorite } from "@features/boards/services";
-import type { Board } from "@features/boards/types";
 import { useToast } from "@shared/hooks/useToast";
+
+import { boardKeys } from "../api";
+import { toggleBoardFavorite } from "../services";
+import type { Board } from "../types";
 
 export const useToggleBoardFavorite = (projectId: string) => {
   const { showToast } = useToast();
