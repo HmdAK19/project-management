@@ -1,10 +1,11 @@
+import { formatPersianDate } from "@shared/utils/date";
+
 import type {
   ActivityCategory,
   ActivityFilters,
   ActivityGroup,
   ActivityLog,
-} from "@features/activity";
-import { formatPersianDate } from "@shared/utils/date";
+} from "../types";
 
 export const categoryOf = (log: ActivityLog): ActivityCategory => {
   const value = `${log.action} ${log.details}`.toLowerCase();

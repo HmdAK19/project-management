@@ -1,11 +1,11 @@
-import { useTranslation } from "react-i18next";
-
 import { Box, InputAdornment, MenuItem, TextField } from "@mui/material";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import type { ActivityCategory, ActivityFilters } from "@features/activity";
 import type { ProjectMember } from "@features/members";
+
+import type { ActivityCategory, ActivityFilters } from "../types";
 import { componentStyles } from "./ActivityToolbar.styles";
 
 interface Props {

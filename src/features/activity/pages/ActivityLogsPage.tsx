@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
 
-import { useParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import {
   Box,
   Button,
@@ -12,22 +10,21 @@ import {
   Typography,
 } from "@mui/material";
 import { Activity, CalendarClock, ListFilter, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
+import { useProjectMembers } from "@features/members";
 import {
   EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
-import {
-  useActivityLogs,
-  filterActivity,
-  groupActivity,
-  ActivityTimeline,
-  ActivityToolbar,
-  type ActivityFilters,
-} from "@features/activity";
-import { useProjectMembers } from "@features/members";
+
+import { ActivityTimeline, ActivityToolbar } from "../components";
+import { filterActivity, groupActivity } from "../domain";
+import { useActivityLogs } from "../hooks";
+import type { ActivityFilters } from "../types";
 import { componentStyles } from "./ActivityLogsPage.styles";
 
 const initialFilters: ActivityFilters = {

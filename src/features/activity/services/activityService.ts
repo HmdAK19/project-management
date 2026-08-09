@@ -1,5 +1,7 @@
 import axiosClient from "@shared/api/axios/axiosClient";
-import { activityEndpoints, type ActivityLog } from "@features/activity";
+
+import { activityEndpoints } from "../api";
+import type { ActivityLog } from "../types";
 
 export const getActivityLogs = async (
   projectId: string,
