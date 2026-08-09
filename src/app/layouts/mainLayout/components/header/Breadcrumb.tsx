@@ -77,12 +77,8 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
         <Chip
           label={
             (activeProject.stats?.openTasks ?? 0) > 12
-              ? isRtl
-                ? "نیازمند توجه"
-                : "At risk"
-              : isRtl
-                ? "در مسیر"
-                : "On track"
+              ? t("breadcrumb.atRisk")
+              : t("breadcrumb.onTrack")
           }
           size="small"
           color={

@@ -99,6 +99,8 @@
   },
   "breadcrumb": {
     "ariaLabel": "Breadcrumb",
-    "projectNotSpecified": "No project"
+    "projectNotSpecified": "No project",
+    "atRisk": "At risk",
+    "onTrack": "On track"
   }
 }

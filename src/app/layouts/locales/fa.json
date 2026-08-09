@@ -99,6 +99,8 @@
   },
   "breadcrumb": {
     "ariaLabel": "مسیر راهنما",
-    "projectNotSpecified": "بدون پروژه"
+    "projectNotSpecified": "بدون پروژه",
+    "atRisk": "نیازمند توجه",
+    "onTrack": "در مسیر"
   }
 }
