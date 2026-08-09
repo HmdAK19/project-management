@@ -1,15 +1,17 @@
 import { useEffect, useRef } from "react";
 
-import { Alert, Button, Snackbar } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
-import { componentStyles } from "./PwaUpdatePrompt.styles";
+import { useToast } from "@shared/hooks";
 
 const SERVICE_WORKER_UPDATE_INTERVAL_MS = 60 * 60 * 1000;
+const OFFLINE_READY_NOTIFICATION_ID = "pwa-offline-ready";
+const UPDATE_READY_NOTIFICATION_ID = "pwa-update-ready";
 
 export const PwaUpdatePrompt = () => {
   const { t } = useTranslation();
+  const { notify } = useToast();
   const updateIntervalRef = useRef<number | undefined>(undefined);
   const {
     offlineReady: [offlineReady, setOfflineReady],
@@ -28,36 +30,32 @@ export const PwaUpdatePrompt = () => {
 
   useEffect(() => () => window.clearInterval(updateIntervalRef.current), []);
 
-  const close = () => {
-    setOfflineReady(false);
-    setNeedRefresh(false);
-  };
+  useEffect(() => {
+    if (!offlineReady) return;
 
-  const applyUpdate = () => {
-    void updateServiceWorker(true);
-  };
+    notify({
+      id: OFFLINE_READY_NOTIFICATION_ID,
+      message: t("pwa.offlineReady"),
+      type: "success",
+      onDismiss: () => setOfflineReady(false),
+    });
+  }, [notify, offlineReady, setOfflineReady, t]);
 
-  return (
-    <Snackbar
-      open={offlineReady || needRefresh}
-      anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      role="status"
-    >
-      <Alert
-        severity={needRefresh ? "info" : "success"}
-        variant="filled"
-        onClose={close}
-        action={
-          needRefresh ? (
-            <Button color="inherit" size="small" onClick={applyUpdate}>
-              {t("pwa.reload")}
-            </Button>
-          ) : undefined
-        }
-        sx={componentStyles.root}
-      >
-        {t(needRefresh ? "pwa.updateReady" : "pwa.offlineReady")}
-      </Alert>
-    </Snackbar>
-  );
+  useEffect(() => {
+    if (!needRefresh) return;
+
+    notify({
+      id: UPDATE_READY_NOTIFICATION_ID,
+      message: t("pwa.updateReady"),
+      type: "info",
+      duration: null,
+      action: {
+        label: t("pwa.reload"),
+        onClick: () => void updateServiceWorker(true),
+      },
+      onDismiss: () => setNeedRefresh(false),
+    });
+  }, [needRefresh, notify, setNeedRefresh, t, updateServiceWorker]);
+
+  return null;
 };
