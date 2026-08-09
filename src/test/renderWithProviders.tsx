@@ -1,15 +1,17 @@
 import type { PropsWithChildren, ReactElement } from "react";
-import { render, type RenderOptions } from "@testing-library/react";
+
+import {
+  configureStore,
+  type PreloadedStateShapeFromReducersMapObject,
+} from "@reduxjs/toolkit";
 import {
   QueryClient,
   QueryClientProvider,
   type QueryClientConfig,
 } from "@tanstack/react-query";
-import {
-  configureStore,
-  type PreloadedStateShapeFromReducersMapObject,
-} from "@reduxjs/toolkit";
+import { render, type RenderOptions } from "@testing-library/react";
 import { Provider } from "react-redux";
+
 import { rootReducer, type RootState } from "@app/store";
 
 type PreloadedState = PreloadedStateShapeFromReducersMapObject<RootState>;
