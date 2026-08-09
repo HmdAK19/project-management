@@ -3,12 +3,7 @@ import {
   Checkbox,
   Chip,
   IconButton,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
+  Skeleton,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -17,6 +12,7 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { SprintTask } from "@features/tasks";
+import { VirtualTable, type VirtualTableColumn } from "@shared/components";
 import { formatPersianDate } from "@shared/utils";
 
 import { componentStyles } from "./BacklogTable.styles";
@@ -26,6 +22,9 @@ interface Props {
   selected: string[];
   disabled?: boolean;
   readOnly?: boolean;
+  hasNextPage: boolean;
+  isFetchingNextPage: boolean;
+  onLoadMore: () => void;
   onSelectionChange: (ids: string[]) => void;
   onEdit: (task: SprintTask) => void;
   onDelete: (task: SprintTask) => void;
@@ -37,21 +36,26 @@ const priorityColor = {
   high: "warning",
   urgent: "error",
 } as const;
+const RowSkeletons = ({ count }: { count: number }) =>
+  Array.from({ length: count }, (_, index) => (
+    <Skeleton key={index} variant="rounded" height={58} />
+  ));
 
 export const BacklogTable = ({
   tasks,
   selected,
   disabled,
   readOnly = false,
+  hasNextPage,
+  isFetchingNextPage,
+  onLoadMore,
   onSelectionChange,
   onEdit,
   onDelete,
 }: Props) => {
   const { t } = useTranslation(NAMESPACES.backlog);
-
   const allSelected =
     tasks.length > 0 && tasks.every((task) => selected.includes(task.id));
-
   const toggleAll = () =>
     onSelectionChange(
       allSelected
@@ -59,128 +63,153 @@ export const BacklogTable = ({
         : [...new Set([...selected, ...tasks.map((task) => task.id)])],
     );
 
-  return (
-    <TableContainer>
-      <Table size="small" sx={componentStyles.root}>
-        <TableHead>
-          <TableRow>
-            {!readOnly && (
-              <TableCell padding="checkbox">
-                <Checkbox
-                  checked={allSelected}
-                  indeterminate={
-                    !allSelected &&
-                    tasks.some((task) => selected.includes(task.id))
-                  }
-                  onChange={toggleAll}
-                />
-              </TableCell>
-            )}
-            <TableCell>{t("table.workItem")}</TableCell>
-            <TableCell>{t("table.priority")}</TableCell>
-            <TableCell>{t("table.status")}</TableCell>
-            <TableCell>{t("table.dueDate")}</TableCell>
-            <TableCell>{t("table.assignee")}</TableCell>
-            {!readOnly && (
-              <TableCell align="right">{t("table.actions")}</TableCell>
-            )}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {tasks.map((task) => (
-            <TableRow key={task.id} hover selected={selected.includes(task.id)}>
-              {!readOnly && (
-                <TableCell padding="checkbox">
-                  <Checkbox
-                    disabled={disabled}
-                    checked={selected.includes(task.id)}
-                    onChange={() =>
-                      onSelectionChange(
-                        selected.includes(task.id)
-                          ? selected.filter((id) => id !== task.id)
-                          : [...selected, task.id],
-                      )
-                    }
-                  />
-                </TableCell>
-              )}
-              <TableCell>
-                <Box sx={componentStyles.constrainedContent}>
-                  <Typography
-                    variant="caption"
-                    color="primary.main"
-                    fontWeight={700}
+  const columns: VirtualTableColumn<SprintTask>[] = [
+    ...(!readOnly
+      ? [
+          {
+            key: "selection",
+            header: (
+              <Checkbox
+                checked={allSelected}
+                indeterminate={
+                  !allSelected &&
+                  tasks.some((task) => selected.includes(task.id))
+                }
+                onChange={toggleAll}
+                inputProps={{ "aria-label": t("table.selectAll") }}
+              />
+            ),
+            width: 48,
+            render: (task: SprintTask) => (
+              <Checkbox
+                disabled={disabled}
+                checked={selected.includes(task.id)}
+                onChange={() =>
+                  onSelectionChange(
+                    selected.includes(task.id)
+                      ? selected.filter((id) => id !== task.id)
+                      : [...selected, task.id],
+                  )
+                }
+                inputProps={{ "aria-label": task.title }}
+              />
+            ),
+          },
+        ]
+      : []),
+    {
+      key: "item",
+      header: t("table.workItem"),
+      render: (task) => (
+        <Box sx={componentStyles.constrainedContent}>
+          <Typography variant="caption" color="primary.main" fontWeight={700}>
+            {task.key}
+          </Typography>
+          <Typography variant="body2" fontWeight={650}>
+            {task.title}
+          </Typography>
+          {task.description && (
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              noWrap
+              display="block"
+            >
+              {task.description}
+            </Typography>
+          )}
+        </Box>
+      ),
+    },
+    {
+      key: "priority",
+      header: t("table.priority"),
+      render: (task) => (
+        <Chip
+          size="small"
+          color={priorityColor[task.priority]}
+          label={t(`priority.${task.priority}`)}
+          sx={componentStyles.priorityBadge}
+        />
+      ),
+    },
+    {
+      key: "status",
+      header: t("table.status"),
+      render: (task) => (
+        <Chip
+          size="small"
+          variant="outlined"
+          label={t(`status.${task.status}`)}
+        />
+      ),
+    },
+    {
+      key: "dueDate",
+      header: t("table.dueDate"),
+      render: (task) =>
+        task.dueDate ? (
+          formatPersianDate(task.dueDate)
+        ) : (
+          <Typography variant="caption" color="text.secondary">
+            {t("table.notSet")}
+          </Typography>
+        ),
+    },
+    {
+      key: "assignee",
+      header: t("table.assignee"),
+      render: (task) =>
+        task.assigneeName ?? (
+          <Typography variant="caption" color="text.secondary">
+            {t("table.unassigned")}
+          </Typography>
+        ),
+    },
+    ...(!readOnly
+      ? [
+          {
+            key: "actions",
+            header: t("table.actions"),
+            align: "right" as const,
+            render: (task: SprintTask) => (
+              <>
+                <Tooltip title={t("table.edit")}>
+                  <IconButton
+                    size="small"
+                    onClick={() => onEdit(task)}
+                    aria-label={t("table.edit")}
                   >
-                    {task.key}
-                  </Typography>
-                  <Typography variant="body2" fontWeight={650}>
-                    {task.title}
-                  </Typography>
-                  {task.description && (
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      noWrap
-                      display="block"
-                    >
-                      {task.description}
-                    </Typography>
-                  )}
-                </Box>
-              </TableCell>
-              <TableCell>
-                <Chip
-                  size="small"
-                  color={priorityColor[task.priority]}
-                  label={t(`priority.${task.priority}`)}
-                  sx={componentStyles.priorityBadge}
-                />
-              </TableCell>
-              <TableCell>
-                <Chip
-                  size="small"
-                  variant="outlined"
-                  label={t(`status.${task.status}`)}
-                />
-              </TableCell>
-              <TableCell>
-                {task.dueDate ? (
-                  formatPersianDate(task.dueDate)
-                ) : (
-                  <Typography variant="caption" color="text.secondary">
-                    {t("table.notSet")}
-                  </Typography>
-                )}
-              </TableCell>
-              <TableCell>
-                {task.assigneeName ?? (
-                  <Typography variant="caption" color="text.secondary">
-                    {t("table.unassigned")}
-                  </Typography>
-                )}
-              </TableCell>
-              {!readOnly && (
-                <TableCell align="right">
-                  <Tooltip title={t("table.edit")}>
-                    <IconButton size="small" onClick={() => onEdit(task)}>
-                      <Pencil size={16} />
-                    </IconButton>
-                  </Tooltip>
-                  <Tooltip title={t("table.delete")}>
-                    <IconButton
-                      size="small"
-                      color="error"
-                      onClick={() => onDelete(task)}
-                    >
-                      <Trash2 size={16} />
-                    </IconButton>
-                  </Tooltip>
-                </TableCell>
-              )}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+                    <Pencil size={16} />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip title={t("table.delete")}>
+                  <IconButton
+                    size="small"
+                    color="error"
+                    onClick={() => onDelete(task)}
+                    aria-label={t("table.delete")}
+                  >
+                    <Trash2 size={16} />
+                  </IconButton>
+                </Tooltip>
+              </>
+            ),
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <VirtualTable
+      data={tasks}
+      columns={columns}
+      skeletons={RowSkeletons}
+      getRowKey={(task) => task.id}
+      hasNextPage={hasNextPage}
+      isFetchingNextPage={isFetchingNextPage}
+      loadMore={onLoadMore}
+      ariaLabel={t("table.aria")}
+    />
   );
 };

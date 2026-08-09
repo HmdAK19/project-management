@@ -158,6 +158,9 @@ export const BacklogManagementPage = () => {
             selected={selected}
             disabled={bulkMove.isPending}
             readOnly={!canManageTasks}
+            hasNextPage={backlog.hasNextPage}
+            isFetchingNextPage={backlog.isFetchingNextPage}
+            onLoadMore={() => void backlog.fetchNextPage()}
             onSelectionChange={setSelected}
             onEdit={(task) => {
               setEditing(task);
@@ -166,30 +169,35 @@ export const BacklogManagementPage = () => {
             onDelete={setDeleting}
           />
         ) : (
-          <EmptyView
-            size="lg"
-            icon={<Layers3 />}
-            title={tasks.length ? t("empty.filteredTitle") : t("empty.title")}
-            description={
-              tasks.length
-                ? t("empty.filteredDescription")
-                : t("empty.description")
-            }
-            action={
-              !tasks.length && canManageTasks ? (
-                <Button variant="contained" onClick={() => setDialogOpen(true)}>
-                  {t("empty.create")}
-                </Button>
-              ) : undefined
-            }
-          />
+          <>
+            <EmptyView
+              size="lg"
+              icon={<Layers3 />}
+              title={tasks.length ? t("empty.filteredTitle") : t("empty.title")}
+              description={
+                tasks.length
+                  ? t("empty.filteredDescription")
+                  : t("empty.description")
+              }
+              action={
+                !tasks.length && canManageTasks ? (
+                  <Button
+                    variant="contained"
+                    onClick={() => setDialogOpen(true)}
+                  >
+                    {t("empty.create")}
+                  </Button>
+                ) : undefined
+              }
+            />
+            <InfiniteScrollTrigger
+              hasNextPage={backlog.hasNextPage}
+              isFetchingNextPage={backlog.isFetchingNextPage}
+              onLoadMore={() => void backlog.fetchNextPage()}
+              label={t("loadMore")}
+            />
+          </>
         )}
-        <InfiniteScrollTrigger
-          hasNextPage={backlog.hasNextPage}
-          isFetchingNextPage={backlog.isFetchingNextPage}
-          onLoadMore={() => void backlog.fetchNextPage()}
-          label={t("loadMore")}
-        />
       </Paper>
       {canManageTasks && (
         <>
