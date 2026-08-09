@@ -132,32 +132,39 @@ export const ActivityLogsPage = () => {
               ))}
             </Stack>
           ) : groups.length ? (
-            <ActivityTimeline groups={groups} />
-          ) : (
-            <EmptyView
-              size="lg"
-              icon={<ListFilter />}
-              title={hasFilters ? t("empty.filteredTitle") : t("empty.title")}
-              description={
-                hasFilters
-                  ? t("empty.filteredDescription")
-                  : t("empty.description")
-              }
-              action={
-                hasFilters ? (
-                  <Button onClick={() => setFilters(initialFilters)}>
-                    {t("empty.clear")}
-                  </Button>
-                ) : undefined
-              }
+            <ActivityTimeline
+              groups={groups}
+              hasNextPage={logsQuery.hasNextPage}
+              isFetchingNextPage={logsQuery.isFetchingNextPage}
+              onLoadMore={() => void logsQuery.fetchNextPage()}
             />
+          ) : (
+            <>
+              <EmptyView
+                size="lg"
+                icon={<ListFilter />}
+                title={hasFilters ? t("empty.filteredTitle") : t("empty.title")}
+                description={
+                  hasFilters
+                    ? t("empty.filteredDescription")
+                    : t("empty.description")
+                }
+                action={
+                  hasFilters ? (
+                    <Button onClick={() => setFilters(initialFilters)}>
+                      {t("empty.clear")}
+                    </Button>
+                  ) : undefined
+                }
+              />
+              <InfiniteScrollTrigger
+                hasNextPage={logsQuery.hasNextPage}
+                isFetchingNextPage={logsQuery.isFetchingNextPage}
+                onLoadMore={() => void logsQuery.fetchNextPage()}
+                label={t("loadOlder")}
+              />
+            </>
           )}
-          <InfiniteScrollTrigger
-            hasNextPage={logsQuery.hasNextPage}
-            isFetchingNextPage={logsQuery.isFetchingNextPage}
-            onLoadMore={() => void logsQuery.fetchNextPage()}
-            label={t("loadOlder")}
-          />
         </Box>
       </Card>
     </Box>
