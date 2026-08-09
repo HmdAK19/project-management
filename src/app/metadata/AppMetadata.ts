@@ -1,16 +1,13 @@
 import { useEffect } from "react";
 
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
 
 import { NAMESPACES } from "../i18n/namespaces";
-import { resolveRouteTitleKey } from "./routeTitle";
+import { useCurrentPageTitle } from "./useCurrentPageTitle";
 
 export const AppMetadata = () => {
-  const { pathname } = useLocation();
   const { t } = useTranslation(NAMESPACES.layout);
-  const titleKey = resolveRouteTitleKey(pathname);
-  const page = t(titleKey ?? "metadata.pages.default");
+  const page = useCurrentPageTitle();
   const app = t("metadata.appName");
 
   useEffect(() => {
