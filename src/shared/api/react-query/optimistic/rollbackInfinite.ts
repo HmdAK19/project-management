@@ -13,7 +13,12 @@ export const rollbackInfinite =
   (_error: unknown, _variables: unknown, context: unknown) => {
     const ctx = context as RollbackContext<TPageData> | undefined;
 
-    if (ctx && ctx.previous !== undefined) {
-      queryClient.setQueryData(queryKey, ctx.previous);
+    if (!ctx) return;
+
+    if (ctx.previous === undefined) {
+      queryClient.removeQueries({ queryKey, exact: true });
+      return;
     }
+
+    queryClient.setQueryData(queryKey, ctx.previous);
   };

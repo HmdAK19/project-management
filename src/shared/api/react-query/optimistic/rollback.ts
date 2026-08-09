@@ -9,7 +9,12 @@ export const rollback =
   (_error: unknown, _variables: unknown, context: unknown) => {
     const ctx = context as RollbackContext<TCacheData> | undefined;
 
-    if (ctx && ctx.previous !== undefined) {
-      queryClient.setQueryData<TCacheData>(queryKey, ctx.previous);
+    if (!ctx) return;
+
+    if (ctx.previous === undefined) {
+      queryClient.removeQueries({ queryKey, exact: true });
+      return;
     }
+
+    queryClient.setQueryData<TCacheData>(queryKey, ctx.previous);
   };
