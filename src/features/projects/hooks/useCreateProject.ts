@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import {
+  handleSuccess,
   optimisticUpdateInfinite,
   rollbackInfinite,
 } from "@shared/api/react-query";
@@ -58,9 +59,13 @@ export const useCreateProject = () => {
       queryClient,
       projectKeys.list(),
     ),
-    onSuccess: async (project, variables) => {
-      await queryClient.invalidateQueries({ queryKey: projectKeys.list() });
-      variables.options?.onSuccess?.(project);
-    },
+    onSuccess: handleSuccess<CreateProjectResponse, CreateProjectRequest>(
+      queryClient,
+      {
+        invalidate: [projectKeys.list()],
+        resultCallback: (project, variables) =>
+          variables.options?.onSuccess?.(project),
+      },
+    ),
   });
 };

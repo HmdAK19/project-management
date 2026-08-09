@@ -1,9 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { handleSuccess } from "@shared/api/react-query";
 import { useToast } from "@shared/hooks";
 
 import { memberKeys } from "../api";
 import { transferProjectOwnership } from "../services";
+import type { ProjectMember } from "../types";
 import { getMemberErrorMessage, memberMessage } from "./memberMutationUtils";
 
 export const useTransferProjectOwnership = (projectId: string) => {
@@ -21,11 +23,13 @@ export const useTransferProjectOwnership = (projectId: string) => {
         ),
         "error",
       ),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: memberKeys.list(projectId),
-      });
-      showToast(memberMessage("notifications.ownershipTransferred"), "success");
-    },
+    onSuccess: handleSuccess<ProjectMember, string>(queryClient, {
+      invalidate: [memberKeys.list(projectId)],
+      after: () =>
+        showToast(
+          memberMessage("notifications.ownershipTransferred"),
+          "success",
+        ),
+    }),
   });
 };
