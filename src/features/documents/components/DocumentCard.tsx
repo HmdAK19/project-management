@@ -17,7 +17,6 @@ import { formatPersianDate } from "@shared/utils";
 import type { DocumentType, ProjectDocument } from "../types";
 import { componentStyles } from "./DocumentCard.styles";
 import { DocumentContent } from "./DocumentContent";
-import { documentTypeLabels } from "./documentPresentation";
 
 const typeColor: Record<
   DocumentType,
@@ -54,7 +53,7 @@ export const DocumentCard = ({
           <Chip
             size="small"
             color={typeColor[document.type]}
-            label={documentTypeLabels[document.type]}
+            label={t(`types.${document.type}`)}
           />
           <Chip
             size="small"
@@ -77,7 +76,9 @@ export const DocumentCard = ({
       <Divider sx={componentStyles.divider} />
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="caption" color="text.secondary">
-          Updated {formatPersianDate(document.updatedAt)}
+          {t("card.updated", {
+            date: formatPersianDate(document.updatedAt),
+          })}
         </Typography>
         {canManage && (
           <Stack>

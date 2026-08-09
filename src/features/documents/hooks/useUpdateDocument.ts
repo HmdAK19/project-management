@@ -11,6 +11,7 @@ import { documentKeys } from "../api";
 import { updateDocument } from "../services";
 import type { ProjectDocument, UpdateDocumentVariables } from "../types";
 import {
+  documentMessage,
   getDocumentErrorMessage,
   rollbackDocumentMutation,
 } from "./documentMutationUtils";
@@ -59,7 +60,10 @@ export const useUpdateDocument = (projectId: string) => {
         context,
       );
       showToast(
-        getDocumentErrorMessage(error, "Could not update document"),
+        getDocumentErrorMessage(
+          error,
+          documentMessage("notifications.updateFailed"),
+        ),
         "error",
       );
     },
@@ -67,7 +71,8 @@ export const useUpdateDocument = (projectId: string) => {
       queryClient,
       {
         invalidate: [queryKey],
-        after: () => showToast("Changes saved", "success"),
+        after: () =>
+          showToast(documentMessage("notifications.updated"), "success"),
       },
     ),
   });

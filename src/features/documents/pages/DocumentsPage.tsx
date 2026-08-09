@@ -113,7 +113,9 @@ export const DocumentsPage = () => {
           <ConfirmDialog
             open={Boolean(deleteTarget)}
             title={t("deleteDialog.title")}
-            message={`Delete “${deleteTarget?.title ?? ""}”? This action cannot be undone.`}
+            message={t("deleteDialog.message", {
+              title: deleteTarget?.title ?? "",
+            })}
             confirmText={t("deleteDialog.confirm")}
             cancelText={t("deleteDialog.cancel")}
             confirmColor="error"

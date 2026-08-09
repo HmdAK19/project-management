@@ -11,6 +11,7 @@ import { documentKeys } from "../api";
 import { deleteDocument } from "../services";
 import type { ProjectDocument } from "../types";
 import {
+  documentMessage,
   getDocumentErrorMessage,
   rollbackDocumentMutation,
 } from "./documentMutationUtils";
@@ -53,13 +54,17 @@ export const useDeleteDocument = (projectId: string) => {
         context,
       );
       showToast(
-        getDocumentErrorMessage(error, "Could not delete document"),
+        getDocumentErrorMessage(
+          error,
+          documentMessage("notifications.deleteFailed"),
+        ),
         "error",
       );
     },
     onSuccess: handleSuccess<void, string>(queryClient, {
       invalidate: [queryKey],
-      after: () => showToast("Document deleted", "success"),
+      after: () =>
+        showToast(documentMessage("notifications.deleted"), "success"),
     }),
   });
 };

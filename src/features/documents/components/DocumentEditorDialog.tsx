@@ -33,12 +33,10 @@ import {
 import { DocumentContent } from "./DocumentContent";
 import { componentStyles } from "./DocumentEditorDialog.styles";
 
-const templates: Partial<Record<DocumentType, string>> = {
-  SPEC: "## Problem\n\nDescribe the problem and its impact.\n\n## Scope\n\n- In scope\n- Out of scope\n\n## Acceptance criteria\n\n- [ ] Expected outcome",
-  MEETING_NOTE:
-    "## Participants\n\n## Agenda\n\n## Notes\n\n## Action items\n\n- [ ] Owner — action",
-  DECISION:
-    "## Context\n\n## Decision\n\n## Consequences\n\n## Alternatives considered",
+const templateKeys: Partial<Record<DocumentType, string>> = {
+  SPEC: "editor.templates.spec",
+  MEETING_NOTE: "editor.templates.meetingNote",
+  DECISION: "editor.templates.decision",
 };
 
 interface Props {
@@ -74,8 +72,8 @@ export const DocumentEditorDialog = ({
   }, [document, open]);
   const changeType = (next: DocumentType) => {
     setType(next);
-    if (!document && !content.trim() && templates[next])
-      setContent(templates[next] ?? "");
+    const templateKey = templateKeys[next];
+    if (!document && !content.trim() && templateKey) setContent(t(templateKey));
   };
   const valid = title.trim().length >= 3;
   return (
@@ -94,7 +92,7 @@ export const DocumentEditorDialog = ({
               {document ? t("editor.edit") : t("editor.create")}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              Keep the knowledge close to the work.
+              {t("editor.subtitle")}
             </Typography>
           </Box>
         </Stack>
@@ -169,7 +167,7 @@ export const DocumentEditorDialog = ({
             />
             <Stack direction="row" justifyContent="space-between" mt={1}>
               <Typography variant="caption" color="text.secondary">
-                # Heading · **bold** · `code` · - list · &gt; quote
+                {t("editor.formatHint")}
               </Typography>
               <Typography variant="caption" color="text.secondary">
                 {t("editor.characters", { count: content.length })}
@@ -197,7 +195,7 @@ export const DocumentEditorDialog = ({
       </DialogContent>
       <DialogActions sx={componentStyles.titleGroup}>
         <Button onClick={onClose} disabled={busy}>
-          Cancel
+          {t("editor.cancel")}
         </Button>
         <Button
           variant="contained"

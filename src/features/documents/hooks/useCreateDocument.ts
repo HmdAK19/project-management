@@ -11,6 +11,7 @@ import { documentKeys } from "../api";
 import { createDocument } from "../services";
 import type { DocumentInput, ProjectDocument } from "../types";
 import {
+  documentMessage,
   getDocumentErrorMessage,
   rollbackDocumentMutation,
 } from "./documentMutationUtils";
@@ -65,13 +66,17 @@ export const useCreateDocument = (projectId: string) => {
         context,
       );
       showToast(
-        getDocumentErrorMessage(error, "Could not create document"),
+        getDocumentErrorMessage(
+          error,
+          documentMessage("notifications.createFailed"),
+        ),
         "error",
       );
     },
     onSuccess: handleSuccess<ProjectDocument, DocumentInput>(queryClient, {
       invalidate: [queryKey],
-      after: () => showToast("Document created", "success"),
+      after: () =>
+        showToast(documentMessage("notifications.created"), "success"),
     }),
   });
 };

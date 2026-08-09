@@ -64,14 +64,14 @@ export const DocumentCollection = ({
       }
       action={
         filtered ? (
-          <Button onClick={onClearFilters}>Clear filters</Button>
+          <Button onClick={onClearFilters}>{t("empty.clear")}</Button>
         ) : canManage ? (
           <Button
             variant="contained"
             startIcon={<FileText size={18} />}
             onClick={onCreate}
           >
-            Create your first document
+            {t("empty.createFirst")}
           </Button>
         ) : undefined
       }

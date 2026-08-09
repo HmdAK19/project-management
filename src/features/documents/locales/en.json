@@ -1,4 +1,12 @@
 {
+  "notifications": {
+    "created": "Document created",
+    "createFailed": "Could not create document",
+    "updated": "Changes saved",
+    "updateFailed": "Could not update document",
+    "deleted": "Document deleted",
+    "deleteFailed": "Could not delete document"
+  },
   "title": "Wiki, specs & documents",
   "description": "A shared source of truth for your project decisions and knowledge.",
   "new": "New document",
@@ -18,7 +26,9 @@
     "filteredTitle": "No documents match your search",
     "title": "Turn project knowledge into a shared resource",
     "filteredDescription": "Try another phrase or clear the document type filter.",
-    "description": "Create a wiki page, product specification, meeting note, or architectural decision."
+    "description": "Create a wiki page, product specification, meeting note, or architectural decision.",
+    "clear": "Clear filters",
+    "createFirst": "Create your first document"
   },
   "loadMore": "Load more documents",
   "deleteDialog": {
@@ -46,7 +56,15 @@
     "save": "Save changes",
     "submit": "Create document",
     "emptyContent": "This document has no content yet.",
-    "contentPlaceholder": "Start writing? Markdown is supported."
+    "contentPlaceholder": "Start writing? Markdown is supported.",
+    "templates": {
+      "spec": "## Problem\n\nDescribe the problem and its impact.\n\n## Scope\n\n- In scope\n- Out of scope\n\n## Acceptance criteria\n\n- [ ] Expected outcome",
+      "meetingNote": "## Participants\n\n## Agenda\n\n## Notes\n\n## Action items\n\n- [ ] Owner — action",
+      "decision": "## Context\n\n## Decision\n\n## Consequences\n\n## Alternatives considered"
+    }
+  },
+  "card": {
+    "updated": "Updated {{date}}"
   },
   "types": {
     "WIKI": "Wiki",
