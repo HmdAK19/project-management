@@ -12,6 +12,7 @@ import { updateProjectMemberRole } from "../services";
 import type { ProjectMember, UpdateMemberRoleVariables } from "../types";
 import {
   getMemberErrorMessage,
+  memberMessage,
   rollbackMemberMutation,
 } from "./memberMutationUtils";
 
@@ -48,13 +49,20 @@ export const useUpdateMemberRole = (projectId: string) => {
       }),
     onError: (error, variables, context) => {
       rollbackMemberMutation(queryClient, queryKey)(error, variables, context);
-      showToast(getMemberErrorMessage(error, "Could not update role"), "error");
+      showToast(
+        getMemberErrorMessage(
+          error,
+          memberMessage("notifications.roleUpdateFailed"),
+        ),
+        "error",
+      );
     },
     onSuccess: handleSuccess<ProjectMember, UpdateMemberRoleVariables>(
       queryClient,
       {
         invalidate: [queryKey],
-        after: () => showToast("Member role updated", "success"),
+        after: () =>
+          showToast(memberMessage("notifications.roleUpdated"), "success"),
       },
     ),
   });

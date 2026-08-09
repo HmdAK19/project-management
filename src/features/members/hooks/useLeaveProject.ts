@@ -3,6 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { projectKeys } from "@features/projects";
 import { useToast } from "@shared/hooks";
 
+import { memberMessage } from "./memberMutationUtils";
+
 import { leaveProject } from "../services";
 
 export const useLeaveProject = () => {
@@ -13,10 +15,10 @@ export const useLeaveProject = () => {
     mutationFn: leaveProject,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: projectKeys.list() });
-      showToast("You left the project", "success");
+      showToast(memberMessage("notifications.leftProject"), "success");
     },
     onError: () => {
-      showToast("Could not leave the project", "error");
+      showToast(memberMessage("notifications.leaveFailed"), "error");
     },
   });
 };

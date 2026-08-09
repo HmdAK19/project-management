@@ -1,4 +1,16 @@
 {
+  "notifications": {
+    "added": "Member added to project",
+    "addFailed": "Could not add member",
+    "removed": "Member removed from project",
+    "removeFailed": "Could not remove member",
+    "roleUpdated": "Member role updated",
+    "roleUpdateFailed": "Could not update role",
+    "ownershipTransferred": "Project ownership transferred",
+    "ownershipTransferFailed": "Could not transfer ownership",
+    "leftProject": "You left the project",
+    "leaveFailed": "Could not leave the project"
+  },
   "title": "Team members",
   "description": "Give each person only the access they need for this project.",
   "add": "Add member",

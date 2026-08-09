@@ -4,7 +4,7 @@ import { useToast } from "@shared/hooks";
 
 import { memberKeys } from "../api";
 import { transferProjectOwnership } from "../services";
-import { getMemberErrorMessage } from "./memberMutationUtils";
+import { getMemberErrorMessage, memberMessage } from "./memberMutationUtils";
 
 export const useTransferProjectOwnership = (projectId: string) => {
   const queryClient = useQueryClient();
@@ -15,14 +15,17 @@ export const useTransferProjectOwnership = (projectId: string) => {
       transferProjectOwnership(projectId, memberId),
     onError: (error) =>
       showToast(
-        getMemberErrorMessage(error, "Could not transfer ownership"),
+        getMemberErrorMessage(
+          error,
+          memberMessage("notifications.ownershipTransferFailed"),
+        ),
         "error",
       ),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: memberKeys.list(projectId),
       });
-      showToast("Project ownership transferred", "success");
+      showToast(memberMessage("notifications.ownershipTransferred"), "success");
     },
   });
 };

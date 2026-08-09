@@ -12,6 +12,7 @@ import { removeProjectMember } from "../services";
 import type { ProjectMember } from "../types";
 import {
   getMemberErrorMessage,
+  memberMessage,
   rollbackMemberMutation,
 } from "./memberMutationUtils";
 
@@ -49,13 +50,16 @@ export const useRemoveProjectMember = (projectId: string) => {
     onError: (error, variables, context) => {
       rollbackMemberMutation(queryClient, queryKey)(error, variables, context);
       showToast(
-        getMemberErrorMessage(error, "Could not remove member"),
+        getMemberErrorMessage(
+          error,
+          memberMessage("notifications.removeFailed"),
+        ),
         "error",
       );
     },
     onSuccess: handleSuccess<void, string>(queryClient, {
       invalidate: [queryKey],
-      after: () => showToast("Member removed from project", "success"),
+      after: () => showToast(memberMessage("notifications.removed"), "success"),
     }),
   });
 };

@@ -1,4 +1,16 @@
 {
+  "notifications": {
+    "added": "عضو به پروژه اضافه شد",
+    "addFailed": "افزودن عضو ناموفق بود",
+    "removed": "عضو از پروژه حذف شد",
+    "removeFailed": "حذف عضو ناموفق بود",
+    "roleUpdated": "نقش عضو به‌روزرسانی شد",
+    "roleUpdateFailed": "به‌روزرسانی نقش ناموفق بود",
+    "ownershipTransferred": "مالکیت پروژه منتقل شد",
+    "ownershipTransferFailed": "انتقال مالکیت ناموفق بود",
+    "leftProject": "از پروژه خارج شدید",
+    "leaveFailed": "خروج از پروژه ناموفق بود"
+  },
   "title": "اعضای تیم",
   "description": "به هر فرد فقط دسترسی موردنیازش در این پروژه را بدهید.",
   "add": "افزودن عضو",

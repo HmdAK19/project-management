@@ -13,6 +13,7 @@ import { addProjectMember } from "../services";
 import type { AddMemberVariables, ProjectMember } from "../types";
 import {
   getMemberErrorMessage,
+  memberMessage,
   rollbackMemberMutation,
 } from "./memberMutationUtils";
 
@@ -74,11 +75,11 @@ export const useAddProjectMember = (projectId: string) => {
       }),
     onError: (error, variables, context) => {
       rollbackMemberMutation(queryClient, queryKey)(error, variables, context);
-      showToast(getMemberErrorMessage(error, "Could not add member"), "error");
+      showToast(getMemberErrorMessage(error, memberMessage("notifications.addFailed")), "error");
     },
     onSuccess: handleSuccess<ProjectMember, AddMemberVariables>(queryClient, {
       invalidate: [queryKey],
-      after: () => showToast("Member added to project", "success"),
+      after: () => showToast(memberMessage("notifications.added"), "success"),
     }),
   });
 };
