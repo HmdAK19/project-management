@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+
 import { Loader, PageLoader } from "@shared/components";
 
 export const lazyLoad = <T extends object = object>(

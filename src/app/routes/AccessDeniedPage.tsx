@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@shared/constants/routes";
 import { useLanguage } from "@shared/hooks/useLanguage";
+
 import { componentStyles } from "./AccessDeniedPage.styles";
 
 export const AccessDeniedPage = () => {
