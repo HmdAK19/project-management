@@ -28,7 +28,7 @@ import {
 import { buildProjectAnalytics } from "../domain";
 import { componentStyles } from "./AnalyticsPage.styles";
 
-const AnalyticsPage = () => {
+export const AnalyticsPage = () => {
   const { projectId = "" } = useParams();
   const { t } = useTranslation(NAMESPACES.analytics);
   const { data: sprints = [], isLoading } = useSprints(projectId);
@@ -200,5 +200,3 @@ const AnalyticsPage = () => {
     </Box>
   );
 };
-
-export default AnalyticsPage;

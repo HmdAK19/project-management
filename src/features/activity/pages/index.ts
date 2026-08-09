@@ -1,1 +1,1 @@
-export { default as ActivityLogsPage } from "./ActivityLogsPage";
+export { ActivityLogsPage } from "./ActivityLogsPage";

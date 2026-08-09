@@ -1,1 +1,1 @@
-export { default as AnalyticsPage } from "./AnalyticsPage";
+export { AnalyticsPage } from "./AnalyticsPage";

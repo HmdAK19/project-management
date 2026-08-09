@@ -33,7 +33,7 @@ const initialFilters: ActivityFilters = {
   userId: "all",
 };
 
-const ActivityLogsPage = () => {
+export const ActivityLogsPage = () => {
   const { t } = useTranslation(NAMESPACES.activity);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const logsQuery = useActivityLogs(projectId);
@@ -163,5 +163,3 @@ const ActivityLogsPage = () => {
     </Box>
   );
 };
-
-export default ActivityLogsPage;

@@ -34,7 +34,7 @@ import { useDeleteProject, useProjects } from "../hooks";
 import type { Project, ProjectSort } from "../types";
 import { componentStyles } from "./ProjectListPage.styles";
 
-export default function ProjectListPage() {
+export const ProjectListPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { t, i18n } = useTranslation(NAMESPACES.project);
@@ -303,4 +303,4 @@ export default function ProjectListPage() {
       />
     </Box>
   );
-}
+};

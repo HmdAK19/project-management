@@ -1,1 +1,1 @@
-export { default as AuthPage } from "./AuthPage";
+export { AuthPage } from "./AuthPage";

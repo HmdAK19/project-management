@@ -25,7 +25,7 @@ import { componentStyles } from "./AuthPage.styles";
 
 const MotionBox = motion(Box);
 
-const AuthPage: React.FC = () => {
+export const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [authError, setAuthError] = useState<ApiError | null>(null);
   const navigate = useNavigate();
@@ -103,5 +103,3 @@ const AuthPage: React.FC = () => {
     </Box>
   );
 };
-
-export default AuthPage;

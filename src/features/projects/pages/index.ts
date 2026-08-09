@@ -1,1 +1,1 @@
-export { default as ProjectListPage } from "./ProjectListPage";
+export { ProjectListPage } from "./ProjectListPage";

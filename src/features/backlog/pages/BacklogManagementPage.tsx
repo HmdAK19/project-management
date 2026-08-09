@@ -41,7 +41,7 @@ const initialFilters: BacklogFilters = {
   status: "all",
 };
 
-const BacklogManagementPage = () => {
+export const BacklogManagementPage = () => {
   const { t } = useTranslation(NAMESPACES.backlog);
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(projectId);
@@ -225,5 +225,3 @@ const BacklogManagementPage = () => {
     </Box>
   );
 };
-
-export default BacklogManagementPage;
