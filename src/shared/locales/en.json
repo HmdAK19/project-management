@@ -8,6 +8,20 @@
     "edit": "Edit",
     "loading": "Loading..."
   },
+  "dialog": {
+    "close": "Close dialog"
+  },
+  "loading": {
+    "page": "Loading page",
+    "workspace": "Loading workspace"
+  },
+  "accessDenied": {
+    "code": "403 · Access denied",
+    "title": "This area needs a different project role",
+    "description": "Your account is signed in, but your role in this project does not include the required permission. Ask the project owner or an administrator if you need access.",
+    "backToProjects": "Back to my projects",
+    "previousPage": "Go to previous page"
+  },
   "status": {
     "title": "Status",
     "ACTIVE": "Active",

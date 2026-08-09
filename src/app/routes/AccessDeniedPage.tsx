@@ -8,17 +8,16 @@ import {
   Typography,
 } from "@mui/material";
 import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { ROUTES } from "@shared/constants";
-import { useLanguage } from "@shared/hooks";
 
 import { componentStyles } from "./AccessDeniedPage.styles";
 
 export const AccessDeniedPage = () => {
   const navigate = useNavigate();
-  const { lang } = useLanguage();
-  const fa = lang === "fa";
+  const { t } = useTranslation();
 
   return (
     <Box component="main" sx={componentStyles.root}>
@@ -52,7 +51,7 @@ export const AccessDeniedPage = () => {
         <Chip
           size="small"
           icon={<LockKeyhole size={13} />}
-          label={fa ? "۴۰۳ · دسترسی غیرمجاز" : "403 · Access denied"}
+          label={t("accessDenied.code")}
           color="warning"
           variant="outlined"
         />
@@ -62,14 +61,10 @@ export const AccessDeniedPage = () => {
           fontWeight={900}
           sx={componentStyles.sectionTitle}
         >
-          {fa
-            ? "نقش شما اجازه ورود به این بخش را نمی‌دهد"
-            : "This area needs a different project role"}
+          {t("accessDenied.title")}
         </Typography>
         <Typography color="text.secondary" sx={componentStyles.description}>
-          {fa
-            ? "حساب شما وارد شده است، اما نقش فعلی‌تان مجوز لازم را ندارد. برای دریافت دسترسی با مالک یا مدیر پروژه هماهنگ کنید."
-            : "Your account is signed in, but your role in this project does not include the required permission. Ask the project owner or an administrator if you need access."}
+          {t("accessDenied.description")}
         </Typography>
         <Stack
           direction={{ xs: "column", sm: "row" }}
@@ -82,10 +77,10 @@ export const AccessDeniedPage = () => {
             startIcon={<ArrowLeft size={17} />}
             onClick={() => navigate(ROUTES.PROJECT_LIST, { replace: true })}
           >
-            {fa ? "بازگشت به پروژه‌های من" : "Back to my projects"}
+            {t("accessDenied.backToProjects")}
           </Button>
           <Button variant="text" onClick={() => navigate(-1)}>
-            {fa ? "صفحه قبلی" : "Go to previous page"}
+            {t("accessDenied.previousPage")}
           </Button>
         </Stack>
       </Card>
