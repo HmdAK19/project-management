@@ -18,9 +18,10 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-
 import { useTranslation } from "react-i18next";
+
 import { NAMESPACES } from "@app/i18n";
+
 import { componentStyles } from "./WorkspaceOnboardingEmptyState.styles";
 
 interface Props {

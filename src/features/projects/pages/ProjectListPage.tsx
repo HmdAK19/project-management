@@ -2,10 +2,19 @@ import { useMemo, useState } from "react";
 
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import { CircleAlert, FolderKanban, ListTodo, Users } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
+import { useAuth } from "@features/auth";
+import { useLeaveProject } from "@features/members";
+import {
+  ConfirmDialog,
+  ErrorView,
+  InfiniteScrollTrigger,
+} from "@shared/components";
+import { ROUTES } from "@shared/constants/routes";
+
 import {
   ProjectActionsMenu,
   ProjectCard,
@@ -15,22 +24,14 @@ import {
   ProjectListSkeleton,
   ProjectListToolbar,
   WorkspaceOnboardingEmptyState,
-} from "@features/projects/components";
-import { useDeleteProject, useProjects } from "@features/projects/hooks";
+} from "../components";
 import {
   filterAndSortProjects,
   getProjectCategories,
   getProjectPortfolioMetrics,
-} from "@features/projects/domain";
-import type { Project, ProjectSort } from "@features/projects/types";
-import {
-  ConfirmDialog,
-  ErrorView,
-  InfiniteScrollTrigger,
-} from "@shared/components";
-import { useAuth } from "@features/auth";
-import { ROUTES } from "@shared/constants/routes";
-import { useLeaveProject } from "@features/members";
+} from "../domain";
+import { useDeleteProject, useProjects } from "../hooks";
+import type { Project, ProjectSort } from "../types";
 import { componentStyles } from "./ProjectListPage.styles";
 
 export default function ProjectListPage() {

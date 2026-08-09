@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
 import {
   Box,
   Button,
@@ -14,9 +13,12 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
-import { useCreateProject, useUpdateProject } from "@features/projects/hooks";
-import type { Project, ProjectFormValues } from "@features/projects/types";
+import { NAMESPACES } from "@app/i18n";
+
+import { useCreateProject, useUpdateProject } from "../hooks";
+import type { Project, ProjectFormValues } from "../types";
 import { componentStyles } from "./ProjectForm.styles";
 
 const COLORS = [

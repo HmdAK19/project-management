@@ -1,16 +1,17 @@
 import type { QueryFunctionContext } from "@tanstack/react-query";
 
 import axiosClient from "@shared/api/axios/axiosClient";
-import { projectEndpoints } from "@features/projects/api";
+import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
+import type { ApiResponse } from "@shared/api/types";
+
+import { projectEndpoints } from "../api";
 import type {
   CreateProjectRequest,
   CreateProjectResponse,
   UpdateProjectRequest,
   DeleteProjectRequest,
   GetProjectsResponse,
-} from "@features/projects/types";
-import type { ApiResponse } from "@shared/api/types";
-import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
+} from "../types";
 
 export const getProjects = async ({
   pageParam,

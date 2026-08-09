@@ -1,19 +1,20 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { updateProject } from "@features/projects/services";
-import { projectKeys } from "@features/projects/api";
-import type {
-  UpdateProjectRequest,
-  CreateProjectResponse,
-  GetProjectsResponse,
-  Project,
-} from "@features/projects/types";
-import type { ApiError } from "@shared/api/types";
 import {
   handleSuccess,
   optimisticUpdateInfinite,
   rollbackInfinite,
 } from "@shared/api/react-query";
+import type { ApiError } from "@shared/api/types";
+
+import { projectKeys } from "../api";
+import { updateProject } from "../services";
+import type {
+  UpdateProjectRequest,
+  CreateProjectResponse,
+  GetProjectsResponse,
+  Project,
+} from "../types";
 
 export const useUpdateProject = () => {
   const queryClient = useQueryClient();

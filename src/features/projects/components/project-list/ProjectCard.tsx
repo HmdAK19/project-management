@@ -19,12 +19,14 @@ import {
   MoreHorizontal,
   Users,
 } from "lucide-react";
-import type { Project } from "@features/projects/types";
-import { getProjectProgress } from "@features/projects/domain";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
 import { ProjectRoleBadge } from "@features/members";
 import type { ProjectRole } from "@features/members";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
+
+import { getProjectProgress } from "../../domain";
+import type { Project } from "../../types";
 import { componentStyles } from "./ProjectCard.styles";
 
 type Props = {

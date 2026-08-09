@@ -1,8 +1,8 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { projectKeys } from "@features/projects/api";
-import { getProjects } from "@features/projects/services";
-import type { GetProjectsResponse } from "@features/projects/types";
+import { projectKeys } from "../api";
+import { getProjects } from "../services";
+import type { GetProjectsResponse } from "../types";
 
 export const useProjects = () => {
   return useInfiniteQuery<GetProjectsResponse>({

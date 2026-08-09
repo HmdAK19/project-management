@@ -1,6 +1,8 @@
-import type { MutationOptions } from "@/shared/api/types";
-import type { Project } from "./project";
+import type { MutationOptions } from "@shared/api/types";
+
 import type { PaginatedResponse } from "@shared/api/types";
+
+import type { Project } from "./project";
 
 export type GetProjectsResponse = PaginatedResponse<Project>;
 

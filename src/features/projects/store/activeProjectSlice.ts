@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { ActiveProjectState } from "@features/projects/types";
+
+import type { ActiveProjectState } from "../types";
 
 const initialState: ActiveProjectState = {
   activeProjectId: null,
