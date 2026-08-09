@@ -1,14 +1,6 @@
 import { useMemo, useState } from "react";
 
-import {
-  Box,
-  Button,
-  Card,
-  Chip,
-  Skeleton,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Card, Chip, Stack, Typography } from "@mui/material";
 import { Activity, CalendarClock, ListFilter, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -19,6 +11,7 @@ import {
   EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
+  ContentSkeleton,
 } from "@shared/components";
 
 import { ActivityTimeline, ActivityToolbar } from "../components";
@@ -126,11 +119,7 @@ export const ActivityLogsPage = () => {
         />
         <Box sx={componentStyles.activityLogsContent}>
           {logsQuery.isLoading ? (
-            <Stack spacing={1}>
-              {[1, 2, 3, 4, 5].map((item) => (
-                <Skeleton key={item} variant="rounded" height={75} />
-              ))}
-            </Stack>
+            <ContentSkeleton count={5} height={75} />
           ) : groups.length ? (
             <ActivityTimeline
               groups={groups}

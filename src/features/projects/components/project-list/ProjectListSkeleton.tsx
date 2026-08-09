@@ -1,9 +1,5 @@
-import { Skeleton, Stack } from "@mui/material";
+import { ContentSkeleton } from "@shared/components";
 
-export const ProjectListSkeleton = () => (
-  <Stack spacing={2}>
-    {[1, 2, 3].map((id) => (
-      <Skeleton key={id} variant="rounded" height={150} />
-    ))}
-  </Stack>
+export const ProjectListSkeleton = ({ count = 3 }: { count?: number }) => (
+  <ContentSkeleton count={count} height={150} kind="card" />
 );

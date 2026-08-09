@@ -3,7 +3,6 @@ import {
   Checkbox,
   Chip,
   IconButton,
-  Skeleton,
   Tooltip,
   Typography,
 } from "@mui/material";
@@ -12,7 +11,11 @@ import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import type { SprintTask } from "@features/tasks";
-import { VirtualTable, type VirtualTableColumn } from "@shared/components";
+import {
+  ContentSkeleton,
+  VirtualTable,
+  type VirtualTableColumn,
+} from "@shared/components";
 import { formatPersianDate } from "@shared/utils";
 
 import { componentStyles } from "./BacklogTable.styles";
@@ -36,10 +39,9 @@ const priorityColor = {
   high: "warning",
   urgent: "error",
 } as const;
-const RowSkeletons = ({ count }: { count: number }) =>
-  Array.from({ length: count }, (_, index) => (
-    <Skeleton key={index} variant="rounded" height={58} />
-  ));
+const RowSkeletons = ({ count }: { count: number }) => (
+  <ContentSkeleton count={count} height={58} />
+);
 
 export const BacklogTable = ({
   tasks,

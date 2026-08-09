@@ -1,10 +1,14 @@
-import { Avatar, Chip, Skeleton, Stack, Typography } from "@mui/material";
+import { Avatar, Chip, Stack, Typography } from "@mui/material";
 import { Calendar, Layers3, ListTodo } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
 import { normalizeTaskLabels, PriorityBadge } from "@features/tasks";
-import { VirtualTable, type VirtualTableColumn } from "@shared/components";
+import {
+  ContentSkeleton,
+  VirtualTable,
+  type VirtualTableColumn,
+} from "@shared/components";
 import { formatPersianDate } from "@shared/utils";
 
 import type { IssueItem } from "../types";
@@ -17,10 +21,9 @@ const statusColor = {
   review: "warning",
   done: "success",
 } as const;
-const RowSkeletons = ({ count }: { count: number }) =>
-  Array.from({ length: count }, (_, index) => (
-    <Skeleton key={index} variant="rounded" height={53} />
-  ));
+const RowSkeletons = ({ count }: { count: number }) => (
+  <ContentSkeleton count={count} height={53} />
+);
 
 type Props = {
   issues: IssueItem[];

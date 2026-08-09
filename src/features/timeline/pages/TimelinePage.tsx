@@ -1,14 +1,6 @@
 import { useMemo, useState } from "react";
 
-import {
-  Box,
-  Button,
-  Card,
-  Chip,
-  Skeleton,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Card, Chip, Stack, Typography } from "@mui/material";
 import {
   AlertTriangle,
   CalendarClock,
@@ -22,7 +14,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { NAMESPACES } from "@app/i18n";
 import { useProjectMembers } from "@features/members";
 import { useSprints } from "@features/sprints";
-import { EmptyView, ErrorView } from "@shared/components";
+import { ContentSkeleton, EmptyView, ErrorView } from "@shared/components";
 import { ROUTES } from "@shared/constants";
 
 import { TimelineBoard } from "../components";
@@ -179,11 +171,9 @@ export const TimelinePage = () => {
           onToday={() => setScrollToken((value) => value + 1)}
         />
         {sprintsQuery.isLoading ? (
-          <Stack spacing={1} sx={componentStyles.primaryTimelinePageSection}>
-            {Array.from({ length: 6 }, (_, index) => (
-              <Skeleton key={index} variant="rounded" height={58} />
-            ))}
-          </Stack>
+          <Box sx={componentStyles.primaryTimelinePageSection}>
+            <ContentSkeleton count={6} height={58} />
+          </Box>
         ) : visibleItems.length ? (
           <TimelineBoard
             items={visibleItems}

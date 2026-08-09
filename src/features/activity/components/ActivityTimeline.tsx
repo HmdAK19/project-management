@@ -1,6 +1,6 @@
-import { Box, Chip, Skeleton, Stack, Typography } from "@mui/material";
+import { Box, Chip, Stack, Typography } from "@mui/material";
 
-import { VirtualList } from "@shared/components";
+import { ContentSkeleton, VirtualList } from "@shared/components";
 
 import type { ActivityGroup } from "../types";
 import { ActivityRow } from "./ActivityRow";
@@ -13,10 +13,9 @@ type Props = {
   onLoadMore: () => void;
 };
 
-const TimelineSkeletons = ({ count }: { count: number }) =>
-  Array.from({ length: count }, (_, index) => (
-    <Skeleton key={index} variant="rounded" height={75} />
-  ));
+const TimelineSkeletons = ({ count }: { count: number }) => (
+  <ContentSkeleton count={count} height={75} />
+);
 
 export const ActivityTimeline = ({
   groups,

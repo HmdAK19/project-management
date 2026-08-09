@@ -1,9 +1,9 @@
-import { Button, Skeleton, Stack } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import { CalendarRange, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { NAMESPACES } from "@app/i18n";
-import { EmptyView } from "@shared/components";
+import { ContentSkeleton, EmptyView } from "@shared/components";
 
 import type { Sprint } from "../types";
 import { SprintCard } from "./SprintCard";
@@ -40,14 +40,7 @@ export const SprintCollection = ({
   onStart,
 }: Props) => {
   const { t } = useTranslation(NAMESPACES.sprints);
-  if (isLoading)
-    return (
-      <Stack spacing={2}>
-        {[1, 2, 3].map((item) => (
-          <Skeleton key={item} variant="rounded" height={250} />
-        ))}
-      </Stack>
-    );
+  if (isLoading) return <ContentSkeleton count={3} height={250} kind="card" />;
   if (!visibleSprints.length)
     return (
       <EmptyView

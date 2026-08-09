@@ -1,14 +1,6 @@
 import { useMemo, useState } from "react";
 
-import {
-  Box,
-  Button,
-  Card,
-  Chip,
-  Skeleton,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Card, Chip, Stack, Typography } from "@mui/material";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -26,6 +18,7 @@ import { useProjectAuthorization } from "@features/members";
 import { useSprints } from "@features/sprints";
 import { useBacklogTasks } from "@features/tasks";
 import {
+  ContentSkeleton,
   EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
@@ -187,11 +180,9 @@ export const AllIssuesPage = () => {
           onChange={setFilters}
         />
         {loading ? (
-          <Stack spacing={1} sx={componentStyles.filteredTitleGroup}>
-            {Array.from({ length: 7 }, (_, index) => (
-              <Skeleton key={index} variant="rounded" height={53} />
-            ))}
-          </Stack>
+          <Box sx={componentStyles.filteredTitleGroup}>
+            <ContentSkeleton count={7} height={53} />
+          </Box>
         ) : visibleIssues.length ? (
           <IssuesTable
             issues={visibleIssues}

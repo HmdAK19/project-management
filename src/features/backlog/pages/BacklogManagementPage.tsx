@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { Box, Button, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import { Box, Button, Paper, Typography } from "@mui/material";
 import { Layers3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -22,6 +22,7 @@ import {
   EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
+  ContentSkeleton,
 } from "@shared/components";
 import { ConfirmDialog } from "@shared/components";
 
@@ -147,11 +148,9 @@ export const BacklogManagementPage = () => {
           />
         )}
         {backlog.isLoading ? (
-          <Stack spacing={1} sx={componentStyles.backlogContent}>
-            {[1, 2, 3, 4].map((item) => (
-              <Skeleton key={item} variant="rounded" height={58} />
-            ))}
-          </Stack>
+          <Box sx={componentStyles.backlogContent}>
+            <ContentSkeleton count={4} height={58} />
+          </Box>
         ) : visibleTasks.length ? (
           <BacklogTable
             tasks={visibleTasks}

@@ -1,6 +1,7 @@
 export {
   BaseDialog,
   ConfirmDialog,
+  ContentSkeleton,
   EmptyView,
   ErrorView,
   InfiniteScrollTrigger,
