@@ -5,6 +5,7 @@
   "create": "ایجاد مسئله",
   "loadError": "موارد پروژه بارگذاری نشدند",
   "retry": "تلاش دوباره",
+  "resultsSummary": "نمایش {{visible}} مورد از {{total}} مورد",
   "metrics": {
     "all": "همه کارها",
     "active": "در حال انجام",

@@ -203,7 +203,7 @@ export const AllIssuesPage = () => {
             action={
               hasFilters ? (
                 <Button onClick={() => setFilters(initialFilters)}>
-                  Clear all filters
+                  {t("empty.clear")}
                 </Button>
               ) : canManageTasks ? (
                 <Button
@@ -219,7 +219,10 @@ export const AllIssuesPage = () => {
         {!loading && issues.length > 0 && (
           <Box sx={componentStyles.sectionFooter}>
             <Typography variant="caption" color="text.secondary">
-              Showing {visibleIssues.length} of {issues.length} issues
+              {t("resultsSummary", {
+                visible: visibleIssues.length,
+                total: issues.length,
+              })}
             </Typography>
           </Box>
         )}

@@ -5,6 +5,7 @@
   "create": "Create issue",
   "loadError": "Could not load project issues",
   "retry": "Try again",
+  "resultsSummary": "Showing {{visible}} of {{total}} issues",
   "metrics": {
     "all": "All work",
     "active": "In progress",
