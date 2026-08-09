@@ -3,8 +3,7 @@ import React from "react";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import { X } from "lucide-react";
 
-import { HEADER_HEIGHT } from "@app/layouts";
-
+import { HEADER_HEIGHT } from "../../..";
 import { componentStyles } from "./SidebarBrand.styles";
 
 interface SidebarBrandProps {

@@ -15,7 +15,7 @@ import {
   History,
 } from "lucide-react";
 
-import type { ActiveView } from "@app/layouts";
+import type { ActiveView } from "../../..";
 
 export type NavSection = "planning" | "reports";
 

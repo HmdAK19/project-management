@@ -5,8 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Search, Sun } from "lucide-react";
 
 import { useProjectAuthorization } from "@features/members";
-import { useColorMode } from "@shared/hooks/useColorMode";
-import { useLanguage } from "@shared/hooks/useLanguage";
+import { useColorMode } from "@shared/hooks";
+import { useLanguage } from "@shared/hooks";
 
 import { CommandPalette } from "./CommandPalette";
 import { componentStyles } from "./HeaderActions.styles";

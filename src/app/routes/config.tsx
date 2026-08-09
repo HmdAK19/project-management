@@ -1,10 +1,10 @@
 import { Navigate } from "react-router-dom";
 
-import { MainLayout } from "@app/layouts";
 import { BoardWorkspaceSkeleton } from "@features/boards";
 import type { ProjectPermission } from "@features/members";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
+import { MainLayout } from "../layouts";
 import { lazyLoad, lazyLoadPage } from "./lazyLoad";
 
 export type AppRoute = {

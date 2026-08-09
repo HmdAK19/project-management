@@ -25,10 +25,10 @@ import {
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import { NAMESPACES } from "@app/i18n";
 import { useProjectAuthorization } from "@features/members";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
+import { NAMESPACES } from "../../../../i18n";
 import { componentStyles } from "./CommandPalette.styles";
 
 interface Props {

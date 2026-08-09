@@ -8,11 +8,12 @@ import {
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-import { i18n, NAMESPACES } from "@app/i18n";
 import { translateApiError } from "@shared/api/errors";
 import type { ApiError } from "@shared/api/types";
-import { toastBridge } from "@shared/hooks/toastBridge";
-import { useToast } from "@shared/hooks/useToast";
+import { toastBridge } from "@shared/hooks";
+import { useToast } from "@shared/hooks";
+
+import { i18n, NAMESPACES } from "../i18n";
 
 const getLocalizedErrorMessage = (error: unknown) =>
   translateApiError(

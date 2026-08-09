@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { useLanguage } from "@shared/hooks/useLanguage";
-import { getDirection } from "@shared/utils/direction";
+import { useLanguage } from "@shared/hooks";
+import { getDirection } from "@shared/utils";
 
 import { ColorModeProvider } from "./ColorModeProvider";
 import { MuiCacheProvider } from "./MuiCacheProvider";

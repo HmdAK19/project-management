@@ -3,6 +3,9 @@ import { useMemo, type ReactNode } from "react";
 import { CssBaseline } from "@mui/material";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 
+import { useColorMode } from "@shared/hooks";
+import type { Direction } from "@shared/types";
+
 import {
   breakpoints,
   componentsOverride,
@@ -11,9 +14,7 @@ import {
   palette,
   shadows,
   typography,
-} from "@app/theme";
-import { useColorMode } from "@shared/hooks/useColorMode";
-import type { Direction } from "@shared/types";
+} from "../../theme";
 
 interface Props {
   children: ReactNode;

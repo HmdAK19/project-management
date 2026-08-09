@@ -4,11 +4,11 @@ import { Box, Chip, IconButton, Typography } from "@mui/material";
 import { ChevronRight, Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { NAMESPACES } from "@app/i18n";
 import { ProjectRoleBadge } from "@features/members";
 import { useProjectAuthorization } from "@features/members";
 import type { Project } from "@features/projects";
 
+import { NAMESPACES } from "../../../../i18n";
 import { componentStyles } from "./Breadcrumb.styles";
 
 interface BreadcrumbProps {

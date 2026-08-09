@@ -4,12 +4,12 @@ import { Box, Tooltip, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 
-import { NAMESPACES } from "@app/i18n";
-import { SIDEBAR_WIDTH_COLLAPSED, SIDEBAR_WIDTH_EXPANDED } from "@app/layouts";
-import type { Project } from "@features/projects/types";
 import { useProjectAuthorization } from "@features/members";
-import { ROUTES } from "@shared/constants/routes";
+import type { Project } from "@features/projects/types";
+import { ROUTES } from "@shared/constants";
 
+import { SIDEBAR_WIDTH_COLLAPSED, SIDEBAR_WIDTH_EXPANDED } from "../../..";
+import { NAMESPACES } from "../../../../i18n";
 import { CollapseToggle } from "./CollapseToggle";
 import { NAV_ITEMS, NAV_SECTION_LABEL_KEY } from "./navigationConfig";
 import { ProjectSwitcher } from "./ProjectSwitcher";

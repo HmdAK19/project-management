@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 
-import { ColorModeContext } from "@app/providers/mui/colorModeContext";
-import type { ColorMode } from "@app/theme";
+import type { ColorMode } from "../../theme";
+import { ColorModeContext } from "./colorModeContext";
 
 const THEME_STORAGE_KEY = "color-mode";
 

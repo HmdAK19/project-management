@@ -10,8 +10,8 @@ import {
 import { ArrowLeft, LockKeyhole, ShieldAlert } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-import { ROUTES } from "@shared/constants/routes";
-import { useLanguage } from "@shared/hooks/useLanguage";
+import { ROUTES } from "@shared/constants";
+import { useLanguage } from "@shared/hooks";
 
 import { componentStyles } from "./AccessDeniedPage.styles";
 

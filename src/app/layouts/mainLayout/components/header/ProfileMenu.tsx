@@ -14,9 +14,9 @@ import {
 import { LogOut, Settings, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { NAMESPACES } from "@app/i18n";
 import { useAuth } from "@features/auth";
 
+import { NAMESPACES } from "../../../../i18n";
 import { componentStyles } from "./ProfileMenu.styles";
 
 export const ProfileMenu = () => {

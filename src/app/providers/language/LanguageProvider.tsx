@@ -1,10 +1,10 @@
 import { useMemo, useState, useEffect, useCallback } from "react";
 
-import i18n from "@app/i18n";
-import { DEFAULT_LANGUAGE } from "@shared/constants/language";
+import { DEFAULT_LANGUAGE } from "@shared/constants";
 import type { Language } from "@shared/types";
-import { getDirection } from "@shared/utils/direction";
+import { getDirection } from "@shared/utils";
 
+import i18n from "../../i18n";
 import { LanguageContext, type LanguageContextType } from "./languageContext";
 
 const LANGUAGE_STORAGE_KEY = "app-language";

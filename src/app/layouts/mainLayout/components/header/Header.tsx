@@ -2,9 +2,9 @@ import React from "react";
 
 import { Box } from "@mui/material";
 
-import { HEADER_HEIGHT } from "@app/layouts";
 import type { Project } from "@features/projects";
 
+import { HEADER_HEIGHT } from "../../..";
 import { Breadcrumb } from "./Breadcrumb";
 import { HeaderActions } from "./HeaderActions";
 

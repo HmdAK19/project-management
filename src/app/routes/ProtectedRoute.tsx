@@ -4,7 +4,7 @@ import { useAuth } from "@features/auth";
 import { useProjectAuthorization } from "@features/members";
 import type { ProjectPermission } from "@features/members";
 import { Loader, PageLoader } from "@shared/components";
-import { ROUTES } from "@shared/constants/routes";
+import { ROUTES } from "@shared/constants";
 
 import { AccessDeniedPage } from "./AccessDeniedPage";
 

@@ -1,7 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import { en as layoutEn, fa as layoutFa } from "@app/layouts/locales";
 import { en as activityEn, fa as activityFa } from "@features/activity/locales";
 import {
   en as analyticsEn,
@@ -27,9 +26,10 @@ import { en as sprintsEn, fa as sprintsFa } from "@features/sprints/locales";
 import { en as tasksEn, fa as tasksFa } from "@features/tasks/locales";
 import { en as timelineEn, fa as timelineFa } from "@features/timeline/locales";
 import { en as usersEn, fa as usersFa } from "@features/users/locales";
-import { DEFAULT_LANGUAGE } from "@shared/constants/language";
+import { DEFAULT_LANGUAGE } from "@shared/constants";
 import { en as commonEn, fa as commonFa } from "@shared/locales";
 
+import { en as layoutEn, fa as layoutFa } from "../layouts/locales";
 import { NAMESPACES } from "./namespaces";
 
 export const resources = {

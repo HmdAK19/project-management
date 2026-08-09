@@ -1,6 +1,6 @@
 import { alpha, type Theme } from "@mui/material/styles";
 
-import type { TypographyVariant } from "@app/theme";
+import type { TypographyVariant } from "..";
 
 export const Card = (theme: Theme) => {
   return {

@@ -3,8 +3,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 
-import { NAMESPACES } from "@app/i18n/namespaces";
-
+import { NAMESPACES } from "../i18n/namespaces";
 import { resolveRouteTitleKey } from "./routeTitle";
 
 export const AppMetadata = () => {
