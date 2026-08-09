@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
 import {
   Box,
   Button,
@@ -12,8 +10,12 @@ import {
   Tooltip,
 } from "@mui/material";
 import { CalendarDays, Filter, Search } from "lucide-react";
-import type { TimelineFilter, TimelineScale } from "@features/timeline/types";
+import { useTranslation } from "react-i18next";
+
+import { NAMESPACES } from "@app/i18n";
 import type { ProjectMember } from "@features/members";
+
+import type { TimelineFilter, TimelineScale } from "../types";
 import { componentStyles } from "./TimelineToolbar.styles";
 
 interface Props {

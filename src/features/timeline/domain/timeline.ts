@@ -1,10 +1,7 @@
 import type { Sprint } from "@features/sprints";
 import type { SprintTask, TaskStatus } from "@features/tasks";
-import type {
-  TimelineFilter,
-  TimelineItem,
-  TimelineRange,
-} from "@features/timeline/types";
+
+import type { TimelineFilter, TimelineItem, TimelineRange } from "../types";
 
 const DAY = 86_400_000;
 const progressByStatus: Record<TaskStatus, number> = {

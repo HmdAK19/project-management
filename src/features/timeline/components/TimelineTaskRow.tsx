@@ -8,9 +8,11 @@ import {
   useTheme,
 } from "@mui/material";
 import { Flag } from "lucide-react";
-import { differenceInDays } from "@features/timeline/domain";
-import type { TimelineItem } from "@features/timeline/types";
+
 import { formatPersianDate } from "@shared/utils/date";
+
+import { differenceInDays } from "../domain";
+import type { TimelineItem } from "../types";
 import {
   TIMELINE_SIDEBAR_WIDTH,
   timelinePriorityColors,

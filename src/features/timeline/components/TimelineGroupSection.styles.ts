@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from "@mui/material/styles";
+
 export const componentStyles = {
   title: { px: 2 },
   count: { height: 20 },

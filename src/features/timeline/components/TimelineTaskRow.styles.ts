@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from "@mui/material/styles";
+
 export const componentStyles = {
   summary: { px: 2, minWidth: 0 },
   assignee: { width: 30, height: 30, fontSize: 11 },
@@ -14,6 +15,7 @@ export const componentStyles = {
     textOverflow: "ellipsis",
   },
 } satisfies Record<string, SxProps<Theme>>;
+
 export const getGridSx = (
   timelineWidth: number,
   sidebarWidth: number,
@@ -25,6 +27,7 @@ export const getGridSx = (
   borderColor: "divider",
   "&:hover": { bgcolor: "action.hover" },
 });
+
 export const getTimelineCellsSx = (
   width: number,
   divider: string,
@@ -32,6 +35,7 @@ export const getTimelineCellsSx = (
   position: "relative",
   backgroundImage: `repeating-linear-gradient(to right, transparent 0, transparent ${width - 1}px, ${divider} ${width - 1}px, ${divider} ${width}px)`,
 });
+
 export const getBarSx = (
   left: number,
   width: number,
@@ -50,6 +54,7 @@ export const getBarSx = (
   transition: "transform .18s, box-shadow .18s",
   "&:hover": { transform: "translateY(-2px)", boxShadow: 3 },
 });
+
 export const getBarProgressSx = (color: string): SxProps<Theme> => ({
   height: "100%",
   opacity: 0.18,

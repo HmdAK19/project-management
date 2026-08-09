@@ -1,12 +1,13 @@
 import { Box, Chip, Stack, Typography } from "@mui/material";
 import { ChevronDown, Layers3 } from "lucide-react";
-import type { TimelineGroup } from "@features/timeline/types";
-import { TimelineTaskRow } from "./TimelineTaskRow";
-import { TIMELINE_SIDEBAR_WIDTH } from "./timelinePresentation";
+
+import type { TimelineGroup } from "../types";
 import {
   componentStyles,
   getGroupHeaderSx,
 } from "./TimelineGroupSection.styles";
+import { TIMELINE_SIDEBAR_WIDTH } from "./timelinePresentation";
+import { TimelineTaskRow } from "./TimelineTaskRow";
 
 interface Props {
   group: TimelineGroup;

@@ -1,26 +1,20 @@
 import { useEffect, useRef } from "react";
+
 import { Box } from "@mui/material";
+
+import { differenceInDays, groupTimelineItems, startOfDay } from "../domain";
+import type { TimelineItem, TimelineRange, TimelineScale } from "../types";
 import {
-  differenceInDays,
-  groupTimelineItems,
-  startOfDay,
-} from "@features/timeline/domain";
-import type {
-  TimelineItem,
-  TimelineRange,
-  TimelineScale,
-} from "@features/timeline/types";
+  componentStyles,
+  getContentSx,
+  getTodayMarkerSx,
+} from "./TimelineBoard.styles";
 import { TimelineCalendarHeader } from "./TimelineCalendarHeader";
 import { TimelineGroupSection } from "./TimelineGroupSection";
 import {
   TIMELINE_SIDEBAR_WIDTH,
   timelineCellWidth,
 } from "./timelinePresentation";
-import {
-  componentStyles,
-  getContentSx,
-  getTodayMarkerSx,
-} from "./TimelineBoard.styles";
 
 interface TimelineBoardProps {
   items: TimelineItem[];

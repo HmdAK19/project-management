@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { NAMESPACES } from "@app/i18n";
-import { useNavigate, useParams } from "react-router-dom";
+
 import {
   Box,
   Button,
@@ -18,19 +16,24 @@ import {
   CircleDot,
   Plus,
 } from "lucide-react";
-import { EmptyView, ErrorView } from "@shared/components";
+import { useTranslation } from "react-i18next";
+import { useNavigate, useParams } from "react-router-dom";
+
+import { NAMESPACES } from "@app/i18n";
+import { useProjectMembers } from "@features/members";
 import { useSprints } from "@features/sprints";
-import { TimelineBoard } from "@features/timeline/components";
-import { TimelineToolbar } from "@features/timeline/components";
+import { EmptyView, ErrorView } from "@shared/components";
+import { ROUTES } from "@shared/constants/routes";
+
+import { TimelineBoard } from "../components";
+import { TimelineToolbar } from "../components";
 import {
   buildTimelineItems,
   filterTimelineItems,
   getTimelineRange,
   startOfDay,
-} from "@features/timeline/domain";
-import type { TimelineFilter, TimelineScale } from "@features/timeline/types";
-import { useProjectMembers } from "@features/members";
-import { ROUTES } from "@shared/constants/routes";
+} from "../domain";
+import type { TimelineFilter, TimelineScale } from "../types";
 import { componentStyles } from "./TimelinePage.styles";
 
 export const TimelinePage = () => {

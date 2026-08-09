@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from "@mui/material/styles";
+
 export const componentStyles = {
   workItemHeader: { display: "flex", alignItems: "center", px: 2 },
   daysRow: { display: "flex" },

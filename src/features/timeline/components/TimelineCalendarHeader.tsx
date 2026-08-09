@@ -1,11 +1,13 @@
 import { Box, Typography } from "@mui/material";
+
 import { formatPersianDate } from "@shared/utils/date";
-import { TIMELINE_SIDEBAR_WIDTH } from "./timelinePresentation";
+
 import {
   componentStyles,
   getCalendarGridSx,
   getDayCellSx,
 } from "./TimelineCalendarHeader.styles";
+import { TIMELINE_SIDEBAR_WIDTH } from "./timelinePresentation";
 
 interface Props {
   days: Date[];
