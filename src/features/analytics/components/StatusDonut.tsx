@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
-import type { AnalyticsSnapshot } from "@features/analytics";
+
+import type { AnalyticsSnapshot } from "../types";
 import { componentStyles } from "./StatusDonut.styles";
 
 interface Props {

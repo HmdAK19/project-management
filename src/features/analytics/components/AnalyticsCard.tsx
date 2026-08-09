@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+
 import { Box, Card, Typography } from "@mui/material";
+
 import { componentStyles } from "./AnalyticsCard.styles";
 
 interface Props {

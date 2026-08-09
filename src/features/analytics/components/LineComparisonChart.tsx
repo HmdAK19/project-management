@@ -1,5 +1,6 @@
 import { Box, Typography, useTheme } from "@mui/material";
-import type { AnalyticsComparisonPoint } from "@features/analytics";
+
+import type { AnalyticsComparisonPoint } from "../types";
 import { componentStyles } from "./LineComparisonChart.styles";
 
 interface Props {

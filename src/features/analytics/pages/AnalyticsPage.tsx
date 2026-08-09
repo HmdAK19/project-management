@@ -12,19 +12,20 @@ import {
   Typography,
 } from "@mui/material";
 import { Activity, Gauge, Target, TimerReset } from "lucide-react";
-import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
-import { useSprints } from "@features/sprints";
 import { MetricCard } from "@features/dashboard";
+import { useSprints } from "@features/sprints";
+
 import {
-  buildProjectAnalytics,
   AnalyticsCard,
   LineComparisonChart,
   StatusDonut,
   TeamCapacity,
-} from "@features/analytics";
+} from "../components";
+import { buildProjectAnalytics } from "../domain";
 import { componentStyles } from "./AnalyticsPage.styles";
 
 const AnalyticsPage = () => {

@@ -1,6 +1,7 @@
 import type { Sprint } from "@features/sprints";
 import type { SprintTask, TaskStatus } from "@features/tasks";
-import type { AnalyticsSnapshot } from "@features/analytics";
+
+import type { AnalyticsSnapshot } from "../types";
 
 const statuses: TaskStatus[] = [
   "backlog",

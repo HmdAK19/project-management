@@ -1,5 +1,6 @@
 import { Avatar, Box, LinearProgress, Typography } from "@mui/material";
-import type { AnalyticsSnapshot } from "@features/analytics";
+
+import type { AnalyticsSnapshot } from "../types";
 import { componentStyles } from "./TeamCapacity.styles";
 
 interface Props {
