@@ -7,11 +7,7 @@ import { useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import { useAuth } from "@features/auth";
-import {
-  ConfirmDialog,
-  ErrorView,
-  InfiniteScrollTrigger,
-} from "@shared/components";
+import { ConfirmDialog, ErrorView } from "@shared/components";
 
 import {
   AddMemberDialog,
@@ -115,15 +111,12 @@ export const TeamMembersPage = () => {
         isOwner={isOwner}
         members={visible}
         totalMemberCount={members.length}
-        onRemove={setRemoving}
-        onRoleChange={(memberId, role) => update.mutate({ memberId, role })}
-        onTransferOwnership={setNewOwner}
-      />
-      <InfiniteScrollTrigger
         hasNextPage={membersQuery.hasNextPage}
         isFetchingNextPage={membersQuery.isFetchingNextPage}
         onLoadMore={() => void membersQuery.fetchNextPage()}
-        label={t("loadMore")}
+        onRemove={setRemoving}
+        onRoleChange={(memberId, role) => update.mutate({ memberId, role })}
+        onTransferOwnership={setNewOwner}
       />
       <AddMemberDialog
         open={dialogOpen}
