@@ -8,6 +8,8 @@ export interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   isRoutePending: boolean;
+  sessionError?: ApiError;
+  retrySession: () => Promise<void>;
   login: (data: LoginRequest) => Promise<void>;
   register: (data: RegisterRequest) => Promise<UserInfo>;
   logout: () => Promise<void>;

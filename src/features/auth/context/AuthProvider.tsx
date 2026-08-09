@@ -38,17 +38,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     mutateAsync: registerUser,
   } = useRegister();
 
-  const clearSession = useCallback(() => {
-    authTokenStore.clearToken();
+  const clearClientState = useCallback(() => {
     queryClient.clear();
     dispatch(clearActiveProject());
     setUser(null);
     setIsAuthenticated(false);
   }, [dispatch, queryClient]);
 
+  const clearSession = useCallback(() => {
+    authTokenStore.clearToken();
+    clearClientState();
+  }, [clearClientState]);
+
   const establishSession = useCallback(
     (accessToken: string, userInfo: UserInfo) => {
-      authTokenStore.setToken(accessToken);
+      authTokenStore.startSession(accessToken);
       setUser(userInfo);
       setIsAuthenticated(true);
       setSessionError(undefined);
@@ -57,14 +61,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   );
 
   const refreshSession = useCallback(async () => {
+    const sessionVersion = authTokenStore.getSessionVersion();
+    setIsRoutePending(true);
+    setSessionError(undefined);
     try {
       const session = await refreshAccessToken(true);
+      if (authTokenStore.getSessionVersion() !== sessionVersion) return;
+
       if (session) establishSession(session.accessToken, session.user);
+      else clearSession();
     } catch (refreshError) {
-      clearSession();
+      if (authTokenStore.getSessionVersion() !== sessionVersion) return;
+
       // Having no refresh cookie on the first visit is an expected anonymous state.
       const apiError = refreshError as ApiError;
-      if (apiError.status && apiError.status !== 401) {
+      if (apiError.status === 401) {
+        clearSession();
+      } else {
         setSessionError(apiError);
       }
     } finally {
@@ -103,12 +116,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const logout = useCallback(async (): Promise<void> => {
     setSessionError(undefined);
+    const logoutSessionVersion = authTokenStore.invalidateSession();
+    clearClientState();
     try {
       await logoutUser();
     } finally {
-      clearSession();
+      authTokenStore.clearTokenIfCurrent(logoutSessionVersion);
     }
-  }, [clearSession, logoutUser]);
+  }, [clearClientState, logoutUser]);
 
   useEffect(() => {
     if (didInitialize.current) return;
@@ -135,6 +150,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       user,
       isAuthenticated,
       isRoutePending,
+      sessionError,
+      retrySession: refreshSession,
       isLoading: isLoginPending || isRegisterPending || isLogoutPending,
       login,
       register,
@@ -146,6 +163,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       user,
       isAuthenticated,
       isRoutePending,
+      refreshSession,
       isLoginPending,
       isRegisterPending,
       isLogoutPending,

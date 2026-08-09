@@ -22,10 +22,17 @@ export const handleRefreshToken = async (
 
   originalRequest.__isRetryRequest = true;
   isRefreshing = true;
+  const sessionVersion = authTokenStore.getSessionVersion();
 
   try {
     const { accessToken: newToken } = await refreshAccessToken();
-    authTokenStore.setToken(newToken);
+    if (!authTokenStore.setTokenIfCurrent(newToken, sessionVersion)) {
+      const staleRefreshError = new Error(
+        "The refresh response belongs to an obsolete session.",
+      );
+      processQueue(staleRefreshError, null);
+      return Promise.reject(staleRefreshError);
+    }
     processQueue(null, newToken);
     originalRequest.headers = setAuthHeader(originalRequest.headers, newToken);
 
