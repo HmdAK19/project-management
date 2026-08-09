@@ -25,7 +25,11 @@ import { useProjectMembers } from "@features/members";
 import { useProjectAuthorization } from "@features/members";
 import { useSprints } from "@features/sprints";
 import { useBacklogTasks } from "@features/tasks";
-import { EmptyView, ErrorView } from "@shared/components";
+import {
+  EmptyView,
+  ErrorView,
+  InfiniteScrollTrigger,
+} from "@shared/components";
 
 import { IssueFiltersBar } from "../components";
 import { IssuesTable } from "../components";
@@ -47,7 +51,7 @@ export const AllIssuesPage = () => {
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(projectId);
   const canManageTasks = authorization.can("task.manage");
-  const backlogQuery = useBacklogTasks(projectId, { loadAll: true });
+  const backlogQuery = useBacklogTasks(projectId);
   const sprintsQuery = useSprints(projectId);
   const membersQuery = useProjectMembers(projectId, { loadAll: true });
   const [filters, setFilters] = useState(initialFilters);
@@ -189,32 +193,44 @@ export const AllIssuesPage = () => {
             ))}
           </Stack>
         ) : visibleIssues.length ? (
-          <IssuesTable issues={visibleIssues} />
-        ) : (
-          <EmptyView
-            size="lg"
-            icon={<SlidersHorizontal />}
-            title={hasFilters ? t("empty.filteredTitle") : t("empty.title")}
-            description={
-              hasFilters
-                ? t("empty.filteredDescription")
-                : t("empty.description")
-            }
-            action={
-              hasFilters ? (
-                <Button onClick={() => setFilters(initialFilters)}>
-                  {t("empty.clear")}
-                </Button>
-              ) : canManageTasks ? (
-                <Button
-                  variant="contained"
-                  href={`/projects/${projectId}/backlog`}
-                >
-                  {t("create")}
-                </Button>
-              ) : undefined
-            }
+          <IssuesTable
+            issues={visibleIssues}
+            hasNextPage={backlogQuery.hasNextPage}
+            isFetchingNextPage={backlogQuery.isFetchingNextPage}
+            onLoadMore={() => void backlogQuery.fetchNextPage()}
           />
+        ) : (
+          <>
+            <EmptyView
+              size="lg"
+              icon={<SlidersHorizontal />}
+              title={hasFilters ? t("empty.filteredTitle") : t("empty.title")}
+              description={
+                hasFilters
+                  ? t("empty.filteredDescription")
+                  : t("empty.description")
+              }
+              action={
+                hasFilters ? (
+                  <Button onClick={() => setFilters(initialFilters)}>
+                    {t("empty.clear")}
+                  </Button>
+                ) : canManageTasks ? (
+                  <Button
+                    variant="contained"
+                    href={`/projects/${projectId}/backlog`}
+                  >
+                    {t("create")}
+                  </Button>
+                ) : undefined
+              }
+            />
+            <InfiniteScrollTrigger
+              hasNextPage={backlogQuery.hasNextPage}
+              isFetchingNextPage={backlogQuery.isFetchingNextPage}
+              onLoadMore={() => void backlogQuery.fetchNextPage()}
+            />
+          </>
         )}
         {!loading && issues.length > 0 && (
           <Box sx={componentStyles.sectionFooter}>
