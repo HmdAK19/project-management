@@ -3,9 +3,11 @@ import { useMemo, useState } from "react";
 import { Box, Button, Card, Stack, Typography } from "@mui/material";
 import { CircleAlert, FolderKanban, ListTodo, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
+import type { AppDispatch } from "@app/store";
 import { useAuth } from "@features/auth";
 import { useLeaveProject } from "@features/members";
 import {
@@ -32,11 +34,13 @@ import {
   getProjectPortfolioMetrics,
 } from "../domain";
 import { useDeleteProject, useProjects } from "../hooks";
+import { setActiveProjectId } from "../store";
 import type { Project, ProjectSort } from "../types";
 import { componentStyles } from "./ProjectListPage.styles";
 
 export const ProjectListPage = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
   const { user } = useAuth();
   const { t, i18n } = useTranslation(NAMESPACES.project);
   const {
@@ -88,6 +92,10 @@ export const ProjectListPage = () => {
   const openCreateForm = () => {
     setEditingProject(undefined);
     setIsFormOpen(true);
+  };
+  const openCreatedProject = (project: Project) => {
+    dispatch(setActiveProjectId(project.id));
+    navigate(ROUTES.PROJECT_DASHBOARD(project.id), { replace: true });
   };
   const openProjectMenu = (
     event: React.MouseEvent<HTMLElement>,
@@ -148,9 +156,7 @@ export const ProjectListPage = () => {
         {isFormOpen && (
           <ProjectForm
             onClose={() => setIsFormOpen(false)}
-            onCreated={(project) =>
-              navigate(ROUTES.PROJECT_DASHBOARD(project.id), { replace: true })
-            }
+            onCreated={openCreatedProject}
           />
         )}
       </Box>
