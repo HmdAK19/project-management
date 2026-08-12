@@ -70,7 +70,8 @@
     "WIKI": "دانش‌نامه",
     "SPEC": "مشخصات",
     "MEETING_NOTE": "یادداشت جلسه",
-    "DECISION": "ثبت تصمیم"
+    "DECISION": "ثبت تصمیم",
+    "GENERAL": "سند عمومی"
   },
   "searchPlaceholder": "جستجو در عنوان و محتوا…"
 }

@@ -70,7 +70,8 @@
     "WIKI": "Wiki",
     "SPEC": "Specification",
     "MEETING_NOTE": "Meeting note",
-    "DECISION": "Decision record"
+    "DECISION": "Decision record",
+    "GENERAL": "General document"
   },
   "searchPlaceholder": "Search titles and content?"
 }
