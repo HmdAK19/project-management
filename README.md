@@ -133,9 +133,21 @@ The application will be available at `http://localhost:5173`.
 
 ## Screenshots
 
-Screenshots and a short product walkthrough will be added before the public
-portfolio release. Recommended views include the project list, dashboard,
-Kanban board, sprint management, timeline, team roles, and Persian RTL mode.
+### Project dashboard
+
+![Project dashboard in Persian RTL dark mode](docs/screenshots/dark/dashboard.png)
+
+### Kanban board
+
+![Kanban delivery board with project tasks in dark mode](docs/screenshots/dark/kanban-board.png)
+
+### Sprint planning
+
+![Active, upcoming, and completed sprint management in dark mode](docs/screenshots/dark/sprints.png)
+
+### Project analytics
+
+![Project delivery analytics and workload insights in dark mode](docs/screenshots/dark/analytics.png)
 
 ## Current status
 
