@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
     sx={{
       height: HEADER_HEIGHT,
       borderBottom: 1,
-      borderColor: "divider",
+      borderColor: (theme) => theme.glass.border,
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -34,12 +34,11 @@ export const Header: React.FC<HeaderProps> = ({
       px: { xs: 1.5, sm: 2, md: 3 },
       flexShrink: 0,
       bgcolor: "background.glassHeavy",
-      backdropFilter: "blur(18px) saturate(140%)",
-      WebkitBackdropFilter: "blur(18px) saturate(140%)",
-      boxShadow: (theme) =>
-        theme.palette.mode === "dark"
-          ? "0 8px 30px rgba(0,0,0,.12)"
-          : "0 8px 30px rgba(15,23,42,.035)",
+      backgroundImage:
+        "linear-gradient(110deg, rgba(255,255,255,.10), transparent 42%)",
+      backdropFilter: (theme) => theme.glass.blur,
+      WebkitBackdropFilter: (theme) => theme.glass.blur,
+      boxShadow: (theme) => theme.glass.highlight,
       transition: "background-color 200ms ease, border-color 200ms ease",
     }}
   >

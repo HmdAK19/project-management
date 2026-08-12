@@ -9,21 +9,20 @@ export const Card = (theme: Theme) => {
         root: {
           borderRadius: 20,
           padding: theme.spacing(2),
-          backgroundImage: "none",
-          border: `1px solid ${theme.palette.divider}`,
-          boxShadow:
-            theme.palette.mode === "dark"
-              ? "0 14px 40px rgba(0,0,0,.18)"
-              : "0 12px 32px rgba(15,23,42,.045)",
+          backgroundColor: theme.glass.surface,
+          backgroundImage:
+            "linear-gradient(145deg, rgba(255,255,255,.08), transparent 46%)",
+          border: `1px solid ${theme.glass.border}`,
+          backdropFilter: theme.glass.blur,
+          WebkitBackdropFilter: theme.glass.blur,
+          boxShadow: theme.glass.shadow,
           transition:
             "transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease",
           zIndex: 0, // Fix Safari overflow: hidden with border radius
           "&:hover": {
-            borderColor: alpha(theme.palette.primary.main, 0.24),
-            boxShadow:
-              theme.palette.mode === "dark"
-                ? "0 18px 48px rgba(0,0,0,.28)"
-                : "0 18px 44px rgba(15,23,42,.08)",
+            borderColor: alpha(theme.palette.primary.main, 0.3),
+            boxShadow: theme.glass.shadowHover,
+            transform: "translateY(-2px)",
           },
         },
       },

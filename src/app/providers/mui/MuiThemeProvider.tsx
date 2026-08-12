@@ -9,6 +9,7 @@ import type { Direction } from "@shared/types";
 import {
   breakpoints,
   componentsOverride,
+  createGlassTokens,
   customShadows,
   FONT_RTL,
   palette,
@@ -34,6 +35,7 @@ export const MuiThemeProvider = ({ children, direction }: Props) => {
       shadows: mode === "light" ? shadows.light : shadows.dark,
       customShadows:
         mode === "light" ? customShadows.light : customShadows.dark,
+      glass: createGlassTokens(mode),
     }),
     [direction, mode],
   );

@@ -10,7 +10,13 @@ export const componentStyles = {
     flexShrink: 0,
     borderRadius: 3,
     color: "primary.main",
-    bgcolor: "primary.lighter",
+    bgcolor: (theme) =>
+      theme.palette.mode === "dark"
+        ? "rgba(56,139,255,.16)"
+        : "rgba(255,255,255,.58)",
+    border: (theme) => `1px solid ${theme.glass.border}`,
+    backdropFilter: "blur(14px) saturate(150%)",
+    boxShadow: (theme) => theme.glass.highlight,
   },
   descriptionText: { mt: 0.5, maxWidth: 720 },
   responsiveDataGrid: {

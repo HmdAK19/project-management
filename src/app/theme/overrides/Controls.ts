@@ -41,7 +41,9 @@ export const Controls = (theme: Theme) => ({
     defaultProps: { elevation: 0 },
     styleOverrides: {
       root: {
-        backgroundImage: "none",
+        backgroundImage:
+          "linear-gradient(145deg, rgba(255,255,255,.055), transparent 52%)",
+        borderColor: theme.glass.border,
         transition: "box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1)",
       },
     },
@@ -63,11 +65,13 @@ export const Controls = (theme: Theme) => ({
         },
       },
       paper: {
-        backgroundImage: "none",
-        borderRadius: 16,
-        backgroundColor: theme.palette.background.paper,
-        border: `1px solid ${theme.palette.divider}`,
-        boxShadow: theme.shadows[4],
+        backgroundImage: "linear-gradient(145deg, rgba(255,255,255,.08), transparent 52%)",
+        borderRadius: 22,
+        backgroundColor: theme.glass.surfaceStrong,
+        border: `1px solid ${theme.glass.borderStrong}`,
+        backdropFilter: theme.glass.blur,
+        WebkitBackdropFilter: theme.glass.blur,
+        boxShadow: theme.glass.shadowHover,
       },
     },
   },
@@ -76,6 +80,7 @@ export const Controls = (theme: Theme) => ({
       root: {
         borderRadius: 12,
         backgroundColor: theme.palette.background.input,
+        backdropFilter: "blur(14px) saturate(140%)",
         transition: "all 200ms ease",
         "&.Mui-focused": {
           backgroundColor: theme.palette.background.inputFocused,
@@ -107,7 +112,10 @@ export const Controls = (theme: Theme) => ({
         padding: 6,
         borderRadius: 14,
         border: `1px solid ${theme.palette.divider}`,
-        boxShadow: theme.shadows[3],
+        backgroundColor: theme.glass.surfaceStrong,
+        backdropFilter: theme.glass.blur,
+        WebkitBackdropFilter: theme.glass.blur,
+        boxShadow: theme.glass.shadow,
       },
     },
   },

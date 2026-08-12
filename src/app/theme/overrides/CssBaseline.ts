@@ -81,15 +81,22 @@ export const CssBaseline = (theme: Theme) => {
           minWidth: 0,
           overflowX: "hidden",
           overscrollBehavior: "none",
+          backgroundColor: theme.palette.background.default,
+          backgroundAttachment: "fixed",
           backgroundImage:
             theme.palette.mode === "dark"
-              ? "radial-gradient(circle at 82% 0%, rgba(56,139,255,.08), transparent 32%)"
-              : "radial-gradient(circle at 82% 0%, rgba(0,82,204,.055), transparent 34%)",
+              ? "radial-gradient(circle at 8% 12%, rgba(56,139,255,.20), transparent 30%), radial-gradient(circle at 88% 18%, rgba(139,92,246,.16), transparent 30%), radial-gradient(circle at 52% 100%, rgba(0,229,255,.09), transparent 34%)"
+              : "radial-gradient(circle at 8% 12%, rgba(0,122,255,.18), transparent 30%), radial-gradient(circle at 88% 18%, rgba(124,58,237,.14), transparent 30%), radial-gradient(circle at 52% 100%, rgba(6,182,212,.12), transparent 34%)",
         },
         "#root": {
           width: "100%",
           height: "100%",
           minWidth: 0,
+        },
+        "@supports not ((backdrop-filter: blur(1px)))": {
+          ".MuiPaper-root, .MuiCard-root": {
+            backgroundColor: theme.palette.background.paper,
+          },
         },
         "img, svg, video, canvas": {
           maxWidth: "100%",

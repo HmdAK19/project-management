@@ -17,6 +17,25 @@ export type TypographyVariant =
   | "inherit";
 
 declare module "@mui/material/styles" {
+  interface GlassTokens {
+    blur: string;
+    border: string;
+    borderStrong: string;
+    highlight: string;
+    surface: string;
+    surfaceStrong: string;
+    shadow: string;
+    shadowHover: string;
+  }
+
+  interface Theme {
+    glass: GlassTokens;
+  }
+
+  interface ThemeOptions {
+    glass?: GlassTokens;
+  }
+
   interface TypeBackground {
     content: string;
     sidebar: string;

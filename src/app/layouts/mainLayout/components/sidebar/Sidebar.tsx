@@ -117,11 +117,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
           "width 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms ease, border-color 200ms ease",
         borderLeft: isRtl ? 1 : 0,
         borderRight: !isRtl ? 1 : 0,
-        borderColor: "divider",
+        borderColor: (theme) => theme.glass.border,
         bgcolor: "background.sidebar",
-        backdropFilter: "blur(20px)",
+        backgroundImage:
+          "linear-gradient(160deg, rgba(255,255,255,.10), transparent 46%)",
+        backdropFilter: (theme) => theme.glass.blur,
+        WebkitBackdropFilter: (theme) => theme.glass.blur,
         color: "text.primary",
-        boxShadow: mobileMenuOpen ? 3 : "none",
+        boxShadow: (theme) =>
+          mobileMenuOpen ? theme.glass.shadowHover : theme.glass.highlight,
         height: "100%",
       }}
     >
