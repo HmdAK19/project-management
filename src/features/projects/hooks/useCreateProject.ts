@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import {
-  handleSuccess,
   optimisticUpdateInfinite,
   rollbackInfinite,
 } from "@shared/api/react-query";
@@ -39,6 +38,11 @@ export const useCreateProject = () => {
       updateCache: (old, optimisticProject) => {
         if (!old) return old;
 
+        // Keep the onboarding layout stable while the very first project is
+        // being created. Switching to the populated layout here would remount
+        // the open dialog and cause a visible jump.
+        if (old.pages.every((page) => page.data.length === 0)) return old;
+
         const first = old.pages[0];
         const newFirst = {
           ...first,
@@ -59,13 +63,11 @@ export const useCreateProject = () => {
       queryClient,
       projectKeys.list(),
     ),
-    onSuccess: handleSuccess<CreateProjectResponse, CreateProjectRequest>(
-      queryClient,
-      {
-        invalidate: [projectKeys.list()],
-        resultCallback: (project, variables) =>
-          variables.options?.onSuccess?.(project),
-      },
-    ),
+    onSuccess: async (project, variables) => {
+      // Close the create dialog (and navigate during onboarding) before the
+      // list refresh changes the empty-state layout underneath it.
+      variables.options?.onSuccess?.(project);
+      await queryClient.invalidateQueries({ queryKey: projectKeys.list() });
+    },
   });
 };

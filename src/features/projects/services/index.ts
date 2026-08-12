@@ -2,7 +2,6 @@ import type { QueryFunctionContext } from "@tanstack/react-query";
 
 import axiosClient from "@shared/api/axios";
 import { DEFAULT_PAGE_SIZE } from "@shared/api/constants";
-import type { ApiResponse } from "@shared/api/types";
 
 import { projectEndpoints } from "../api";
 import type {
@@ -27,21 +26,21 @@ export const getProjects = async ({
 export const createProject = async ({
   data: requestData,
 }: CreateProjectRequest): Promise<CreateProjectResponse> => {
-  const { data } = await axiosClient.post<ApiResponse<CreateProjectResponse>>(
+  const { data } = await axiosClient.post<CreateProjectResponse>(
     projectEndpoints.root,
     requestData,
   );
-  return data.data;
+  return data;
 };
 
 export const updateProject = async ({
   data: { id, data: requestData },
 }: UpdateProjectRequest): Promise<CreateProjectResponse> => {
-  const { data } = await axiosClient.put<ApiResponse<CreateProjectResponse>>(
+  const { data } = await axiosClient.put<CreateProjectResponse>(
     projectEndpoints.byId(id),
     requestData,
   );
-  return data.data;
+  return data;
 };
 
 export const deleteProject = ({ id }: DeleteProjectRequest): Promise<void> =>
