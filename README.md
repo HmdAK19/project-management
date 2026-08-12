@@ -1,77 +1,157 @@
 # Project Management Platform
 
-A full-stack, role-aware project management application built with React,
-TypeScript, Express, Prisma, and SQLite. Every registered user can create
-private projects, becomes the project owner automatically, and can collaborate
-with other registered users through project-scoped roles.
+A portfolio-focused project management frontend built with React and
+TypeScript. It provides a responsive workspace for planning projects, managing
+agile workflows, collaborating with project members, and tracking delivery
+across boards, sprints, backlogs, timelines, and reports.
+
+The application is designed around project-scoped access control: each project
+has its own owner, administrators, members, and viewers. The interface adapts
+to the current user's permissions and includes dedicated protected-route and
+access-denied experiences.
+
+> This repository contains the frontend application. Its supporting Express
+> API is maintained separately so this repository can stay focused on frontend
+> architecture and user experience.
+
+## Key features
+
+- Account registration, sign-in, protected routes, and session restoration
+- Private projects with project-scoped role-based access control (RBAC)
+- Owner, admin, member, and viewer roles with permission-aware navigation
+- Project creation, editing, deletion, member management, and ownership transfer
+- Kanban boards with task creation, editing, assignment, and drag-and-drop movement
+- Sprint planning, sprint lifecycle management, and backlog workflows
+- Project dashboard, analytics, timeline, issue list, and activity history
+- Project document library with creation, editing, filtering, and deletion
+- Responsive layouts for desktop, tablet, and mobile screens
+- Persian and English localization with automatic RTL/LTR layout support
+- Light and dark themes with persisted user preferences
+- Progressive Web App support, installability, update prompts, and network status feedback
+- Optimistic updates, centralized API error handling, token refresh, and request retry handling
+- Virtualized lists, grids, and tables for larger data sets
+- Unit, integration, and end-to-end test coverage for important UI behavior
 
 ## Access model
 
-The application deliberately has no platform-wide administrator role. Access is
-isolated per project:
+The platform intentionally has no global administrator. Permissions are scoped
+to individual projects.
 
-| Role   | Capabilities                                                                       |
-| ------ | ---------------------------------------------------------------------------------- |
-| Owner  | Full project control, deletion, role management, and ownership transfer            |
-| Admin  | Project settings, members below admin level, boards, sprints, tasks, and documents |
-| Member | Tasks, comments, and project documents                                             |
-| Viewer | Read-only project and activity access                                              |
+| Role | Typical capabilities |
+| --- | --- |
+| Owner | Full project control, deletion, role management, and ownership transfer |
+| Admin | Project settings, member management below admin level, boards, sprints, tasks, and documents |
+| Member | Project access, task workflows, documents, and activity history |
+| Viewer | Read-only project and activity access |
 
-Authorization is enforced by the API as well as reflected in the interface.
-Changing a URL or calling an endpoint directly does not bypass project
-membership checks.
+The frontend uses permission-aware routes and controls. The companion API is
+responsible for enforcing the same authorization rules at the data boundary.
 
-## Highlights
+## Frontend architecture
 
-- Public account registration with secure password hashing and refresh-token rotation
-- Private projects with automatic owner membership
-- Project-level RBAC and dedicated 403 experience
-- Member role management with hierarchy safeguards
-- Atomic ownership transfer that synchronizes the project lead
-- Self-service project exit with immediate access revocation
-- Kanban boards, sprints, backlog, timeline, issues, documents, and activity history
-- Responsive RTL/LTR interface with light and dark themes
-- Integration coverage for owner, admin, member, viewer, and non-member scenarios
+The codebase follows a feature-based structure. Each domain keeps its own
+components, pages, hooks, services, API definitions, types, translations, and
+domain logic close together.
 
-## Development
+```text
+src/
+|- app/               # application shell, routes, providers, store, theme, and PWA
+|- features/          # auth, projects, boards, tasks, sprints, backlog, members, and more
+|- shared/            # reusable API, UI, form, feedback, layout, and utility modules
+|- test/              # shared test setup, mocks, render helpers, and factories
+`- main.tsx            # application entry point
+```
 
-Requirements: Node.js 20+ and npm.
+Notable implementation decisions include:
+
+- TanStack Query for server state, caching, invalidation, and optimistic updates
+- Redux Toolkit for focused client state such as active project and board selection
+- Axios interceptors for access tokens, refresh-token coordination, and API errors
+- React Router lazy-loaded routes for feature-level code splitting
+- Material UI with a custom theme, responsive layouts, and bidirectional styling
+- React Hook Form and Yup for typed form state and validation
+- i18next for feature-level Persian and English translations
+- Vitest, Testing Library, MSW, and Playwright for automated verification
+
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Core | React 19, TypeScript, Vite |
+| UI | Material UI, Emotion, Lucide React, Framer Motion |
+| Data and state | TanStack Query, Redux Toolkit, Redux Persist, Axios |
+| Forms | React Hook Form, Yup |
+| Routing | React Router |
+| Interaction | Hello Pangea DnD, React Virtuoso |
+| Localization | i18next, React i18next, date-fns, date-fns-jalali |
+| PWA | vite-plugin-pwa, Workbox |
+| Testing | Vitest, Testing Library, MSW, Playwright |
+| Quality | ESLint, Prettier, TypeScript |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+- The companion API running locally on port `4000`, or another compatible API URL
+
+### Installation
 
 ```bash
+git clone https://github.com/HmdAK19/project-management.git
+cd project-management
 npm install
-cd server
-npm install
-cp .env.example .env
-npm run migrate:deploy
+```
+
+Create a `.env.local` file only when the API does not use the default address:
+
+```env
+VITE_API_BASE_URL=http://localhost:4000/api
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-In a second terminal:
+The application will be available at `http://localhost:5173`.
 
-```bash
-npm run dev
-```
+## Available scripts
 
-The frontend runs at `http://localhost:5173` and the API at
-`http://localhost:4000`.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm run test` | Run the Vitest test suite once |
+| `npm run test:watch` | Run Vitest in watch mode |
+| `npm run test:coverage` | Generate a frontend test coverage report |
+| `npm run test:e2e` | Run Playwright end-to-end tests |
 
-## Verification
+## Screenshots
 
-Frontend:
+Screenshots and a short product walkthrough will be added before the public
+portfolio release. Recommended views include the project list, dashboard,
+Kanban board, sprint management, timeline, team roles, and Persian RTL mode.
 
-```bash
-npm run lint
-npm run build
-```
+## Current status
 
-Backend:
+This is an actively developed portfolio project. The frontend and API are kept
+in separate repositories to make their responsibilities and review scope clear.
+A hosted demo is planned; until then, the project can be run locally with its
+companion API.
 
-```bash
-cd server
-npm run build
-npm run test:rbac
-```
+## Author
 
-The RBAC integration test creates isolated users and a temporary project,
-verifies every permission boundary, transfers ownership, checks immediate
-access revocation, and removes the temporary project.
+**Hamed Akbarzadeh**
+
+- [GitHub](https://github.com/HmdAK19)
+- [LinkedIn](https://www.linkedin.com/in/hmd-akbarzadeh/)
+
+## License
+
+This project is currently shared as a portfolio project. No open-source license
+has been selected yet.
