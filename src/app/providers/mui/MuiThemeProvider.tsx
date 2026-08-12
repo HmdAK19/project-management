@@ -4,14 +4,14 @@ import { CssBaseline } from "@mui/material";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 
 import { useColorMode } from "@shared/hooks";
-import type { Direction } from "@shared/types";
+import type { Direction, Language } from "@shared/types";
 
 import {
   breakpoints,
   componentsOverride,
   createGlassTokens,
   customShadows,
-  FONT_RTL,
+  getFontFamily,
   palette,
   shadows,
   typography,
@@ -20,15 +20,16 @@ import {
 interface Props {
   children: ReactNode;
   direction: Direction;
+  language: Language;
 }
 
-export const MuiThemeProvider = ({ children, direction }: Props) => {
+export const MuiThemeProvider = ({ children, direction, language }: Props) => {
   const { mode } = useColorMode();
 
   const themeOptions = useMemo(
     () => ({
       palette: mode === "light" ? palette.light : palette.dark,
-      typography: typography(direction === "rtl" ? FONT_RTL : null),
+      typography: typography(getFontFamily(language)),
       breakpoints,
       shape: { borderRadius: 12 },
       direction: direction,
@@ -37,7 +38,7 @@ export const MuiThemeProvider = ({ children, direction }: Props) => {
         mode === "light" ? customShadows.light : customShadows.dark,
       glass: createGlassTokens(mode),
     }),
-    [direction, mode],
+    [direction, language, mode],
   );
 
   const theme = createTheme(themeOptions);

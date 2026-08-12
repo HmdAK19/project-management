@@ -1,14 +1,12 @@
 import type { CSSObject } from "@mui/material";
 
 import { pxToRem, responsiveFontSizes } from "./utils";
+import { FONT_FAMILIES } from "./fontFamilies";
 
 type TypographyValue = CSSObject | string | number;
 
-export const FONT_PRIMARY =
-  "Inter, system-ui, -apple-system, Graphik, Poppins, sans-serif";
-export const FONT_SECONDARY =
-  "Inter, system-ui, -apple-system, Poppins, Graphik, sans-serif";
-export const FONT_RTL = "Vazirmatn, Poppins, Graphik, sans-serif";
+export const FONT_PRIMARY = FONT_FAMILIES.latin;
+export const FONT_SECONDARY = FONT_FAMILIES.latin;
 
 export const typography = (fontFamily: string | null) => {
   const main: Record<string, TypographyValue> = {

@@ -1,5 +1,7 @@
 import { StrictMode } from "react";
 
+import "@fontsource-variable/inter";
+import "@fontsource-variable/vazirmatn";
 import "@/index.css";
 import { createRoot } from "react-dom/client";
 

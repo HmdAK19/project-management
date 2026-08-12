@@ -18,7 +18,9 @@ export const MuiProviders = ({ children }: Props) => {
   return (
     <ColorModeProvider>
       <MuiCacheProvider direction={direction}>
-        <MuiThemeProvider direction={direction}>{children}</MuiThemeProvider>
+        <MuiThemeProvider direction={direction} language={lang}>
+          {children}
+        </MuiThemeProvider>
       </MuiCacheProvider>
     </ColorModeProvider>
   );
