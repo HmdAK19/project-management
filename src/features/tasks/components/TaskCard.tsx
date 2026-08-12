@@ -8,7 +8,6 @@ import {
   Typography,
   IconButton,
   useTheme,
-  alpha,
   Avatar,
   ListItemButton,
   Popover,
@@ -21,7 +20,7 @@ import { useProjectMembers } from "@features/members";
 
 import { useAssignTask } from "../hooks";
 import type { Task } from "../types";
-import { componentStyles } from "./TaskCard.styles";
+import { componentStyles, getCardStyle } from "./TaskCard.styles";
 import { TaskCardMeta } from "./ui";
 
 interface TaskCardProps {
@@ -45,6 +44,7 @@ export const TaskCard = ({
   const members = useProjectMembers(task.projectId, { loadAll: true });
   const projectMembers = members.data?.pages.flatMap((page) => page.data) ?? [];
   const assign = useAssignTask(task.projectId, task.boardId);
+  const hasActions = Boolean(onEdit || onDelete);
   const chooseAssignee = (assigneeId: string | null) => {
     assign.mutate({ columnId: task.columnId, taskId: task.id, assigneeId });
     setAnchor(null);
@@ -65,22 +65,10 @@ export const TaskCard = ({
         >
           <Card
             elevation={snapshot.isDragging ? 8 : 1}
-            sx={{
-              borderRadius: 2,
-              cursor: dragDisabled ? "pointer" : "grab",
-              transition: "all 0.2s ease",
-              transform: snapshot.isDragging ? "rotate(3deg)" : "none",
-              bgcolor: "background.paper",
-              border: 1,
-              borderColor: snapshot.isDragging ? "primary.main" : "divider",
-              "&:hover": {
-                borderColor: "primary.light",
-                boxShadow: `0 4px 12px ${alpha(theme.palette.primary.main, 0.15)}`,
-                "& .task-actions": {
-                  opacity: 1,
-                },
-              },
-            }}
+            sx={getCardStyle(theme, {
+              dragDisabled,
+              isDragging: snapshot.isDragging,
+            })}
             onClick={() => onEdit?.(task)}
           >
             <CardContent sx={componentStyles.cardContent}>
@@ -164,27 +152,35 @@ export const TaskCard = ({
                 </Box>
               </Popover>
 
-              {/* Action Buttons - visible on hover */}
-              <Box
-                className="task-actions"
-                sx={componentStyles.actionButtonsVisibleOnHoverContainer}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <IconButton
-                  size="small"
-                  onClick={() => onEdit?.(task)}
-                  sx={componentStyles.actionButtonsVisibleOnHoverAction}
+              {hasActions && (
+                <Box
+                  className="task-actions"
+                  sx={componentStyles.actionButtonsVisibleOnHoverContainer}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={(event) => event.stopPropagation()}
                 >
-                  <Pencil size={14} />
-                </IconButton>
-                <IconButton
-                  size="small"
-                  onClick={() => onDelete?.(task)}
-                  sx={componentStyles.iconAction}
-                >
-                  <Trash2 size={14} />
-                </IconButton>
-              </Box>
+                  {onEdit && (
+                    <IconButton
+                      size="small"
+                      aria-label={t("dialog.edit")}
+                      onClick={() => onEdit(task)}
+                      sx={componentStyles.actionButtonsVisibleOnHoverAction}
+                    >
+                      <Pencil size={14} />
+                    </IconButton>
+                  )}
+                  {onDelete && (
+                    <IconButton
+                      size="small"
+                      aria-label={t("card.delete")}
+                      onClick={() => onDelete(task)}
+                      sx={componentStyles.iconAction}
+                    >
+                      <Trash2 size={14} />
+                    </IconButton>
+                  )}
+                </Box>
+              )}
             </CardContent>
           </Card>
         </Box>

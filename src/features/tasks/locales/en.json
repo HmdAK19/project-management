@@ -61,6 +61,7 @@
   },
   "card": {
     "assignTo": "Assign to",
+    "delete": "Delete task",
     "openTasks_one": "{{count}} open task",
     "openTasks_other": "{{count}} open tasks"
   }

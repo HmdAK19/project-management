@@ -60,6 +60,7 @@
   },
   "card": {
     "assignTo": "واگذاری به",
+    "delete": "حذف وظیفه",
     "openTasks": "{{count}} تسک باز"
   }
 }

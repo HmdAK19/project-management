@@ -1,5 +1,34 @@
 import type { SxProps, Theme } from "@mui/material/styles";
 
+interface CardStyleOptions {
+  dragDisabled: boolean;
+  isDragging: boolean;
+}
+
+export const getCardStyle = (
+  theme: Theme,
+  { dragDisabled, isDragging }: CardStyleOptions,
+): SxProps<Theme> => ({
+  position: "relative",
+  borderRadius: 2,
+  cursor: dragDisabled ? "pointer" : "grab",
+  transition: theme.transitions.create(
+    ["border-color", "box-shadow", "transform"],
+    {
+      duration: theme.transitions.duration.short,
+    },
+  ),
+  transform: isDragging ? "rotate(3deg)" : "none",
+  bgcolor: "background.paper",
+  border: 1,
+  borderColor: isDragging ? "primary.main" : "divider",
+  "&:hover, &:focus-within": {
+    borderColor: "primary.light",
+    boxShadow: `0 4px 12px ${theme.palette.primary.main}26`,
+    "& .task-actions": { opacity: 1, pointerEvents: "auto" },
+  },
+});
+
 export const componentStyles = {
   root: {
     mb: 1.5,
@@ -29,11 +58,16 @@ export const componentStyles = {
   actionButtonsVisibleOnHoverContainer: {
     position: "absolute",
     top: 8,
-    right: 8,
+    insetInlineEnd: 8,
     display: "flex",
     gap: 0.5,
     opacity: 0,
+    pointerEvents: "none",
     transition: "opacity 0.2s",
+    "@media (hover: none)": {
+      opacity: 1,
+      pointerEvents: "auto",
+    },
   },
   actionButtonsVisibleOnHoverAction: {
     color: "text.secondary",
