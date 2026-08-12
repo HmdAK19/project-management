@@ -135,19 +135,19 @@ The application will be available at `http://localhost:5173`.
 
 ### Project dashboard
 
-![Project dashboard in Persian RTL dark mode](docs/screenshots/dark/dashboard.png)
+![Project dashboard in English dark mode](docs/screenshots/dark/dashboard.png)
 
 ### Kanban board
 
-![Kanban delivery board with project tasks in dark mode](docs/screenshots/dark/kanban-board.png)
+![Kanban delivery board in English dark mode](docs/screenshots/dark/kanban-board.png)
 
 ### Sprint planning
 
-![Active, upcoming, and completed sprint management in dark mode](docs/screenshots/dark/sprints.png)
+![Sprint management in English dark mode](docs/screenshots/dark/sprints.png)
 
 ### Project analytics
 
-![Project delivery analytics and workload insights in dark mode](docs/screenshots/dark/analytics.png)
+![Project analytics in English dark mode](docs/screenshots/dark/analytics.png)
 
 ## Current status
 
