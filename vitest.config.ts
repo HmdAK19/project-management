@@ -14,7 +14,7 @@ export default defineConfig({
     environment: "jsdom",
     pool: "threads",
     maxWorkers: 2,
-    setupFiles: ["./src/test/setup.ts"],
+    setupFiles: ["./src/test/runtimeConfig.ts", "./src/test/setup.ts"],
     exclude: ["e2e/**", "node_modules/**", "dist/**"],
     clearMocks: true,
     restoreMocks: true,

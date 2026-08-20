@@ -104,11 +104,26 @@ cd project-management
 npm install
 ```
 
-Create a `.env.local` file only when the API does not use the default address:
+Create the local runtime configuration from the tracked example, then adjust
+the API address when necessary:
 
-```env
-VITE_API_BASE_URL=http://localhost:4000/api
+```bash
+cp public/config.example.json public/config.json
 ```
+
+The application loads `public/config.json` at startup:
+
+```json
+{
+  "apiBaseUrl": "http://localhost:4000/api"
+}
+```
+
+For a deployed build, update `config.json` next to `index.html`; rebuilding the
+application is not required. Serve this file with `Cache-Control: no-store` (the
+application also requests it without using the browser cache).
+The `apiBaseUrl` setting is required; there is no build-time environment
+fallback.
 
 Start the development server:
 
