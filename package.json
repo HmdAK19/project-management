@@ -6,11 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:vercel": "npm run generate:runtime-config && npm run build",
+    "generate:runtime-config": "node scripts/generate-runtime-config.mjs",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:runtime-config": "node --test scripts/tests/generate-runtime-config.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

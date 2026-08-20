@@ -37,12 +37,12 @@ access-denied experiences.
 The platform intentionally has no global administrator. Permissions are scoped
 to individual projects.
 
-| Role | Typical capabilities |
-| --- | --- |
-| Owner | Full project control, deletion, role management, and ownership transfer |
-| Admin | Project settings, member management below admin level, boards, sprints, tasks, and documents |
-| Member | Project access, task workflows, documents, and activity history |
-| Viewer | Read-only project and activity access |
+| Role   | Typical capabilities                                                                         |
+| ------ | -------------------------------------------------------------------------------------------- |
+| Owner  | Full project control, deletion, role management, and ownership transfer                      |
+| Admin  | Project settings, member management below admin level, boards, sprints, tasks, and documents |
+| Member | Project access, task workflows, documents, and activity history                              |
+| Viewer | Read-only project and activity access                                                        |
 
 The frontend uses permission-aware routes and controls. The companion API is
 responsible for enforcing the same authorization rules at the data boundary.
@@ -75,18 +75,18 @@ Notable implementation decisions include:
 
 ## Technology stack
 
-| Area | Technologies |
-| --- | --- |
-| Core | React 19, TypeScript, Vite |
-| UI | Material UI, Emotion, Lucide React, Framer Motion |
+| Area           | Technologies                                        |
+| -------------- | --------------------------------------------------- |
+| Core           | React 19, TypeScript, Vite                          |
+| UI             | Material UI, Emotion, Lucide React, Framer Motion   |
 | Data and state | TanStack Query, Redux Toolkit, Redux Persist, Axios |
-| Forms | React Hook Form, Yup |
-| Routing | React Router |
-| Interaction | Hello Pangea DnD, React Virtuoso |
-| Localization | i18next, React i18next, date-fns, date-fns-jalali |
-| PWA | vite-plugin-pwa, Workbox |
-| Testing | Vitest, Testing Library, MSW, Playwright |
-| Quality | ESLint, Prettier, TypeScript |
+| Forms          | React Hook Form, Yup                                |
+| Routing        | React Router                                        |
+| Interaction    | Hello Pangea DnD, React Virtuoso                    |
+| Localization   | i18next, React i18next, date-fns, date-fns-jalali   |
+| PWA            | vite-plugin-pwa, Workbox                            |
+| Testing        | Vitest, Testing Library, MSW, Playwright            |
+| Quality        | ESLint, Prettier, TypeScript                        |
 
 ## Getting started
 
@@ -125,6 +125,17 @@ application also requests it without using the browser cache).
 The `apiBaseUrl` setting is required; there is no build-time environment
 fallback.
 
+### Vercel deployment
+
+Add `API_BASE_URL` in **Project Settings → Environment Variables** for each
+Vercel environment that you use. It must be an HTTPS URL for the deployed API
+(or a root-relative path such as `/api`), never a localhost address.
+
+Vercel uses `npm run build:vercel`, which validates `API_BASE_URL`, generates
+`public/config.json`, and then creates the production build. The generated file
+is not committed to Git and is served with caching disabled. Changing the
+variable requires a new Vercel deployment.
+
 Start the development server:
 
 ```bash
@@ -135,16 +146,18 @@ The application will be available at `http://localhost:5173`.
 
 ## Available scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Type-check and create a production build |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run test` | Run the Vitest test suite once |
-| `npm run test:watch` | Run Vitest in watch mode |
-| `npm run test:coverage` | Generate a frontend test coverage report |
-| `npm run test:e2e` | Run Playwright end-to-end tests |
+| Command                           | Description                                  |
+| --------------------------------- | -------------------------------------------- |
+| `npm run dev`                     | Start the Vite development server            |
+| `npm run build`                   | Type-check and create a production build     |
+| `npm run build:vercel`            | Generate runtime config and build for Vercel |
+| `npm run generate:runtime-config` | Generate config from `API_BASE_URL`          |
+| `npm run preview`                 | Preview the production build locally         |
+| `npm run lint`                    | Run ESLint across the codebase               |
+| `npm run test`                    | Run the Vitest test suite once               |
+| `npm run test:watch`              | Run Vitest in watch mode                     |
+| `npm run test:coverage`           | Generate a frontend test coverage report     |
+| `npm run test:e2e`                | Run Playwright end-to-end tests              |
 
 ## Screenshots
 
