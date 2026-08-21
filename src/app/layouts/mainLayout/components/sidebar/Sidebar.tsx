@@ -109,14 +109,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         zIndex: mobileMenuOpen ? 1200 : "auto",
         top: 0,
         bottom: 0,
-        [mobileMenuOpen && isRtl ? "right" : "left"]: 0,
+        insetInlineStart: 0,
         width: isNavCollapsed
           ? SIDEBAR_WIDTH_COLLAPSED
           : SIDEBAR_WIDTH_EXPANDED,
         transition:
           "width 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms ease, border-color 200ms ease",
-        borderLeft: isRtl ? 1 : 0,
-        borderRight: !isRtl ? 1 : 0,
+        borderInlineEnd: 1,
         borderColor: (theme) => theme.glass.border,
         bgcolor: "background.sidebar",
         backgroundImage:
@@ -284,7 +283,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </Box>
                 );
 
-                // Wrap collapsed items in a Tooltip so the label is still accessible
                 if (isNavCollapsed) {
                   return (
                     <Tooltip
