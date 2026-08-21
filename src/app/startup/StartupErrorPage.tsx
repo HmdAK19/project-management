@@ -50,6 +50,7 @@ export const StartupErrorPage = ({
             variant="contained"
             startIcon={<RefreshRoundedIcon aria-hidden />}
             onClick={onRetry}
+            sx={styles.retryButton}
           >
             {content.retry}
           </Button>

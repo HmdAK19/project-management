@@ -44,4 +44,10 @@ export const startupErrorPageStyles = {
   description: {
     lineHeight: 1.9,
   },
+  retryButton: {
+    gap: 1,
+    "& .MuiButton-startIcon": {
+      m: 0,
+    },
+  },
 } satisfies Record<string, SxProps<Theme>>;
