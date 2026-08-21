@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 
-import { DragDropContext, Droppable, type DropResult } from "@hello-pangea/dnd";
+import {
+  DragDropContext,
+  Droppable,
+  type DragStart,
+  type DropResult,
+} from "@hello-pangea/dnd";
 import { Box, Button, useTheme, alpha } from "@mui/material";
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -11,6 +16,8 @@ import { BoardColumn } from "@features/columns";
 import type { Task } from "@features/tasks";
 
 import type { Board } from "../types";
+import { useHorizontalDragAutoScroll } from "../hooks/useHorizontalDragAutoScroll";
+import type { PointerPosition } from "../hooks/useHorizontalDragAutoScroll";
 import { componentStyles } from "./BoardCanvas.styles";
 
 interface BoardCanvasProps {
@@ -54,7 +61,49 @@ export const BoardCanvas = ({
   const isRtl = i18n.dir() === "rtl";
   const theme = useTheme();
   const [columns, setColumns] = useState(board.columns);
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [pointerTargetColumnId, setPointerTargetColumnId] = useState<
+    string | null
+  >(null);
   const renderedColumns = isRtl ? [...columns].reverse() : columns;
+
+  const findPointerTargetColumn = ({ x, y }: PointerPosition) => {
+    const column = document
+      .elementsFromPoint(x, y)
+      .find((element) => element.hasAttribute("data-board-column-id"));
+    return column?.getAttribute("data-board-column-id") ?? null;
+  };
+
+  const findPointerTaskDestination = (
+    position: PointerPosition,
+    activeTaskId: string,
+  ) => {
+    const droppableId = findPointerTargetColumn(position);
+    if (!droppableId) return null;
+
+    const columnElement = document.querySelector<HTMLElement>(
+      `[data-board-column-id="${CSS.escape(droppableId)}"]`,
+    );
+    if (!columnElement) return null;
+
+    const taskElements = Array.from(
+      columnElement.querySelectorAll<HTMLElement>("[data-board-task-id]"),
+    ).filter((element) => element.dataset.boardTaskId !== activeTaskId);
+    const index = taskElements.findIndex((element) => {
+      const bounds = element.getBoundingClientRect();
+      return position.y < bounds.top + bounds.height / 2;
+    });
+
+    return {
+      droppableId,
+      index: index === -1 ? taskElements.length : index,
+    };
+  };
+
+  const horizontalAutoScroll = useHorizontalDragAutoScroll({
+    onPointerPositionChange: (position) =>
+      setPointerTargetColumnId(findPointerTargetColumn(position)),
+  });
 
   useEffect(() => {
     setColumns(board.columns);
@@ -62,12 +111,23 @@ export const BoardCanvas = ({
 
   const handleDragEnd = (result: DropResult) => {
     const { source, destination, type } = result;
-
-    if (!destination) return;
+    const pointer = horizontalAutoScroll.getPointerPosition();
+    const physicalDestination =
+      result.type === "TASK" && pointer
+        ? findPointerTaskDestination(pointer, result.draggableId)
+        : null;
+    horizontalAutoScroll.stop();
+    setDraggedTaskId(null);
+    setPointerTargetColumnId(null);
+    const resolvedDestination =
+      type === "TASK" && physicalDestination
+        ? physicalDestination
+        : destination;
+    if (!resolvedDestination) return;
 
     if (
-      source.droppableId === destination.droppableId &&
-      source.index === destination.index
+      source.droppableId === resolvedDestination.droppableId &&
+      source.index === resolvedDestination.index
     ) {
       return;
     }
@@ -76,7 +136,11 @@ export const BoardCanvas = ({
       if (columnDragDisabled) return;
       const reorderedRenderedColumns = Array.from(renderedColumns);
       const [removedColumn] = reorderedRenderedColumns.splice(source.index, 1);
-      reorderedRenderedColumns.splice(destination.index, 0, removedColumn);
+      reorderedRenderedColumns.splice(
+        resolvedDestination.index,
+        0,
+        removedColumn,
+      );
 
       const reorderedColumns = isRtl
         ? reorderedRenderedColumns.reverse()
@@ -96,16 +160,16 @@ export const BoardCanvas = ({
     if (type === "TASK") {
       const sourceColumn = columns.find((col) => col.id === source.droppableId);
       const destColumn = columns.find(
-        (col) => col.id === destination.droppableId,
+        (col) => col.id === resolvedDestination.droppableId,
       );
 
       if (!sourceColumn || !destColumn) return;
 
       // Same column
-      if (source.droppableId === destination.droppableId) {
+      if (source.droppableId === resolvedDestination.droppableId) {
         const sameColumnTasks = Array.from(sourceColumn.tasks);
         const [removedTask] = sameColumnTasks.splice(source.index, 1);
-        sameColumnTasks.splice(destination.index, 0, removedTask);
+        sameColumnTasks.splice(resolvedDestination.index, 0, removedTask);
 
         const updatedColumns = columns.map((col) =>
           col.id === source.droppableId
@@ -117,13 +181,13 @@ export const BoardCanvas = ({
         const sourceTasks = Array.from(sourceColumn.tasks);
         const destTasks = Array.from(destColumn.tasks);
         const [removedTask] = sourceTasks.splice(source.index, 1);
-        destTasks.splice(destination.index, 0, removedTask);
+        destTasks.splice(resolvedDestination.index, 0, removedTask);
 
         const updatedColumns = columns.map((col) => {
           if (col.id === source.droppableId) {
             return { ...col, tasks: sourceTasks };
           }
-          if (col.id === destination.droppableId) {
+          if (col.id === resolvedDestination.droppableId) {
             return { ...col, tasks: destTasks };
           }
           return col;
@@ -135,20 +199,34 @@ export const BoardCanvas = ({
       onMoveTask(
         result.draggableId,
         source.droppableId,
-        destination.droppableId,
+        resolvedDestination.droppableId,
         source.index,
-        destination.index,
+        resolvedDestination.index,
       );
     }
   };
 
+  const handleDragStart = (start: DragStart) => {
+    if (start.type === "TASK") {
+      setDraggedTaskId(start.draggableId);
+      horizontalAutoScroll.start();
+    }
+  };
+
   return (
-    <DragDropContext onDragEnd={handleDragEnd}>
+    <DragDropContext
+      onBeforeDragStart={horizontalAutoScroll.stop}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+    >
       <Droppable droppableId="board" type="COLUMN" direction="horizontal">
         {(provided) => (
           <Box
             dir="ltr"
-            ref={provided.innerRef}
+            ref={(node: HTMLElement | null) => {
+              provided.innerRef(node);
+              horizontalAutoScroll.setContainerRef(node);
+            }}
             {...provided.droppableProps}
             sx={{
               display: "flex",
@@ -177,6 +255,8 @@ export const BoardCanvas = ({
                 onDeleteTask={onDeleteTask}
                 taskDragDisabled={taskDragDisabled}
                 columnDragDisabled={columnDragDisabled}
+                isTaskDragActive={draggedTaskId !== null}
+                isTaskPointerTarget={pointerTargetColumnId === column.id}
               />
             ))}
             {provided.placeholder}

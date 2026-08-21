@@ -22,6 +22,8 @@ interface BoardColumnProps {
   taskDragDisabled?: boolean;
   columnDragDisabled?: boolean;
   contentDirection?: "ltr" | "rtl";
+  isTaskDragActive?: boolean;
+  isTaskPointerTarget?: boolean;
 }
 
 export const BoardColumn = ({
@@ -35,6 +37,8 @@ export const BoardColumn = ({
   taskDragDisabled = false,
   columnDragDisabled = false,
   contentDirection = "ltr",
+  isTaskDragActive = false,
+  isTaskPointerTarget = false,
 }: BoardColumnProps) => {
   const { t } = useTranslation(NAMESPACES.column);
   const theme = useTheme();
@@ -47,6 +51,7 @@ export const BoardColumn = ({
     >
       {(provided, snapshot) => (
         <Box
+          data-board-column-id={column.id}
           dir={contentDirection}
           ref={provided.innerRef}
           {...provided.draggableProps}
@@ -121,7 +126,11 @@ export const BoardColumn = ({
                   minHeight: 100,
                   scrollbarWidth: "thin",
                   scrollbarColor: `${alpha(theme.palette.text.primary, 0.18)} transparent`,
-                  bgcolor: dropSnapshot.isDraggingOver
+                  bgcolor: (
+                    isTaskDragActive
+                      ? isTaskPointerTarget
+                      : dropSnapshot.isDraggingOver
+                  )
                     ? alpha(theme.palette.primary.main, 0.05)
                     : "transparent",
                   transition: "background-color 0.2s",

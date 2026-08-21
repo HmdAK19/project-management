@@ -58,6 +58,7 @@ export const TaskCard = ({
     >
       {(provided, snapshot) => (
         <Box
+          data-board-task-id={task.id}
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
