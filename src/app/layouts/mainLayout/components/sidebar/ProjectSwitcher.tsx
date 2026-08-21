@@ -5,12 +5,13 @@ import {
   MenuItem,
   Select,
   type SelectChangeEvent,
-  Tooltip,
   Typography,
 } from "@mui/material";
 
 import type { Project } from "@features/projects/types";
 
+import { CollapsedProjectSwitcher } from "./CollapsedProjectSwitcher";
+import { ProjectOptionContent } from "./ProjectOptionContent";
 import { componentStyles } from "./ProjectSwitcher.styles";
 
 interface ProjectSwitcherProps {
@@ -34,13 +35,6 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
   onSelectProject,
   onAfterSelect,
 }) => {
-  const cycleToNextProject = () => {
-    if (!projects.length) return;
-    const currentIndex = projects.findIndex((p) => p.id === currentProjectId);
-    const next = projects[(currentIndex + 1) % projects.length];
-    if (next) onSelectProject(next.id);
-  };
-
   const handleSelectChange = (e: SelectChangeEvent) => {
     onSelectProject(e.target.value);
     onAfterSelect();
@@ -61,18 +55,14 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
       }}
     >
       {isCollapsed ? (
-        <Tooltip
-          title={`${activeProjectLabel}: ${activeProject?.name || ""}`}
-          placement={isRtl ? "left" : "right"}
-        >
-          <Box
-            id="sidebar-project-avatar"
-            onClick={cycleToNextProject}
-            sx={componentStyles.root}
-          >
-            {activeProject?.key || "PR"}
-          </Box>
-        </Tooltip>
+        <CollapsedProjectSwitcher
+          isRtl={isRtl}
+          projects={projects}
+          activeProject={activeProject}
+          activeProjectLabel={activeProjectLabel}
+          onSelectProject={onSelectProject}
+          onAfterSelect={onAfterSelect}
+        />
       ) : (
         <>
           <Typography variant="caption" sx={componentStyles.helperText}>
@@ -82,8 +72,18 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
             id="sidebar-project-select"
             value={currentProjectId}
             onChange={handleSelectChange}
+            renderValue={() =>
+              activeProject ? (
+                <ProjectOptionContent project={activeProject} compact />
+              ) : (
+                activeProjectLabel
+              )
+            }
             size="small"
             sx={componentStyles.filterSelect}
+            MenuProps={{
+              slotProps: { paper: { sx: componentStyles.expandedProjectMenu } },
+            }}
           >
             {projects.length === 0 && (
               <MenuItem disabled value="">
@@ -96,7 +96,10 @@ export const ProjectSwitcher: React.FC<ProjectSwitcherProps> = ({
                 value={p.id}
                 sx={componentStyles.actionMenuItem}
               >
-                {p.key} · {p.name}
+                <ProjectOptionContent
+                  project={p}
+                  selected={p.id === currentProjectId}
+                />
               </MenuItem>
             ))}
           </Select>
