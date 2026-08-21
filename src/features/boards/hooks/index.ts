@@ -5,3 +5,7 @@ export { useDeleteBoard } from "./useDeleteBoard";
 export { useBoardSelection } from "./useBoardSelection";
 export { useToggleBoardFavorite } from "./useToggleBoardFavorite";
 export { useUpdateBoard } from "./useUpdateBoard";
+export { useBoardColumnController } from "./useBoardColumnController";
+export { useBoardDialogController } from "./useBoardDialogController";
+export { useBoardReordering } from "./useBoardReordering";
+export { useBoardTaskController } from "./useBoardTaskController";
