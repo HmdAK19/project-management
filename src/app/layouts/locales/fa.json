@@ -21,7 +21,8 @@
       "issues": "همه موارد",
       "members": "اعضای تیم",
       "activity": "گزارش فعالیت‌ها",
-      "documents": "مستندات"
+      "documents": "مستندات",
+      "notFound": "صفحه پیدا نشد"
     }
   },
   "sidebar": {

@@ -23,6 +23,12 @@
     "backToProjects": "Back to my projects",
     "previousPage": "Go to previous page"
   },
+  "notFound": {
+    "title": "This page is not in your workspace",
+    "description": "The address may have changed, the page may have been removed, or the link you followed may be incomplete.",
+    "backToProjects": "Back to projects",
+    "previousPage": "Go to previous page"
+  },
   "status": {
     "title": "Status",
     "ACTIVE": "Active",

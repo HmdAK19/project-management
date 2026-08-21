@@ -12,7 +12,7 @@ describe("resolveRouteTitleKey", () => {
     expect(resolveRouteTitleKey(pathname)).toBe(titleKey);
   });
 
-  it("returns undefined for an unknown route", () => {
-    expect(resolveRouteTitleKey("/not-found")).toBeUndefined();
+  it("uses the not-found title for an unknown route", () => {
+    expect(resolveRouteTitleKey("/not-found")).toBe("metadata.pages.notFound");
   });
 });

@@ -6,6 +6,7 @@ import { ROUTES } from "@shared/constants";
 
 import { MainLayout } from "../layouts";
 import { lazyLoadPage } from "./lazyLoad";
+import { NotFoundPage } from "./NotFoundPage";
 
 export type AppRoute = {
   path: string;
@@ -183,5 +184,10 @@ export const routes: AppRoute[] = [
         element: <DocumentsPage />,
       },
     ],
+  },
+  {
+    path: "*",
+    titleKey: "metadata.pages.notFound",
+    element: <NotFoundPage />,
   },
 ];

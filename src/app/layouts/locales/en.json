@@ -21,7 +21,8 @@
       "issues": "All Issues",
       "members": "Team Members",
       "activity": "Activity Logs",
-      "documents": "Documents"
+      "documents": "Documents",
+      "notFound": "Page not found"
     }
   },
   "sidebar": {
