@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 
 import { useAuth } from "@features/auth";
 import { useProjectAuthorization } from "@features/members";
@@ -20,13 +20,20 @@ export const ProtectedRoute = ({
   pendingFallback = <PageLoader />,
 }: Props) => {
   const { isAuthenticated, isRoutePending } = useAuth();
+  const location = useLocation();
   const { projectId = "" } = useParams<{ projectId: string }>();
   const authorization = useProjectAuthorization(permission ? projectId : "");
 
   if (isRoutePending) return <Loader />;
 
   if (!isAuthenticated) {
-    return <Navigate to={ROUTES.AUTH} replace />;
+    return (
+      <Navigate
+        to={ROUTES.AUTH}
+        replace
+        state={{ from: location.pathname + location.search + location.hash }}
+      />
+    );
   }
 
   if (permission && authorization.isLoading) return <>{pendingFallback}</>;

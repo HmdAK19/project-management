@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Box, Card } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import type { ApiError } from "@shared/api/types";
@@ -29,9 +29,17 @@ export const AuthPage: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [authError, setAuthError] = useState<ApiError | null>(null);
   const navigate = useNavigate();
+  const location = useLocation();
   const { showToast } = useToast();
   const { t } = useTranslation(NAMESPACES.auth);
   const { login, register, isLoading } = useAuth();
+  const requestedPath = (location.state as { from?: unknown } | null)?.from;
+  const destination =
+    typeof requestedPath === "string" &&
+    requestedPath.startsWith("/") &&
+    !requestedPath.startsWith(ROUTES.AUTH)
+      ? requestedPath
+      : ROUTES.PROJECTS;
 
   const captureAuthError = (error: unknown) => {
     setAuthError(isApiError(error) ? error : null);
@@ -40,7 +48,7 @@ export const AuthPage: React.FC = () => {
     setAuthError(null);
     try {
       await login(data);
-      navigate(ROUTES.PROJECTS, { replace: true });
+      navigate(destination, { replace: true });
     } catch (error) {
       captureAuthError(error);
     }
@@ -50,7 +58,7 @@ export const AuthPage: React.FC = () => {
     try {
       await register(data);
       showToast(t("feedback.accountCreated"), "success");
-      navigate(ROUTES.PROJECTS, { replace: true });
+      navigate(destination, { replace: true });
     } catch (error) {
       captureAuthError(error);
     }
