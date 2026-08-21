@@ -213,6 +213,34 @@ export const BoardCanvas = ({
     }
   };
 
+  const addColumnControl = onAddColumn ? (
+    <Box dir={isRtl ? "rtl" : "ltr"} sx={componentStyles.root}>
+      <Button
+        variant="outlined"
+        startIcon={<Plus size={18} />}
+        onClick={onAddColumn}
+        sx={{
+          width: "100%",
+          minHeight: 112,
+          gap: 1,
+          borderStyle: "dashed",
+          borderWidth: 2,
+          borderRadius: 3,
+          borderColor: "divider",
+          color: "text.secondary",
+          "& .MuiButton-startIcon": { m: 0 },
+          "&:hover": {
+            borderColor: "primary.main",
+            color: "primary.main",
+            bgcolor: alpha(theme.palette.primary.main, 0.04),
+          },
+        }}
+      >
+        {t("board.addColumn")}
+      </Button>
+    </Box>
+  ) : null;
+
   return (
     <DragDropContext
       onBeforeDragStart={horizontalAutoScroll.stop}
@@ -242,6 +270,8 @@ export const BoardCanvas = ({
               backgroundImage: `radial-gradient(circle at top, ${alpha(theme.palette.primary.main, 0.045)}, transparent 34%)`,
             }}
           >
+            {isRtl && addColumnControl}
+
             {renderedColumns.map((column, index) => (
               <BoardColumn
                 key={column.id}
@@ -261,31 +291,7 @@ export const BoardCanvas = ({
             ))}
             {provided.placeholder}
 
-            {onAddColumn && (
-              <Box sx={componentStyles.root}>
-                <Button
-                  variant="outlined"
-                  startIcon={<Plus size={18} />}
-                  onClick={onAddColumn}
-                  sx={{
-                    width: "100%",
-                    minHeight: 112,
-                    borderStyle: "dashed",
-                    borderWidth: 2,
-                    borderRadius: 3,
-                    borderColor: "divider",
-                    color: "text.secondary",
-                    "&:hover": {
-                      borderColor: "primary.main",
-                      color: "primary.main",
-                      bgcolor: alpha(theme.palette.primary.main, 0.04),
-                    },
-                  }}
-                >
-                  {t("board.addColumn")}
-                </Button>
-              </Box>
-            )}
+            {!isRtl && addColumnControl}
           </Box>
         )}
       </Droppable>
