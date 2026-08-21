@@ -10,7 +10,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import { NAMESPACES } from "@app/i18n";
 import { useProjectMembers } from "@features/members";
@@ -23,6 +23,7 @@ import {
   ErrorView,
   InfiniteScrollTrigger,
 } from "@shared/components";
+import { ROUTES } from "@shared/constants";
 
 import { IssueFiltersBar } from "../components";
 import { IssuesTable } from "../components";
@@ -118,7 +119,8 @@ export const AllIssuesPage = () => {
         {canManageTasks && (
           <Button
             variant="contained"
-            href={`/projects/${projectId}/backlog`}
+            component={Link}
+            to={ROUTES.PROJECT_BACKLOG(projectId)}
             startIcon={<Plus size={18} />}
           >
             {t("create")}
@@ -209,7 +211,8 @@ export const AllIssuesPage = () => {
                 ) : canManageTasks ? (
                   <Button
                     variant="contained"
-                    href={`/projects/${projectId}/backlog`}
+                    component={Link}
+                    to={ROUTES.PROJECT_BACKLOG(projectId)}
                   >
                     {t("create")}
                   </Button>
