@@ -6,7 +6,6 @@ import { ROUTES } from "@shared/constants";
 
 import { MainLayout } from "../layouts";
 import { lazyLoadPage } from "./lazyLoad";
-import { NotFoundPage } from "./NotFoundPage";
 
 export type AppRoute = {
   path: string;
@@ -84,6 +83,11 @@ const AnalyticsPage = lazyLoadPage<object>(() =>
 const SettingsPage = lazyLoadPage<object>(() =>
   import("@features/settings").then((module) => ({
     default: module.SettingsPage,
+  })),
+);
+const NotFoundPage = lazyLoadPage<object>(() =>
+  import("./NotFoundPage").then((module) => ({
+    default: module.NotFoundPage,
   })),
 );
 
