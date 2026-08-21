@@ -262,7 +262,9 @@ export const BoardCanvas = ({
               overflowX: "auto",
               overflowY: "hidden",
               p: { xs: 1.25, sm: 2 },
-              scrollSnapType: { xs: "x proximity", sm: "none" },
+              scrollSnapType: draggedTaskId
+                ? "none"
+                : { xs: "x proximity", sm: "none" },
               "& > *": { scrollSnapAlign: "start" },
               height: "100%",
               minHeight: 0,

@@ -127,15 +127,20 @@ export const useHorizontalDragAutoScroll = ({
     const handleMouseMove = (event: MouseEvent) => {
       updatePointer({ x: event.clientX, y: event.clientY });
     };
+    const handlePointerMove = (event: PointerEvent) => {
+      updatePointer({ x: event.clientX, y: event.clientY });
+    };
     const handleTouchMove = (event: TouchEvent) => {
-      if (draggingRef.current && event.touches[0]) {
+      const touch = event.touches[0] ?? event.changedTouches[0];
+      if (draggingRef.current && touch) {
         updatePointer({
-          x: event.touches[0].clientX,
-          y: event.touches[0].clientY,
+          x: touch.clientX,
+          y: touch.clientY,
         });
       }
     };
 
+    window.addEventListener("pointermove", handlePointerMove, true);
     window.addEventListener("mousemove", handleMouseMove, true);
     window.addEventListener("touchmove", handleTouchMove, {
       capture: true,
@@ -144,6 +149,7 @@ export const useHorizontalDragAutoScroll = ({
 
     return () => {
       stop();
+      window.removeEventListener("pointermove", handlePointerMove, true);
       window.removeEventListener("mousemove", handleMouseMove, true);
       window.removeEventListener("touchmove", handleTouchMove, true);
     };
