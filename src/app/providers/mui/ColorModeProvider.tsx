@@ -33,8 +33,8 @@ export const ColorModeProvider = ({
   }, []);
 
   const toggleColorMode = useCallback(() => {
-    setMode((prev) => (prev === "light" ? "dark" : "light"));
-  }, []);
+    updateMode(mode === "light" ? "dark" : "light");
+  }, [mode, updateMode]);
 
   const toggleColorModeWithAnimation = useCallback(
     (x: number, y: number) => {
