@@ -11,8 +11,10 @@ to the current user's permissions and includes dedicated protected-route and
 access-denied experiences.
 
 > This repository contains the frontend application. Its supporting Express
-> API is maintained separately so this repository can stay focused on frontend
-> architecture and user experience.
+> API is maintained in the separate
+> [project-management-api](https://github.com/HmdAK19/project-management-api)
+> repository so this repository can stay focused on frontend architecture and
+> user experience.
 
 ## Key features
 
@@ -94,7 +96,8 @@ Notable implementation decisions include:
 
 - Node.js 20 or newer
 - npm
-- The companion API running locally on port `4000`, or another compatible API URL
+- The [companion API](https://github.com/HmdAK19/project-management-api) running
+  locally on port `4000`, or another compatible API URL
 
 ### Installation
 
