@@ -182,12 +182,9 @@ export const ProjectForm = ({ project, onClose, onCreated }: Props) => {
           variant="contained"
           onClick={submit}
           disabled={saving || !form.name.trim() || !form.key.trim()}
+          loading={saving}
         >
-          {saving
-            ? t("form.saving")
-            : project
-              ? t("form.save")
-              : t("form.submit")}
+          {project ? t("form.save") : t("form.submit")}
         </Button>
       </DialogActions>
     </Dialog>
