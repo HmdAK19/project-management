@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { Box, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
@@ -27,7 +27,7 @@ import {
   useMoveTask,
 } from "@features/tasks";
 import type { Task, CreateTaskRequest } from "@features/tasks";
-import { ConfirmDialog } from "@shared/components";
+import { ConfirmDialog, ErrorView } from "@shared/components";
 
 import {
   BoardDialog,
@@ -46,7 +46,6 @@ import {
 import { useBoardSelection } from "../hooks";
 import type { CreateBoardRequest } from "../types";
 import type { BoardSprintFilter } from "../types";
-import { componentStyles } from "./BoardWorkspacePage.styles";
 
 export const BoardWorkspacePage = () => {
   const { t } = useTranslation(NAMESPACES.board);
@@ -61,7 +60,12 @@ export const BoardWorkspacePage = () => {
   const { boards, boardsQuery, selectedBoardId, selectBoard, clearSelection } =
     useBoardSelection(projectId || "", boardId);
 
-  const { data: board, isLoading, error } = useBoard(selectedBoardId || "");
+  const {
+    data: board,
+    isLoading,
+    error: boardError,
+    refetch: refetchBoard,
+  } = useBoard(selectedBoardId || "");
   const createBoard = useCreateBoard(projectId || "");
   const updateBoard = useUpdateBoard(projectId || "");
   const deleteBoard = useDeleteBoard(projectId || "");
@@ -77,7 +81,6 @@ export const BoardWorkspacePage = () => {
   const sprintsQuery = useSprints(projectId || "");
   const [sprintFilter, setSprintFilter] = useState<BoardSprintFilter>("all");
 
-  // Dialog states
   const [taskDialogOpen, setTaskDialogOpen] = useState(false);
   const [columnDialogOpen, setColumnDialogOpen] = useState(false);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
@@ -249,6 +252,22 @@ export const BoardWorkspacePage = () => {
     return <BoardWorkspaceSkeleton />;
   }
 
+  const loadError = boardsQuery.error ?? boardError;
+  if (loadError) {
+    const retryLoad = () => {
+      void boardsQuery.refetch();
+      if (selectedBoardId) void refetchBoard();
+    };
+
+    return (
+      <ErrorView
+        error={loadError}
+        title={t("workspace.loadError")}
+        action={<Button onClick={retryLoad}>{t("workspace.retry")}</Button>}
+      />
+    );
+  }
+
   if (!selectedBoardId) {
     return (
       <>
@@ -269,11 +288,16 @@ export const BoardWorkspacePage = () => {
     );
   }
 
-  if (error || !board) {
+  if (!board) {
     return (
-      <Box sx={componentStyles.loadErrorContainer}>
-        <Typography color="error">{t("workspace.loadError")}</Typography>
-      </Box>
+      <ErrorView
+        title={t("workspace.loadError")}
+        action={
+          <Button onClick={() => void refetchBoard()}>
+            {t("workspace.retry")}
+          </Button>
+        }
+      />
     );
   }
 
@@ -311,7 +335,6 @@ export const BoardWorkspacePage = () => {
         onToggleFavorite={() => toggleFavorite.mutate(board.id)}
       />
 
-      {/* Task Dialog */}
       <TaskDialog
         open={taskDialogOpen}
         onClose={() => {
@@ -330,7 +353,6 @@ export const BoardWorkspacePage = () => {
         sprints={sprintsQuery.data ?? []}
       />
 
-      {/* Column Dialog */}
       <ColumnDialog
         open={columnDialogOpen}
         onClose={() => {
@@ -344,7 +366,6 @@ export const BoardWorkspacePage = () => {
         loading={createColumn.isPending || updateColumn.isPending}
       />
 
-      {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         open={deleteConfirm.open}
         title={

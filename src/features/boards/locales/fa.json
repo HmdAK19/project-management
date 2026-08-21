@@ -77,6 +77,7 @@
     "emptyReadOnly": "هنوز بردی برای این پروژه ایجاد نشده است.",
     "create": "ایجاد برد",
     "loadError": "بارگذاری برد ناموفق بود",
+    "retry": "تلاش دوباره",
     "deleteTaskTitle": "حذف تسک",
     "deleteColumnTitle": "حذف ستون",
     "deleteTaskMessage": "آیا از حذف تسک «{{title}}» مطمئن هستید؟ این عملیات قابل بازگشت نیست.",

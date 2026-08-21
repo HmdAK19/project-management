@@ -77,6 +77,7 @@
     "emptyReadOnly": "No board has been created for this project yet.",
     "create": "Create board",
     "loadError": "Failed to load board",
+    "retry": "Try again",
     "deleteTaskTitle": "Delete task",
     "deleteColumnTitle": "Delete column",
     "deleteTaskMessage": "Are you sure you want to delete ?{{title}}?? This action cannot be undone.",
