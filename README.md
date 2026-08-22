@@ -5,6 +5,8 @@ TypeScript. It provides a responsive workspace for planning projects, managing
 agile workflows, collaborating with project members, and tracking delivery
 across boards, sprints, backlogs, timelines, and reports.
 
+**[View the live demo](https://project-management-psi-wheat.vercel.app/)**
+
 The application is designed around project-scoped access control: each project
 has its own owner, administrators, members, and viewers. The interface adapts
 to the current user's permissions and includes dedicated protected-route and
@@ -184,8 +186,9 @@ The application will be available at `http://localhost:5173`.
 
 This is an actively developed portfolio project. The frontend and API are kept
 in separate repositories to make their responsibilities and review scope clear.
-A hosted demo is planned; until then, the project can be run locally with its
-companion API.
+The frontend is available as a
+[hosted demo](https://project-management-psi-wheat.vercel.app/) and can also be
+run locally with its companion API.
 
 ## Author
 
