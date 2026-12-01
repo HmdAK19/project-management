@@ -106,7 +106,9 @@ export const BoardColumn = ({
               color={column.color}
               onEdit={onEditColumn ? () => onEditColumn(column) : undefined}
               onDelete={
-                onDeleteColumn ? () => onDeleteColumn(column) : undefined
+                onDeleteColumn && column.tasks.length === 0
+                  ? () => onDeleteColumn(column)
+                  : undefined
               }
               onAddTask={onAddTask ? () => onAddTask(column) : undefined}
             />
