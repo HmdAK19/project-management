@@ -31,10 +31,10 @@ export const createSprint = async (payload: SprintPayload): Promise<Sprint> => {
 export const updateSprint = async (
   payload: UpdateSprintPayload,
 ): Promise<Sprint> => {
-  const { id, status, ...data } = payload;
+  const { id, status, name, startDate, endDate, goal } = payload;
   const response = await axiosClient.put<SprintApiResponse>(
     sprintEndpoints.byId(id),
-    { ...data, status: toApiStatus(status) },
+    { name, startDate, endDate, goal, status: toApiStatus(status) },
   );
   return mapSprintResponse(response.data);
 };

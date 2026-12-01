@@ -23,7 +23,7 @@ export const createColumn = async (
 ): Promise<Column> => {
   const response = await axiosClient.post<Column>(
     columnEndpoints.root(data.projectId, data.boardId),
-    data,
+    { title: data.title },
   );
   return response.data;
 };
@@ -31,13 +31,13 @@ export const createColumn = async (
 export const updateColumn = async (
   data: UpdateColumnRequest,
 ): Promise<Column> => {
-  const { id, boardId, projectId, ...payload } = data;
+  const { id, boardId, projectId, title } = data;
   if (!projectId || !boardId) {
     throw new Error("projectId and boardId are required to update a column");
   }
   const response = await axiosClient.patch<Column>(
     columnEndpoints.byId(projectId, boardId, id),
-    payload,
+    { title },
   );
   return response.data;
 };

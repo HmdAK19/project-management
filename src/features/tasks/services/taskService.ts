@@ -77,13 +77,23 @@ export const getBacklogTasks = async (
   };
 };
 
+const sprintTaskFields = (data: SprintTaskPayload) => ({
+  title: data.title,
+  description: data.description,
+  priority: toApiPriority(data.priority),
+  status: toApiStatus(data.status),
+  assigneeId: data.assigneeId,
+  dueDate: data.dueDate,
+  labels: data.labels,
+});
+
 export const createSprintTask = async (
   data: SprintTaskPayload,
 ): Promise<void> => {
   await axiosClient.post(taskEndpoints.root, {
-    ...data,
-    priority: toApiPriority(data.priority),
-    status: toApiStatus(data.status),
+    ...sprintTaskFields(data),
+    projectId: data.projectId,
+    sprintId: data.sprintId,
     type: "TASK",
   });
 };
@@ -91,12 +101,9 @@ export const createSprintTask = async (
 export const updateSprintTask = async (
   data: UpdateSprintTaskPayload,
 ): Promise<void> => {
-  const { id, ...payload } = data;
-  await axiosClient.put(taskEndpoints.byId(id), {
-    ...payload,
-    priority: toApiPriority(payload.priority),
-    status: toApiStatus(payload.status),
-    sprintId: payload.sprintId || null,
+  await axiosClient.put(taskEndpoints.byId(data.id), {
+    ...sprintTaskFields(data),
+    sprintId: data.sprintId || null,
   });
 };
 
@@ -131,7 +138,6 @@ export const createTask = async (data: CreateTaskRequest): Promise<void> => {
     status: toApiStatus(data.status),
     type: "TASK",
     assigneeId: data.assigneeId,
-    reporterId: data.reporterId,
     sprintId: data.sprintId,
     projectId: data.projectId,
     boardId: data.boardId,
@@ -142,16 +148,21 @@ export const createTask = async (data: CreateTaskRequest): Promise<void> => {
 };
 
 export const updateTask = async (data: UpdateTaskRequest): Promise<void> => {
-  const { id, projectId, boardId, columnId, ...payload } = data;
+  const { id, projectId, boardId, columnId } = data;
   if (!projectId || !boardId || !columnId) {
     throw new Error(
       "projectId, boardId and columnId are required to update a task",
     );
   }
   await axiosClient.put(taskEndpoints.byId(id), {
-    ...payload,
-    priority: payload.priority ? toApiPriority(payload.priority) : undefined,
-    status: payload.status ? toApiStatus(payload.status) : undefined,
+    title: data.title,
+    description: data.description,
+    priority: toApiPriority(data.priority),
+    status: data.status ? toApiStatus(data.status) : undefined,
+    assigneeId: data.assigneeId,
+    sprintId: data.sprintId,
+    dueDate: data.dueDate,
+    labels: data.labels,
   });
 };
 

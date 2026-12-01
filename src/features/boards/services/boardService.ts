@@ -32,7 +32,7 @@ export const createBoard = async (
 ): Promise<CreatedBoardResponse> => {
   const response = await axiosClient.post<CreatedBoardResponse>(
     boardEndpoints.root(data.projectId),
-    data,
+    { title: data.title, description: data.description },
   );
   return response.data;
 };
