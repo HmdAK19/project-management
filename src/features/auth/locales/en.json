@@ -26,6 +26,11 @@
     "confirmPassword": "Confirm Password"
   },
   "validation": {
+    "emailMax": "Email must be at most 254 characters",
+    "nameMin": "Name must be at least 2 characters",
+    "nameMax": "Name must be at most 100 characters",
+    "passwordMax": "Password must be at most 128 characters",
+    "passwordBytes": "Password must be at most 72 bytes. Some characters use more than one byte.",
     "nameRequired": "Name is required",
     "emailRequired": "Email is required",
     "emailInvalid": "Invalid email",

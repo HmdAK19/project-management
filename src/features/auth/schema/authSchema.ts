@@ -11,23 +11,33 @@ const t = (key: string) =>
 export const loginSchema: yup.ObjectSchema<LoginRequest> = yup.object({
   email: yup
     .string()
+    .trim()
+    .max(254, () => t("validation.emailMax"))
     .email(t("validation.emailInvalid"))
     .required(t("validation.emailRequired")),
   password: yup
     .string()
     .min(8, t("validation.passwordMin"))
+    .max(128, () => t("validation.passwordMax"))
     .required(t("validation.passwordRequired")),
 });
 
 export const registerSchema: yup.ObjectSchema<RegisterRequest> = yup.object({
-  name: yup.string().required(t("validation.nameRequired")),
+  name: yup.string().trim().required(t("validation.nameRequired"))
+    .min(2, () => t("validation.nameMin"))
+    .max(100, () => t("validation.nameMax")),
   email: yup
     .string()
+    .trim()
+    .max(254, () => t("validation.emailMax"))
     .email(t("validation.emailInvalid"))
     .required(t("validation.emailRequired")),
   password: yup
     .string()
     .min(8, t("validation.passwordMin"))
+    .max(128, () => t("validation.passwordMax"))
+    .test("utf8-limit", () => t("validation.passwordBytes"),
+      (value) => !value || new TextEncoder().encode(value).length <= 72)
     .required(t("validation.passwordRequired")),
   confirmPassword: yup
     .string()
